@@ -367,7 +367,7 @@ function gift(c,name){
  if(!((dur>=7&&dur<=35)||certOnly))return"";
  const t=new Date(c.end+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);const left=Math.round((t-n)/864e5);
  if(isNaN(left)||left<0)return"";
- return `<div class="gift shut"><i>${GIFT}</i><p><b>수료생 전용 연계 등록 20% 할인</b>수료일(${esc(c.end)})까지 다음 과정을 등록하시면 20% 할인해 드려요. <a href="https://url.kr/9nlh29" style="color:var(--crust);font-weight:700;white-space:nowrap">상담 신청 ›</a></p></div>`;
+ return `<div class="gift shut"><i>${GIFT}</i><p><b>수료생 전용 연계 등록 20% 할인</b>수료일(${esc(c.end)})까지 다음 과정을 등록하시면 20% 할인해 드려요. <a href="https://open.kakao.com/o/s1q7R1Yi" style="color:var(--crust);font-weight:700;white-space:nowrap">카톡 상담 신청 ›</a></p></div>`;
 }
 window.showMine=function(name,list){
  const box=document.getElementById("mine");document.getElementById("perk").style.display=list.length?"none":"";

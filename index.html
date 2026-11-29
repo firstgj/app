@@ -175,6 +175,37 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .tabbar a.main span.cir{width:58px;height:58px;border-radius:50%;background:var(--butter);display:grid;place-items:center;margin-top:-30px;box-shadow:0 8px 18px -6px rgba(196,90,42,.6);border:4px solid var(--card)}
 .tabbar a.main{color:var(--ink)}
 input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+
+@media(min-width:700px){
+ body{font-size:17px}
+ .app{max-width:1000px}
+ .tabbar{max-width:1000px}
+ .top{min-height:400px;padding:24px 36px 40px}
+ .hero h1{font-size:46px}.hero p.lead{font-size:18px}
+ .bar .nm b{font-size:22px}.bar .nm small{font-size:15px}
+ .logo{width:50px;height:50px;font-size:24px}
+ .stu{min-height:48px;font-size:16px;padding:0 18px}
+ .wrap{padding:28px 36px;max-width:900px;margin:0 auto}
+ .label h2{font-size:24px}.label span{font-size:15px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .pick{min-height:250px;padding:20px}.pick.wide{grid-column:span 2;min-height:250px}
+ .pick strong{font-size:26px}.pick span{font-size:16px}
+ .trust b{font-size:18px}.trust small{font-size:14px}
+ .visit b{font-size:17px}.visit small{font-size:15px}
+ .dhead{padding:20px 36px 34px}.dhead h2{font-size:38px}.dhead p{font-size:18px;max-width:720px}
+ .pills b{font-size:17px}.pills small{font-size:14px}
+ .tabs button{font-size:17px;min-height:52px}
+ .card{padding:26px 28px}.card h3{font-size:21px}
+ .quote p{font-size:20px}
+ .tl b{font-size:18px}.tl span{font-size:16px}
+ .info div,.steps li,.dots li{font-size:17px}
+ .btn{min-height:58px;font-size:18px}
+ .mine{grid-template-columns:repeat(2,minmax(0,1fr))}.mine .hi{grid-column:1/-1}
+ .cls .rows div{font-size:17px}
+ .tabbar a{font-size:13.5px;min-height:58px}.tabbar svg{width:28px;height:28px}
+ .tabbar a.main span.cir{width:66px;height:66px}
+ input{font-size:20px;min-height:60px}
+}
 @media(max-width:360px){.hero h1{font-size:30px}.pick strong{font-size:19px}.pills b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.view.on{animation:none}.pick{transition:none}}
 </style>

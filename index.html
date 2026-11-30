@@ -573,7 +573,7 @@ function render(){
  }else document.getElementById("v-home").classList.add("on");
  window.scrollTo(0,0);
 }
-addEventListener("hashchange",render);render();
+addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
 document.getElementById("codeForm").addEventListener("submit",async e=>{e.preventDefault();
@@ -632,6 +632,7 @@ try{if(Notification.permission==="granted")pushUI(true)}catch(_){}
 function clearBadge(){try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(_){}
  try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.getNotifications().then(L=>L.forEach(n=>n.close()))).catch(()=>{})}catch(_){}}
 clearBadge();addEventListener("visibilitychange",()=>{if(!document.hidden)clearBadge()});
+render();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 pushBtn.onclick=async()=>{
  if(isIOS&&!inApp()){toast("Safari 공유 버튼 → '홈 화면에 추가' 후 앱에서 눌러 주세요");return}

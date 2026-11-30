@@ -208,6 +208,8 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .pass button{flex:none;min-height:40px;border:0;border-radius:10px;background:#2f6b7a;color:#fff;font:inherit;font-weight:800;font-size:13.5px;padding:0 14px;cursor:pointer}
 .pass.ok{display:block;background:light-dark(#e7f4ec,#1f3327);color:var(--ink,inherit)}.pass.ok b{display:block;font-size:15px;color:#1f7a45}.pass.ok span{display:block;margin-top:2px}
 .pass .lnk{background:none;color:var(--sub);text-decoration:underline;font-weight:600;font-size:12.5px;padding:0;min-height:30px;margin-top:2px}
+.adm{background:#2a1810;color:#fff;border-radius:16px;padding:16px}.adm b{font-size:17px}.adm p{margin:6px 0 12px;font-size:13.5px;opacity:.85;line-height:1.5}
+.admk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.admk a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
 .qtype button small{display:block;font-weight:600;font-size:12px;opacity:.8}
 .qtype button[aria-pressed="true"]{background:#2f6b7a;border-color:#2f6b7a;color:#fff}
 .gtabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
@@ -527,7 +529,7 @@ function drawPass(){const w=document.getElementById("passBox");if(!w)return;w.in
 function setPass(t,on){const p=getPass();if(on)p[t]=1;else delete p[t];try{localStorage.setItem("gjpass",JSON.stringify(p))}catch(_){}
  const smp=!!document.querySelector("#mine .wh.sample");if(!smp)syncCert();drawPass();
  const ph=(LS("gjp")||"").replace(/\D/g,"");if(ph.length===11&&!smp)fetch(API+"?a=pass&p="+ph+"&t="+t+(on?"":"&undo=1")).catch(()=>{});
- if(on){toast("합격 축하해요! "+(certOn()?"남은 종목 필기 알림은 계속 보내 드려요.":"필기 알림은 이제 보내지 않아요."));tab("p")}}
+ if(on){toast(smp?"미리보기라 기록·알림에는 반영되지 않아요.":"합격 축하해요! "+(certOn()?"남은 종목 필기 알림은 계속 보내 드려요.":"필기 알림은 이제 보내지 않아요."));tab("p")}}
 function guideHTML(force){
  if(!force&&!hasCert())return"";
  return `<div class="guide" style="grid-column:1/-1"><div class="gh"><b>제과·제빵기능사 합격 가이드</b><small>기능사 수강생 전용 · 필기 문제 은행 · 실기합격Tip</small></div>
@@ -682,6 +684,7 @@ const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3
 document.getElementById("codeForm").addEventListener("submit",async e=>{e.preventDefault();
  const msg=document.getElementById("codeMsg"),btn=e.target.querySelector("button");
  const v=document.getElementById("code").value.replace(/\D/g,"");
+ if(hv(v)===3597489321){msg.textContent="";showAdmin();return}
  showMine("",[]);
  if(v.length!==11){msg.textContent="휴대폰 번호 11자리를 입력해 주세요.";return}
  msg.textContent="조회 중이에요...";btn.disabled=true;
@@ -691,6 +694,10 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  }catch(_){msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
  btn.disabled=false;});
 try{const sv=localStorage.getItem("gjp");if(sv)document.getElementById("code").value=sv}catch(_){}
+function hv(v){let h=0;for(const c of v)h=(h*131+c.charCodeAt(0))>>>0;return h}
+function showAdmin(){const m=document.getElementById("mine");document.getElementById("perk").style.display="none";
+ m.innerHTML=`<div class="adm" style="grid-column:1/-1"><b>관리자 모드</b><p>수강생 전용 화면을 제한 없이 모두 볼 수 있어요. 여기서 누른 합격 체크는 시트에 기록되지 않아요.</p><div class="admk"><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a></div></div><p class="wh sample" style="grid-column:1/-1">합격 가이드 · 제과·제빵 모두 열람</p>`+guideHTML(true);
+ bindGuide();try{if(localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}}
 /* 공지 · 알림 · 통계 */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
 const isStu=()=>LS("gjs")==="1";

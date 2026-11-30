@@ -186,6 +186,7 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .push .btn{width:auto;min-height:46px;padding:0 16px;flex:none;font-size:15px}
 .ntc h3{margin:0;font-size:17px}.ntc time{display:block;color:var(--sub);font-size:13px;margin:4px 0 10px}
 .ntc .bd{white-space:pre-wrap;line-height:1.65;font-size:15px;word-break:keep-all}
+.ntc .bd a{color:#c45a2a;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ntc .nw{display:inline-block;background:#e5352b;color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .ntc .st{display:inline-block;background:var(--soft);font-size:12px;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;color:var(--sub)}
 .empty{text-align:center;color:var(--sub);padding:30px 10px}
@@ -660,6 +661,7 @@ const inApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.stan
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let NT=[];
 let nPage=1,tickT=0,tickI=0;
+function linkify(t){return esc(t).replace(/https?:\/\/[^\s<]+|(?:url\.kr|q-net\.or\.kr|firstgj\.github\.io|open\.kakao\.com)\/?[^\s<)]*/g,u=>`<a href="${/^https?:/.test(u)?u:"https://"+u}" target="_blank" rel="noopener">${u}</a>`)}
 function visNotice(){const lim=new Date();lim.setFullYear(lim.getFullYear()-1);const ls=lim.toLocaleDateString("sv");
  return NT.filter(n=>(n.to==="수강생"?isStu():n.to==="기능사"?LS("gjcert")==="1":true)&&(!n.date||String(n.date).slice(0,10)>=ls))}
 function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gjn")||0),L=visNotice();
@@ -667,7 +669,7 @@ function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gj
  startTick(L.slice(0,5),seen);
  const pages=Math.max(1,Math.ceil(L.length/5));if(nPage>pages)nPage=pages;
  const P=L.slice((nPage-1)*5,nPage*5);
- box.innerHTML=L.length?P.map(n=>`<div class="card ntc"><h3>${esc(n.title)}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"||n.to==="기능사"?`<span class="st">${n.to}</span>`:""}</h3><time>${esc(n.date)}</time><div class="bd">${esc(n.body)}</div></div>`).join("")+
+ box.innerHTML=L.length?P.map(n=>`<div class="card ntc"><h3>${esc(n.title)}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"||n.to==="기능사"?`<span class="st">${n.to}</span>`:""}</h3><time>${esc(n.date)}</time><div class="bd">${linkify(n.body)}</div></div>`).join("")+
   (pages>1?`<nav class="pager" aria-label="공지 페이지"><button type="button" data-pg="${nPage-1}" ${nPage===1?"disabled":""} aria-label="이전 페이지">‹</button>${Array.from({length:pages},(_,k)=>k).filter(k=>Math.abs(k+1-Math.min(Math.max(nPage,3),Math.max(pages-2,1)))<=2).map(k=>`<button type="button" data-pg="${k+1}" class="${k+1===nPage?"on":""}" ${k+1===nPage?'aria-current="page"':""}>${k+1}</button>`).join("")}<button type="button" data-pg="${nPage+1}" ${nPage===pages?"disabled":""} aria-label="다음 페이지">›</button></nav>`:"")
   :'<p class="empty">아직 올라온 소식이 없어요.</p>';
  box.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{nPage=+b.dataset.pg;drawNotice();box.scrollIntoView({block:"start",behavior:"smooth"})});}

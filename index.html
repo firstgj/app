@@ -204,6 +204,10 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .qtype{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 4px;background:var(--card)}
 .qtype button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;line-height:1.25}
 .hot{display:inline-block;background:#e2553b;color:#fff;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:2px}
+.pass{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 14px 2px;padding:10px 12px;border-radius:12px;background:light-dark(#f6f1ea,#2a2420);font-size:13.5px;color:var(--sub)}
+.pass button{flex:none;min-height:40px;border:0;border-radius:10px;background:#2f6b7a;color:#fff;font:inherit;font-weight:800;font-size:13.5px;padding:0 14px;cursor:pointer}
+.pass.ok{display:block;background:light-dark(#e7f4ec,#1f3327);color:var(--ink,inherit)}.pass.ok b{display:block;font-size:15px;color:#1f7a45}.pass.ok span{display:block;margin-top:2px}
+.pass .lnk{background:none;color:var(--sub);text-decoration:underline;font-weight:600;font-size:12.5px;padding:0;min-height:30px;margin-top:2px}
 .qtype button small{display:block;font-weight:600;font-size:12px;opacity:.8}
 .qtype button[aria-pressed="true"]{background:#2f6b7a;border-color:#2f6b7a;color:#fff}
 .gtabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
@@ -509,10 +513,26 @@ function qDefType(){const c=(window.CRS||[]).join(",").replace(/\s/g,""),r=/기�
 let qType=null;
 function qPool(){const t=qType||"K";return QZ.map((q,i)=>i).filter(i=>QZ[i][4]===t||QZ[i][4]==="C")}
 function hasCert(){const r=certTxt();return /(제과제빵기능사|제제기능사|제과기능사|제빵기능사)/.test(r)}
+function needT(){const r=certTxt(),k=/제과기능사|제과제빵기능사|제제기능사/.test(r),b=/제빵기능사|제과제빵기능사|제제기능사/.test(r);return k||b?{K:k,B:b}:{K:true,B:true}}
+function getPass(){try{return JSON.parse(localStorage.getItem("gjpass")||"{}")}catch(_){return{}}}
+function certOn(){if(!hasCert())return false;const n=needT(),p=getPass();return !((!n.K||p.K)&&(!n.B||p.B))}
+function syncCert(){try{const v=certOn()?"1":"0";if(localStorage.getItem("gjcert")!==v){localStorage.setItem("gjcert",v);tagPush()}}catch(_){}}
+function passHTML(){const t=qType||"K",nm=t==="K"?"제과기능사":"제빵기능사",p=getPass()[t];
+ return p?`<div class="pass ok"><b>🎉 ${nm} 필기 합격!</b><span>이제 실기 준비예요. 실기합격Tip을 꼭 보세요.</span><button type="button" class="lnk" id="passUndo">잘못 눌렀어요</button></div>`
+ :`<div class="pass"><span>${nm} 필기 시험에 합격했나요?</span><button type="button" id="passBtn">필기 합격했어요</button></div>`}
+function drawPass(){const w=document.getElementById("passBox");if(!w)return;w.innerHTML=passHTML();
+ const b=document.getElementById("passBtn"),u=document.getElementById("passUndo");
+ if(b)b.onclick=()=>{if(!b.dataset.c){b.dataset.c="1";b.textContent="한 번 더 누르면 합격 체크돼요";return}setPass(qType,1)};
+ if(u)u.onclick=()=>setPass(qType,0)}
+function setPass(t,on){const p=getPass();if(on)p[t]=1;else delete p[t];try{localStorage.setItem("gjpass",JSON.stringify(p))}catch(_){}
+ const smp=!!document.querySelector("#mine .wh.sample");if(!smp)syncCert();drawPass();
+ const ph=(LS("gjp")||"").replace(/\D/g,"");if(ph.length===11&&!smp)fetch(API+"?a=pass&p="+ph+"&t="+t+(on?"":"&undo=1")).catch(()=>{});
+ if(on){toast("합격 축하해요! "+(certOn()?"남은 종목 필기 알림은 계속 보내 드려요.":"필기 알림은 이제 보내지 않아요."));tab("p")}}
 function guideHTML(force){
  if(!force&&!hasCert())return"";
  return `<div class="guide" style="grid-column:1/-1"><div class="gh"><b>제과·제빵기능사 합격 가이드</b><small>기능사 수강생 전용 · 필기 문제 은행 · 실기합격Tip</small></div>
  <div class="qtype" role="group" aria-label="시험 종목"><button type="button" data-qt="K">제과기능사 필기</button><button type="button" data-qt="B">제빵기능사 필기</button></div>
+ <div id="passBox"></div>
  <div class="gtabs" role="tablist"><button data-g="q" aria-selected="true">오늘의 문제</button><button data-g="w" aria-selected="false">오답 노트</button><button data-g="s" aria-selected="false">내 기록</button><button data-g="p" aria-selected="false">실기합격Tip</button></div>
  <div class="gbody" id="gbody"></div></div>`;
 }
@@ -587,7 +607,7 @@ function renderP(){const g=document.getElementById("gbody");let ck={};try{ck=JSO
  g.querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>{ck[c.dataset.c]=c.checked;try{localStorage.setItem("gjpck",JSON.stringify(ck))}catch(_){}});
 }
 function tab(k){document.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-selected",x.dataset.g===k));({q:renderQ,w:()=>renderW(true),s:renderS,p:renderP})[k]()}
-function setQType(t){qType=t;try{localStorage.setItem("gjqt",t)}catch(_){}
+function setQType(t){qType=t;try{localStorage.setItem("gjqt",t)}catch(_){}setTimeout(drawPass);
  document.querySelectorAll("[data-qt]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.qt===t);b.innerHTML=(b.dataset.qt==="K"?"제과기능사":"제빵기능사")+" 필기<small>"+QZ.filter(q=>q[4]===b.dataset.qt||q[4]==="C").length+"문제 · 빈출 "+QZ.filter(q=>q[5]&&(q[4]===b.dataset.qt||q[4]==="C")).length+"</small>"})}
 function bindGuide(){if(!document.getElementById("gbody"))return;let st=null;try{st=localStorage.getItem("gjqt")}catch(_){}setQType(st||qDefType());
  document.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{if(qType===b.dataset.qt)return;setQType(b.dataset.qt);loadQ();qPos=Math.min(Object.keys(qAns).length,QN);tab("q")});
@@ -620,7 +640,7 @@ document.getElementById("absGo").onclick=async()=>{const c=window._absC,date=doc
 };
 window.showMine=function(name,list){
  window.CRS=(list||[]).map(c=>c.course||"");
- try{if(list&&list.length&&hasCert()&&localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}
+ if(list&&list.length)syncCert();
  const box=document.getElementById("mine");document.getElementById("perk").style.display=list.length?"none":"";
  const dd=e=>{const t=new Date(e+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);const d=Math.round((t-n)/864e5);return d>=0?`종료까지 D-${d}`:"수강 종료"};
  const today=new Date();today.setHours(0,0,0,0);
@@ -644,7 +664,7 @@ function render(){
  document.getElementById("t-fee").classList.toggle("on",k==="online");
  if(k==="student"){document.getElementById("v-student").classList.add("on");const cf=document.getElementById("codeForm"),cv=document.getElementById("code").value.replace(/\D/g,"");if(!MINE&&cv.length===11&&!cf.dataset.auto){cf.dataset.auto="1";setTimeout(()=>cf.requestSubmit(),0)}}
  else if(k==="online")document.getElementById("v-online").classList.add("on");
- else if(k==="guide"){document.getElementById("v-student").classList.add("on");document.getElementById("mine").innerHTML=`<p class="wh" style="grid-column:1/-1">샘플 화면 · 제과·제빵기능사 과정 등록 시 제공돼요</p>`+guideHTML(true);bindGuide()}
+ else if(k==="guide"){document.getElementById("v-student").classList.add("on");document.getElementById("mine").innerHTML=`<p class="wh sample" style="grid-column:1/-1">샘플 화면 · 제과·제빵기능사 과정 등록 시 제공돼요</p>`+guideHTML(true);bindGuide()}
  else if(k==="notice"){document.getElementById("v-notice").classList.add("on");seeNotice()}
  else if(C[k]){
   if(k==="cert"){const d=CERT[certTab];

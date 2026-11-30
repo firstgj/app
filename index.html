@@ -167,10 +167,10 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .gift .acts a{min-height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14.5px}
 
 .abs{margin:0 14px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.abs button{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
-.abs button:disabled{opacity:.55;cursor:default}
+.abs button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #c45a2a;background:light-dark(#fff4ec,#3a2016);color:light-dark(#a8441d,#ffb48a);font:inherit;font-weight:900;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.abs button:disabled{opacity:.45;cursor:default;border-style:dashed}
 .abs .st{font-size:13.5px;font-weight:700}
-.abs .st.wait{color:#b4521f}.abs .st.ok{color:#256b3a}
+.abs .st.wait{color:light-dark(#b4521f,#ffb48a)}.abs .st.ok{color:light-dark(#256b3a,#7fd69a)}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .sheet.on{display:flex}
 .sheet .bx{background:var(--card);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
@@ -493,7 +493,7 @@ async function shareText(txt){try{if(navigator.share){await navigator.share({tex
 function absRow(c,i){
  const a=(window.ABS||[]).filter(x=>x.room===c.room&&x.day===c.day&&x.time===c.time);
  const wait=a.find(x=>!x.ok),done=a.filter(x=>x.ok).slice(-1)[0];
- return `<div class="abs"><button data-abs="${i}" ${wait?"disabled":""}>결석 알리기</button>${wait?`<span class="st wait">${esc(wait.date)} 결석 알림 보냄 · 원장님 확인 대기</span>`:done?`<span class="st ok">✔ ${esc(done.date)} 결석 확인됨</span>`:""}</div>`;
+ return `<div class="abs"><button data-abs="${i}" ${wait?"disabled":""}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M10 14l4 4M14 14l-4 4"/></svg>결석 알리기</button>${wait?`<span class="st wait">${esc(wait.date)} 결석 알림 보냄 · 원장님 확인 대기</span>`:done?`<span class="st ok">✔ ${esc(done.date)} 결석 확인됨</span>`:""}</div>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-abs]");if(!b||!MINE)return;
  const c=MINE.list[+b.dataset.abs];window._absC=c;

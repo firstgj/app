@@ -194,8 +194,15 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .guide{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .guide .gh{background:linear-gradient(135deg,#2f6b7a,#1c4652);color:#fff;padding:16px 18px}
 .guide .gh b{font-size:18px;display:block}.guide .gh small{opacity:.85;font-size:13.5px}
-.gtabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.gtabs button{min-height:48px;border:0;background:none;font:inherit;font-weight:700;font-size:14.5px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent}
+.gtabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.px{border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}.px .pt{margin:0 0 10px;font-weight:900;font-size:15.5px}
+.px-x{background:light-dark(#fdeeec,#3a1d1a);border-color:light-dark(#f3c4bd,#5a2a24)}.px-x .pt{color:light-dark(#b3261e,#ff8a80)}
+.px-w{background:light-dark(#fff4e0,#3a2c14);border-color:light-dark(#f3d9a5,#5a4420)}.px-w .pt{color:light-dark(#9a5b00,#ffc163)}
+.px-o{background:var(--soft)}.px-c{background:light-dark(#e9f4ee,#16301f);border-color:light-dark(#bfe0cb,#24503a)}.px-c .pt{color:light-dark(#1f6b42,#7fd6a6)}
+.pi{padding:8px 0;border-top:1px dashed light-dark(rgba(0,0,0,.12),rgba(255,255,255,.12))}.pi:first-of-type{border-top:0;padding-top:0}
+.pi b{display:block;font-size:15px}.pi span{display:block;font-size:14px;color:var(--sub);word-break:keep-all;line-height:1.55;margin-top:2px}
+.pc{display:flex!important;gap:10px;align-items:center;min-height:42px;margin:0!important;padding:4px 0;font-size:15px;font-weight:600;cursor:pointer}.pc input{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:4px;accent-color:#1f6b42;flex:none}
+.gtabs button{min-height:48px;border:0;background:none;font:inherit;font-weight:700;font-size:13.5px;letter-spacing:-.02em;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent}
 .gtabs button[aria-selected=true]{color:var(--ink);border-color:#2f6b7a}
 .gbody{padding:16px 18px;--acc:#2f6b7a}
 .qz .q{font-weight:700;font-size:16px;margin:0 0 10px}
@@ -488,8 +495,8 @@ const QN=20;
 function hasCert(){const r=(window.REG||[]).join(",").replace(/\s/g,"");return /(제과제빵기능사|제제기능사|제과기능사|제빵기능사)/.test(r)}
 function guideHTML(){
  if(!hasCert())return"";
- return `<div class="guide" style="grid-column:1/-1"><div class="gh"><b>제과·제빵기능사 필기 합격 가이드</b><small>기능사 수강생 전용 · 한 번에 ${QN}문제 · 문제 ${QZ.length}개</small></div>
- <div class="gtabs" role="tablist"><button data-g="q" aria-selected="true">오늘의 문제</button><button data-g="w" aria-selected="false">오답 노트</button><button data-g="s" aria-selected="false">내 기록</button></div>
+ return `<div class="guide" style="grid-column:1/-1"><div class="gh"><b>제과·제빵기능사 합격 가이드</b><small>기능사 수강생 전용 · 필기 ${QZ.length}문제 · 실기합격Tip</small></div>
+ <div class="gtabs" role="tablist"><button data-g="q" aria-selected="true">오늘의 문제</button><button data-g="w" aria-selected="false">오답 노트</button><button data-g="s" aria-selected="false">내 기록</button><button data-g="p" aria-selected="false">실기합격Tip</button></div>
  <div class="gbody" id="gbody"></div></div>`;
 }
 function referHTML(name){
@@ -537,7 +544,31 @@ function renderS(){const g=document.getElementById("gbody"),rate=H.tot?Math.roun
  g.innerHTML=`<div class="stat4"><div><b>${streak()}일</b><small>연속 공부</small></div><div><b>${H.tot}</b><small>푼 문제</small></div><div><b>${rate}%</b><small>정답률</small></div><div><b>${H.wrong.length}</b><small>남은 오답</small></div></div>
  <p class="wh" style="margin-top:16px">최근 7일 점수</p><div class="wk">${days.map(([n,v])=>`<div><span style="height:${v?Math.max(Math.round(v*0.8),4):0}px" class="${v>=60?"ok":""}"></span><b>${v==null?"-":v}</b><small>${n}</small></div>`).join("")}</div>
  <p class="ex" style="color:var(--sub);font-size:13.5px;margin-top:12px">하루 한 세트(${QN}문제)를 끝내면 연속 공부일이 올라가요. 필기 합격선은 60점이에요.</p>`}
-function tab(k){document.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-selected",x.dataset.g===k));({q:renderQ,w:()=>renderW(true),s:renderS})[k]()}
+const PX=[
+ {t:"이것만은 절대! 바로 실격되는 것",c:"x",l:[
+  ["시간 안에 제출하기","시험시간에는 재료 계량·제조·정리정돈까지 모두 포함돼요. 굽는 시간을 거꾸로 계산해 늦어도 10분 전엔 마무리하세요."],
+  ["수량 미달·모양 틀림","요구사항의 개수와 모양을 못 맞추면 실격이에요. 분할 전에 개수부터 다시 세세요."],
+  ["위생복 4종 착용","위생복 상의·하의(또는 앞치마)·위생모·마스크 중 하나라도 없으면 실격이에요. 전날 가방에 미리 넣어 두세요."],
+  ["타거나 덜 익은 제품","상품성이 없을 만큼 타거나 덜 익으면 실격될 수 있어요. 오븐은 공용이라 미리 온도를 확인하고, 굽는 중에도 색을 꼭 보세요."],
+  ["시험 포기 의사 표현","힘들어도 \"포기할게요\"라는 말은 하지 마세요. 끝까지 제출하면 감점으로 끝날 수 있어요."]]},
+ {t:"크게 깎이는 것",c:"w",l:[
+  ["반죽법 바꾸기","공립법·별립법·시퐁법 등 지정 반죽법을 안 지키면 반죽 항목 0점에 총점 10점 추가 감점이에요. 문제지의 반죽법부터 확인하세요."],
+  ["수량 초과","정해진 개수보다 많이 만들면 총점 10점 감점이에요. 남은 반죽은 감독위원 지시대로 따로 내세요."],
+  ["계량 실수","정해진 계량 시간 안에 재료별로 정확히 달아 진열하세요. 빠뜨리거나 틀리면 감점이에요."]]},
+ {t:"놓치기 쉬운 감점 포인트",c:"o",l:[
+  ["반죽 온도·비중","요구사항에 있으면 반드시 측정해서 맞추세요. 재는 걸 빠뜨리기 쉬워요."],
+  ["요구사항 한 줄씩","분할 무게, 팬 종류, 토핑·충전 방법까지 문제지 문장대로 했는지 체크하세요."],
+  ["개인 위생","반지·시계·팔찌는 빼고, 손톱은 짧게, 머리카락은 위생모 안으로 넣으세요."],
+  ["정리정돈","작업대와 기구 정리도 점수예요. 굽는 동안 미리 치워 두면 시간이 남아요."]]},
+];
+const PCK=["신분증·수험표","위생복 상하의(또는 앞치마)","위생모·마스크","개인 도구(스크래퍼·붓 등)","내 품목 요구사항·반죽법 다시 보기","시간표(타임테이블) 한 번 더 연습","장신구 빼기·손톱 정리"];
+function renderP(){const g=document.getElementById("gbody");let ck={};try{ck=JSON.parse(localStorage.getItem("gjpck")||"{}")}catch(_){}
+ g.innerHTML=PX.map(b=>`<div class="px px-${b.c}"><p class="pt">${b.t}</p>${b.l.map(x=>`<div class="pi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`).join("")+
+ `<div class="px px-c"><p class="pt">시험 전날 체크리스트</p>${PCK.map((x,i)=>`<label class="pc"><input type="checkbox" data-c="${i}" ${ck[i]?"checked":""}><span>${x}</span></label>`).join("")}</div>
+ <p class="ex" style="color:var(--sub);font-size:13px;margin-top:10px">큐넷 공개문제의 수험자 유의사항을 바탕으로 정리했어요. 시험 전 큐넷 공개문제 최신본도 꼭 확인하세요.</p>`;
+ g.querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>{ck[c.dataset.c]=c.checked;try{localStorage.setItem("gjpck",JSON.stringify(ck))}catch(_){}});
+}
+function tab(k){document.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-selected",x.dataset.g===k));({q:renderQ,w:()=>renderW(true),s:renderS,p:renderP})[k]()}
 function bindGuide(){if(!document.getElementById("gbody"))return;loadQ();qPos=Math.min(Object.keys(qAns).length,QN);renderQ();
  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>tab(b.dataset.g));
  const rb=document.getElementById("refBtn");if(rb)rb.onclick=()=>shareText(`퍼스트바리스타제과제빵학원 광주점 앱이에요. 과정 안내 보고 상담 받아 보세요! 상담 때 "${MINE.name}" 추천이라고 말해 주세요!\nhttps://firstgj.github.io/gjapp/`);

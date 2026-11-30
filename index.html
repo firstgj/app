@@ -847,10 +847,11 @@ let certTab="barista";
 function render(){
  const k=(location.hash||"#home").slice(1),det=document.getElementById("v-detail");
  for(const v of document.querySelectorAll(".view"))v.classList.remove("on");
+ if(k!=="ipsi-my"&&k!=="startup-my"){const vm=document.getElementById("v-my");if(vm&&vm.innerHTML.trim()){vm.innerHTML="";XM="";if(MINE)xredraw()}XM=""}
  document.getElementById("t-home").classList.toggle("on",k!=="student"&&k!=="online");
  document.getElementById("t-stu").classList.toggle("on",k==="student");
  document.getElementById("t-fee").classList.toggle("on",k==="online");
- if(k==="student"){document.getElementById("v-student").classList.add("on");const cf=document.getElementById("codeForm"),cv=document.getElementById("code").value.replace(/\D/g,"");if(!MINE&&cv.length===11&&!cf.dataset.auto){cf.dataset.auto="1";setTimeout(()=>cf.requestSubmit(),0)}}
+ if(k==="student"){document.getElementById("v-student").classList.add("on");{const mi=document.getElementById("mine");if(mi.querySelector(".wh.sample")&&!mi.querySelector(".adm")){if(MINE)showMine(MINE.name,MINE.list);else{mi.innerHTML="";const pk=document.getElementById("perk");if(pk)pk.style.display=""}}}const cf=document.getElementById("codeForm"),cv=document.getElementById("code").value.replace(/\D/g,"");if(!MINE&&cv.length===11&&!cf.dataset.auto){cf.dataset.auto="1";setTimeout(()=>cf.requestSubmit(),0)}}
  else if(k==="online")document.getElementById("v-online").classList.add("on");
  else if(k==="guide"){document.getElementById("v-student").classList.add("on");document.getElementById("mine").innerHTML=`<p class="wh sample" style="grid-column:1/-1">샘플 화면 · 제과·제빵기능사 과정 등록 시 제공돼요</p>`+guideHTML(true);bindGuide()}
  else if(k==="ipsi-my"||k==="startup-my"){const m=document.getElementById("v-my");m.innerHTML=myHTML(k);m.classList.add("on");ccCalc()}

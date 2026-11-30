@@ -339,6 +339,9 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .alum .ph{height:140px;background:var(--soft);display:grid;place-items:center;color:var(--sub);font-size:13.5px}
 .alum b{display:block;padding:12px 14px 0;font-size:15.5px}.alum span{display:block;padding:2px 14px 14px;color:var(--sub);font-size:14px}
 #v-my .dhead h2{margin-top:30px}
+.ro .ck,.ro .cc,.ro select{cursor:default}.ro .ck input,.ro .cc input,.ro select{pointer-events:none}
+.mylock{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#2a1810;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);display:grid;gap:4px}
+.mylock[hidden]{display:none}.mylock b{font-size:15.5px}.mylock span{font-size:13.5px;color:#d9c6b3}.mylock a{color:#f3b43c;font-weight:900;font-size:14.5px;text-decoration:none;margin-top:4px}
 .card select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:0 12px;width:100%}
 .ck.in{border:0;padding:4px 0 0;font-size:14px;color:var(--ink)}
 .ck.in input{width:20px;height:20px}
@@ -579,10 +582,14 @@ function stuBlock(crs){const s=(crs||[]).join(" ");let h="";XM="";
  if(/입시/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 입시</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;
  if(/창업/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 창업 준비</p><div id="stu-startup" style="grid-column:1/-1">${startupCards()}</div>`;
  return h}
-function myHTML(k){XM="s";const ip=k==="ipsi-my",cls=ip?"c-ipsi":"c-startup";
- return `<div class="dhead ${cls}"><a class="back" href="#${ip?"ipsi":"startup"}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>돌아가기</a><br><span class="tag">수강생 전용 · 미리보기</span><h2>${ip?"내 입시":"내 창업 준비"}</h2><p>${ip?"입시 전문 과정":"카페창업 전문 과정"} 등록 후 '수강생' 탭에서 쓰는 화면이에요. 직접 눌러 보세요.</p></div>
+function mySeed(){const o=XS.get();Object.assign(o,{sgrade:"고2",sgoal:"4년제 목표",scert:[1,1,0,1,0,1,1,0],scontest:[1],sessay:[1,1,0,0,0,1,0,0,0],ssteps:[1,1,1,0,0,0,0],scost:null});XS.set(o)}
+function myLock(e){const t=e.target.closest("input,select,label.ck,.cc,.two");if(!t)return;e.preventDefault();e.stopPropagation();
+ const p=document.getElementById("myLock");if(p){p.hidden=false;clearTimeout(myLock.t);myLock.t=setTimeout(()=>p.hidden=true,4000)}}
+function myHTML(k){XM="s";mySeed();const ip=k==="ipsi-my",cls=ip?"c-ipsi":"c-startup";
+ return `<div class="dhead ${cls}"><a class="back" href="#${ip?"ipsi":"startup"}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>돌아가기</a><br><span class="tag">수강생 전용 · 미리보기</span><h2>${ip?"내 입시":"내 창업 준비"}</h2><p>${ip?"입시 전문 과정":"카페창업 전문 과정"} 등록 후 '수강생' 탭에서 쓰는 화면의 예시예요. 등록하면 내 기록을 직접 체크하고 저장할 수 있어요.</p></div>
  <div class="wrap"><div id="stu-${ip?"ipsi":"startup"}">${ip?ipsiCards():startupCards()}</div>
- <a class="btn" href="https://url.kr/9nlh29" style="background:#2a1810;color:#fff">상담 신청하기</a></div>`}
+ <a class="btn" href="https://url.kr/9nlh29" style="background:#2a1810;color:#fff">상담 신청하기</a></div>
+ <div id="myLock" class="mylock" hidden><b>🔒 수강생 전용 기능이에요</b><span>등록하면 내 기록을 직접 체크하고 저장할 수 있어요.</span><a href="https://url.kr/9nlh29">상담 신청하기 ›</a></div>`}
 
 </script>
 <script>
@@ -854,7 +861,9 @@ function render(){
  if(k==="student"){document.getElementById("v-student").classList.add("on");{const mi=document.getElementById("mine");if(mi.querySelector(".wh.sample")&&!mi.querySelector(".adm")){if(MINE)showMine(MINE.name,MINE.list);else{mi.innerHTML="";const pk=document.getElementById("perk");if(pk)pk.style.display=""}}}const cf=document.getElementById("codeForm"),cv=document.getElementById("code").value.replace(/\D/g,"");if(!MINE&&cv.length===11&&!cf.dataset.auto){cf.dataset.auto="1";setTimeout(()=>cf.requestSubmit(),0)}}
  else if(k==="online")document.getElementById("v-online").classList.add("on");
  else if(k==="guide"){document.getElementById("v-student").classList.add("on");document.getElementById("mine").innerHTML=`<p class="wh sample" style="grid-column:1/-1">샘플 화면 · 제과·제빵기능사 과정 등록 시 제공돼요</p>`+guideHTML(true);bindGuide()}
- else if(k==="ipsi-my"||k==="startup-my"){const m=document.getElementById("v-my");m.innerHTML=myHTML(k);m.classList.add("on");ccCalc()}
+ else if(k==="ipsi-my"||k==="startup-my"){const m=document.getElementById("v-my");m.innerHTML=myHTML(k);m.classList.add("on","ro");ccCalc();
+  m.querySelectorAll("input,select").forEach(x=>{x.tabIndex=-1;if(x.type==="number")x.readOnly=true});
+  if(!m.dataset.lk){m.dataset.lk="1";m.addEventListener("click",myLock,true);m.addEventListener("change",e=>{if(m.classList.contains("ro"))e.stopPropagation()},true)}}
  else if(k==="notice"){document.getElementById("v-notice").classList.add("on");seeNotice()}
  else if(C[k]){
   if(k==="cert"){const d=CERT[certTab];

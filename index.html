@@ -465,7 +465,7 @@ function body(k,d,lock){
 }
 function exam(a){
  const r=SCHEDULE.rows;
- return `<div class="card"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>시험 일정</h3>${r.length?`<div class="scroll"><table><tr><th>회차</th><th>원서접수</th><th>시험일</th><th>발표</th></tr>${r.map(x=>`<tr>${x.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table></div><p class="note">${esc(SCHEDULE.updated)} 자동 갱신</p>`:`<div class="exam-empty">제과·제빵기능사는 상시시험이라 1년 내내 여러 회차가 열려요. 2027년 일정은 공단 공고가 나오면 이곳에 자동으로 반영됩니다.</div>`}<a class="btn ghost" href="https://www.q-net.or.kr">큐넷에서 접수하기 ›</a></div>`;
+ return `<div class="card"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>시험 일정</h3>${r.length?`<div class="scroll"><table><tr><th>구분</th><th>회차</th><th>원서접수</th><th>시험일</th><th>발표</th></tr>${r.slice(0,10).map(x=>`<tr>${x.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table></div><p class="note">큐넷 공공데이터 · ${esc(SCHEDULE.updated)} 자동 갱신 · 다가오는 일정 ${Math.min(r.length,10)}건</p>`:`<div class="exam-empty">제과·제빵기능사는 상시시험이라 1년 내내 여러 회차가 열려요. 2027년 일정은 공단 공고가 나오면 이곳에 자동으로 반영됩니다.</div>`}<a class="btn ghost" href="https://www.q-net.or.kr">큐넷에서 접수하기 ›</a></div>`;
 }
 
 
@@ -566,6 +566,7 @@ document.getElementById("absGo").onclick=async()=>{const c=window._absC,date=doc
  setTimeout(()=>{location.href="https://open.kakao.com/o/s1q7R1Yi"},1200);
 };
 window.showMine=function(name,list){
+ try{if(list&&list.length&&hasCert()&&localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}
  const box=document.getElementById("mine");document.getElementById("perk").style.display=list.length?"none":"";
  const dd=e=>{const t=new Date(e+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);const d=Math.round((t-n)/864e5);return d>=0?`종료까지 D-${d}`:"수강 종료"};
  const today=new Date();today.setHours(0,0,0,0);
@@ -587,7 +588,7 @@ function render(){
  document.getElementById("t-home").classList.toggle("on",k!=="student"&&k!=="online");
  document.getElementById("t-stu").classList.toggle("on",k==="student");
  document.getElementById("t-fee").classList.toggle("on",k==="online");
- if(k==="student")document.getElementById("v-student").classList.add("on");
+ if(k==="student"){document.getElementById("v-student").classList.add("on");const cf=document.getElementById("codeForm"),cv=document.getElementById("code").value.replace(/\D/g,"");if(!MINE&&cv.length===11&&!cf.dataset.auto){cf.dataset.auto="1";setTimeout(()=>cf.requestSubmit(),0)}}
  else if(k==="online")document.getElementById("v-online").classList.add("on");
  else if(k==="notice"){document.getElementById("v-notice").classList.add("on");seeNotice()}
  else if(C[k]){
@@ -628,6 +629,7 @@ function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gj
  box.innerHTML=L.length?L.map(n=>`<div class="card ntc"><h3>${esc(n.title)}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"?'<span class="st">수강생</span>':""}</h3><time>${esc(n.date)}</time><div class="bd">${esc(n.body)}</div></div>`).join(""):'<p class="empty">아직 올라온 소식이 없어요.</p>';}
 function seeNotice(){if(!NT.length)return;setTimeout(()=>{LS("gjn",String(Math.max(...NT.map(n=>n.id))));document.getElementById("bell").classList.remove("new")},1500)}
 function loadNotice(){fetch(API+"?a=notice").then(r=>r.json()).then(d=>{NT=d.list||[];drawNotice();if(location.hash==="#notice")seeNotice()}).catch(()=>{document.getElementById("ntcList").innerHTML='<p class="empty">인터넷 연결을 확인해 주세요.</p>'})}
+fetch(API+"?a=sched").then(r=>r.json()).then(d=>{if(d&&d.rows&&d.rows.length){SCHEDULE.rows=d.rows;SCHEDULE.updated=d.updated||"";if(location.hash==="#cert")render()}}).catch(()=>{});
 loadNotice();addEventListener("visibilitychange",()=>{if(!document.hidden)loadNotice()});
 function stat(force){try{let id=LS("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);LS("gjd",id)}
  const n=("Notification" in window&&Notification.permission==="granted")?1:0,key=new Date().toLocaleDateString("sv")+"|"+(inApp()?1:0)+(isStu()?1:0)+n;
@@ -639,7 +641,7 @@ const pushBtn=document.getElementById("pushBtn"),pushMsg=document.getElementById
 function pushUI(on){pushBtn.textContent=on?"알림 켜짐":"알림 받기";pushBtn.disabled=!!on;pushBtn.classList.toggle("ghost",!!on);
  if(on)pushMsg.textContent="새 소식이 올라오면 바로 알려 드려요.";
  else if(isIOS&&!inApp())pushMsg.textContent="아이폰은 홈 화면에 추가한 앱에서 알림을 켤 수 있어요.";}
-function tagPush(){OneSignalDeferred.push(async O=>{try{await O.User.addTags({gjapp:"1",student:isStu()?"1":"0"});try{await O.User.removeTag("app")}catch(_){}}catch(_){}})}
+function tagPush(){OneSignalDeferred.push(async O=>{try{await O.User.addTags({gjapp:"1",student:isStu()?"1":"0",cert:LS("gjcert")==="1"?"1":"0"});try{await O.User.removeTag("app")}catch(_){}}catch(_){}})}
 let OS=null,osErr="";
 if(location.hostname==="firstgj.github.io"){
  const sc=document.createElement("script");sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";sc.defer=true;

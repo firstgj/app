@@ -612,7 +612,7 @@ const pushBtn=document.getElementById("pushBtn"),pushMsg=document.getElementById
 function pushUI(on){pushBtn.textContent=on?"알림 켜짐":"알림 받기";pushBtn.disabled=!!on;pushBtn.classList.toggle("ghost",!!on);
  if(on)pushMsg.textContent="새 소식이 올라오면 바로 알려 드려요.";
  else if(isIOS&&!inApp())pushMsg.textContent="아이폰은 홈 화면에 추가한 앱에서 알림을 켤 수 있어요.";}
-function tagPush(){OneSignalDeferred.push(async O=>{try{await O.User.addTags({app:"gjapp",student:isStu()?"1":"0"})}catch(_){}})}
+function tagPush(){OneSignalDeferred.push(async O=>{try{await O.User.addTags({gjapp:"1",student:isStu()?"1":"0"});try{await O.User.removeTag("app")}catch(_){}}catch(_){}})}
 let OS=null,osErr="";
 if(location.hostname==="firstgj.github.io"){
  const sc=document.createElement("script");sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";sc.defer=true;
@@ -621,7 +621,7 @@ if(location.hostname==="firstgj.github.io"){
   try{
    await O.init({appId:"f8799b7c-809d-498d-9120-f021606d8cc7",serviceWorkerPath:"gjapp/sw.js",serviceWorkerParam:{scope:"/gjapp/"},notifyButton:{enable:false},autoResubscribe:true});
    OS=O;
-   if(Notification.permission==="granted"){pushUI(true);if(!O.User.PushSubscription.optedIn){try{await O.User.PushSubscription.optIn()}catch(_){}}}
+   if(Notification.permission==="granted"){pushUI(true);if(!O.User.PushSubscription.optedIn){try{await O.User.PushSubscription.optIn()}catch(_){}}tagPush()}
    O.User.PushSubscription.addEventListener("change",e=>{if(e.current.optedIn){LS("gjpush","1");pushUI(true)}tagPush();stat(true)});
    if(O.User.PushSubscription.optedIn)tagPush();
   }catch(e){osErr="알림 설정 오류: "+(e&&e.message||e)}

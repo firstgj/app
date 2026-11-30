@@ -620,13 +620,15 @@ if(location.hostname==="firstgj.github.io"){
  OneSignalDeferred.push(async O=>{
   try{
    await O.init({appId:"f8799b7c-809d-498d-9120-f021606d8cc7",serviceWorkerPath:"gjapp/sw.js",serviceWorkerParam:{scope:"/gjapp/"},notifyButton:{enable:false},autoResubscribe:true});
-   OS=O;pushUI(O.User.PushSubscription.optedIn);
-   O.User.PushSubscription.addEventListener("change",e=>{pushUI(e.current.optedIn);tagPush();stat(true)});
+   OS=O;const chk=()=>pushUI(O.User.PushSubscription.optedIn||(Notification.permission==="granted"&&!!O.User.PushSubscription.id));
+   chk();[800,2000,4000].forEach(t=>setTimeout(chk,t));
+   O.User.PushSubscription.addEventListener("change",e=>{LS("gjpush",e.current.optedIn?"1":"0");pushUI(e.current.optedIn);tagPush();stat(true)});
    if(O.User.PushSubscription.optedIn)tagPush();
   }catch(e){osErr="알림 설정 오류: "+(e&&e.message||e)}
  });
 }else osErr="알림은 설치한 앱(firstgj.github.io)에서만 켤 수 있어요";
 pushUI(false);
+try{if(Notification.permission==="granted"&&LS("gjpush")==="1")pushUI(true)}catch(_){}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 pushBtn.onclick=async()=>{
  if(isIOS&&!inApp()){toast("Safari 공유 버튼 → '홈 화면에 추가' 후 앱에서 눌러 주세요");return}
@@ -639,7 +641,7 @@ pushBtn.onclick=async()=>{
   if(!OS){pushMsg.textContent=osErr||"알림 서버 연결이 늦어요. 앱을 껐다 켠 뒤 다시 눌러 주세요.";pushUI(false);pushMsg.textContent=osErr||"알림 서버 연결이 늦어요. 앱을 껐다 켠 뒤 다시 눌러 주세요.";return}
   await OS.User.PushSubscription.optIn();
   for(let i=0;i<10&&!OS.User.PushSubscription.optedIn;i++)await wait(500);
-  if(OS.User.PushSubscription.optedIn){pushUI(true);tagPush();stat(true);toast("알림이 켜졌어요")}
+  if(OS.User.PushSubscription.optedIn){LS("gjpush","1");pushUI(true);tagPush();stat(true);toast("알림이 켜졌어요")}
   else{pushUI(false);pushMsg.textContent="등록이 끝나지 않았어요(구독 ID: "+(OS.User.PushSubscription.id||"없음")+"). 이 화면을 캡처해 원장님께 보내 주세요."}
  }catch(e){pushUI(false);pushMsg.textContent="오류: "+(e&&e.message||e)}
 };

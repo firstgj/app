@@ -620,15 +620,18 @@ if(location.hostname==="firstgj.github.io"){
  OneSignalDeferred.push(async O=>{
   try{
    await O.init({appId:"f8799b7c-809d-498d-9120-f021606d8cc7",serviceWorkerPath:"gjapp/sw.js",serviceWorkerParam:{scope:"/gjapp/"},notifyButton:{enable:false},autoResubscribe:true});
-   OS=O;const chk=()=>{const on=O.User.PushSubscription.optedIn||(Notification.permission==="granted"&&(LS("gjpush")==="1"||!!O.User.PushSubscription.id));if(on){LS("gjpush","1");pushUI(true)}};
-   chk();[800,2000,4000].forEach(t=>setTimeout(chk,t));
+   OS=O;
+   if(Notification.permission==="granted"){pushUI(true);if(!O.User.PushSubscription.optedIn){try{await O.User.PushSubscription.optIn()}catch(_){}}}
    O.User.PushSubscription.addEventListener("change",e=>{if(e.current.optedIn){LS("gjpush","1");pushUI(true)}tagPush();stat(true)});
    if(O.User.PushSubscription.optedIn)tagPush();
   }catch(e){osErr="알림 설정 오류: "+(e&&e.message||e)}
  });
 }else osErr="알림은 설치한 앱(firstgj.github.io)에서만 켤 수 있어요";
 pushUI(false);
-try{if(Notification.permission==="granted"&&LS("gjpush")==="1")pushUI(true)}catch(_){}
+try{if(Notification.permission==="granted")pushUI(true)}catch(_){}
+function clearBadge(){try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(_){}
+ try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.getNotifications().then(L=>L.forEach(n=>n.close()))).catch(()=>{})}catch(_){}}
+clearBadge();addEventListener("visibilitychange",()=>{if(!document.hidden)clearBadge()});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 pushBtn.onclick=async()=>{
  if(isIOS&&!inApp()){toast("Safari 공유 버튼 → '홈 화면에 추가' 후 앱에서 눌러 주세요");return}

@@ -465,7 +465,7 @@ function body(k,d,lock){
 }
 function exam(a){
  const r=SCHEDULE.rows;
- return `<div class="card"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>시험 일정</h3>${r.length?`<div class="scroll"><table><tr><th>구분</th><th>회차</th><th>원서접수</th><th>시험일</th><th>발표</th></tr>${r.slice(0,10).map(x=>`<tr>${x.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table></div><p class="note">큐넷 공공데이터 · ${esc(SCHEDULE.updated)} 자동 갱신 · 다가오는 일정 ${Math.min(r.length,10)}건</p>`:`<div class="exam-empty">제과·제빵기능사는 상시시험이라 1년 내내 여러 회차가 열려요. 2027년 일정은 공단 공고가 나오면 이곳에 자동으로 반영됩니다.</div>`}<a class="btn ghost" href="https://www.q-net.or.kr">큐넷에서 접수하기 ›</a></div>`;
+ return `<div class="card"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>시험 일정</h3>${r.length?`<div class="scroll"><table><tr><th>구분</th><th>회차</th><th>원서접수</th><th>시험일</th><th>발표</th></tr>${r.slice(0,10).map(x=>`<tr>${x.map((v,i)=>`<td>${esc(i===1?String(v).replace(/.*?(\d{4})년도\s*(제\d+회).*/,"$1 $2"):v)}</td>`).join("")}</tr>`).join("")}</table></div><p class="note">큐넷 공공데이터 · ${esc(SCHEDULE.updated)} 자동 갱신 · 다가오는 일정 ${Math.min(r.length,10)}건</p>`:`<div class="exam-empty">제과·제빵기능사는 상시시험이라 1년 내내 여러 회차가 열려요. 2027년 일정은 공단 공고가 나오면 이곳에 자동으로 반영됩니다.</div>`}<a class="btn ghost" href="https://www.q-net.or.kr">큐넷에서 접수하기 ›</a></div>`;
 }
 
 

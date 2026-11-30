@@ -621,7 +621,7 @@ function render(){
  document.getElementById("t-fee").classList.toggle("on",k==="online");
  if(k==="student"){document.getElementById("v-student").classList.add("on");const cf=document.getElementById("codeForm"),cv=document.getElementById("code").value.replace(/\D/g,"");if(!MINE&&cv.length===11&&!cf.dataset.auto){cf.dataset.auto="1";setTimeout(()=>cf.requestSubmit(),0)}}
  else if(k==="online")document.getElementById("v-online").classList.add("on");
- else if(k==="guide"){document.getElementById("v-student").classList.add("on");document.getElementById("mine").innerHTML=`<p class="wh" style="grid-column:1/-1">원장님 미리보기 · 기능사 수강생에게 보이는 화면이에요</p>`+guideHTML(true);bindGuide()}
+ else if(k==="guide"){document.getElementById("v-student").classList.add("on");document.getElementById("mine").innerHTML=`<p class="wh" style="grid-column:1/-1">샘플 화면 · 제과·제빵기능사 과정 등록 시 제공돼요</p>`+guideHTML(true);bindGuide()}
  else if(k==="notice"){document.getElementById("v-notice").classList.add("on");seeNotice()}
  else if(C[k]){
   if(k==="cert"){const d=CERT[certTab];

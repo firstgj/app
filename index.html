@@ -339,6 +339,10 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .alum .ph{height:140px;background:var(--soft);display:grid;place-items:center;color:var(--sub);font-size:13.5px}
 .alum b{display:block;padding:12px 14px 0;font-size:15.5px}.alum span{display:block;padding:2px 14px 14px;color:var(--sub);font-size:14px}
 #v-my .dhead h2{margin-top:30px}
+.lockwrap{position:relative;margin-top:12px}.blr{filter:blur(7px);opacity:.55;pointer-events:none;user-select:none;-webkit-user-select:none;max-height:520px;overflow:hidden}
+.lockov{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:70px}
+.lockov>div{background:#2a1810;color:#fff;border-radius:18px;padding:18px 18px 16px;width:min(100%,320px);text-align:center;box-shadow:0 14px 34px -12px rgba(0,0,0,.55);display:grid;gap:6px}
+.lockov b{font-size:17px}.lockov span{font-size:14px;color:#d9c6b3}.lockov .btn{margin-top:8px;background:#f3b43c;color:#2a1810}
 .ro .ck,.ro .cc,.ro select{cursor:default}.ro .ck input,.ro .cc input,.ro select{pointer-events:none}
 .mylock{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#2a1810;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);display:grid;gap:4px}
 .mylock[hidden]{display:none}.mylock b{font-size:15.5px}.mylock span{font-size:13.5px;color:#d9c6b3}.mylock a{color:#f3b43c;font-weight:900;font-size:14.5px;text-decoration:none;margin-top:4px}
@@ -863,6 +867,9 @@ function render(){
  else if(k==="guide"){document.getElementById("v-student").classList.add("on");document.getElementById("mine").innerHTML=`<p class="wh sample" style="grid-column:1/-1">샘플 화면 · 제과·제빵기능사 과정 등록 시 제공돼요</p>`+guideHTML(true);bindGuide()}
  else if(k==="ipsi-my"||k==="startup-my"){const m=document.getElementById("v-my");m.innerHTML=myHTML(k);m.classList.add("on","ro");ccCalc();
   m.querySelectorAll("input,select").forEach(x=>{x.tabIndex=-1;if(x.type==="number")x.readOnly=true});
+  {const box=m.querySelector("#stu-ipsi,#stu-startup"),cs=box?[...box.querySelectorAll(":scope>.card")]:[];if(cs.length>1){const w=document.createElement("div");w.className="lockwrap";cs[1].before(w);
+   const inr=document.createElement("div");inr.className="blr";inr.setAttribute("aria-hidden","true");cs.slice(1).forEach(c=>inr.appendChild(c));w.appendChild(inr);
+   w.insertAdjacentHTML("beforeend",`<div class="lockov"><div><b>🔒 등록하면 볼 수 있어요</b><span>${cs.length-1}가지 수강생 전용 기능이 더 있어요.</span><a class="btn" href="https://url.kr/9nlh29">상담 신청하기</a></div></div>`)}}
   if(!m.dataset.lk){m.dataset.lk="1";m.addEventListener("click",myLock,true);m.addEventListener("change",e=>{if(m.classList.contains("ro"))e.stopPropagation()},true)}}
  else if(k==="notice"){document.getElementById("v-notice").classList.add("on");seeNotice()}
  else if(C[k]){

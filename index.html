@@ -537,7 +537,7 @@ function extraPublic(k){
 }
 function previewLink(k){if(!XA[k])return "";
  const t=k==="ipsi"?"입시 로드맵 · 입시 일정 · 자격증 현황 · 면접 체크":"창업 준비 체크 · 원가 계산기 · 업체 연결";
- return `<a class="card smpl" href="#${k}-my"><span class="ico" aria-hidden="true">${XI.user}</span><span class="tx"><small>수강생 전용 화면</small><b>등록하면 이런 화면을 써요</b><em>${t}</em></span><span class="go">보기 ›</span></a>`}
+ return `<a class="card smpl" href="#${k}-my"><span class="ico" aria-hidden="true">${XI.user}</span><span class="tx"><small>🔒 수강생 전용</small><b>${k==="ipsi"?"합격까지 필요한 모든 것":"창업에 필요한 모든 것"}</b><em>${t}</em></span><span class="go">보기 ›</span></a>`}
 
 /* --- 수강생 카드 (이 폰에 저장) --- */
 const XS={get(){try{return JSON.parse(localStorage.getItem("gjx")||"{}")}catch(_){return{}}},set(o){try{localStorage.setItem("gjx",JSON.stringify(o))}catch(_){}}};

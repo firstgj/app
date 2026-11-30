@@ -731,7 +731,7 @@ function loadNotice(){fetch(API+"?a=notice").then(r=>r.json()).then(d=>{NT=d.lis
 fetch(API+"?a=sched").then(r=>r.json()).then(d=>{if(d&&d.rows&&d.rows.length){SCHEDULE.rows=d.rows;SCHEDULE.updated=d.updated||"";if(location.hash==="#cert")render()}}).catch(()=>{});
 loadNotice();addEventListener("visibilitychange",()=>{if(!document.hidden)loadNotice()});
 function stat(force){try{let id=LS("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);LS("gjd",id)}
- const n=("Notification" in window&&Notification.permission==="granted")?1:0,key=new Date().toLocaleDateString("sv")+"|"+(inApp()?1:0)+(isStu()?1:0)+n;
+ const n=("Notification" in window&&Notification.permission==="granted")?1:0,key=new Date().toLocaleDateString("sv")+"|"+new Date().getHours()+"|"+(inApp()?1:0)+(isStu()?1:0)+n;
  if(!force&&LS("gjst")===key)return;LS("gjst",key);
  fetch(API+"?a=stat&d="+id+"&i="+(inApp()?1:0)+"&s="+(isStu()?1:0)+"&n="+n)}catch(_){}}
 stat();

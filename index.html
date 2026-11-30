@@ -173,7 +173,12 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .abs .st.wait{color:light-dark(#b4521f,#ffb48a)}.abs .st.ok{color:light-dark(#256b3a,#7fd69a)}
 .bell{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:14px;color:var(--ink)}
 .bell .ic{position:relative;flex:none;width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--crust)}
-.bell b{display:block;font-size:15.5px}.bell small{display:block;color:var(--sub);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bell b{display:block;font-size:15.5px}.bell small{display:block;color:var(--sub);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .26s,transform .26s}
+.bell small.out{opacity:0;transform:translateY(-8px)}.bell small.in{opacity:0;transform:translateY(8px);transition:none}
+.pager{display:flex;justify-content:center;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+.pager button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.pager button.on{background:#2a1810;color:#fff;border-color:#2a1810}.pager button:disabled{opacity:.35;cursor:default}
+@media(prefers-reduced-motion:reduce){.bell small{transition:none}}
 .bell .tx{flex:1;min-width:0}.bell .ar{color:var(--sub);font-size:20px;flex:none}
 .bell i{position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:#e5352b;border:2px solid var(--soft);display:none}
 .bell.new i{display:block}
@@ -654,11 +659,23 @@ const isStu=()=>LS("gjs")==="1";
 const inApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let NT=[];
-function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gjn")||0);
- const L=NT.filter(n=>n.to==="수강생"?isStu():n.to==="기능사"?LS("gjcert")==="1":true);
+let nPage=1,tickT=0,tickI=0;
+function visNotice(){const lim=new Date();lim.setFullYear(lim.getFullYear()-1);const ls=lim.toLocaleDateString("sv");
+ return NT.filter(n=>(n.to==="수강생"?isStu():n.to==="기능사"?LS("gjcert")==="1":true)&&(!n.date||String(n.date).slice(0,10)>=ls))}
+function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gjn")||0),L=visNotice();
  document.getElementById("bell").classList.toggle("new",L.some(n=>n.id>seen));
- if(L[0])document.getElementById("nLatest").textContent=(L[0].id>seen?"새 소식 · ":"")+L[0].title;
- box.innerHTML=L.length?L.map(n=>`<div class="card ntc"><h3>${esc(n.title)}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"||n.to==="기능사"?`<span class="st">${n.to}</span>`:""}</h3><time>${esc(n.date)}</time><div class="bd">${esc(n.body)}</div></div>`).join(""):'<p class="empty">아직 올라온 소식이 없어요.</p>';}
+ startTick(L.slice(0,5),seen);
+ const pages=Math.max(1,Math.ceil(L.length/5));if(nPage>pages)nPage=pages;
+ const P=L.slice((nPage-1)*5,nPage*5);
+ box.innerHTML=L.length?P.map(n=>`<div class="card ntc"><h3>${esc(n.title)}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"||n.to==="기능사"?`<span class="st">${n.to}</span>`:""}</h3><time>${esc(n.date)}</time><div class="bd">${esc(n.body)}</div></div>`).join("")+
+  (pages>1?`<nav class="pager" aria-label="공지 페이지"><button type="button" data-pg="${nPage-1}" ${nPage===1?"disabled":""} aria-label="이전 페이지">‹</button>${Array.from({length:pages},(_,k)=>k).filter(k=>Math.abs(k+1-Math.min(Math.max(nPage,3),Math.max(pages-2,1)))<=2).map(k=>`<button type="button" data-pg="${k+1}" class="${k+1===nPage?"on":""}" ${k+1===nPage?'aria-current="page"':""}>${k+1}</button>`).join("")}<button type="button" data-pg="${nPage+1}" ${nPage===pages?"disabled":""} aria-label="다음 페이지">›</button></nav>`:"")
+  :'<p class="empty">아직 올라온 소식이 없어요.</p>';
+ box.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{nPage=+b.dataset.pg;drawNotice();box.scrollIntoView({block:"start",behavior:"smooth"})});}
+function startTick(T,seen){const el=document.getElementById("nLatest");clearInterval(tickT);tickI=0;
+ if(!T.length)return;const txt=n=>(n.id>seen?"새 소식 · ":"")+n.title;el.textContent=txt(T[0]);
+ if(T.length<2)return;
+ tickT=setInterval(()=>{if(document.hidden)return;tickI=(tickI+1)%T.length;el.classList.add("out");
+  setTimeout(()=>{el.textContent=txt(T[tickI]);el.classList.remove("out");el.classList.add("in");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("in")))},260)},3200)}
 function seeNotice(){if(!NT.length)return;setTimeout(()=>{LS("gjn",String(Math.max(...NT.map(n=>n.id))));document.getElementById("bell").classList.remove("new")},1500)}
 function loadNotice(){fetch(API+"?a=notice").then(r=>r.json()).then(d=>{NT=d.list||[];drawNotice();if(location.hash==="#notice")seeNotice()}).catch(()=>{document.getElementById("ntcList").innerHTML='<p class="empty">인터넷 연결을 확인해 주세요.</p>'})}
 fetch(API+"?a=sched").then(r=>r.json()).then(d=>{if(d&&d.rows&&d.rows.length){SCHEDULE.rows=d.rows;SCHEDULE.updated=d.updated||"";if(location.hash==="#cert")render()}}).catch(()=>{});

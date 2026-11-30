@@ -578,7 +578,7 @@ function startupCards(){const a=XA.startup,s=xv("steps",[]),cc=xv("cost",null)||
 }
 function ccCalc(){const g=id=>{const e=document.getElementById(id);return e?Math.max(0,+e.value||0):0};const p=g("cP"),cs=[0,1,2,3].map(i=>g("c"+i)),c=cs.reduce((x,y)=>x+y,0),w=n=>Math.round(n).toLocaleString("ko-KR")+"원";
  const r=document.getElementById("rC");if(!r)return;r.textContent=w(c);document.getElementById("rM").textContent=w(p-c);document.getElementById("rR").textContent=p?Math.round(c/p*100)+"%":"-";xput("cost",{p,c:cs})}
-function stuBlock(crs){const s=(crs||[]).join(" ");let h="";XM="";
+function stuBlock(crs){const s=(crs||[]).concat(window.REG||[]).join(" ");let h="";XM="";
  if(/입시/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 입시</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;
  if(/창업/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 창업 준비</p><div id="stu-startup" style="grid-column:1/-1">${startupCards()}</div>`;
  return h}

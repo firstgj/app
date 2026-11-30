@@ -620,9 +620,9 @@ if(location.hostname==="firstgj.github.io"){
  OneSignalDeferred.push(async O=>{
   try{
    await O.init({appId:"f8799b7c-809d-498d-9120-f021606d8cc7",serviceWorkerPath:"gjapp/sw.js",serviceWorkerParam:{scope:"/gjapp/"},notifyButton:{enable:false},autoResubscribe:true});
-   OS=O;const chk=()=>pushUI(O.User.PushSubscription.optedIn||(Notification.permission==="granted"&&!!O.User.PushSubscription.id));
+   OS=O;const chk=()=>{const on=O.User.PushSubscription.optedIn||(Notification.permission==="granted"&&(LS("gjpush")==="1"||!!O.User.PushSubscription.id));if(on){LS("gjpush","1");pushUI(true)}};
    chk();[800,2000,4000].forEach(t=>setTimeout(chk,t));
-   O.User.PushSubscription.addEventListener("change",e=>{LS("gjpush",e.current.optedIn?"1":"0");pushUI(e.current.optedIn);tagPush();stat(true)});
+   O.User.PushSubscription.addEventListener("change",e=>{if(e.current.optedIn){LS("gjpush","1");pushUI(true)}tagPush();stat(true)});
    if(O.User.PushSubscription.optedIn)tagPush();
   }catch(e){osErr="알림 설정 오류: "+(e&&e.message||e)}
  });

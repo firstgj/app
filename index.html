@@ -655,10 +655,10 @@ const inApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.stan
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let NT=[];
 function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gjn")||0);
- const L=NT.filter(n=>n.to!=="수강생"||isStu());
+ const L=NT.filter(n=>n.to==="수강생"?isStu():n.to==="기능사"?LS("gjcert")==="1":true);
  document.getElementById("bell").classList.toggle("new",L.some(n=>n.id>seen));
  if(L[0])document.getElementById("nLatest").textContent=(L[0].id>seen?"새 소식 · ":"")+L[0].title;
- box.innerHTML=L.length?L.map(n=>`<div class="card ntc"><h3>${esc(n.title)}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"?'<span class="st">수강생</span>':""}</h3><time>${esc(n.date)}</time><div class="bd">${esc(n.body)}</div></div>`).join(""):'<p class="empty">아직 올라온 소식이 없어요.</p>';}
+ box.innerHTML=L.length?L.map(n=>`<div class="card ntc"><h3>${esc(n.title)}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"||n.to==="기능사"?`<span class="st">${n.to}</span>`:""}</h3><time>${esc(n.date)}</time><div class="bd">${esc(n.body)}</div></div>`).join(""):'<p class="empty">아직 올라온 소식이 없어요.</p>';}
 function seeNotice(){if(!NT.length)return;setTimeout(()=>{LS("gjn",String(Math.max(...NT.map(n=>n.id))));document.getElementById("bell").classList.remove("new")},1500)}
 function loadNotice(){fetch(API+"?a=notice").then(r=>r.json()).then(d=>{NT=d.list||[];drawNotice();if(location.hash==="#notice")seeNotice()}).catch(()=>{document.getElementById("ntcList").innerHTML='<p class="empty">인터넷 연결을 확인해 주세요.</p>'})}
 fetch(API+"?a=sched").then(r=>r.json()).then(d=>{if(d&&d.rows&&d.rows.length){SCHEDULE.rows=d.rows;SCHEDULE.updated=d.updated||"";if(location.hash==="#cert")render()}}).catch(()=>{});

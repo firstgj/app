@@ -222,6 +222,13 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .tc .op button.ok{background:#fff;color:#1f6b45;font-weight:800}.tc .op button.no{background:rgba(0,0,0,.25);text-decoration:line-through}
 .tc .ex{font-size:13.5px;margin-top:8px;opacity:.95}
 .tdots{display:flex;justify-content:center;gap:6px;margin:8px 0 4px}.tdots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s}.tdots i.on{width:18px;background:var(--crust)}
+.ipop{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:80;background:var(--card,#fff);color:var(--ink,#2a1810);border-radius:18px;padding:16px 16px 12px;box-shadow:0 16px 40px -12px rgba(42,24,16,.45);border:1px solid var(--line,#eadfd3);animation:ipUp .25s ease}
+@keyframes ipUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.ipop[hidden]{display:none}.ipop b{display:block;font-size:16px;margin-bottom:6px}.ipop ol{margin:0 0 4px;padding-left:20px;font-size:14px;line-height:1.65}.ipop p{margin:0 0 6px;font-size:13.5px;color:var(--sub,#7a6a5d);line-height:1.5}
+.ipop .ipb{display:flex;gap:8px;margin-top:10px}.ipop .ipb a,.ipop .ipb button{flex:1;min-height:42px;border-radius:12px;border:0;font:inherit;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.ipop .ipb [hidden]{display:none}.ipop .ipgo{background:#2a1810;color:#fff}.ipop .ipno{background:var(--bg2,#f3ece4);color:var(--sub,#7a6a5d)}.ipop .ipx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;color:var(--sub,#7a6a5d);width:36px;height:36px;cursor:pointer}
+.ipwarn{margin:2px 0 4px!important;color:#c0392b!important;font-weight:800;font-size:14px!important}
+.ipx2{margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.045);display:grid;gap:3px}.ipx2 p{margin:0!important;font-size:12px!important;line-height:1.45;color:var(--sub,#7a6a5e)!important}
 .qtype button small{display:block;font-weight:600;font-size:12px;opacity:.8}
 .qtype button[aria-pressed="true"]{background:#2f6b7a;border-color:#2f6b7a;color:#fff}
 .gtabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
@@ -1020,6 +1027,34 @@ function tdFetch(){try{fetch(window.XAPI+"?a=today").then(r=>r.json()).then(j=>{
 drawToday();tdFetch();
 addEventListener("hashchange",()=>{const k=(location.hash||"").slice(1);if(TDM[k])try{localStorage.setItem("gjlast",k)}catch(_){}});
 addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElementById("tday").dataset.day!=tdDay()){drawToday();tdFetch();document.getElementById("tday").dataset.day=tdDay()}});
+</script>
+<script>
+/* ===== 설치 안내 팝업 (설치한 앱에서는 안 보임) ===== */
+(function(){
+ const ua=navigator.userAgent,std=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ const mob=/Android|iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ if(std||!mob)return;
+ const today=new Date().toLocaleDateString("sv");try{if(localStorage.getItem("gjipop")===today)return}catch(_){}
+ const ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),kakao=/KAKAOTALK/i.test(ua),
+  inapp=kakao||/NAVER\(|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|BAND\//i.test(ua),url=location.origin+location.pathname;
+ let defer=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defer=e;const g=document.getElementById("ipGo");if(g&&!inapp&&!ios){g.textContent="지금 설치하기";g.hidden=false}});
+ const XN=`<div class="ipx2"><p>💡 설치한 앱으로 접속하면 이 안내는 나오지 않아요. 앱 설치를 권장해요.</p><p>🔔 알림을 허용하면 입시·창업 소식을 비롯해 다양한 이벤트 정보를 받아 볼 수 있어요.</p></div>`;
+ function body(){
+  if(inapp){const go=kakao?(ios?"kakaotalk://web/openExternal?url="+encodeURIComponent(url):"intent://"+url.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end")
+     :(ios?"":"intent://"+url.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end");
+   const br=ios?"사파리":"크롬";
+   return `<b>📲 앱으로 설치하고 알림 받으세요</b><p class="ipwarn">지금 화면에서는 앱 설치가 안 돼요.</p><ol><li>아래 <b style="display:inline;font-size:inherit">'앱 설치 바로가기'</b> 누르기 (${ios?"사파리로":"크롬으로"} 열려요)</li><li>${ios?"공유 버튼(□↑) → '홈 화면에 추가'":"메뉴(⋮) → '홈 화면에 추가' 또는 '앱 설치'"}</li><li>설치한 앱에서 '알림 받기' 누르기</li></ol>${ios&&!kakao?`<p>오른쪽 아래 ··· 또는 공유 버튼에서 'Safari로 열기'를 눌러도 돼요.</p>`:""}${XN}<div class="ipb">${go?`<a class="ipgo" href="${go}">앱 설치 바로가기</a>`:""}<button type="button" class="ipno">오늘은 그만 보기</button></div>`}
+  if(ios)return `<b>📲 홈 화면에 추가하고 알림 받으세요</b><ol><li>아래쪽 <b style="display:inline;font-size:inherit">공유 버튼(□↑)</b> 누르기</li><li>'홈 화면에 추가' 누르기</li><li>홈 화면의 앱을 열고 '알림 받기' 누르기</li></ol><p>아이폰은 홈 화면에 추가해야 새 소식 알림을 받을 수 있어요.</p>${XN}<div class="ipb"><button type="button" class="ipno">오늘은 그만 보기</button></div>`;
+  return `<b>📲 앱으로 설치하고 알림 받으세요</b><ol><li>오른쪽 위 메뉴(⋮) 누르기</li><li>'홈 화면에 추가' 또는 '앱 설치' 누르기</li><li>설치한 앱에서 '알림 받기' 누르기</li></ol>${XN}<div class="ipb"><button type="button" class="ipgo" id="ipGo" hidden></button><button type="button" class="ipno">오늘은 그만 보기</button></div>`}
+ function show(){if(document.getElementById("ipop"))return;const d=document.createElement("div");d.className="ipop";d.id="ipop";d.setAttribute("role","dialog");d.setAttribute("aria-label","앱 설치 안내");
+  d.innerHTML='<button type="button" class="ipx" aria-label="닫기">×</button>'+body();document.body.appendChild(d);
+  if(defer&&!inapp&&!ios){const g=d.querySelector("#ipGo");g.textContent="지금 설치하기";g.hidden=false}
+  d.querySelector(".ipx").onclick=()=>d.remove();
+  d.querySelector(".ipno").onclick=()=>{try{localStorage.setItem("gjipop",today)}catch(_){}d.remove()};
+  const g=d.querySelector("#ipGo");if(g)g.onclick=async()=>{if(!defer)return;defer.prompt();try{await defer.userChoice}catch(_){}defer=null;d.remove()}}
+ addEventListener("appinstalled",()=>{const d=document.getElementById("ipop");if(d)d.remove()});
+ setTimeout(show,1500);
+})();
 </script>
 </body>
 </html>

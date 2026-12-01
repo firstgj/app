@@ -609,8 +609,12 @@ function startupCards(){const a=XA.startup,s=xv("steps",[]),cc=xv("cost",null)||
 }
 function ccCalc(){const g=id=>{const e=document.getElementById(id);return e?Math.max(0,+e.value||0):0};const p=g("cP"),cs=[0,1,2,3].map(i=>g("c"+i)),c=cs.reduce((x,y)=>x+y,0),w=n=>Math.round(n).toLocaleString("ko-KR")+"원";
  const r=document.getElementById("rC");if(!r)return;r.textContent=w(c);document.getElementById("rM").textContent=w(p-c);document.getElementById("rR").textContent=p?Math.round(c/p*100)+"%":"-";xput("cost",{p,c:cs})}
+function gdev(){let d="";try{d=localStorage.getItem("fg-dev")||""}catch(e){}if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));try{localStorage.setItem("fg-dev",d)}catch(e){}}return d}
+function mcCard(){const c=window.MC;if(!c)return"";const a=XA.ipsi,q="?c="+encodeURIComponent(c)+"&d="+encodeURIComponent(gdev());
+ return `<div class="card" style="--acc:${a}">${xh(a,"map","입시맵 · 진로맵 내 코드")}<div style="display:flex;align-items:center;gap:10px;margin:2px 0 12px"><b style="font-size:24px;letter-spacing:3px;font-family:ui-monospace,Menlo,monospace">${c}</b><button type="button" class="btn ghost" style="width:auto;padding:6px 12px;margin:0 0 0 auto;font-size:13px" onclick="mcCopy(this)">복사</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn" href="https://firstgj.github.io/ipsimap/${q}" style="margin:0">입시맵 열기 ›</a><a class="btn ghost" href="https://firstgj.github.io/jinromap/${q}" style="margin:0">진로맵 열기 ›</a></div><p class="note">버튼을 누르면 코드가 자동으로 입력돼요. 코드는 이 휴대폰 1대에서만 쓸 수 있으니 다른 사람에게 알려 주지 마세요.</p></div>`}
+function mcCopy(b){const c=window.MC||"";const ok=()=>{b.textContent="복사됨";setTimeout(()=>b.textContent="복사",1500)};try{navigator.clipboard.writeText(c).then(ok,ok)}catch(e){ok()}}
 function stuBlock(crs){const s=(crs||[]).concat(window.REG||[]).join(" ");let h="";XM="";
- if(/입시/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 입시</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;
+ if(/입시/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 입시</p><div id="stu-ipsi" style="grid-column:1/-1">${mcCard()}${ipsiCards()}</div>`;
  if(/창업/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 창업 준비</p><div id="stu-startup" style="grid-column:1/-1">${startupCards()}</div>`;
  return h}
 function mySeed(){const o=XS.get();Object.assign(o,{sgrade:"고2",sgoal:"4년제 목표",scert:[1,1,0,1,0,1,1,0],scontest:[1],sessay:[1,1,0,0,0,1,0,0,0],ssteps:[1,1,1,0,0,0,0],scost:null});XS.set(o)}
@@ -920,7 +924,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  if(v.length!==11){msg.textContent="휴대폰 번호 11자리를 입력해 주세요.";return}
  msg.textContent="조회 중이에요...";btn.disabled=true;
  try{const r=await fetch(API+"?p="+v);const d=await r.json();
-  if(d.ok&&d.list&&d.list.length){msg.textContent="";window.REG=d.reg||[];window.ABS=d.abs||[];showMine(d.name||"수강생",d.list);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs");localStorage.setItem("gjs","1");if(was!=="1"){stat(true);tagPush();drawNotice()}}catch(_){}}
+  if(d.ok&&d.list&&d.list.length){msg.textContent="";window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";showMine(d.name||"수강생",d.list);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs");localStorage.setItem("gjs","1");if(was!=="1"){stat(true);tagPush();drawNotice()}}catch(_){}}
   else msg.textContent="이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
  }catch(_){msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
  btn.disabled=false;});

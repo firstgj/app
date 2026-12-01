@@ -920,7 +920,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  if(v.length!==11){msg.textContent="휴대폰 번호 11자리를 입력해 주세요.";return}
  msg.textContent="조회 중이에요...";btn.disabled=true;
  try{const r=await fetch(API+"?p="+v);const d=await r.json();
-  if(d.ok&&d.list&&d.list.length){msg.textContent="";window.REG=d.reg||[];window.ABS=d.abs||[];showMine(d.name||"수강생",d.list);try{localStorage.setItem("gjp",v);const was=localStorage.getItem("gjs");localStorage.setItem("gjs","1");if(was!=="1"){stat(true);tagPush();drawNotice()}}catch(_){}}
+  if(d.ok&&d.list&&d.list.length){msg.textContent="";window.REG=d.reg||[];window.ABS=d.abs||[];showMine(d.name||"수강생",d.list);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs");localStorage.setItem("gjs","1");if(was!=="1"){stat(true);tagPush();drawNotice()}}catch(_){}}
   else msg.textContent="이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
  }catch(_){msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
  btn.disabled=false;});
@@ -971,7 +971,8 @@ const pushBtn=document.getElementById("pushBtn"),pushMsg=document.getElementById
 function pushUI(on){pushBtn.textContent=on?"알림 켜짐":"알림 받기";pushBtn.disabled=!!on;pushBtn.classList.toggle("ghost",!!on);
  if(on)pushMsg.textContent="새 소식이 올라오면 바로 알려 드려요.";
  else if(isIOS&&!inApp())pushMsg.textContent="아이폰은 홈 화면에 추가한 앱에서 알림을 켤 수 있어요.";}
-function tagPush(){OneSignalDeferred.push(async O=>{try{await O.User.addTags({gjapp:"1",student:isStu()?"1":"0",cert:LS("gjcert")==="1"?"1":"0"});try{await O.User.removeTag("app")}catch(_){}}catch(_){}})}
+async function spSet(v){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("fg:"+v));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16);if(LS("gjsp")!==h){LS("gjsp",h);tagPush()}}catch(_){}}
+function tagPush(){OneSignalDeferred.push(async O=>{try{const t={gjapp:"1",student:isStu()?"1":"0",cert:LS("gjcert")==="1"?"1":"0"};if(LS("gjsp"))t.sp=LS("gjsp");await O.User.addTags(t);try{await O.User.removeTag("app")}catch(_){}}catch(_){}})}
 let OS=null,osErr="";
 if(location.hostname==="firstgj.github.io"){
  const sc=document.createElement("script");sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";sc.defer=true;

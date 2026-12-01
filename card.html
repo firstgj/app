@@ -24,12 +24,18 @@ input,select{width:100%;padding:11px;border-radius:10px;border:1.5px solid #e6d8
 canvas{width:100%;height:auto;border-radius:14px;margin:14px 0;box-shadow:0 4px 16px rgba(42,24,16,.12);background:#fff}
 .btn{display:block;width:100%;text-align:center;padding:14px;border-radius:14px;border:0;font-family:inherit;font-weight:900;font-size:16px;background:#f9c53a;color:#2a1810;text-decoration:none;cursor:pointer}
 .btn.g{background:#fff;border:1.5px solid #e6d8c6;margin-top:8px}
+.tq{margin:0 0 12px}.tq h2{font-size:15px;margin:0 0 8px}
+.tq .it{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;border:1.5px solid #e6d8c6;cursor:pointer}
+.tq .it.on{border-color:#f9c53a;background:#fffbe9}.tq .it b{font-size:15px}.tq .it small{display:block;color:#7a6555;font-size:12px;margin-top:2px}
+.tq .it a{font-size:20px;text-decoration:none}.tq .em{font-size:13px;color:#7a6555;background:#fff;border-radius:12px;padding:12px;margin:0}
+#done{display:none;background:#2a1810;color:#fff;border:0}
 #msg{text-align:center;font-size:13px;color:#7a6555;margin:10px 0 0;min-height:18px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>무료 체험 확정 카드</h1>
+<div class="tq" id="tq"></div>
 <div class="f">
  <label for="n">이름</label><input id="n" placeholder="홍길동">
  <label>과목</label><div class="chips" id="sub"><button data-v="구움과자" class="on">구움과자</button><button data-v="제빵">제빵</button></div>
@@ -38,6 +44,7 @@ canvas{width:100%;height:auto;border-radius:14px;margin:14px 0;box-shadow:0 4px 
 </div>
 <canvas id="cv" width="1080" height="1250"></canvas>
 <button class="btn" id="share">📤 카드 보내기 (카톡·문자)</button>
+<button class="btn g" id="done">✅ 발송 완료로 표시</button>
 <a class="btn g" id="save" download="체험확정카드.png">⬇️ 이미지 저장</a>
 <p id="msg"></p>
 </div>
@@ -81,10 +88,29 @@ function draw(){const c=$('cv').getContext('2d');if(!P.icon)return;
  $('save').href=$('cv').toDataURL('image/png');
 }
 $('share').onclick=()=>{const m=$('msg');$('cv').toBlob(async b=>{const f=new File([b],'체험확정카드.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});m.textContent='보냈어요.'}catch(_){m.textContent=''}}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});m.textContent=CUR?'보냈으면 아래 "발송 완료로 표시"를 눌러 주세요.':'보냈어요.'}catch(_){m.textContent=''}}
  else{m.textContent='이 폰에서는 바로 보내기가 안 돼요. "이미지 저장" 후 카톡·문자에서 사진으로 보내 주세요.'}},'image/png')};
+const API='https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec';
+let TK='';try{TK=localStorage.getItem('gjat')||''}catch(_){}
+let CUR=+(q.get('r')||0),TQ=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const post=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
+function pick(it,scroll){CUR=it.r;$('n').value=it.n;$('d').value=md2iso(it.d);const t=tmap(it.t);if(t)$('t').value=t;
+ const bs=[...document.querySelectorAll('#sub button')];bs.forEach(b=>b.classList.toggle('on',(it.s||'').indexOf(b.dataset.v)>=0));if(!bs.some(b=>b.classList.contains('on')))bs[0].classList.add('on');
+ draw();drawTQ();$('done').style.display='block';$('msg').textContent='';if(scroll)$('cv').scrollIntoView({behavior:'smooth'})}
+function drawTQ(){const b=$('tq');
+ if(!TK){b.innerHTML='<p class="em">학원 앱 관리자 모드로 한 번 들어가면 여기에 확정 대기 목록이 보여요.</p>';return}
+ b.innerHTML='<h2>확정 대기 '+TQ.length+'명</h2>'+(TQ.length?TQ.map((it,i)=>`<div class="it${it.r===CUR?' on':''}" data-i="${i}"><div style="flex:1;min-width:0"><b>${esc(it.n)}</b><small>${esc([it.s,it.t,it.d].filter(Boolean).join(' · '))} · ${esc(it.tel)}</small><small>신청 ${esc(String(it.at).slice(5))}${it.f?' · '+esc(it.f):''}</small></div><a href="tel:${esc(it.tel)}" aria-label="전화">📞</a><a href="sms:${esc(it.tel)}" aria-label="문자">💬</a></div>`).join(''):'<p class="em">보낼 카드가 없어요. 모두 처리했어요.</p>');
+ b.querySelectorAll('.it').forEach(el=>el.onclick=e=>{if(e.target.closest('a'))return;pick(TQ[+el.dataset.i],true)})}
+async function loadTQ(){if(!TK){drawTQ();return}
+ try{const j=await post({a:'tq',k:TK});if(j.auth===false){TK='';try{localStorage.removeItem('gjat')}catch(_){}}else TQ=j.list||[]}catch(_){}
+ const hit=TQ.find(x=>x.r===CUR);if(CUR&&!hit)CUR=0;
+ if(hit)pick(hit,false);else if(!q.get('n')&&TQ.length)pick(TQ[0],false);else drawTQ()}
+$('done').onclick=async()=>{const m=$('msg'),it=TQ.find(x=>x.r===CUR);if(!it||!TK)return;m.textContent='처리 중이에요...';
+ try{const j=await post({a:'td',k:TK,r:it.r,n:it.n});if(j.ok){TQ=TQ.filter(x=>x!==it);CUR=0;$('done').style.display='none';drawTQ();m.textContent='발송 완료로 표시했어요.';if(TQ.length)setTimeout(()=>{pick(TQ[0],false);$('tq').scrollIntoView({behavior:'smooth'})},700)}
+ else m.textContent='처리하지 못했어요. 목록을 새로 열어 다시 해 주세요.'}catch(_){m.textContent='인터넷 연결을 확인해 주세요.'}};
 (async()=>{try{await Promise.all([document.fonts.load(F(900,40)),document.fonts.load(F(700,40)),document.fonts.load(F(500,30)),document.fonts.load(F(400,27))])}catch(_){}
- const [icon,hb,hp]=await Promise.all([L(IMG.icon),L(IMG.hb),L(IMG.hp)]);P={icon,hb,hp};draw()})();
+ const [icon,hb,hp]=await Promise.all([L(IMG.icon),L(IMG.hb),L(IMG.hp)]);P={icon,hb,hp};draw();loadTQ()})();
 </script>
 </body>
 </html>

@@ -374,7 +374,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .card select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:0 12px;width:100%}
 .ck.in{border:0;padding:4px 0 0;font-size:14px;color:var(--ink)}
 .ck.in input{width:20px;height:20px}
-.absh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--sub)}.absh b{font-size:14px;color:var(--ink)}.absd{display:block;margin-top:4px;font-weight:700;color:var(--ink)}.copy{padding:22px 20px 8px;text-align:center;font-size:12px;line-height:1.6;color:var(--sub)}.copy p{margin:0}.copy p+p{margin-top:2px;font-size:11.5px}</style>
+.absh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--sub)}.absh b{font-size:14px;color:var(--ink)}.absd{display:block;margin-top:4px;font-weight:700;color:var(--ink)}.copy{padding:22px 20px 8px;text-align:center;font-size:12px;line-height:1.6;color:var(--sub)}.copy p{margin:0}.copy p+p{margin-top:2px;font-size:11.5px}.jobl{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}.jobl a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}.jobl b{display:block;font-size:15px;line-height:1.4}.jobl span{display:block;margin-top:2px;font-size:13px;color:var(--sub)}.jobl small{display:block;margin-top:4px;font-size:12px;color:var(--sub)}</style>
 </head>
 <body>
 <div class="app">
@@ -561,8 +561,21 @@ function extraPublic(k){
   <label for="ckP">휴대폰 번호</label><input id="ckP" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="01012345678">
   <label class="agree"><input type="checkbox" id="ckA">[필수] 개인정보 수집·이용 동의 — 이름·연락처는 창업 상담 안내에만 쓰고, 상담이 끝나면 삭제합니다.</label>
   <button class="btn" type="button" onclick="cklSend()">체크리스트 받기</button><p class="msg" id="ckM" style="color:#f3b43c" aria-live="polite"></p></div>`}
+ if(k==="job")return jobsHTML();
  return "";
 }
+function jobsHTML(){const a=XA.job||"#c45a2a",sr=q=>"https://www.saramin.co.kr/zf_user/search/recruit?searchword="+encodeURIComponent(q);
+ setTimeout(jobsLoad,0);
+ return `<div class="card" id="jobBox">${xh(a,"doc","광주 바리스타 · 제과제빵 채용")}<div id="jobList"></div>
+ <p class="note" style="margin:0 0 10px">사람인에서 지금 올라온 공고를 바로 볼 수 있어요.</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn" href="${sr("광주 제과제빵")}" target="_blank" rel="noopener" style="margin:0">제과제빵 채용 ›</a><a class="btn ghost" href="${sr("광주 바리스타")}" target="_blank" rel="noopener" style="margin:0">바리스타 채용 ›</a></div></div>`}
+let JOBS_AT="";
+function jobsDraw(items){const el=document.getElementById("jobList");if(!el)return;if(!items||!items.length){el.innerHTML="";return}
+ el.innerHTML=`<ul class="jobl">${items.slice(0,8).map(j=>`<li><a href="${xesc(j.url||"#")}" target="_blank" rel="noopener"><b>${xesc(j.title||"")}</b><span>${xesc(j.company||"")}${j.loc?" · "+xesc(j.loc):""}</span><small>${[j.cat,j.type,j.pay,j.deadline?"~"+j.deadline:""].filter(Boolean).map(xesc).join(" · ")}</small></a></li>`).join("")}</ul><p class="note" style="margin:6px 0 10px">${xesc(JOBS_AT||"")} 기준 · 더 많은 공고는 아래 버튼에서 볼 수 있어요.</p>`}
+function jobsLoad(){let c=null;try{c=JSON.parse(localStorage.getItem("gjjobs")||"null")}catch(_){}
+ if(c&&c.items){JOBS_AT=c.at||"";jobsDraw(c.items)}
+ if(c&&Date.now()-(c.t||0)<36e5)return;
+ fetch("https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec?a=jobs",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.ok||!d.items)return;const o={t:Date.now(),at:d.at||"",items:d.items};try{localStorage.setItem("gjjobs",JSON.stringify(o))}catch(_){}JOBS_AT=o.at;jobsDraw(o.items)}).catch(()=>{})}
 function previewLink(k){if(!XA[k])return "";
  const t=k==="ipsi"?"입시 로드맵 · 입시 일정 · 자격증 현황 · 면접 체크":"창업 준비 체크 · 원가 계산기 · 업체 연결";
  return `<a class="card smpl" href="#${k}-my"><span class="ico" aria-hidden="true">${XI.user}</span><span class="tx"><small>🔒 수강생 전용</small><b>${k==="ipsi"?"합격까지 필요한 모든 것":"창업에 필요한 모든 것"}</b><em>${t}</em></span><span class="go">보기 ›</span></a>`}

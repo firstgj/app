@@ -1026,6 +1026,8 @@ function stat(force){try{let id=LS("gjd");if(!id){id=Date.now().toString(36)+Mat
  const n=("Notification" in window&&Notification.permission==="granted")?1:0,key=new Date().toLocaleDateString("sv")+"|"+new Date().getHours()+"|"+(inApp()?1:0)+(isStu()?1:0)+n;
  if(!force&&LS("gjst")===key)return;LS("gjst",key);
  fetch(API+"?a=stat&d="+id+"&i="+(inApp()?1:0)+"&s="+(isStu()?1:0)+"&n="+n+"&f="+encodeURIComponent(gfrom()))}catch(_){}}
+function hit(){try{if(LS("gjadm")==="1")return;let f="";try{f=(new URL(location.href).searchParams.get("from")||"").replace(/[^0-9A-Za-z가-힣_-]/g,"").slice(0,20)}catch(_){}if(inApp())f="app";if(!f)f=gfrom();const d=new Date().toLocaleDateString("sv"),u=LS("gjhd")!==d?1:0;if(u)LS("gjhd",d);fetch(API+"?a=hit&app=gjapp&u="+u+"&f="+encodeURIComponent(f))}catch(_){}}
+hit();
 stat();
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 const pushBtn=document.getElementById("pushBtn"),pushMsg=document.getElementById("pushMsg");

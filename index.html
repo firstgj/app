@@ -564,11 +564,11 @@ function extraPublic(k){
  if(k==="job")return jobsHTML();
  return "";
 }
-function jobsHTML(){const a=XA.job||"#c45a2a",sr=q=>"https://www.saramin.co.kr/zf_user/search/recruit?searchword="+encodeURIComponent(q);
+function jobsHTML(){const a=XA.job||"#c45a2a",sr=q=>"https://www.saramin.co.kr/zf_user/search/recruit?searchword="+encodeURIComponent(q)+"&loc_mcd=103000%2C112000";
  setTimeout(jobsLoad,0);
  return `<div class="card" id="jobBox">${xh(a,"doc","광주 바리스타 · 제과제빵 채용")}<div id="jobList"></div>
- <p class="note" style="margin:0 0 10px">사람인에서 지금 올라온 공고를 바로 볼 수 있어요.</p>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn" href="${sr("광주 제과제빵")}" target="_blank" rel="noopener" style="margin:0">제과제빵 채용 ›</a><a class="btn ghost" href="${sr("광주 바리스타")}" target="_blank" rel="noopener" style="margin:0">바리스타 채용 ›</a></div></div>`}
+ <p class="note" style="margin:0 0 10px">사람인에서 광주·전남 지역 공고만 바로 볼 수 있어요.</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn" href="${sr("제과제빵")}" target="_blank" rel="noopener" style="margin:0">제과제빵 채용 ›</a><a class="btn ghost" href="${sr("바리스타")}" target="_blank" rel="noopener" style="margin:0">바리스타 채용 ›</a></div></div>`}
 let JOBS_AT="";
 function jobsDraw(items){const el=document.getElementById("jobList");if(!el)return;if(!items||!items.length){el.innerHTML="";return}
  el.innerHTML=`<ul class="jobl">${items.slice(0,8).map(j=>`<li><a href="${xesc(j.url||"#")}" target="_blank" rel="noopener"><b>${xesc(j.title||"")}</b><span>${xesc(j.company||"")}${j.loc?" · "+xesc(j.loc):""}</span><small>${[j.cat,j.type,j.pay,j.deadline?"~"+j.deadline:""].filter(Boolean).map(xesc).join(" · ")}</small></a></li>`).join("")}</ul><p class="note" style="margin:6px 0 10px">${xesc(JOBS_AT||"")} 기준 · 더 많은 공고는 아래 버튼에서 볼 수 있어요.</p>`}

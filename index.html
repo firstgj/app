@@ -930,9 +930,9 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  btn.disabled=false;});
 try{const sv=localStorage.getItem("gjp");if(sv)document.getElementById("code").value=sv}catch(_){}
 function hv(v){let h=0;for(const c of v)h=(h*131+c.charCodeAt(0))>>>0;return h}
-function showAdmin(){const m=document.getElementById("mine");document.getElementById("perk").style.display="none";
- m.innerHTML=`<div class="adm" style="grid-column:1/-1"><b>관리자 모드</b><p>수강생 전용 화면을 제한 없이 모두 볼 수 있어요. 여기서 누른 합격 체크는 시트에 기록되지 않아요.</p><div class="admk"><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a></div></div><p class="wh sample" style="grid-column:1/-1">합격 가이드 · 제과·제빵 모두 열람</p>`+guideHTML(true);
- bindGuide();try{if(localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}}
+function showAdmin(){const m=document.getElementById("mine");XM="";document.getElementById("perk").style.display="none";
+ m.innerHTML=`<div class="adm" style="grid-column:1/-1"><b>관리자 모드</b><p>수강생 전용 화면을 제한 없이 모두 볼 수 있어요. 여기서 누른 합격 체크는 시트에 기록되지 않아요.</p><div class="admk"><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a><a href="javascript:void(0)" onclick="document.getElementById('stu-startup').scrollIntoView({behavior:'smooth'})">창업 준비</a><a href="javascript:void(0)" onclick="document.getElementById('stu-ipsi').scrollIntoView({behavior:'smooth'})">입시 준비</a></div></div><p class="wh sample" style="grid-column:1/-1">합격 가이드 · 제과·제빵 모두 열람</p>`+guideHTML(true)+`<p class="hi" style="grid-column:1/-1;margin-top:8px">창업에 필요한 모든 것</p><div id="stu-startup" style="grid-column:1/-1">${startupCards()}</div><p class="hi" style="grid-column:1/-1;margin-top:8px">합격까지 필요한 모든 것</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;
+ bindGuide();ccCalc();try{if(localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}}
 /* 공지 · 알림 · 통계 */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
 const isStu=()=>LS("gjs")==="1";

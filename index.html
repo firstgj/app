@@ -374,7 +374,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .card select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:0 12px;width:100%}
 .ck.in{border:0;padding:4px 0 0;font-size:14px;color:var(--ink)}
 .ck.in input{width:20px;height:20px}
-</style>
+.absh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--sub)}.absh b{font-size:14px;color:var(--ink)}.absd{display:block;margin-top:4px;font-weight:700;color:var(--ink)}</style>
 </head>
 <body>
 <div class="app">
@@ -848,10 +848,13 @@ function bindGuide(){if(!document.getElementById("gbody"))return;let st=null;try
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",4000)}
 async function shareText(txt){try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
  try{await navigator.clipboard.writeText(txt);toast("메시지가 복사됐어요. 카톡에 붙여넣기 해 주세요.")}catch(_){toast(txt)}}
+function absOf(c){const inP=x=>{const d=String(x.date||"").slice(0,10),s=String(c.start||"").slice(0,10),e=String(c.end||"").slice(0,10);return(!s||d>=s)&&(!e||d<=e)};
+ return (window.ABS||[]).filter(x=>x.room===c.room&&x.day===c.day&&x.time===c.time&&inP(x)).sort((x,y)=>String(x.date).localeCompare(String(y.date)))}
+function absMd(d){const m=String(d).match(/(\d{4})-(\d{2})-(\d{2})/);if(!m)return esc(d);const t=new Date(+m[1],m[2]-1,+m[3]);return (+m[2])+"/"+(+m[3])+"("+"일월화수목금토"[t.getDay()]+")"}
 function absRow(c,i){
- const a=(window.ABS||[]).filter(x=>x.room===c.room&&x.day===c.day&&x.time===c.time);
- const wait=a.find(x=>!x.ok),done=a.filter(x=>x.ok).slice(-1)[0];
- return `<div class="abs"><button data-abs="${i}" ${wait?"disabled":""}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M10 14l4 4M14 14l-4 4"/></svg>결석 알리기</button>${wait?`<span class="st wait">${esc(wait.date)} 결석 알림 보냄 · 원장님 확인 대기</span>`:done?`<span class="st ok">✔ ${esc(done.date)} 결석 확인됨</span>`:""}</div>`;
+ const al=absOf(c),md=absMd;
+ const hist=al.length?`<div class="absh"><b>이 수업 결석 ${al.length}회</b><span>${al.map(x=>md(x.date)).join(" · ")}</span></div>`:`<div class="absh"><b>이 수업 결석 0회</b><span>결석 알림을 보낸 날이 여기에 모여요. 빠진 수업은 원장님과 보강 일정을 잡아요.</span></div>`;
+ return `${hist}<div class="abs"><button data-abs="${i}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M10 14l4 4M14 14l-4 4"/></svg>결석 알리기</button>${al.length?`<span class="st ok">최근 결석 ${md(al[al.length-1].date)}</span>`:""}</div>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-abs]");if(!b||!MINE)return;
  const c=MINE.list[+b.dataset.abs];window._absC=c;
@@ -877,7 +880,7 @@ window.showMine=function(name,list){
  const isDone=c=>c.st==="종료"||(c.end&&new Date(c.end+"T00:00:00")<today);
  const all=list;const done=all.filter(isDone);list=all.filter(c=>!isDone(c));
  box.innerHTML=all.length?`<p class="hi">${esc(name)}님의 수업<small>수업 시간이 바뀌면 이 화면도 자동으로 바뀌어요.</small></p>`+list.map((c,i)=>`<div class="cls"><div class="tp"><div><b>${esc(c.room)}</b><span class="badge${c.st==="수강"?"":" off"}" style="margin:4px 0 0">${esc(c.st)}</span></div>${c.course?`<div class="crs">${esc(c.course)}</div>`:""}</div><div class="rows"><div><span>요일</span><b>${esc(c.day)}</b></div><div><span>시간</span><b>${esc(c.time)}</b></div><div><span>수강 기간</span><b>${esc(c.start)} ~ ${esc(c.end)}<br><span class="dday">${dd(c.end)}</span></b></div></div>${absRow(c,i)}${gift(c,name)}</div>`).join(""):"";
- if(done.length){box.insertAdjacentHTML("beforeend",`<p class="donehd">수강 종료 <small style="font-weight:500;color:var(--sub);font-size:13.5px">${done.length}개 과정</small></p><div class="donewrap" id="dw">`+done.map(c=>`<div class="done"><div><b>${esc(c.course||c.room)}</b><small>${esc(c.room)} · ${esc(c.day)} ${esc(c.time)}<br>${esc(c.start)} ~ ${esc(c.end)}</small></div><span class="tag2">수강 완료</span></div>`).join("")+`</div>`+(done.length>1?`<div class="donenav"><button type="button" id="dwP" aria-label="이전">‹</button><span id="dwN">1 / ${done.length}</span><button type="button" id="dwX" aria-label="다음">›</button></div>`:""));
+ if(done.length){box.insertAdjacentHTML("beforeend",`<p class="donehd">수강 종료 <small style="font-weight:500;color:var(--sub);font-size:13.5px">${done.length}개 과정</small></p><div class="donewrap" id="dw">`+done.map(c=>`<div class="done"><div><b>${esc(c.course||c.room)}</b><small>${esc(c.room)} · ${esc(c.day)} ${esc(c.time)}<br>${esc(c.start)} ~ ${esc(c.end)}</small>${(()=>{const al=absOf(c);return `<small class="absd">결석 ${al.length}회${al.length?" · "+al.map(x=>absMd(x.date)).join(" · "):""}</small>`})()}</div><span class="tag2">수강 완료</span></div>`).join("")+`</div>`+(done.length>1?`<div class="donenav"><button type="button" id="dwP" aria-label="이전">‹</button><span id="dwN">1 / ${done.length}</span><button type="button" id="dwX" aria-label="다음">›</button></div>`:""));
   const dw=document.getElementById("dw"),n=done.length;
   if(n>1){const cur=()=>Math.round(dw.scrollLeft/(dw.clientWidth+10));const go=k=>{k=Math.max(0,Math.min(n-1,k));dw.children[k].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"})};
    dw.addEventListener("scroll",()=>{document.getElementById("dwN").textContent=(cur()+1)+" / "+n},{passive:true});

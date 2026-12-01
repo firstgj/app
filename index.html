@@ -374,7 +374,8 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .card select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:0 12px;width:100%}
 .ck.in{border:0;padding:4px 0 0;font-size:14px;color:var(--ink)}
 .ck.in input{width:20px;height:20px}
-.absh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--sub)}.absh b{font-size:14px;color:var(--ink)}.absd{display:block;margin-top:4px;font-weight:700;color:var(--ink)}.copy{padding:22px 20px 8px;text-align:center;font-size:12px;line-height:1.6;color:var(--sub)}.copy p{margin:0}.copy p+p{margin-top:2px;font-size:11.5px}.jobl{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}.jobl a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}.jobl b{display:block;font-size:15px;line-height:1.4}.jobl span{display:block;margin-top:2px;font-size:13px;color:var(--sub)}.jobl small{display:block;margin-top:4px;font-size:12px;color:var(--sub)}</style>
+.absh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--sub)}.absh b{font-size:14px;color:var(--ink)}.absd{display:block;margin-top:4px;font-weight:700;color:var(--ink)}.copy{padding:22px 20px 8px;text-align:center;font-size:12px;line-height:1.6;color:var(--sub)}.copy p{margin:0}.copy p+p{margin-top:2px;font-size:11.5px}.jobl{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}.jobl a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}.jobl b{display:block;font-size:15px;line-height:1.4}.jobl span{display:block;margin-top:2px;font-size:13px;color:var(--sub)}.jobl small{display:block;margin-top:4px;font-size:12px;color:var(--sub)}.resc{text-align:center;padding:10px 12px;background:linear-gradient(135deg,#fff7e6,#fde9c8);border:1px solid #f3d39a}.resc small{display:block;color:#a8641e;font-weight:700;font-size:11px;letter-spacing:.02em}.resc .rest{display:block;font-size:15px;margin:1px 0 6px;color:#2a1810}.resc .rest em{font-style:normal;color:#c45a2a;font-size:18px}.resw{height:32px;overflow:hidden;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center}#resR{display:block;font-weight:700;font-size:14px;color:#3a2008;transition:transform .35s,opacity .35s}#resR.out{transform:translateY(-100%);opacity:0}#resR.in{transform:translateY(100%);opacity:0;transition:none}
+</style>
 </head>
 <body>
 <div class="app">
@@ -576,6 +577,23 @@ function jobsLoad(){let c=null;try{c=JSON.parse(localStorage.getItem("gjjobs")||
  if(c&&c.items){JOBS_AT=c.at||"";jobsDraw(c.items)}
  if(c&&Date.now()-(c.t||0)<36e5)return;
  fetch("https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec?a=jobs",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.ok||!d.items)return;const o={t:Date.now(),at:d.at||"",items:d.items};try{localStorage.setItem("gjjobs",JSON.stringify(o))}catch(_){}JOBS_AT=o.at;jobsDraw(o.items)}).catch(()=>{})}
+/* --- 창업 성과 롤링 (시트 '수강성과' 탭, 지역·업종만) --- */
+const RES0=["광주 북구","광주 북구","광주 남구","광주 남구","광주 광산구","광주 광산구","전남 장성","전남 담양","전남 담양","전남 화순","전남 곡성","전남 무안","전남 함평","전남 목포","전북 정읍","전북 정읍","전북 정읍","전북 남원","전북 고창"].map(l=>({k:"창업",loc:l,biz:"카페"}));
+const RES_TOTAL=82;/* 전체 창업 매장 수 (목록이 이보다 많아지면 목록 수로 표시) */
+let RES=RES0,RES_I=0,RES_T=0;
+let RES_S=null;
+function resItems(){if(RES_S)return RES_S;const a=RES.filter(x=>/창업/.test(x.k||"창업")).slice();
+ for(let t=0;t<30;t++){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((x,i)=>x.loc!==a[(i+1)%a.length].loc))break}
+ return RES_S=a}
+function resHTML(){setTimeout(resLoad,0);const n=Math.max(RES_TOTAL,resItems().length);
+ return `<div class="card resc"><small>카페 창업을 축하드립니다</small><b class="rest">퍼스트에서 출발한 카페 매장 <em id="resN">${n}</em>곳</b><div class="resw"><span id="resR">${resTxt(resItems()[0])}</span></div></div>`}
+function resTxt(x){return x?`🎉 ${xesc(x.loc)} · ${xesc(x.biz||"카페")} 창업`:""}
+function resRoll(){clearInterval(RES_T);RES_T=setInterval(()=>{const el=document.getElementById("resR");if(!el){clearInterval(RES_T);return}const a=resItems();if(!a.length)return;RES_I=(RES_I+1)%a.length;el.classList.add("out");setTimeout(()=>{el.textContent="";el.innerHTML=resTxt(a[RES_I]);el.classList.remove("out");el.classList.add("in");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("in")))},350)},2600)}
+function resSet(items){if(items&&items.length){RES=items;RES_S=null;RES_I=0}const n=document.getElementById("resN");if(n)n.textContent=Math.max(RES_TOTAL,resItems().length)}
+function resLoad(){let c=null;try{c=JSON.parse(localStorage.getItem("gjres")||"null")}catch(_){}
+ if(c&&c.items)resSet(c.items);resRoll();
+ if(c&&Date.now()-(c.t||0)<36e5)return;
+ fetch("https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec?a=result",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.ok||!d.items||!d.items.length)return;try{localStorage.setItem("gjres",JSON.stringify({t:Date.now(),items:d.items}))}catch(_){}resSet(d.items)}).catch(()=>{})}
 function previewLink(k){if(!XA[k])return "";
  const t=k==="ipsi"?"입시 로드맵 · 입시 일정 · 자격증 현황 · 면접 체크":"창업 준비 체크 · 원가 계산기 · 업체 연결";
  return `<a class="card smpl" href="#${k}-my"><span class="ico" aria-hidden="true">${XI.user}</span><span class="tx"><small>🔒 수강생 전용</small><b>${k==="ipsi"?"합격까지 필요한 모든 것":"창업에 필요한 모든 것"}</b><em>${t}</em></span><span class="go">보기 ›</span></a>`}
@@ -714,6 +732,7 @@ function body(k,d,lock){
  const f=d.field,a=ACC[k];
  return `<div class="wrap" style="--acc:${a}">
  <div class="card quote c-${k}"><small>이 과정의 핵심</small><p>${d.point}</p></div>
+ ${k==="startup"?resHTML():""}
  ${previewLink(k)}
  <div class="card"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg></i>${d.course}</h3>
   <ol class="tl">${d.learn.map((x,i)=>`<li data-n="${i+1}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol>

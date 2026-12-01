@@ -965,10 +965,15 @@ function seeNotice(){goNotice();if(!NT.length)return;setTimeout(()=>{LS("gjn",St
 function loadNotice(){fetch(API+"?a=notice").then(r=>r.json()).then(d=>{NT=d.list||[];drawNotice();if(location.hash==="#notice")seeNotice()}).catch(()=>{document.getElementById("ntcList").innerHTML='<p class="empty">인터넷 연결을 확인해 주세요.</p>'})}
 fetch(API+"?a=sched").then(r=>r.json()).then(d=>{if(d&&d.rows&&d.rows.length){SCHEDULE.rows=d.rows;SCHEDULE.updated=d.updated||"";if(location.hash==="#cert")render()}}).catch(()=>{});
 loadNotice();addEventListener("visibilitychange",()=>{if(!document.hidden)loadNotice()});
+function gfrom(){let f=LS("gjfrom");if(f)return f;let q="";
+ try{const u=new URL(location.href);q=(u.searchParams.get("from")||"").replace(/[^0-9A-Za-z가-힣_-]/g,"").slice(0,20);if(u.searchParams.has("from")){u.searchParams.delete("from");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(_){}
+ if(!q){const ua=navigator.userAgent;let h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(_){}
+  q=/KAKAOTALK/i.test(ua)?"kakao":/Instagram/i.test(ua)?"insta":/NAVER\(/i.test(ua)||/naver/.test(h)?"naver":/instagram/.test(h)?"insta":/kakao|daum/.test(h)?"kakao":/google/.test(h)?"google":/youtube/.test(h)?"youtube":/facebook|FBAN|FBAV/.test(h+ua)?"facebook":/github\.io/.test(h)?"internal":h?h.slice(0,20):(inApp()?"app":"direct")}
+ LS("gjfrom",q);return q}
 function stat(force){try{let id=LS("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);LS("gjd",id)}
  const n=("Notification" in window&&Notification.permission==="granted")?1:0,key=new Date().toLocaleDateString("sv")+"|"+new Date().getHours()+"|"+(inApp()?1:0)+(isStu()?1:0)+n;
  if(!force&&LS("gjst")===key)return;LS("gjst",key);
- fetch(API+"?a=stat&d="+id+"&i="+(inApp()?1:0)+"&s="+(isStu()?1:0)+"&n="+n)}catch(_){}}
+ fetch(API+"?a=stat&d="+id+"&i="+(inApp()?1:0)+"&s="+(isStu()?1:0)+"&n="+n+"&f="+encodeURIComponent(gfrom()))}catch(_){}}
 stat();
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 const pushBtn=document.getElementById("pushBtn"),pushMsg=document.getElementById("pushMsg");

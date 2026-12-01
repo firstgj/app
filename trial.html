@@ -202,7 +202,7 @@ function apply(){const m=document.getElementById('fm'),n=document.getElementById
  if(!document.getElementById('fa').checked){m.textContent='개인정보 수집·이용에 동의해 주세요.';return}
  const dd=d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):'날짜 미정';
  const b=document.getElementById('fb');b.disabled=true;b.textContent='신청 중...';
- fetch(API+'?a=lead&k=trial&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(pick('sub'))+'&t='+encodeURIComponent(pick('tm'))+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)).then(r=>r.json()).then(j=>{if(j.dup){SENT=true;b.textContent='신청 불가';m.textContent='이미 무료 체험을 신청하신 번호예요. 무료 체험은 1인 1회만 가능해요. 궁금한 점은 062-714-2605로 연락 주세요.';return}if(!j.ok)throw 0;SENT=true;b.textContent='신청 완료';m.style.color='#2f6b4f';m.textContent='신청됐어요! 원장님이 직접 연락드려 날짜를 확정해 드릴게요.'}).catch(()=>{b.disabled=false;b.textContent='체험 신청하기';m.textContent='전송이 안 됐어요. 잠시 후 다시 눌러 주시거나 062-714-2605로 전화 주세요.'})}
+ fetch(API+'?a=lead&k=trial&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(pick('sub'))+'&t='+encodeURIComponent(pick('tm'))+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)).then(r=>r.json()).then(j=>{if(j.dup){SENT=true;b.textContent='신청 불가';m.textContent='이미 무료 체험을 신청하신 번호예요. 무료 체험은 1인 1회만 가능해요. 궁금한 점은 062-714-2605로 연락 주세요.';return}if(!j.ok)throw 0;SENT=true;b.textContent='신청 완료';m.style.color='#2f6b4f';m.textContent='신청 완료됐어요. 최종 확정 문자 보내 드릴게요.'}).catch(()=>{b.disabled=false;b.textContent='체험 신청하기';m.textContent='전송이 안 됐어요. 잠시 후 다시 눌러 주시거나 062-714-2605로 전화 주세요.'})}
 
 function shareTrial(){const url='https://url.kr/vj4ag1',text='퍼스트바리스타제과제빵학원 광주점 무료 체험 안내예요. 구움과자·제빵을 직접 만들어 볼 수 있어요.',m=document.getElementById('sm');
  if(navigator.share){navigator.share({title:'퍼스트 광주점 무료 체험',text:text,url:url}).catch(()=>{});return}

@@ -111,7 +111,6 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
  <span class="tag">상담 전에 3분만</span>
  <h1><span id="hn">상담 예약</span> 감사해요.<br>오시기 전에 <em>먼저 보여 드릴게요</em></h1>
  <p>퍼스트 광주가 어떻게 가르치는지 여기서 먼저 확인해 보세요.</p>
- <div class="when" id="when" hidden><b>날짜</b><span id="wd"></span><b>시간</b><span id="wt"></span><b>장소</b><span>광주 서구 상무중앙로 43 BYC빌딩 6층</span></div>
 </div></header>
 
 <section><div class="w">
@@ -214,11 +213,6 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
  const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
  const n=(q.get('n')||'').replace(/[<>&"]/g,'').slice(0,20);
  if(n)$('hn').textContent=n+'님, 상담 예약';
- const d=q.get('d')||'',t=q.get('t')||'';
- if(d||t){const m=d.match(/(\d{1,2})\/(\d{1,2})/);let ds=d;
-  if(m){const now=new Date(),mo=+m[1],y=mo<now.getMonth()+1-6?now.getFullYear()+1:now.getFullYear();const dt=new Date(y,mo-1,+m[2]);ds=mo+'월 '+(+m[2])+'일 ('+'일월화수목금토'[dt.getDay()]+')'}
-  const tm=t.match(/(\d{1,2}):?(\d{2})?/);let ts=t;if(tm){const h=+tm[1],mi=+(tm[2]||0);ts=(h<12?'오전 ':'오후 ')+((h%12)||12)+'시'+(mi?' '+mi+'분':'')}
-  $('wd').textContent=ds||'확인 중';$('wt').textContent=ts||'확인 중';$('when').hidden=false}
  const target=new Date(2027,8,20),today=new Date();today.setHours(0,0,0,0);
  $('dd').textContent='D-'+Math.max(0,Math.round((target-today)/864e5));
  try{if(localStorage.getItem('gjadm')!=='1'){const dk=new Date().toLocaleDateString('sv'),u=localStorage.getItem('vshd')!==dk?1:0;if(u)localStorage.setItem('vshd',dk);

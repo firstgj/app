@@ -117,7 +117,7 @@ const _done=async()=>{const m=$('msg'),it=TQ.find(x=>x.r===CUR);if(!it||!TK)retu
  try{const j=await post({a:'td',k:TK,r:it.r,n:it.n});if(j.ok){TQ=TQ.filter(x=>x!==it);CUR=0;$('done').style.display='none';drawTQ();m.textContent='발송 완료로 표시했어요.';if(TQ.length)setTimeout(()=>{pick(TQ[0],false);$('tq').scrollIntoView({behavior:'smooth'})},700)}
  else m.textContent='처리하지 못했어요. 목록을 새로 열어 다시 해 주세요.'}catch(_){m.textContent='인터넷 연결을 확인해 주세요.'}};
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);
-function linkUrl(){const iso=$('d').value,tv=$('t').value;let q=[];if(iso){const d=new Date(iso+'T00:00:00');q.push('d='+(d.getMonth()+1)+'/'+d.getDate())}if(tv)q.push('t='+tv);return 'https://firstgj.github.io/gjapp/visit.html'+(q.length?'?'+q.join('&'):'')}
+function linkUrl(){const iso=$('d').value,tv=$('t').value;let q=[];if(iso){const d=new Date(iso+'T00:00:00');q.push('d='+(d.getMonth()+1)+'/'+d.getDate())}if(tv)q.push('t='+tv);return 'https://url.kr/fr4g9n'}
 function mkSms(){const name=$('n').value.trim()||'고객',iso=$('d').value,tv=$('t').value;let date='',time='';
  if(iso){const d=new Date(iso+'T00:00:00');date=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'}
  if(tv){const [hh,mm]=tv.split(':').map(Number);time=(hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'')}

@@ -192,6 +192,13 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
  <div class="change"><b>시간이 안 맞게 됐나요?</b> 취소하지 말고 전화나 카톡 한 번 주세요. 편한 날짜와 시간으로 바꿔 드려요.</div>
 </div></section>
 
+<section style="padding-top:0"><div class="w">
+ <div class="kick">친구 추천</div>
+ <h2>같이 오고 싶은<br>친구가 있나요?</h2>
+ <p class="lead">무료 체험은 1인 1회씩이라 친구도 따로 체험할 수 있어요. 같이 오면 더 재밌어요.</p>
+ <div class="card" style="text-align:center"><button type="button" class="btn" style="width:100%;border:0;cursor:pointer" onclick="shareTrial()">💌 친구에게 무료 체험 보내기</button><p id="sm" aria-live="polite" style="margin:10px 0 0;font-size:13px;color:var(--mute)">카카오톡 · 문자 · 인스타 DM 어디로든 보낼 수 있어요</p></div>
+</div></section>
+
 <section class="map" style="padding-top:0"><div class="w">
  <div class="kick">오시는 길</div>
  <h2>상무지구 BYC빌딩 6층</h2>
@@ -219,6 +226,9 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
   const f=/KAKAOTALK/i.test(navigator.userAgent)?'kakao':'sms';
   addEventListener('load',()=>{try{fetch('https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec?a=hit&app=tguide&u='+u+'&f='+f)}catch(_){}})}}catch(_){}
 })();
+function shareTrial(){const url='https://url.kr/vj4ag1',text='퍼스트바리스타제과제빵학원 광주점 무료 체험 같이 가 볼래? 구움과자·제빵을 직접 만들어 볼 수 있고, 1인 1회 무료래.',m=document.getElementById('sm');
+ if(navigator.share){navigator.share({title:'퍼스트 광주점 무료 체험',text:text,url:url}).catch(()=>{});return}
+ const t=text+' '+url;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{m.textContent='링크를 복사했어요. 카톡이나 문자에 붙여 넣어 보내 주세요.';m.style.color='#2f6b4f'}).catch(()=>{prompt('아래 내용을 복사해서 보내 주세요',t)})}
 </script>
 </body>
 </html>

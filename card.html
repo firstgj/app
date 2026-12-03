@@ -91,7 +91,7 @@ function draw(){const c=$('cv').getContext('2d');if(!P.icon)return;
  {const by=956,bh=200;c.save();c.shadowColor='rgba(196,90,42,.35)';c.shadowBlur=28;c.shadowOffsetY=10;const bg=c.createLinearGradient(50,by,1030,by+bh);bg.addColorStop(0,'#d9622c');bg.addColorStop(1,'#8f3214');c.fillStyle=bg;rr(c,50,by,980,bh,32);c.fill();c.restore();
   c.save();rr(c,50,by,980,bh,32);c.clip();c.globalAlpha=.12;c.fillStyle='#fff';c.beginPath();c.arc(990,by+20,130,0,Math.PI*2);c.fill();c.restore();
   c.font=F(900,26);const pt='★ 체험 당일 한정 혜택',pw2=c.measureText(pt).width+40;c.fillStyle='#f9c53a';rr(c,90,by+28,pw2,46,23);c.fill();c.fillStyle='#2a1810';c.fillText(pt,110,by+60);
-  c.font=F(900,54);let x=90;[['등록하면 수강료 ','#fff'],['최대 50%','#f9c53a'],[' 할인','#fff']].forEach(([t,col])=>{c.fillStyle=col;c.fillText(t,x,by+134);x+=c.measureText(t).width});
+  c.font=F(900,54);let x=90;[['당일 등록하면 수강료 ','#fff'],['최대 50%','#f9c53a'],[' 할인','#fff']].forEach(([t,col])=>{c.fillStyle=col;c.fillText(t,x,by+134);x+=c.measureText(t).width});
   c.fillStyle='rgba(255,255,255,.88)';c.font=F(500,27);c.fillText('체험 끝나고 그 자리에서 등록하실 때만 드리는 혜택이에요',90,by+178)}
  // 안내
  c.fillStyle='#6e5a4b';c.font=F(400,27);['· 재료와 도구는 모두 준비돼 있어요. 편한 복장으로 오세요.','· 일정 변경이 필요하면 미리 연락 주세요.','· 무료 체험은 1인 1회만 가능해요.'].forEach((s,i)=>c.fillText(s,50,1206+i*43));

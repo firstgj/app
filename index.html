@@ -202,7 +202,8 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .ntc{transition:box-shadow .3s,border-color .3s}.ntc.hl{border-color:#f3b43c;box-shadow:0 0 0 3px rgba(243,180,60,.45)}.ntc time{display:block;color:var(--sub);font-size:13px;margin:4px 0 10px}
 .ntc .bd{white-space:pre-wrap;line-height:1.65;font-size:15px;word-break:keep-all}
 .ntc .bd a{color:#c45a2a;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.ntc .nw{display:inline-block;background:#e5352b;color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.ntc .nw{display:inline-block;white-space:nowrap;background:#e5352b;color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.ntc summary{list-style:none;cursor:pointer;position:relative;padding-right:30px;-webkit-tap-highlight-color:transparent}.ntc summary::-webkit-details-marker{display:none}.ntc summary::after{content:"";position:absolute;right:4px;top:8px;width:10px;height:10px;border-right:2.5px solid #c45a2a;border-bottom:2.5px solid #c45a2a;transform:rotate(45deg);transition:transform .2s}.ntc[open] summary::after{transform:rotate(-135deg);top:13px}.ntc summary time{margin-bottom:6px}.ntc .tg{display:inline-block;font-size:13px;font-weight:700;color:#c45a2a}.ntc[open] .tg{display:none}.ntc[open] .bd{margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}.ntc.pin{border-color:#f3b43c;background:#fffaf0}.ntc .bgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.ntc .bgs span{margin-left:0!important;vertical-align:0!important}.ntc .pn{display:inline-block;background:#f9c53a;color:#2a1810;font-size:12px;font-weight:900;border-radius:999px;padding:2px 9px}
 .ntc .st{display:inline-block;background:var(--soft);font-size:12px;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;color:var(--sub)}
 .empty{text-align:center;color:var(--sub);padding:30px 10px}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
@@ -996,24 +997,25 @@ let nPage=1,tickT=0,tickI=0,tickL=[],ntGo=0;
 function linkify(t){return esc(t).replace(/https?:\/\/[^\s<]+|(?:url\.kr|q-net\.or\.kr|firstgj\.github\.io|open\.kakao\.com)\/?[^\s<)]*/g,u=>`<a href="${/^https?:/.test(u)?u:"https://"+u}" target="_blank" rel="noopener">${u}</a>`)}
 function visNotice(){const lim=new Date();lim.setFullYear(lim.getFullYear()-1);const ls=lim.toLocaleDateString("sv");
  return NT.filter(n=>(n.to==="수강생"?isStu():n.to==="기능사"?LS("gjcert")==="1":true)&&(!n.date||String(n.date).slice(0,10)>=ls))}
-function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gjn")||0),L=visNotice();
+const isPin=n=>/^\s*📌/.test(n.title||""),pTitle=n=>String(n.title||"").replace(/^\s*📌\s*/,"");
+function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gjn")||0),L0=visNotice(),L=[...L0.filter(isPin),...L0.filter(n=>!isPin(n))];
  document.getElementById("bell").classList.toggle("new",L.some(n=>n.id>seen));
  startTick(L.slice(0,5),seen);
  const pages=Math.max(1,Math.ceil(L.length/5));if(nPage>pages)nPage=pages;
  const P=L.slice((nPage-1)*5,nPage*5);
  if(ntGo){const ix=L.findIndex(n=>n.id===ntGo);if(ix>-1){nPage=Math.floor(ix/5)+1}}
  const P2=L.slice((nPage-1)*5,nPage*5);
- box.innerHTML=L.length?P2.map(n=>`<div class="card ntc" id="ntc-${n.id}"><h3>${esc(n.title)}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"||n.to==="기능사"?`<span class="st">${n.to}</span>`:""}</h3><time>${esc(n.date)}</time><div class="bd">${linkify(n.body)}</div></div>`).join("")+
+ box.innerHTML=L.length?P2.map(n=>`<details class="card ntc${isPin(n)?" pin":""}" id="ntc-${n.id}"><summary>${isPin(n)||n.id>seen||n.to==="수강생"||n.to==="기능사"?`<div class="bgs">${isPin(n)?'<span class="pn">📌 고정</span>':""}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"||n.to==="기능사"?`<span class="st">${n.to}</span>`:""}</div>`:""}<h3>${esc(pTitle(n))}</h3><time>${esc(n.date)}</time><span class="tg">펼쳐 보기</span></summary><div class="bd">${linkify(n.body)}</div></details>`).join("")+
   (pages>1?`<nav class="pager" aria-label="공지 페이지"><button type="button" data-pg="${nPage-1}" ${nPage===1?"disabled":""} aria-label="이전 페이지">‹</button>${Array.from({length:pages},(_,k)=>k).filter(k=>Math.abs(k+1-Math.min(Math.max(nPage,3),Math.max(pages-2,1)))<=2).map(k=>`<button type="button" data-pg="${k+1}" class="${k+1===nPage?"on":""}" ${k+1===nPage?'aria-current="page"':""}>${k+1}</button>`).join("")}<button type="button" data-pg="${nPage+1}" ${nPage===pages?"disabled":""} aria-label="다음 페이지">›</button></nav>`:"")
   :'<p class="empty">아직 올라온 소식이 없어요.</p>';
  box.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{nPage=+b.dataset.pg;drawNotice();box.scrollIntoView({block:"start",behavior:"smooth"})});}
 function startTick(T,seen){const el=document.getElementById("nLatest");clearInterval(tickT);tickI=0;tickL=T;
- if(!T.length)return;const txt=n=>(n.id>seen?"새 소식 · ":"")+n.title;el.textContent=txt(T[0]);
+ if(!T.length)return;const txt=n=>(n.id>seen?"새 소식 · ":"")+pTitle(n);el.textContent=txt(T[0]);
  if(T.length<2)return;
  tickT=setInterval(()=>{if(document.hidden)return;tickI=(tickI+1)%T.length;el.classList.add("out");
   setTimeout(()=>{el.textContent=txt(T[tickI]);el.classList.remove("out");el.classList.add("in");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("in")))},260)},3200)}
 document.getElementById("bell").addEventListener("click",()=>{ntGo=tickL[tickI]?tickL[tickI].id:0});
-function goNotice(){if(!ntGo)return;const id=ntGo;drawNotice();ntGo=0;setTimeout(()=>{const c=document.getElementById("ntc-"+id);if(c){c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),2200)}},350)}
+function goNotice(){if(!ntGo)return;const id=ntGo;drawNotice();ntGo=0;setTimeout(()=>{const c=document.getElementById("ntc-"+id);if(c){c.open=true;c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),2200)}},350)}
 function seeNotice(){goNotice();if(!NT.length)return;setTimeout(()=>{LS("gjn",String(Math.max(...NT.map(n=>n.id))));document.getElementById("bell").classList.remove("new")},1500)}
 function loadNotice(){fetch(API+"?a=notice").then(r=>r.json()).then(d=>{NT=d.list||[];drawNotice();if(location.hash==="#notice")seeNotice()}).catch(()=>{document.getElementById("ntcList").innerHTML='<p class="empty">인터넷 연결을 확인해 주세요.</p>'})}
 fetch(API+"?a=sched").then(r=>r.json()).then(d=>{if(d&&d.rows&&d.rows.length){SCHEDULE.rows=d.rows;SCHEDULE.updated=d.updated||"";if(location.hash==="#cert")render()}}).catch(()=>{});

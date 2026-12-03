@@ -44,7 +44,7 @@ textarea{width:100%;padding:11px;border-radius:12px;border:1.5px solid #e6d8c6;f
  <div class="two"><div><label for="d">날짜</label><input id="d" type="date"></div>
  <div><label for="t">시간</label><select id="t"><option value="10:00 ~ 13:00">오전 10~13시</option><option value="14:00 ~ 17:00" selected>오후 14~17시</option><option value="19:00 ~ 22:00">저녁 19~22시</option></select></div></div>
 </div>
-<canvas id="cv" width="1080" height="1250"></canvas>
+<canvas id="cv" width="1080" height="1450"></canvas>
 <p class="step">① 카드 이미지 보내기</p>
 <button class="btn" id="share">📤 카드 보내기 (카톡·문자)</button>
 <button class="btn g" id="done">✅ 발송 완료로 표시</button>
@@ -73,7 +73,7 @@ const F=(w,s)=>w+' '+s+'px "Noto Sans KR", sans-serif';
 function draw(){const c=$('cv').getContext('2d');if(!P.icon)return;
  const name=$('n').value.trim()||'고객',sub=document.querySelector('#sub .on').dataset.v,iso=$('d').value,time=$('t').value;
  let date='날짜 미정';if(iso){const d=new Date(iso+'T00:00:00');date=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'}
- c.fillStyle='#f6efe6';c.fillRect(0,0,1080,1250);
+ c.fillStyle='#f6efe6';c.fillRect(0,0,1080,1450);
  // 상단 사진
  c.save();c.beginPath();c.rect(0,0,1080,430);c.clip();const hero=sub==='제빵'?P.hp:P.hb;c.drawImage(hero,0,(430-806)/2+60,1080,806);
  const g=c.createLinearGradient(0,0,0,430);g.addColorStop(0,'rgba(42,24,16,.25)');g.addColorStop(1,'rgba(42,24,16,.9)');c.fillStyle=g;c.fillRect(0,0,1080,430);c.restore();
@@ -87,18 +87,24 @@ function draw(){const c=$('cv').getContext('2d');if(!P.icon)return;
  c.font=F(700,40);c.fillStyle='#c45a2a';c.fillText(name,106,495);const nw=c.measureText(name).width;c.fillStyle='#2a1810';c.fillText('님, 예약이 확정됐어요',106+nw,495);
  const rows=[['날짜',date],['시간',time],['장소','광주 서구 상무중앙로 43','BYC빌딩 6층']];let y=538;
  rows.forEach((r,i)=>{c.fillStyle='#f0e6da';c.fillRect(106,y,868,2);c.fillStyle='#9a8574';c.font=F(500,30);c.fillText(r[0],106,y+62);c.fillStyle='#2a1810';c.font=F(900,36);c.fillText(r[1],286,y+70);if(r[2])c.fillText(r[2],286,y+124);y+=i<2?104:0});
+ // 당일 등록 혜택
+ {const by=956,bh=200;c.save();c.shadowColor='rgba(196,90,42,.35)';c.shadowBlur=28;c.shadowOffsetY=10;const bg=c.createLinearGradient(50,by,1030,by+bh);bg.addColorStop(0,'#d9622c');bg.addColorStop(1,'#8f3214');c.fillStyle=bg;rr(c,50,by,980,bh,32);c.fill();c.restore();
+  c.save();rr(c,50,by,980,bh,32);c.clip();c.globalAlpha=.12;c.fillStyle='#fff';c.beginPath();c.arc(990,by+20,130,0,Math.PI*2);c.fill();c.restore();
+  c.font=F(900,26);const pt='★ 체험 당일 한정 혜택',pw2=c.measureText(pt).width+40;c.fillStyle='#f9c53a';rr(c,90,by+28,pw2,46,23);c.fill();c.fillStyle='#2a1810';c.fillText(pt,110,by+60);
+  c.font=F(900,54);let x=90;[['등록하면 수강료 ','#fff'],['최대 50%','#f9c53a'],[' 할인','#fff']].forEach(([t,col])=>{c.fillStyle=col;c.fillText(t,x,by+134);x+=c.measureText(t).width});
+  c.fillStyle='rgba(255,255,255,.88)';c.font=F(500,27);c.fillText('체험 끝나고 그 자리에서 등록하실 때만 드리는 혜택이에요',90,by+178)}
  // 안내
- c.fillStyle='#6e5a4b';c.font=F(400,27);['· 재료와 도구는 모두 준비돼 있어요. 편한 복장으로 오세요.','· 일정 변경이 필요하면 미리 연락 주세요.','· 무료 체험은 1인 1회만 가능해요.'].forEach((s,i)=>c.fillText(s,50,986+i*43));
+ c.fillStyle='#6e5a4b';c.font=F(400,27);['· 재료와 도구는 모두 준비돼 있어요. 편한 복장으로 오세요.','· 일정 변경이 필요하면 미리 연락 주세요.','· 무료 체험은 1인 1회만 가능해요.'].forEach((s,i)=>c.fillText(s,50,1206+i*43));
  // 하단
- c.fillStyle='#2a1810';c.fillRect(0,1130,1080,120);c.fillStyle='#fff';c.font=F(400,28);c.fillText('퍼스트바리스타제과제빵학원 광주점',60,1200);
- c.font=F(700,30);c.fillStyle='#f9c53a';const ph='062-714-2605',pw=c.measureText(ph).width;c.fillText(ph,1020-pw,1200);c.font=F(400,28);c.fillText('📞',1020-pw-44,1200);
+ c.fillStyle='#2a1810';c.fillRect(0,1330,1080,120);c.fillStyle='#fff';c.font=F(400,28);c.fillText('퍼스트바리스타제과제빵학원 광주점',60,1400);
+ c.font=F(700,30);c.fillStyle='#f9c53a';const ph='062-714-2605',pw=c.measureText(ph).width;c.fillText(ph,1020-pw,1400);c.font=F(400,28);c.fillText('📞',1020-pw-44,1400);
  $('save').href=$('cv').toDataURL('image/png');mkSms();
 }
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);
 function mkSms(){const name=$('n').value.trim()||'고객',on=document.querySelector('#sub .on'),sub=on?on.dataset.v:'',iso=$('d').value,tv=$('t').value;let date='날짜 확인 중',time='';
  if(iso){const d=new Date(iso+'T00:00:00');date=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'}
  const m=String(tv).match(/(\d{1,2}):\d{2}\s*~\s*(\d{1,2}):\d{2}/);if(m){const a=+m[1],b=+m[2];time=(a<12?'오전 ':'오후 ')+((a%12)||12)+'시~'+((b%12)||12)+'시'}
- $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 무료 체험 예약이 확정됐어요.\n📅 '+date+(time?' '+time:'')+'\n🧁 '+(sub||'무료')+' 체험\n📍 광주 서구 상무중앙로 43 BYC빌딩 6층\n\n재료와 도구는 모두 준비돼 있어요.\n편한 복장으로 오시면 돼요.\n\n체험 전에 3분만 봐 주세요.\n👉 https://url.kr/3m8o71\n\n시간이 안 맞으면 취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n☎ 062-714-2605'}
+ $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 무료 체험 예약이 확정됐어요.\n📅 '+date+(time?' '+time:'')+'\n🧁 '+(sub||'무료')+' 체험\n📍 광주 서구 상무중앙로 43 BYC빌딩 6층\n\n🎁 체험 당일 한정 혜택\n체험 끝나고 그 자리에서 등록하시면\n수강료 최대 50% 할인해 드려요!\n\n재료와 도구는 모두 준비돼 있어요.\n편한 복장으로 오시면 돼요.\n\n체험 전에 3분만 봐 주세요.\n👉 https://url.kr/3m8o71\n\n시간이 안 맞으면 취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n☎ 062-714-2605'}
 $('smsGo').onclick=()=>{const it=TQ.find(x=>x.r===CUR),tel=it?String(it.tel).replace(/\D/g,''):'';location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms').value)};
 $('copy').onclick=async()=>{const m=$('msg');try{await navigator.clipboard.writeText($('sms').value);m.textContent='문구를 복사했어요. 카톡 대화창에 붙여넣어 주세요.'}catch(_){$('sms').select();document.execCommand('copy');m.textContent='문구를 복사했어요.'}};
 $('sub').addEventListener('click',()=>setTimeout(mkSms,0));

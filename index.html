@@ -998,6 +998,7 @@ function linkify(t){return esc(t).replace(/https?:\/\/[^\s<]+|(?:url\.kr|q-net\.
 function visNotice(){const lim=new Date();lim.setFullYear(lim.getFullYear()-1);const ls=lim.toLocaleDateString("sv");
  return NT.filter(n=>(n.to==="수강생"?isStu():n.to==="기능사"?LS("gjcert")==="1":true)&&(!n.date||String(n.date).slice(0,10)>=ls))}
 const isPin=n=>/^\s*📌/.test(n.title||""),pTitle=n=>String(n.title||"").replace(/^\s*📌\s*/,"");
+window.ntOpenPin=()=>{const p=NT.filter(isPin)[0];if(p)ntGo=p.id};
 function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gjn")||0),L0=visNotice(),L=[...L0.filter(isPin),...L0.filter(n=>!isPin(n))];
  document.getElementById("bell").classList.toggle("new",L.some(n=>n.id>seen));
  startTick(L.slice(0,5),seen);
@@ -1131,8 +1132,62 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
    :`<div class="garr">⬆</div><div class="gbox"><b>① 오른쪽 위 메뉴(⋮) 누르기</b><span>② '홈 화면에 추가' 또는 '앱 설치' 누르기</span><span>③ '설치' 누르면 끝!</span></div>`;
   o.onclick=()=>o.remove();document.body.appendChild(o)}
  addEventListener("appinstalled",()=>{const d=document.getElementById("ipop");if(d)d.remove()});
- setTimeout(show,1500);
+ setTimeout(function wt(){if(document.querySelector(".pp.on"))return setTimeout(wt,800);show()},1500);
 })();
 </script>
-</body>
+<style>
+.pp{position:fixed;inset:0;z-index:9999;background:rgba(10,6,3,.62);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.pp.on{display:flex;animation:ppIn .25s ease}
+@keyframes ppIn{from{opacity:0}to{opacity:1}}
+.pp-w{--w:min(82vw,360px);width:var(--w);height:calc(var(--w)*1.2496);position:relative;border-radius:calc(var(--w)*.05);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.pp-w>a.pp-img{display:block;width:100%;height:100%}.pp-w img{width:100%;height:100%;object-fit:cover;display:block}
+.pp-c{position:absolute;left:0;top:0;width:561px;height:701px;transform-origin:0 0;transform:scale(calc(var(--s)));background:#1d120b url(pop-bg.jpg) center/cover;font-family:inherit;color:#fff}
+.pp-c *{box-sizing:border-box;line-height:1.25;letter-spacing:normal}.pp-c p,.pp-c h2{padding:0}
+.pp-c:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 18%,rgba(255,190,90,.18),transparent 60%),linear-gradient(180deg,rgba(25,14,8,.35),rgba(25,14,8,.75))}
+.pp-in{position:absolute;inset:14px;border-radius:28px;border:1px solid rgba(249,197,58,.45);padding:29px 36px 0}
+.pp-br{position:relative;text-align:center;font-weight:900;font-size:20px;letter-spacing:-.3px}.pp-br em,.pp-h em{font-style:normal;color:#ffcf4d}
+.pp-pl{position:relative;width:max-content;margin:15px auto 0;background:linear-gradient(180deg,#ffd76a,#f4b42c);color:#2a1810;font-weight:900;font-size:20px;padding:6px 23px;border-radius:999px}
+.pp-sp{height:42px}
+.pp-h{position:relative;text-align:center;font-weight:900;font-size:37px;line-height:1.16!important;letter-spacing:-1px!important;margin:13px 0 0;color:#fff;text-shadow:0 2px 9px rgba(0,0,0,.45)}
+.pp-sb{position:relative;text-align:center;color:#f3e6d6!important;font-size:16px;margin:8px 0 0}
+.pp-ls{position:relative;margin-top:17px;display:grid;gap:7px}
+.pp-ls a.pi{display:flex;align-items:center;gap:13px;background:rgba(255,248,235,.09);border:1px solid rgba(249,197,58,.28);border-radius:14px;padding:8px 13px;color:#fff;text-decoration:none}
+.pp-ls a.pi:active{background:rgba(255,248,235,.2)}
+.pp-ls i{flex:none;width:36px;height:36px;border-radius:10px;background:linear-gradient(180deg,#ffd76a,#f0aa22);display:grid;place-items:center}
+.pp-ls svg{width:21px;height:21px;fill:none;stroke:#3a210f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pp-ls b{display:block;color:#fff!important;font-size:17.5px;font-weight:900;letter-spacing:-.4px;line-height:1.25}.pp-ls small{display:block;color:#e9d6bf!important;font-size:13.5px;margin-top:1px;letter-spacing:-.2px}
+.pp-bt{position:absolute;left:36px;right:36px;bottom:26px;height:54px;border-radius:999px;background:linear-gradient(180deg,#ffd76a,#f4b42c);display:flex;align-items:center;justify-content:center;color:#2a1810!important;font-weight:900;font-size:24px;text-decoration:none;box-shadow:0 5px 15px rgba(0,0,0,.4)}
+.pp-nt{width:min(82vw,360px);margin-top:8px;background:rgba(255,248,235,.94);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;gap:1px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}.pp-nt span{font-size:11.5px;color:#7a5a44;font-weight:600;line-height:1.35}.pp-nt a{font-size:12.5px;color:#2a1810!important;text-decoration:none;font-weight:600;line-height:1.4}.pp-nt a b{color:#c45a2a;font-weight:900}
+.pp-bar{width:min(82vw,360px);display:flex;justify-content:space-between;margin-top:12px}
+.pp-bar button{background:none;border:0;color:#fff;font:inherit;font-size:15px;font-weight:700;padding:8px 4px;opacity:.92}
+.pp-dots{display:flex;gap:6px;margin-top:10px}.pp-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.pp-dots i.on{background:#f9c53a}
+.pp-w>*{transition:opacity .25s}.pp-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}.pp-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45)}.pp-dots button.on{background:#f9c53a;width:20px;border-radius:4px}
+</style><div class="pp" id="pp" role="dialog" aria-modal="true" aria-label="학원 소식 팝업"><div class="pp-w" id="ppW">
+<a class="pp-img" data-p="sale" href="#online"><img src="pop-sale.jpg" alt="리미티드 프로모션 수강료 최대 50% 할인, 이벤트 기간 한정 — 지금 상담 신청하고 맞춤 과정 안내와 할인 혜택을 받아보세요"></a>
+<div class="pp-c" data-p="stu"><div class="pp-in"><div class="pp-br">퍼스트바리스타제과제빵학원 <em>광주점</em></div><div class="pp-pl">학생 · 학부모</div><h2 class="pp-h">입시 준비를<br><em>앱 하나로 한곳에서</em></h2><p class="pp-sb">원장이 수강생을 위해 직접 만든 학원 앱</p><div class="pp-ls"><a class="pi" href="https://firstgj.github.io/ipsimap/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></i><span><b>내 성적으로 갈 수 있는 대학</b><small>고교학점제 5등급 기준 · 대학별 참고 합격선</small></span></a><a class="pi" href="https://firstgj.github.io/ipsimap/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span><b>입시 일정 D-day</b><small>원서 접수·면접 날짜를 따로 챙기지 않아도 돼요</small></span></a><a class="pi" href="#student"><i><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span><b>내 입시 로드맵</b><small>체크하면 자동으로 바뀌고 자격증 현황까지</small></span></a><a class="pi" href="#cert"><i><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></i><span><b>기능사 시험 준비</b><small>필기 문제 은행 · 실기 합격 팁</small></span></a><a class="pi" href="#notice"><i><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></i><span><b>부모님도 안심</b><small>휴강 알림 · 결석 알리기 · 보강 일정</small></span></a></div><a class="pp-bt" href="#notice">자세히 보기 &nbsp;›</a></div></div><div class="pp-c" data-p="adu"><div class="pp-in"><div class="pp-br">퍼스트바리스타제과제빵학원 <em>광주점</em></div><div class="pp-sp"></div><h2 class="pp-h">바쁜 일정 속에서도<br><em>수업과 목표를 그대로</em></h2><p class="pp-sb">원장이 수강생을 위해 직접 만든 학원 앱</p><div class="pp-ls"><a class="pi" href="#student"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span><b>내 수업 한눈에</b><small>요일·시간·강의실·수강 기간을 바로 확인</small></span></a><a class="pi" href="#student"><i><svg viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7S5 18.5 4 15l-1-3a1.5 1.5 0 0 1 2.8-1L8 14"/></svg></i><span><b>결석·보강 간편하게</b><small>전화 대신 앱에서 날짜와 사유만 선택</small></span></a><a class="pi" href="#student"><i><svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg></i><span><b>카페 창업 준비</b><small>체크리스트 · 원가 계산기 · 업체 연결 안내</small></span></a><a class="pi" href="#home"><i><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></i><span><b>매일 쌓이는 실무 지식</b><small>'오늘의 한 장' 실무 팁 카드, 하루 1분</small></span></a><a class="pi" href="https://open.kakao.com/o/s1q7R1Yi" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></i><span><b>원장 1:1 상담</b><small>앱에서 바로 원장 카톡으로 연결</small></span></a></div><a class="pp-bt" href="#notice">자세히 보기 &nbsp;›</a></div></div></div><div class="pp-dots" id="ppDots"></div><div class="pp-nt" id="ppNote"><span>※ 신규 등록하시는 분께 드리는 혜택이에요</span><a href="#student">이미 수강 중이세요? <b>수강생 로그인 ›</b></a></div><div class="pp-bar"><button type="button" id="ppToday">오늘 그만 보기</button><button type="button" id="ppClose">닫기 ✕</button></div></div><script>
+/* ===== 홍보 팝업 (2026-12-04): 할인 → 학생 장점 → 성인 장점 / 수강생 로그인 시 할인 제외 ===== */
+(function(){
+ const pp=document.getElementById("pp"),w=document.getElementById("ppW"),dots=document.getElementById("ppDots"),note=document.getElementById("ppNote");
+ const today=new Date().toLocaleDateString("sv");
+ try{if(localStorage.getItem("gjpp")===today)return}catch(_){}
+ const h=(location.hash||"").slice(1);if(h&&h!=="home")return;
+ let stu=false;try{stu=localStorage.getItem("gjs")==="1"}catch(_){}
+ const order=(stu?["stu","adu"]:["sale","stu","adu"]);let ix=0;
+ function fit(){const s=w.clientWidth/561;w.querySelectorAll(".pp-c").forEach(c=>c.style.setProperty("--s",s))}
+ function go(i){ix=(i+order.length)%order.length;const id=order[ix];
+  w.querySelectorAll("[data-p]").forEach(e=>e.style.display=e.dataset.p===id?"":"none");
+  note.style.visibility=id==="sale"?"":"hidden";note.style.display=order.includes("sale")?"":"none";
+  dots.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===ix));fit()}
+ dots.innerHTML=order.length>1?order.map((_,k)=>`<button type="button" aria-label="${k+1}번째 안내"></button>`).join(""):"";
+ dots.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>go(k));
+ function hide(){pp.classList.remove("on");document.body.style.overflow=""}
+ document.getElementById("ppClose").onclick=hide;
+ document.getElementById("ppToday").onclick=()=>{try{localStorage.setItem("gjpp",today)}catch(_){}hide()};
+ pp.addEventListener("click",e=>{const a=e.target.closest("a");if(a){if(a.getAttribute("href")==="#notice"&&!a.closest(".pp-ls")){try{window.ntOpenPin&&window.ntOpenPin()}catch(_){}}hide()}else if(e.target===pp)hide()});
+ let sx=0,sy=0;w.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ w.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();go(ix+(dx<0?1:-1))}});
+ addEventListener("resize",fit);
+ setTimeout(()=>{go(0);pp.classList.add("on");fit()},700);
+})();
+</script></body>
 </html>

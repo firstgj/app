@@ -1175,7 +1175,7 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
 (function(){
  const pp=document.getElementById("pp"),w=document.getElementById("ppW"),dots=document.getElementById("ppDots"),note=document.getElementById("ppNote");
  const today=new Date().toLocaleDateString("sv");
- const off=()=>{try{return localStorage.getItem("gjpp")===new Date().toLocaleDateString("sv")}catch(_){return false}},atHome=()=>{const h=(location.hash||"").slice(1);return !h||h==="home"};
+ const ppDays=()=>{try{return JSON.parse(localStorage.getItem("gjppd")||"[]")}catch(_){return[]}};const off=()=>{try{const d=new Date().toLocaleDateString("sv"),L=ppDays();if(L.length>=3&&L.indexOf(d)<0)return true;return localStorage.getItem("gjpp")===d}catch(_){return false}},atHome=()=>{const h=(location.hash||"").slice(1);return !h||h==="home"};
  let order=[],ix=0;
  function fit(){const s=w.clientWidth/561;w.querySelectorAll(".pp-c").forEach(c=>c.style.setProperty("--s",s))}
  function go(i){ix=(i+order.length)%order.length;const id=order[ix];
@@ -1185,7 +1185,7 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
  function start(){if(off()||!atHome()||pp.classList.contains("on"))return;let stu=false;try{stu=localStorage.getItem("gjs")==="1"}catch(_){}
   order=stu?["stu","adu"]:["sale","stu","adu"];
   dots.innerHTML=order.length>1?order.map((_,k)=>`<button type="button" aria-label="${k+1}번째 안내"></button>`).join(""):"";
-  dots.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>go(k));go(0);pp.classList.add("on");fit()}
+  dots.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>go(k));go(0);pp.classList.add("on");fit();try{const d=new Date().toLocaleDateString("sv"),L=ppDays();if(L.indexOf(d)<0){L.push(d);localStorage.setItem("gjppd",JSON.stringify(L.slice(-5)))}}catch(_){}}
  function hide(){pp.classList.remove("on");document.body.style.overflow=""}
  function next(){if(ix<order.length-1)go(ix+1);else hide()}
  document.getElementById("ppClose").onclick=next;

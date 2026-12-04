@@ -1195,5 +1195,24 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
  addEventListener("visibilitychange",()=>{if(!document.hidden&&atHome())setTimeout(start,400)});
  setTimeout(start,700);
 })();
+</script><div id="stuAsk" class="stuask" hidden><span class="sa-t">수강생이세요? <b>수강생 탭</b>에서 내 수업을 확인하세요!</span><a href="#student" id="stuAskGo">내 수업 확인</a><button type="button" id="stuAskX" aria-label="닫기">✕</button></div>
+<style>.stuask{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:456px;background:#2f6f5e;color:#fff;border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);z-index:20;font-size:14px;line-height:1.4}.stuask[hidden]{display:none}.stuask .sa-t{flex:1}.stuask a{background:#fff;color:#2f6f5e;font-weight:800;border-radius:10px;padding:7px 10px;white-space:nowrap;font-size:13px;text-decoration:none}.stuask button{background:none;border:0;color:#fff;font-size:16px;padding:4px 6px;cursor:pointer}@media(min-width:700px){.stuask{max-width:976px;bottom:calc(96px + env(safe-area-inset-bottom))}}</style>
+<script>
+/* 수강생 확인 안내 (2026-12-04): 설치했거나 2일 이상 방문했는데 아직 수강생 확인을 안 한 기기에 한 번만 보여 줌 */
+(function(){try{
+ const g=k=>localStorage.getItem(k),st=(k,v)=>localStorage.setItem(k,v);
+ const today=new Date().toLocaleDateString("sv");
+ let days=[];try{days=JSON.parse(g("gjvd")||"[]")}catch(_){}
+ if(days[days.length-1]!==today){days.push(today);if(days.length>10)days=days.slice(-10);st("gjvd",JSON.stringify(days))}
+ const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ const ok=()=>g("gjs")!=="1"&&g("gjadm")!=="1"&&g("gjstuask")!=="1"&&(installed||days.length>=2);
+ const box=document.getElementById("stuAsk");
+ const done=()=>{st("gjstuask","1");box.hidden=true};
+ document.getElementById("stuAskGo").onclick=done;
+ document.getElementById("stuAskX").onclick=done;
+ const show=()=>{if(!ok())return;const h=(location.hash||"#home");if(h!=="#home"&&h!=="#")return;const pp=document.getElementById("pp");if(pp&&pp.classList.contains("on")){setTimeout(show,4000);return}box.hidden=false};
+ setTimeout(show,2500);
+ addEventListener("hashchange",()=>{if(!box.hidden&&location.hash==="#student")done()});
+}catch(_){}})();
 </script></body>
 </html>

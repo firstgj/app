@@ -390,6 +390,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .ck.in{border:0;padding:4px 0 0;font-size:14px;color:var(--ink)}
 .ck.in input{width:20px;height:20px}
 .absh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--sub)}.absh b{font-size:14px;color:var(--ink)}.absd{display:block;margin-top:4px;font-weight:700;color:var(--ink)}.copy{padding:22px 20px 8px;text-align:center;font-size:12px;line-height:1.6;color:var(--sub)}.copy p{margin:0}.copy p+p{margin-top:2px;font-size:11.5px}.jobl{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}.jobl a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}.jobl b{display:block;font-size:15px;line-height:1.4}.jobl span{display:block;margin-top:2px;font-size:13px;color:var(--sub)}.jobl small{display:block;margin-top:4px;font-size:12px;color:var(--sub)}.resc{text-align:center;padding:10px 12px;background:linear-gradient(135deg,#fff7e6,#fde9c8);border:1px solid #f3d39a}.resc small{display:block;color:#a8641e;font-weight:700;font-size:11px;letter-spacing:.02em}.resc .rest{display:block;font-size:15px;margin:1px 0 6px;color:#2a1810}.resc .rest em{font-style:normal;color:#c45a2a;font-size:18px}.resw{height:32px;overflow:hidden;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center}#resR{display:block;font-weight:700;font-size:14px;color:#3a2008;transition:transform .35s,opacity .35s}#resR.out{transform:translateY(-100%);opacity:0}#resR.in{transform:translateY(100%);opacity:0;transition:none}
+.trialcta{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:16px 16px;border-radius:18px;background:#f9c53a;color:#2a1810;box-shadow:0 10px 22px -10px rgba(196,90,42,.55);text-decoration:none}.trialcta .ti{font-size:30px;line-height:1}.trialcta .tt{flex:1;display:flex;flex-direction:column;gap:3px}.trialcta b{font-size:18px;font-weight:800}.trialcta small{font-size:13px;color:#5a3a1a}.trialcta .ta{font-size:26px;font-weight:700}
 </style>
 </head>
 <body>
@@ -401,7 +402,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
     <div class="bar">
       
       <div class="nm"><b>퍼스트바리스타제과제빵학원</b><small>광주점</small></div>
-      <a class="stu" href="#student"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>수강생 전용</a>
+      <a class="stu" href="#student"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>수강생 확인</a>
     </div>
     <div class="hero">
       <p class="eye">목적별 맞춤 안내</p>
@@ -411,6 +412,8 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
       </div>
 
   <div class="wrap">
+    <a class="trialcta" id="trialCta" href="trial.html?from=gjapp"><span class="ti">🧁</span><span class="tt"><b>무료 체험 수업 신청하기</b><small>구움과자·제빵 · 1인 1회 · 날짜 직접 선택</small></span><span class="ta">›</span></a>
+    <script>try{if(localStorage.getItem("gjs")==="1")document.getElementById("trialCta").style.display="none"}catch(_){}</script>
     <a class="bell" href="#notice" id="bell"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><i></i></span><span class="tx"><b>학원 소식</b><small id="nLatest">공지사항 · 새 소식 알림 받기</small></span><span class="ar">›</span></a>
     <div class="label"><h2>오늘의 한 장</h2><span id="tdDate"></span></div>
     <div class="tday" id="tday"></div><div class="tdots" id="tdots"></div>
@@ -418,12 +421,12 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
     <div class="grid" id="picks"></div>
     <div class="trust">
       <div><b>매일</b><small>09:00~22:00</small></div>
-      <a href="trial.html"><b>무료</b><small>체험 쿠폰 ›</small></a>
+      <a href="trial.html?from=gjapp"><b>무료</b><small>체험 수업 신청 ›</small></a>
       <a href="https://open.kakao.com/o/s1q7R1Yi" target="_blank" rel="noopener"><b>1:1</b><small>원장 직접 상담 ›</small></a>
     </div>
     <a class="visit" href="https://url.kr/9nlh29">
       <span class="pin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c45a2a" stroke-width="2.2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
-      <span><b>광주 서구 상무중앙로 43 BYC빌딩 6층</b><small>방문 상담 신청 · 체험 쿠폰 받기 ›</small></span>
+      <span><b>광주 서구 상무중앙로 43 BYC빌딩 6층</b><small>방문 상담 신청 ›</small></span>
     </a>
   </div>
 </section>
@@ -479,8 +482,8 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
     <div class="card"><h3>이렇게 남겨 주세요</h3>
       <ul class="dots" style="--acc:#c45a2a"><li>관심 있는 목적 — 카페창업 · 취업 · 입시 · 자격증 · 취미</li><li>원하는 수업 요일 — 월화 · 목금 · 토일</li><li>궁금한 점 — 수강료, 기간, 수업 방식 등</li></ul>
       <a class="btn" href="https://open.kakao.com/o/s1q7R1Yi" style="background:#2a1810;color:#fff;margin-top:16px">카톡으로 온라인 상담하기</a></div>
-    <div class="card trial"><h3>방문 상담 신청하고 체험 쿠폰 받기</h3><p>방문 상담을 신청하시면 무료 체험 쿠폰을 다운로드할 수 있어요.</p>
-      <a class="btn" href="trial.html" style="background:#f9c53a;color:#2a1810;margin:0 0 8px">🧁 무료 체험 메뉴 보고 바로 신청 ›</a><div class="two" style="margin-top:0"><a class="btn ghost" href="https://url.kr/9nlh29" style="background:#fff;color:#3a2008">방문 상담 신청</a><a class="btn ghost" href="tel:0627142605" style="background:#fff;color:#3a2008">062-714-2605</a></div></div>
+    <div class="card trial"><h3>무료 체험 수업 신청</h3><p>구움과자·제빵 중 골라 원하는 날짜에 직접 만들어 보고 결정하세요. 1인 1회 무료예요.</p>
+      <a class="btn" href="trial.html?from=gjapp" style="background:#f9c53a;color:#2a1810;margin:0 0 8px">🧁 무료 체험 수업 신청하기 ›</a><div class="two" style="margin-top:0"><a class="btn ghost" href="https://url.kr/9nlh29" style="background:#fff;color:#3a2008">방문 상담 신청</a><a class="btn ghost" href="tel:0627142605" style="background:#fff;color:#3a2008">062-714-2605</a></div></div>
   </div>
 </section>
 
@@ -492,7 +495,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 <div class="toast" id="toast"></div>
 <nav class="tabbar" aria-label="메뉴">
   <a href="#home" id="t-home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
-  <a href="https://open.kakao.com/o/s1q7R1Yi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.6 4.6 4 5.9L6 21l4.3-2.8c.6.1 1.1.1 1.7.1 5 0 9-3.1 9-7S17 4 12 4z"/></svg>카톡상담</a>
+  <a href="trial.html?from=gjapp" id="t-trial" style="color:var(--crust);font-weight:700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 11h14l-1.6 9a1 1 0 0 1-1 .8H7.6a1 1 0 0 1-1-.8z"/><path d="M6 11a6 6 0 0 1 12 0"/><path d="M12 5V3"/></svg>무료 체험</a>
   <a href="tel:0627142605" class="main" aria-label="전화 연결"><span class="cir"><svg viewBox="0 0 24 24" width="28" height="28" style="width:28px;height:28px"><path fill="#2a1810" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span></a>
   <a href="#online" id="t-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h6"/></svg>온라인 상담</a>
   <a href="#student" id="t-stu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>수강생</a>
@@ -759,8 +762,8 @@ function body(k,d,lock){
  ${f.exam?exam(a):""}
  ${extraPublic(k)}
  ${lock?`<div class="card lock"><h3><i style="background:#f3b43c;color:#2a1810"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>입시 전용 앱 · 입시맵</h3><p>5등급제 성적으로 지원 가능한 대학, 대학별 합격선과 입시 일정·소식을 입시맵에서 확인하세요. 등록 후 코드를 받은 수강생에 한해 상세 정보를 확인할 수 있습니다.</p><a class="btn" href="https://firstgj.github.io/ipsimap/">입시맵 열기 ›</a></div>`:""}
- <div class="card trial"><h3>방문 상담 신청하고 체험 쿠폰 받기</h3><p>방문 상담을 신청하시면 무료 체험 쿠폰을 다운로드할 수 있어요. 상담 받고, 직접 만들어 보고 결정하세요.</p>
-  <a class="btn" href="trial.html" style="background:#f9c53a;color:#2a1810;margin:0 0 8px">🧁 무료 체험 메뉴 보고 바로 신청 ›</a>
+ <div class="card trial"><h3>무료 체험 수업 신청</h3><p>구움과자·제빵 중 골라 원하는 날짜에 직접 만들어 보고 결정하세요. 1인 1회 무료예요.</p>
+  <a class="btn" href="trial.html?from=gjapp" style="background:#f9c53a;color:#2a1810;margin:0 0 8px">🧁 무료 체험 수업 신청하기 ›</a>
   <a class="btn" href="https://url.kr/9nlh29" style="background:#2a1810;color:#fff">방문 상담 신청하기</a>
   <div class="two"><a class="btn ghost" href="https://open.kakao.com/o/s1q7R1Yi" style="background:#fff;color:#3a2008">카톡 상담</a><a class="btn ghost" href="tel:0627142605" style="background:#fff;color:#3a2008">062-714-2605</a></div></div>
  </div>`;

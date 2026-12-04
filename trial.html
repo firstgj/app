@@ -194,10 +194,10 @@ function src(){let f='';try{f=sessionStorage.getItem('tfrom')||''}catch(_){}if(f
   f=/KAKAOTALK/i.test(ua)?'kakao':/Barcelona/i.test(ua)?'threads':/Instagram/i.test(ua)?'insta':/FBAN|FBAV/.test(ua)?'facebook':/musical_ly|BytedanceWebview|TikTok/i.test(ua)?'tiktok':/NAVER\(/i.test(ua)||/naver/.test(h)?'naver':/karrot|daangn|towneers/i.test(ua+h)?'danggeun':/youtube/.test(h)?'youtube':/instagram/.test(h)?'insta':/threads/.test(h)?'threads':/facebook/.test(h)?'facebook':/kakao|daum/.test(h)?'kakao':/google/.test(h)?'google':/github\.io/.test(h)?'gjapp':h?h.slice(0,20):'direct'}
  try{sessionStorage.setItem('tfrom',f)}catch(_){}return f}
 const FROM=src();
-(function(){try{if(localStorage.getItem("gjadm")==="1")return;let id=localStorage.getItem("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("gjd",id)}
+(function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;let id=localStorage.getItem("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("gjd",id)}
  const k=new Date().toLocaleDateString("sv")+"|"+new Date().getHours();if(localStorage.getItem("trst")===k)return;localStorage.setItem("trst",k);
  addEventListener("load",()=>{try{fetch(API+"?a=stat&app=trial&d="+id+"&i=0&s=0&n=0&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
-(function(){try{if(localStorage.getItem("gjadm")==="1")return;const d=new Date().toLocaleDateString("sv"),u=localStorage.getItem("trhd")!==d?1:0;if(u)localStorage.setItem("trhd",d);addEventListener("load",()=>{try{fetch(API+"?a=hit&app=trial&u="+u+"&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
+(function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;const d=new Date().toLocaleDateString("sv"),u=localStorage.getItem("trhd")!==d?1:0;if(u)localStorage.setItem("trhd",d);addEventListener("load",()=>{try{fetch(API+"?a=hit&app=trial&u="+u+"&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
 let SENT=false;
 function apply(){const m=document.getElementById('fm'),n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.replace(/\D/g,''),d=document.getElementById('fd').value;
  if(SENT){m.textContent='이미 신청됐어요. 곧 연락드릴게요.';return}

@@ -296,7 +296,7 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:500;color:var(--sub);min-height:50px;justify-content:center}
 .tabbar a.on{color:var(--ink);font-weight:700}
-#t-stu{color:var(--crust);font-weight:700}
+#t-stu{color:#2f6f5e;font-weight:700}
 .tabbar svg{width:24px;height:24px}
 .tabbar a.main{color:var(--esp);font-weight:700}
 .tabbar a.main span.cir{width:58px;height:58px;border-radius:50%;background:var(--butter);display:grid;place-items:center;margin-top:-30px;box-shadow:0 8px 18px -6px rgba(196,90,42,.6);border:4px solid var(--card)}
@@ -495,9 +495,9 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 <div class="toast" id="toast"></div>
 <nav class="tabbar" aria-label="메뉴">
   <a href="#home" id="t-home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
-  <a href="trial.html?from=gjapp" id="t-trial" style="color:var(--crust);font-weight:700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 11h14l-1.6 9a1 1 0 0 1-1 .8H7.6a1 1 0 0 1-1-.8z"/><path d="M6 11a6 6 0 0 1 12 0"/><path d="M12 5V3"/></svg>무료 체험</a>
-  <a href="tel:0627142605" class="main" aria-label="전화 연결"><span class="cir"><svg viewBox="0 0 24 24" width="28" height="28" style="width:28px;height:28px"><path fill="#2a1810" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span></a>
   <a href="#online" id="t-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h6"/></svg>온라인 상담</a>
+  <a href="tel:0627142605" class="main" aria-label="전화 연결"><span class="cir"><svg viewBox="0 0 24 24" width="28" height="28" style="width:28px;height:28px"><path fill="#2a1810" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span></a>
+  <a href="trial.html?from=gjapp" id="t-trial" style="color:var(--crust);font-weight:700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 11h14l-1.6 9a1 1 0 0 1-1 .8H7.6a1 1 0 0 1-1-.8z"/><path d="M6 11a6 6 0 0 1 12 0"/><path d="M12 5V3"/></svg>무료 체험</a>
   <a href="#student" id="t-stu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>수강생</a>
 </nav>
 </div>

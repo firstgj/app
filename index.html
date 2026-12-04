@@ -1169,26 +1169,28 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
 (function(){
  const pp=document.getElementById("pp"),w=document.getElementById("ppW"),dots=document.getElementById("ppDots"),note=document.getElementById("ppNote");
  const today=new Date().toLocaleDateString("sv");
- try{if(localStorage.getItem("gjpp")===today)return}catch(_){}
- const h=(location.hash||"").slice(1);if(h&&h!=="home")return;
- let stu=false;try{stu=localStorage.getItem("gjs")==="1"}catch(_){}
- const order=(stu?["stu","adu"]:["sale","stu","adu"]);let ix=0;
+ const off=()=>{try{return localStorage.getItem("gjpp")===new Date().toLocaleDateString("sv")}catch(_){return false}},atHome=()=>{const h=(location.hash||"").slice(1);return !h||h==="home"};
+ let order=[],ix=0;
  function fit(){const s=w.clientWidth/561;w.querySelectorAll(".pp-c").forEach(c=>c.style.setProperty("--s",s))}
  function go(i){ix=(i+order.length)%order.length;const id=order[ix];
   w.querySelectorAll("[data-p]").forEach(e=>e.style.display=e.dataset.p===id?"":"none");
   note.style.visibility=id==="sale"?"":"hidden";note.style.display=order.includes("sale")?"":"none";
   dots.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===ix));fit()}
- dots.innerHTML=order.length>1?order.map((_,k)=>`<button type="button" aria-label="${k+1}번째 안내"></button>`).join(""):"";
- dots.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>go(k));
+ function start(){if(off()||!atHome()||pp.classList.contains("on"))return;let stu=false;try{stu=localStorage.getItem("gjs")==="1"}catch(_){}
+  order=stu?["stu","adu"]:["sale","stu","adu"];
+  dots.innerHTML=order.length>1?order.map((_,k)=>`<button type="button" aria-label="${k+1}번째 안내"></button>`).join(""):"";
+  dots.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>go(k));go(0);pp.classList.add("on");fit()}
  function hide(){pp.classList.remove("on");document.body.style.overflow=""}
  function next(){if(ix<order.length-1)go(ix+1);else hide()}
  document.getElementById("ppClose").onclick=next;
- document.getElementById("ppToday").onclick=()=>{try{localStorage.setItem("gjpp",today)}catch(_){}hide()};
+ document.getElementById("ppToday").onclick=()=>{try{localStorage.setItem("gjpp",new Date().toLocaleDateString("sv"))}catch(_){}hide()};
  pp.addEventListener("click",e=>{const a=e.target.closest("a");if(a){if(a.getAttribute("href")==="#notice"&&!a.closest(".pp-ls")){try{window.ntOpenPin&&window.ntOpenPin()}catch(_){}}hide()}else if(e.target===pp)next()});
  let sx=0,sy=0;w.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  w.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();go(ix+(dx<0?1:-1))}});
  addEventListener("resize",fit);
- setTimeout(()=>{go(0);pp.classList.add("on");fit()},700);
+ addEventListener("hashchange",()=>{if(atHome())setTimeout(start,400);else if(pp.classList.contains("on"))hide()});
+ addEventListener("visibilitychange",()=>{if(!document.hidden&&atHome())setTimeout(start,400)});
+ setTimeout(start,700);
 })();
 </script></body>
 </html>

@@ -243,6 +243,22 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .fee .tier .pr strong{font-size:24px;color:var(--crust)}.fee .tier.best .pr strong{color:#f9c53a}
 .fee .tier .sv{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;background:var(--soft);border-radius:10px;padding:5px 10px}
 .fee .tier.best .sv{background:rgba(255,255,255,.14)}
+.fee details.tier{padding:0}
+.fee details.tier>summary{list-style:none;padding:14px 16px;cursor:pointer;display:block}
+.fee details.tier>summary::-webkit-details-marker{display:none}
+.fee .tier .inc em{word-break:keep-all}
+.fee .tier .more{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:10px;font-size:13px;font-weight:700;opacity:.8}
+.fee .more i{font-style:normal;transition:transform .2s}.fee details.tier[open] .more i{transform:rotate(180deg)}
+.fee details.tier .more .c{display:none}.fee details.tier[open] .more .o{display:none}.fee details.tier[open] .more .c{display:inline}
+.fee .sub{margin:0 12px 12px;border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.fee .sub>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fee .sub>div:last-child{border:0}
+.fee .sub b{font-size:15px;display:block;word-break:keep-all}.fee .sub small{color:var(--sub);font-size:12.5px}
+.fee .sub strong{font-size:15.5px;white-space:nowrap}
+.fee .sub .sum{display:block;background:var(--soft)}
+.fee .sub .sum p{display:flex;justify-content:space-between;margin:0;padding:3px 0;font-size:14px;color:var(--ink)}
+.fee .sub .sum p.me{font-weight:900;font-size:16px;color:var(--crust)}
+.fee .sub .sum .sv2{margin-top:8px;text-align:center;font-weight:900;font-size:14px;background:#2a1810;color:#f9c53a;border-radius:10px;padding:8px}
 .fee details.cfee{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin-top:4px}
 .fee details.cfee summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:900;font-size:15px;cursor:pointer}
 .fee details.cfee summary::-webkit-details-marker{display:none}
@@ -867,8 +883,10 @@ function feeHTML(key){
  const rows=(FEE||[]).filter(r=>r.p===FEE_P[key]),cs=rows.filter(r=>r.k==="과정"),pk=rows.filter(r=>r.k==="패키지"&&r.w),nt=rows.filter(r=>r.k==="안내");
  if(!cs.some(r=>r.w)&&!pk.length)return `<div class="fee"><p class="nt" style="margin:0 0 4px">아직 수강료가 입력되지 않았어요. 학원 시트 '수강료' 탭에 금액을 넣으면 여기에 바로 나와요.</p></div>`;
  const price=n=>{const r=cs.find(x=>feeN(x.n)===feeN(n));return r?feeNum(r.w):0};
- const tiers=pk.map((p,i)=>{const inc=p.inc?p.inc.split(/[,，]/).map(x=>x.trim()).filter(String):[],sum=inc.length&&inc.every(n=>price(n))?inc.reduce((a,n)=>a+price(n),0):0,me=feeNum(p.w),save=me&&sum>me;
-  return `<div class="tier${i?"":" best"}"><div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<div class="inc">${inc.map(x=>`<em>${esc(x)}</em>`).join("")}</div>`:""}<div class="pr"><small>수강료</small><span>${save?`<del>${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></span></div>${save?`<span class="sv">따로 들을 때보다 ${feeWon(sum-me)} 아껴요</span>`:""}</div>`}).join("");
+ const tiers=pk.map((p,i)=>{const inc=p.inc?p.inc.split(/[,，]/).map(x=>x.trim()).filter(String):[],rs=inc.map(n=>cs.find(x=>feeN(x.n)===feeN(n))).filter(Boolean),all=inc.length&&rs.length===inc.length&&rs.every(r=>feeNum(r.w)),sum=all?rs.reduce((a,r)=>a+feeNum(r.w),0):0,me=feeNum(p.w),save=me&&sum>me;
+  const sub=rs.length?`<div class="sub">${rs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}<div class="sum">${sum?`<p><span>따로 들으면 합계</span><span>${feeWon(sum)}</span></p>`:""}<p class="me"><span>패키지 수강료</span><span>${feeWon(p.w)}</span></p>${save?`<div class="sv2">${feeWon(sum-me)} 아껴요</div>`:""}</div></div>`:"";
+  const head=`<div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<div class="inc">${inc.map(x=>`<em>${esc(x)}</em>`).join("")}</div>`:""}<div class="pr"><small>수강료</small><span>${save?`<del>${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></span></div>`;
+  return sub?`<details class="tier${i?"":" best"}"><summary>${head}<div class="more"><span class="o">배우는 과목 보기</span><span class="c">배우는 과목 접기</span><i>⌄</i></div></summary>${sub}</details>`:`<div class="tier${i?"":" best"}">${head}</div>`}).join("");
  const list=cs.length?`<div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}</div>`:"";
  const courses=!cs.length?"":pk.length?`<details class="cfee"><summary><span>과정별 수강료<small>${cs.length}과정</small></span><i>⌄</i></summary>${list}</details>`:`<h4>과정별 수강료</h4>${list}`;
  return `<div class="fee">${tiers}${courses}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}</div>`}

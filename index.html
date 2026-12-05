@@ -985,9 +985,10 @@ window.showMine=function(name,list){
  if(all.length){box.insertAdjacentHTML("beforeend",guideHTML()+stuBlock(window.CRS)+referHTML(name));bindGuide();ccCalc();}
  MINE={name,list};
 };
-let certTab="barista";
+let certTab="baking",certLastK="";
 function render(){
  const k=(location.hash||"#home").slice(1),det=document.getElementById("v-detail");
+ if(k==="cert"&&certLastK!=="cert")certTab="baking";certLastK=k;
  for(const v of document.querySelectorAll(".view"))v.classList.remove("on");
  if(k!=="ipsi-my"&&k!=="startup-my"){const vm=document.getElementById("v-my");if(vm&&vm.innerHTML.trim()){vm.innerHTML="";XM="";if(MINE)xredraw()}XM=""}
  document.getElementById("t-home").classList.toggle("on",k!=="student"&&k!=="online");

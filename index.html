@@ -185,6 +185,37 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .abs button:disabled{opacity:.45;cursor:default;border-style:dashed}
 .abs .st{font-size:13.5px;font-weight:700}
 .abs .st.wait{color:light-dark(#b4521f,#ffb48a)}.abs .st.ok{color:light-dark(#256b3a,#7fd69a)}
+.hk{margin:0 0 14px;border-radius:20px;padding:16px;border:1.5px solid var(--line);background:var(--card)}
+.hk h5{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hk p{margin:0;color:var(--sub);font-size:14px;line-height:1.55}
+.hk .pill{font-size:12.5px;font-weight:900;padding:3px 10px;border-radius:99px}
+.hk.wait{background:light-dark(#fff8e6,#3a3016);border-color:#e7c46a}.hk.wait .pill{background:#e7c46a;color:#4a3300}
+.hk.rest{background:light-dark(#f1f5ff,#1c2438);border-color:#9fb4e6}.hk.rest .pill{background:#3d5fb8;color:#fff}
+.hk.soon{background:light-dark(#fff1ea,#3a2016);border-color:#c45a2a}.hk.soon .pill{background:#c45a2a;color:#fff}
+.hk.done{background:light-dark(#eefaf1,#163020);border-color:#7fc493}.hk.done .pill{background:#256b3a;color:#fff}
+.hk .ls{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.hk .ls div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14.5px;border-bottom:1px dashed var(--line)}
+.hk .ls div:last-child{border:0}.hk .ls span{color:var(--sub)}.hk .ls b{text-align:right}.hk .ls small{color:var(--sub);font-weight:500}
+.hk .dd{font-size:26px;font-weight:900;color:light-dark(#3d5fb8,#a9c0ff);margin:6px 0 2px}
+.hk .bt{display:grid;gap:8px;margin-top:12px}.hk .bt.two{grid-template-columns:1fr 1fr}
+.hk .bt button{min-height:48px;border-radius:14px;font:inherit;font-weight:900;font-size:15.5px;border:0;background:#2a1810;color:#fff;cursor:pointer}
+.hk .bt button.g{background:transparent;border:2px solid #3d5fb8;color:light-dark(#3d5fb8,#a9c0ff)}
+.abs button.hkb{border-color:#3d5fb8;background:light-dark(#f1f5ff,#1c2438);color:light-dark(#2f4c99,#a9c0ff)}
+.abs button.hkb:disabled{opacity:.6;border-style:dashed}
+.cls.paused{opacity:.62}.cls.paused .tp{background:linear-gradient(135deg,#5a6478,#333a48)}
+.sheet .bx.hkx{max-height:92vh;overflow:auto}
+.hkl{margin:6px 0 10px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.hkl div{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;font-size:14.5px;border-bottom:1px solid var(--line)}
+.hkl div:last-child{border:0}.hkl span{color:var(--sub);font-size:13.5px;text-align:right}
+.hksum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.hksum div{background:var(--soft);border-radius:14px;padding:10px 12px}.hksum small{display:block;color:var(--sub);font-size:12.5px}.hksum b{font-size:17px}
+.hkopt{display:flex;gap:10px;align-items:center;padding:12px;border:2px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:14.5px;cursor:pointer;background:var(--card);color:var(--ink);width:100%;text-align:left;font-family:inherit}
+.hkopt i{width:20px;height:20px;border-radius:50%;border:2px solid #aaa;flex:none}
+.hkopt.on{border-color:#3d5fb8;background:light-dark(#f1f5ff,#1c2438)}.hkopt.on i{border:6px solid #3d5fb8}
+.hkopt b{display:block}.hkopt small{color:var(--sub)}
+.hkauto{background:var(--soft);border-radius:14px;padding:12px;font-size:14px;margin:4px 0 10px;line-height:1.6}
+.hkauto b{display:block;margin-bottom:4px}
+.hknote{font-size:13px;color:var(--sub);background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.55}
 .bell{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:14px;color:var(--ink)}
 .bell .ic{position:relative;flex:none;width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--crust)}
 .bell b{display:block;font-size:15.5px}.bell small{display:block;color:var(--sub);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .26s,transform .26s}
@@ -501,6 +532,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 <label for="absDate">결석하는 날</label><input type="date" id="absDate">
 <label for="absWhy">사유 (선택)</label><select id="absWhy"><option>개인 사정</option><option>몸이 안 좋아요</option><option>회사·학교 일정</option><option>기타</option></select>
 <button class="btn" id="absGo" style="margin-top:16px">카톡으로 원장님께 보내기</button><button class="btn ghost" id="absNo" style="margin-top:8px">취소</button></div></div>
+<div class="sheet" id="hkSheet"><div class="bx hkx" id="hkBx"></div></div>
 <div class="toast" id="toast"></div>
 <nav class="tabbar" aria-label="메뉴">
   <a href="#home" id="t-home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
@@ -968,15 +1000,77 @@ document.getElementById("absGo").onclick=async()=>{const c=window._absC,date=doc
  toast("결석 메시지가 복사됐어요. 카톡 상담방에 붙여넣기 해서 보내 주세요.");
  setTimeout(()=>{location.href="https://open.kakao.com/o/s1q7R1Yi"},1200);
 };
+/* 휴학 · 복학 (2026-12-05) */
+function hkMd(s){const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})/);if(!m)return esc(s||"");const t=new Date(+m[1],m[2]-1,+m[3]);return (+m[2])+"/"+(+m[3])+"("+"일월화수목금토"[t.getDay()]+")"}
+function hkAddM(d,m){const a=String(d).split("-").map(Number);return new Date(Date.UTC(a[0],a[1]-1+Number(m),a[2])).toISOString().slice(0,10)}
+function hkYmd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function hkT(t){return String(t||"").slice(0,5)}
+function hkCr(tg){return (tg||[]).map(t=>esc(t.course||t.room||"")).join("<br>")}
+function hkPl(pl){return (pl||[]).map(it=>`<div><span>${esc(it.course||"")}</span><b>${it.none?`<small>원장님이 개강반을 정해 드려요</small>`:`${hkMd(it.start)} ~ ${hkMd(it.end)}<br><small>${esc(it.room)} ${esc(it.day)} ${hkT(it.time)}</small>`}</b></div>`).join("")}
+function hkPanel(h){
+ if(!h||!h.st)return "";
+ const per=`<div><span>휴학 기간</span><b>${hkMd(h.start)} ~ ${hkMd(h.back)}</b></div><div><span>연기된 과정</span><b>${hkCr(h.targets)}</b></div>`;
+ const dd=h.dleft>0?`복학까지 D-${h.dleft}`:h.dleft===0?"오늘 복학 예정일이에요":"복학 예정일이 지났어요";
+ if(h.st==="휴학 확인 중")return `<div class="hk wait"><h5><span class="pill">확인 중</span>휴학 신청을 보냈어요</h5><p>원장님이 확인하면 휴학이 확정되고 알림으로 알려 드려요.</p><div class="ls"><div><span>휴학 시작</span><b>${hkMd(h.start)}</b></div><div><span>휴학 기간</span><b>${h.months}개월</b></div><div><span>복학 예정</span><b>${hkMd(h.back)}</b></div><div><span>연기되는 과정</span><b>${hkCr(h.targets)}</b></div></div></div>`;
+ if(h.st==="연장 확인 중")return `<div class="hk rest"><h5><span class="pill">연장 확인 중</span>휴학 연장 신청을 보냈어요</h5><p>원장님이 확인하면 복학 예정일이 ${h.months}개월 뒤(${hkMd(hkAddM(h.back,h.months))})로 바뀌어요.</p><div class="ls">${per}</div></div>`;
+ if(h.st==="복학 배정 대기")return `<div class="hk wait"><h5><span class="pill">배정 대기</span>복학 신청을 보냈어요</h5><p>원장님이 자리를 확정하면 아래 수업이 시간표에 들어가요.</p><div class="ls">${hkPl(h.plan)}</div></div>`;
+ if(h.st==="복학 완료")return `<div class="hk done"><h5><span class="pill">복학 완료</span>다시 만나서 반가워요!</h5><p>원장님이 자리 배정을 마쳤어요. 아래 수업 일정을 확인해 주세요.</p></div>`;
+ if(h.st==="휴학 중"){
+  if(h.dleft!=null&&h.dleft<=14)return `<div class="hk soon"><h5><span class="pill">${h.dleft>0?"복학 D-"+h.dleft:"복학 시기"}</span>곧 복학할 시기예요</h5><p>${hkMd(h.back)}에 휴학이 끝나요. 돌아올 수업을 고르거나, 한 번 더 쉬어 가도 괜찮아요.</p><div class="ls">${per}</div><div class="bt two"><button data-hk="back">복학 신청</button><button class="g" data-hk="ext">휴학 연장 +${h.months}개월</button></div><p style="margin-top:8px;font-size:12.5px">연장도 원장님 확인 후 확정돼요.</p></div>`;
+  return `<div class="hk rest"><h5><span class="pill">휴학 중</span>지금은 쉬어 가는 중이에요</h5><div class="dd">${dd}</div><div class="ls">${per}</div><p style="margin-top:10px">복학 2주 전에 알림으로 알려 드려요. 그 전에 돌아오고 싶으면 언제든 복학 신청하세요.</p><div class="bt"><button data-hk="back">복학 신청하기</button></div></div>`;
+ }
+ return "";
+}
+function hkDecorate(box){
+ const h=window.HK;if(!h)return;
+ const hi=box.querySelector(".hi");if(hi&&h.st)hi.insertAdjacentHTML("afterend",hkPanel(h));
+ const paused=h.st&&h.st!=="복학 완료";
+ box.querySelectorAll(".cls").forEach(c=>{const b=c.querySelector(".tp .badge");if(paused&&b&&b.textContent.trim()==="휴학"){c.classList.add("paused");const a=c.querySelector(".abs");if(a)a.style.display="none";const ab=c.querySelector(".absh");if(ab)ab.style.display="none";const d=c.querySelector(".dday");if(d)d.textContent="휴학으로 연기됨"}});
+ const first=box.querySelector(".cls:not(.paused) .abs");
+ if(first&&!h.st&&h.can)first.insertAdjacentHTML("beforeend",`<button class="hkb" data-hk="apply">⏸ 휴학 신청</button>`);
+}
+function hkP(){return document.getElementById("code").value.replace(/\D/g,"")}
+function hkOpenS(html){document.getElementById("hkBx").innerHTML=html;document.getElementById("hkSheet").classList.add("on")}
+function hkClose(){document.getElementById("hkSheet").classList.remove("on")}
+async function hkReload(){try{const d=await fetch(API+"?p="+hkP()).then(r=>r.json());if(d.ok&&d.list&&d.list.length){window.HK=d.hk||null;window.ABS=d.abs||[];showMine(d.name||MINE.name,d.list)}}catch(_){}}
+async function hkSend(q,okMsg,btn){if(btn){btn.disabled=true;btn.textContent="보내는 중…"}
+ try{const j=await fetch(API+"?p="+hkP()+"&"+q).then(r=>r.json());hkClose();if(j.ok){toast(okMsg);await hkReload()}else toast(j.msg||"신청하지 못했어요. 잠시 후 다시 시도해 주세요.")}
+ catch(_){hkClose();toast("잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요.")}}
+function hkApplyHTML(){const h=window.HK,t=new Date();t.setDate(t.getDate()+1);const s=hkYmd(t);
+ return `<h4>휴학 신청</h4><p>휴학 시작일부터 남은 과정 전체가 함께 미뤄져요.</p><label for="hkStart">휴학 시작일</label><input type="date" id="hkStart" value="${s}" min="${s}">
+<label style="display:block;margin-top:12px">함께 연기되는 과정</label><div class="hkl">${(h.targets||[]).map(c=>`<div><b>${esc(c.course||c.room)}</b><span>${c.room?esc(c.room)+" "+esc(c.day)+" "+hkT(c.time)+"<br>":""}${c.start?hkMd(c.start)+" ~ "+hkMd(c.end):"일정 배정 전"}</span></div>`).join("")}</div>
+<div class="hksum"><div><small>휴학 기간</small><b>${h.months}개월</b><small>등록 기간만큼</small></div><div><small>복학 예정일</small><b id="hkBack">${hkMd(hkAddM(s,h.months))}</b><small>2주 전에 알려 드려요</small></div></div>
+<div class="hknote">원장님이 확인하면 휴학이 확정돼요. 복학할 때 개강 일정을 보고 수업을 다시 골라요.</div>
+<button class="btn" id="hkGo" style="margin-top:6px">휴학 신청하기</button><button class="btn ghost" id="hkNo" style="margin-top:8px">취소</button>`}
+function hkBackHTML(){const h=window.HK,op=h.opts||[];window._hkSel=op.length?0:-1;
+ return `<h4>복학 신청</h4>${op.length?`<p>먼저 들을 <b>${esc(h.targets[0].course)}</b> 수업을 골라 주세요.</p>${op.map((o,i)=>`<button type="button" class="hkopt${i?"":" on"}" data-hko="${i}"><i></i><div><b>${hkMd(o.start)} 개강 · ${esc(o.day)} ${hkT(o.time)}</b><small>${esc(o.room)} · ${hkMd(o.start)} ~ ${hkMd(o.end)}</small></div></button>`).join("")}<div id="hkAuto"></div>`:`<p><b>${esc((h.targets[0]||{}).course||"")}</b>의 다음 개강 일정이 아직 나오지 않았어요.</p><div class="hknote">지금 신청하면 원장님이 일정을 맞춰 자리를 배정해 드려요.</div>`}
+<div class="hknote">원장님이 자리를 확정하면 시간표에 들어가요.</div><button class="btn" id="hkGo">복학 신청하기</button><button class="btn ghost" id="hkNo" style="margin-top:8px">취소</button>`}
+function hkAutoDraw(){const el=document.getElementById("hkAuto"),h=window.HK,o=(h.opts||[])[window._hkSel];if(!el||!o)return;
+ el.innerHTML=o.plan&&o.plan.length?`<div class="hkauto"><b>이어서 자동 배정</b>${o.plan.map(it=>esc(it.course)+" · "+(it.none?"원장님이 개강반을 정해 드려요":hkMd(it.start)+" ~ "+hkMd(it.end)+" ("+esc(it.room)+" "+esc(it.day)+" "+hkT(it.time)+")")).join("<br>")}<br><small style="color:var(--sub)">앞 과정이 끝나면 바로 다음 개강반으로 넣어 드려요.</small></div>`:""}
+document.addEventListener("click",e=>{
+ const o=e.target.closest("[data-hko]");if(o){window._hkSel=+o.dataset.hko;document.querySelectorAll(".hkopt").forEach(x=>x.classList.toggle("on",x===o));hkAutoDraw();return}
+ if(e.target.id==="hkNo"||e.target.id==="hkSheet"){hkClose();return}
+ if(e.target.id==="hkGo"){const k=window._hkMode,h=window.HK,b=e.target;
+  if(k==="apply"){const s=document.getElementById("hkStart").value;if(!s){toast("휴학 시작일을 골라 주세요.");return}hkSend("a=hk&start="+s,"휴학 신청을 보냈어요. 원장님이 확인하면 알려 드릴게요.",b)}
+  else if(k==="ext")hkSend("a=hkx","휴학 연장 신청을 보냈어요.",b);
+  else if(k==="back"){const op=(h.opts||[])[window._hkSel];hkSend("a=bk"+(op?"&room="+encodeURIComponent(op.room)+"&day="+encodeURIComponent(op.day)+"&time="+encodeURIComponent(op.time)+"&start="+op.start:""),"복학 신청을 보냈어요. 원장님이 자리를 확정하면 알려 드릴게요.",b)}
+  return}
+ const b=e.target.closest("[data-hk]");if(!b||!window.HK)return;
+ const k=window._hkMode=b.dataset.hk,h=window.HK;
+ if(k==="apply"){hkOpenS(hkApplyHTML());document.getElementById("hkStart").onchange=ev=>{const v=ev.target.value;if(v)document.getElementById("hkBack").textContent=hkMd(hkAddM(v,h.months)).replace(/<[^>]+>/g,"")}}
+ else if(k==="ext")hkOpenS(`<h4>휴학 연장 신청</h4><p>처음 휴학한 기간만큼 한 번 더 쉬어 갈 수 있어요.</p><div class="hksum"><div><small>연장 기간</small><b>+${h.months}개월</b></div><div><small>새 복학 예정일</small><b>${hkMd(hkAddM(h.back,h.months))}</b></div></div><div class="hknote">원장님이 확인하면 연장이 확정돼요.</div><button class="btn" id="hkGo">연장 신청하기</button><button class="btn ghost" id="hkNo" style="margin-top:8px">취소</button>`);
+ else if(k==="back"){hkOpenS(hkBackHTML());hkAutoDraw()}
+});
 window.showMine=function(name,list){
  window.CRS=(list||[]).map(c=>c.course||"");
  if(list&&list.length)syncCert();
  const box=document.getElementById("mine");document.getElementById("perk").style.display=list.length?"none":"";
  const dd=e=>{const t=new Date(e+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);const d=Math.round((t-n)/864e5);return d>=0?`종료까지 D-${d}`:"수강 종료"};
  const today=new Date();today.setHours(0,0,0,0);
- const isDone=c=>c.st==="종료"||(c.end&&new Date(c.end+"T00:00:00")<today);
+ const isDone=c=>c.st!=="휴학"&&(c.st==="종료"||(c.end&&new Date(c.end+"T00:00:00")<today));
  const all=list;const done=all.filter(isDone);list=all.filter(c=>!isDone(c));
  box.innerHTML=all.length?`<p class="hi">${esc(name)}님의 수업<small>수업 시간이 바뀌면 이 화면도 자동으로 바뀌어요.</small></p>`+list.map((c,i)=>`<div class="cls"><div class="tp"><div><b>${esc(c.room)}</b><span class="badge${c.st==="수강"?"":" off"}" style="margin:4px 0 0">${esc(c.st)}</span></div>${c.course?`<div class="crs">${esc(c.course)}</div>`:""}</div><div class="rows"><div><span>요일</span><b>${esc(c.day)}</b></div><div><span>시간</span><b>${esc(c.time)}</b></div><div><span>수강 기간</span><b>${esc(c.start)} ~ ${esc(c.end)}<br><span class="dday">${dd(c.end)}</span></b></div></div>${absRow(c,i)}${gift(c,name)}</div>`).join(""):"";
+ if(all.length)hkDecorate(box);
  if(done.length){box.insertAdjacentHTML("beforeend",`<p class="donehd">수강 종료 <small style="font-weight:500;color:var(--sub);font-size:13.5px">${done.length}개 과정</small></p><div class="donewrap" id="dw">`+done.map(c=>`<div class="done"><div><b>${esc(c.course||c.room)}</b><small>${esc(c.room)} · ${esc(c.day)} ${esc(c.time)}<br>${esc(c.start)} ~ ${esc(c.end)}</small>${(()=>{const al=absOf(c);return `<small class="absd">결석 ${al.length}회${al.length?" · "+al.map(x=>absMd(x.date)).join(" · "):""}</small>`})()}</div><span class="tag2">수강 완료</span></div>`).join("")+`</div>`+(done.length>1?`<div class="donenav"><button type="button" id="dwP" aria-label="이전">‹</button><span id="dwN">1 / ${done.length}</span><button type="button" id="dwX" aria-label="다음">›</button></div>`:""));
   const dw=document.getElementById("dw"),n=done.length;
   if(n>1){const cur=()=>Math.round(dw.scrollLeft/(dw.clientWidth+10));const go=k=>{k=Math.max(0,Math.min(n-1,k));dw.children[k].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"})};
@@ -1026,7 +1120,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  msg.textContent="조회 중이에요...";btn.disabled=true;
  try{const r=await fetch(API+"?p="+v);const d=await r.json();
   if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"")}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);return}
-  if(d.ok&&d.list&&d.list.length){msg.textContent="";window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";showMine(d.name||"수강생",d.list);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs");localStorage.setItem("gjs","1");if(was!=="1"){stat(true);tagPush();drawNotice()}}catch(_){}}
+  if(d.ok&&d.list&&d.list.length){msg.textContent="";window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";window.HK=d.hk||null;showMine(d.name||"수강생",d.list);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs");localStorage.setItem("gjs","1");if(was!=="1"){stat(true);tagPush();drawNotice()}}catch(_){}}
   else msg.textContent="이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
  }catch(_){msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
  btn.disabled=false;});
@@ -1034,9 +1128,10 @@ try{const sv=localStorage.getItem("gjp");if(sv)document.getElementById("code").v
 function hv(v){let h=0;for(const c of v)h=(h*131+c.charCodeAt(0))>>>0;return h}
 function admLogin(v){fetch(API,{method:"POST",body:JSON.stringify({a:"adm",c:v})}).then(r=>r.json()).then(j=>{if(j.ok&&j.t){LS("gjat",j.t);tqCount()}}).catch(()=>{})}
 function tqCount(){const t=LS("gjat"),el=document.getElementById("tqn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"tq",k:t})}).then(r=>r.json()).then(j=>{if(j.list)el.textContent=j.list.length+"명"}).catch(()=>{})}
+function hkCount(){const t=LS("gjat"),el=document.getElementById("hkn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"hkq",k:t})}).then(r=>r.json()).then(j=>{if(j.list){const n=j.list.filter(x=>x.st!=="휴학 중").length;el.textContent=n?n+"건":""}}).catch(()=>{})}
 function showAdmin(){LS("gjadm","1");try{tagPush()}catch(_){}const m=document.getElementById("mine");XM="";document.getElementById("perk").style.display="none";
- m.innerHTML=`<div class="adm" style="grid-column:1/-1"><b>관리자 모드</b><p>수강생 전용 화면을 제한 없이 모두 볼 수 있어요. 여기서 누른 합격 체크는 시트에 기록되지 않아요.</p><div class="admk"><a href="card.html" style="grid-column:1/-1;background:#f9c53a;color:#2a1810">🧁 체험 확정 대기 <span id="tqn" style="margin-left:6px"></span></a><a href="card_visit.html" style="grid-column:1/-1;background:#fff;color:#2a1810">🗓️ 상담 예약 확정 카드 · 안내 보내기</a><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a><a href="javascript:void(0)" onclick="document.getElementById('stu-startup').scrollIntoView({behavior:'smooth'})">창업 준비</a><a href="javascript:void(0)" onclick="document.getElementById('stu-ipsi').scrollIntoView({behavior:'smooth'})">입시 준비</a></div></div><p class="wh sample" style="grid-column:1/-1">합격 가이드 · 제과·제빵 모두 열람</p>`+guideHTML(true)+`<p class="hi" style="grid-column:1/-1;margin-top:8px">창업에 필요한 모든 것</p><div id="stu-startup" style="grid-column:1/-1">${startupCards()}</div><p class="hi" style="grid-column:1/-1;margin-top:8px">합격까지 필요한 모든 것</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;
- bindGuide();ccCalc();tqCount();try{if(localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}}
+ m.innerHTML=`<div class="adm" style="grid-column:1/-1"><b>관리자 모드</b><p>수강생 전용 화면을 제한 없이 모두 볼 수 있어요. 여기서 누른 합격 체크는 시트에 기록되지 않아요.</p><div class="admk"><a href="card.html" style="grid-column:1/-1;background:#f9c53a;color:#2a1810">🧁 체험 확정 대기 <span id="tqn" style="margin-left:6px"></span></a><a href="hk.html" style="grid-column:1/-1;background:#dfe8ff;color:#1c2a55">⏸ 휴학·복학 처리 <span id="hkn" style="margin-left:6px"></span></a><a href="card_visit.html" style="grid-column:1/-1;background:#fff;color:#2a1810">🗓️ 상담 예약 확정 카드 · 안내 보내기</a><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a><a href="javascript:void(0)" onclick="document.getElementById('stu-startup').scrollIntoView({behavior:'smooth'})">창업 준비</a><a href="javascript:void(0)" onclick="document.getElementById('stu-ipsi').scrollIntoView({behavior:'smooth'})">입시 준비</a></div></div><p class="wh sample" style="grid-column:1/-1">합격 가이드 · 제과·제빵 모두 열람</p>`+guideHTML(true)+`<p class="hi" style="grid-column:1/-1;margin-top:8px">창업에 필요한 모든 것</p><div id="stu-startup" style="grid-column:1/-1">${startupCards()}</div><p class="hi" style="grid-column:1/-1;margin-top:8px">합격까지 필요한 모든 것</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;
+ bindGuide();ccCalc();tqCount();hkCount();try{if(localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}}
 /* 공지 · 알림 · 통계 */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
 const isStu=()=>LS("gjs")==="1";

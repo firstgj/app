@@ -902,7 +902,7 @@ function feeHTML(key){
   const head=`<div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<div class="inc">${inc.map(x=>`<em>${esc(x)}</em>`).join("")}</div>`:""}<div class="pr"><small>수강료</small><span>${save?`<del>${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></span></div>${p.b?`<div class="gift2"><span>🎁 ${esc(p.b)}</span></div>`:""}`;
   return sub?`<details class="tier${i===sel?" best":""}" data-ti="${i}"><summary>${head}<div class="more"><span class="o">배우는 과목 보기</span><span class="c">배우는 과목 접기</span><i>⌄</i></div></summary>${sub}</details>`:`<div class="tier${i===sel?" best":""}" data-ti="${i}">${head}</div>`}).join("");
  const list=cs.length?`<div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}</div>`:"";
- const courses=!cs.length?"":pk.length?`<details class="cfee"><summary><span>과정별 수강료<small>${cs.length}과정</small></span><i>⌄</i></summary>${list}</details>`:`<h4>과정별 수강료</h4>${list}`;
+ const courses=!cs.length||pk.length?"":`<h4>과정별 수강료</h4>${list}`;
  return `<div class="fee">${tiers}${courses}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}</div>`}
 function feeTabs(){return FEE?`<div class="ftab${FEETAB==="fee"?" r":""}"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료 <small>상담용</small></button></div>`:""}
 function feeRedraw(){const c=document.querySelector(".card.curs");if(!c)return;const k=(location.hash||"#home").slice(1),h=courseCards(k);if(h)c.outerHTML=h}

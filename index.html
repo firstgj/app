@@ -895,7 +895,7 @@ let FEESEL={};
 function feeHTML(key){
  const sel=FEESEL[key]||0;
  const rows=(FEE||[]).filter(r=>r.p===FEE_P[key]),cs=rows.filter(r=>r.k==="과정"),pk=rows.filter(r=>r.k==="패키지"&&r.w),nt=rows.filter(r=>r.k==="안내");
- if(!cs.some(r=>r.w)&&!pk.length)return `<div class="fee"><p class="nt" style="margin:0 0 4px">아직 수강료가 입력되지 않았어요. 학원 시트 '수강료' 탭에 금액을 넣으면 여기에 바로 나와요.</p></div>`;
+ if(!cs.some(r=>r.w)&&!pk.length)return `<div class="fee"><p class="nt" style="margin:0 0 4px">아직 수강료가 입력되지 않았어요. 학원 시트 '수강료' 탭에 금액을 넣으면 여기에 바로 나와요.</p>${feeOut()}</div>`;
  const price=n=>{const r=cs.find(x=>feeN(x.n)===feeN(n));return r?feeNum(r.w):0};
  const tiers=pk.map((p,i)=>{const inc=p.inc?p.inc.split(/[,，]/).map(x=>x.trim()).filter(String):[],rs=inc.map(n=>cs.find(x=>feeN(x.n)===feeN(n))).filter(Boolean),all=inc.length&&rs.length===inc.length&&rs.every(r=>feeNum(r.w)),sum=all?rs.reduce((a,r)=>a+feeNum(r.w),0):0,me=feeNum(p.w),save=me&&sum>me;
   const sub=rs.length?`<div class="sub">${rs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}<div class="sum">${sum?`<p><span>따로 들으면 합계</span><span>${feeWon(sum)}</span></p>`:""}<p class="me"><span>패키지 수강료</span><span>${feeWon(p.w)}</span></p>${p.b?`<p class="gf">🎁 ${esc(p.b)}</p>`:""}${save?`<div class="sv2">${feeWon(sum-me)} 아껴요</div>`:""}</div></div>`:"";
@@ -903,12 +903,13 @@ function feeHTML(key){
   return sub?`<details class="tier${i===sel?" best":""}" data-ti="${i}"><summary>${head}<div class="more"><span class="o">배우는 과목 보기</span><span class="c">배우는 과목 접기</span><i>⌄</i></div></summary>${sub}</details>`:`<div class="tier${i===sel?" best":""}" data-ti="${i}">${head}</div>`}).join("");
  const list=cs.length?`<div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}</div>`:"";
  const courses=!cs.length||pk.length?"":`<h4>과정별 수강료</h4>${list}`;
- return `<div class="fee">${tiers}${courses}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}</div>`}
+ return `<div class="fee">${tiers}${courses}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}${feeOut()}</div>`}
+function feeOut(){return `<button type="button" onclick="admOut()" style="display:block;margin:14px auto 0;border:1.5px solid var(--line);background:transparent;color:var(--sub);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">상담 끝 · 관리자 나가기</button>`}
 function feeTabs(){return FEE?`<div class="ftab${FEETAB==="fee"?" r":""}"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료 <small>상담용</small></button></div>`:""}
 function feeRedraw(){const c=document.querySelector(".card.curs");if(!c)return;const k=(location.hash||"#home").slice(1),h=courseCards(k);if(h)c.outerHTML=h}
 function admExpired(){const t=LS("gjat");if(!t)return true;const at=Number(LS("gjatT")||0);if(!at||Date.now()-at>864e5){admClear();return true}return false}
 function admClear(){try{localStorage.removeItem("gjat");localStorage.removeItem("gjatT")}catch(_){}FEE=null;FEETAB="cur"}
-function admOut(){const t=LS("gjat");if(t)try{fetch(API,{method:"POST",body:JSON.stringify({a:"admout",k:t})})}catch(_){}admClear();setTimeout(()=>{location.href=location.pathname+"#home";location.reload()},300)}
+function admOut(){const t=LS("gjat");if(t)try{fetch(API,{method:"POST",body:JSON.stringify({a:"admout",k:t})})}catch(_){}admClear();try{document.getElementById("code").value=""}catch(_){}setTimeout(()=>{location.href=location.pathname+"#home";location.reload()},300)}
 function feeLoad(){if(admExpired()){feeRedraw();return}const t=LS("gjat");fetch(API,{method:"POST",body:JSON.stringify({a:"fee",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.list){FEE=j.list;feeRedraw()}else if(j&&j.auth===false){admClear();feeRedraw()}}).catch(()=>{})}
 setInterval(()=>{if(FEE&&admExpired())feeRedraw()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&FEE&&admExpired())feeRedraw()});
@@ -1186,7 +1187,7 @@ function render(){
  document.getElementById("t-home").classList.toggle("on",k!=="student"&&k!=="online");
  document.getElementById("t-stu").classList.toggle("on",k==="student");
  document.getElementById("t-fee").classList.toggle("on",k==="online");
- if(k==="student"){document.getElementById("v-student").classList.add("on");{const mi=document.getElementById("mine");if(mi.querySelector(".wh.sample")&&!mi.querySelector(".adm")){if(MINE)showMine(MINE.name,MINE.list);else{mi.innerHTML="";const pk=document.getElementById("perk");if(pk)pk.style.display=""}}}const cf=document.getElementById("codeForm"),cv=document.getElementById("code").value.replace(/\D/g,"");if(!MINE&&cv.length===11&&!cf.dataset.auto){cf.dataset.auto="1";setTimeout(()=>cf.requestSubmit(),0)}}
+ if(k==="student"){document.getElementById("v-student").classList.add("on");{const mi=document.getElementById("mine");if(mi.querySelector(".wh.sample")&&!mi.querySelector(".adm")){if(MINE)showMine(MINE.name,MINE.list);else{mi.innerHTML="";const pk=document.getElementById("perk");if(pk)pk.style.display=""}}}const cf=document.getElementById("codeForm"),cv=document.getElementById("code").value.replace(/\D/g,"");if(!MINE&&cv.length===11&&hv(cv)!==3597489321&&!cf.dataset.auto){cf.dataset.auto="1";setTimeout(()=>cf.requestSubmit(),0)}}
  else if(k==="online")document.getElementById("v-online").classList.add("on");
  else if(k==="guide"){document.getElementById("v-student").classList.add("on");document.getElementById("mine").innerHTML=`<p class="wh sample" style="grid-column:1/-1">샘플 화면 · 제과·제빵기능사 과정 등록 시 제공돼요</p>`+guideHTML(true);bindGuide()}
  else if(k==="ipsi-my"||k==="startup-my"){const m=document.getElementById("v-my");m.innerHTML=myHTML(k);m.classList.add("on","ro");ccCalc();
@@ -1212,7 +1213,7 @@ const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3
 document.getElementById("codeForm").addEventListener("submit",async e=>{e.preventDefault();
  const msg=document.getElementById("codeMsg"),btn=e.target.querySelector("button");
  const v=document.getElementById("code").value.replace(/\D/g,"");
- if(hv(v)===3597489321){msg.textContent="";admLogin(v);showAdmin();return}
+ if(hv(v)===3597489321){msg.textContent="";document.getElementById("code").value="";admLogin(v);showAdmin();return}
  showMine("",[]);
  if(v.length!==11){msg.textContent="휴대폰 번호 11자리를 입력해 주세요.";return}
  msg.textContent="조회 중이에요...";btn.disabled=true;

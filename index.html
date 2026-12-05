@@ -900,8 +900,8 @@ function feeHTML(key){
  const rows=(FEE||[]).filter(r=>r.p===FEE_P[key]),cs=rows.filter(r=>r.k==="과정"),pk=rows.filter(r=>r.k==="패키지"&&r.w),nt=rows.filter(r=>r.k==="안내");
  if(!cs.some(r=>r.w)&&!pk.length)return `<div class="fee"><p class="nt" style="margin:0 0 4px">아직 수강료가 입력되지 않았어요. 학원 시트 '수강료' 탭에 금액을 넣으면 여기에 바로 나와요.</p>${feeOut()}</div>`;
  const price=n=>{const r=cs.find(x=>feeN(x.n)===feeN(n));return r?feeNum(r.w):0};
- const tiers=pk.map((p,i)=>{const inc=p.inc?p.inc.split(/[,，]/).map(x=>x.trim()).filter(String):[],rs=inc.map(n=>cs.find(x=>feeN(x.n)===feeN(n))).filter(Boolean),all=inc.length&&rs.length===inc.length&&rs.every(r=>feeNum(r.w)),sum=all?rs.reduce((a,r)=>a+feeO(r),0):0,me=feeNum(p.w),save=me&&sum>me;
-  const sub=rs.length?`<div class="sub">${rs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span>${feePr(r)}</div>`).join("")}<div class="sum">${sum?`<p><span>따로 들으면 합계</span><span>${feeWon(sum)}</span></p>`:""}<p class="me"><span>패키지 수강료</span><span>${feeWon(p.w)}</span></p>${p.b?`<p class="gf">🎁 ${esc(p.b)}</p>`:""}${save?`<div class="sv2">${feeWon(sum-me)} 아껴요</div>`:""}</div></div>`:"";
+ const tiers=pk.map((p,i)=>{const inc=p.inc?p.inc.split(/[,，]/).map(x=>x.trim()).filter(String):[],rs=inc.map(n=>cs.find(x=>feeN(x.n)===feeN(n))).filter(Boolean),all=inc.length&&rs.length===inc.length&&rs.every(r=>feeNum(r.w)),po=feeNum(p.o),sum=po||(all?rs.reduce((a,r)=>a+feeO(r),0):0),me=feeNum(p.w),save=me&&sum>me;
+  const sub=rs.length?`<div class="sub">${rs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span>${feePr(r)}</div>`).join("")}<div class="sum">${sum?`<p><span>${po?"원수강료":"따로 들으면 합계"}</span><span>${feeWon(sum)}</span></p>`:""}<p class="me"><span>패키지 수강료</span><span>${feeWon(p.w)}</span></p>${p.b?`<p class="gf">🎁 ${esc(p.b)}</p>`:""}${save?`<div class="sv2">${feeWon(sum-me)} 아껴요</div>`:""}</div></div>`:"";
   const head=`<div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<div class="inc">${inc.map(x=>`<em>${esc(x)}</em>`).join("")}</div>`:""}<div class="pr"><small>수강료</small><span>${save?`<del>${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></span></div>${p.b?`<div class="gift2"><span>🎁 ${esc(p.b)}</span></div>`:""}`;
   return sub?`<details class="tier${i===sel?" best":""}" data-ti="${i}"><summary>${head}<div class="more"><span class="o">배우는 과목 보기</span><span class="c">배우는 과목 접기</span><i>⌄</i></div></summary>${sub}</details>`:`<div class="tier${i===sel?" best":""}" data-ti="${i}">${head}</div>`}).join("");
  const list=cs.length?`<div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span>${feePr(r)}</div>`).join("")}</div>`:"";
@@ -1215,7 +1215,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v97";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v98";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

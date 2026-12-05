@@ -906,7 +906,7 @@ function feeHTML(key){
  const list=cs.length?`<div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}</div>`:"";
  const courses=!cs.length||pk.length?"":`<h4>과정별 수강료</h4>${list}`;
  return `<div class="fee">${tiers}${courses}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}${feeOut()}</div>`}
-function feeOut(){return `<button type="button" onclick="admOut()" style="display:block;margin:14px auto 0;border:1.5px solid var(--line);background:transparent;color:var(--sub);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">상담 끝 · 관리자 나가기</button>`}
+function feeOut(){return `<button type="button" onclick="admOut()" style="display:block;margin:14px auto 0;border:1.5px solid var(--line);background:transparent;color:var(--sub);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">관리자 나가기</button>`}
 function feeTabs(){return FEE?`<div class="ftab${FEETAB==="fee"?" r":""}"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료 <small>상담용</small></button></div>`:""}
 function feeRedraw(){const c=document.querySelector(".card.curs");if(!c)return;const k=(location.hash||"#home").slice(1),h=courseCards(k);if(h)c.outerHTML=h}
 function admExpired(){const t=LS("gjat");if(!t)return true;const at=Number(LS("gjatT")||0);if(!at||Date.now()-at>864e5){admClear();return true}return false}

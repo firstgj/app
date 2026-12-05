@@ -1525,7 +1525,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v112";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v114";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1925,7 +1925,7 @@ function exEntry(){exLoad();const D=exDays(),t=exTasks(),dn=(EX.done[exToday()]|
 function exOpen(v,s){exLoad();EXV=v||(EX.step<9?"s"+EX.step:"home");EXS=s||"";const w=document.getElementById("exW");w.classList.add("on");document.body.style.overflow="hidden";exDraw();w.scrollTop=0}
 
 if(/^#ipsi$/.test(location.hash))setTimeout(()=>window.dispatchEvent(new HashChangeEvent("hashchange")),0);
-function exPreviewLink(){return `<a class="card smpl" href="#" data-exdemo="1" style="background:linear-gradient(135deg,#1f3560,#16264a);border-color:#8fb4ff"><span class="ico" aria-hidden="true" style="font-size:22px">📚</span><span class="tx"><small>🔒 수강생 전용 · 중·고등학생</small><b>내신 성적, 이렇게 올려요</b><em>내 학교 시험 분석 · 목표 점수 계산 · 날짜별 공부 계획 · 결과 관리</em></span><span class="go">보기 ›</span></a>`}
+function exPreviewLink(){return `<a class="card smpl" href="#" data-exdemo="1" style="background:linear-gradient(135deg,#1f3560,#16264a);border-color:#8fb4ff"><span class="ico" aria-hidden="true" style="font-size:22px">📚</span><span class="tx"><small>🔒 수강생 전용 · 중고등학생</small><b>내신 성적, 이렇게 올려요</b><em>시험 분석 · 목표 점수 · 공부 계획 · 결과 관리</em></span><span class="go">보기 ›</span></a>`}
 function exDemo(){const T=new Date(Date.now()+9*3600e3),dk=n=>{const d=new Date(T);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
  EXDEMO=true;EX={v:1,step:9,school:{nm:"○○고등학교",kind:"고"},grade:2,exam:{name:"2학기 기말고사",date:dk(12)},span:16,weak:["서술형","계산 실수"],hours:60,
   subs:{"국어":{on:true,r:60,last:58,goal:70},"수학":{on:true,r:70,last:45,goal:58},"영어":{on:true,r:60,last:62,goal:72},"통합과학":{on:true,r:60,last:50,goal:62}},

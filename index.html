@@ -218,6 +218,24 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .hknote{font-size:13px;color:var(--sub);background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.55}
 body.adm-on .card.trial,body.adm-on #trialCta,body.adm-on #v-home .trust,body.adm-on #v-home .visit,body.adm-on #t-trial,body.adm-on #t-fee,body.adm-on .tabbar a.main{display:none!important}
 body.adm-on .tabbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wnsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:12px;padding:4px;margin:0 0 12px}
+.wnsw button{min-height:40px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:900;font-size:14.5px;color:var(--sub);cursor:pointer}
+.wnsw button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.wnsm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.wnsm div{background:var(--soft);border-radius:12px;padding:10px 4px;text-align:center}.wnsm b{display:block;font-size:20px}.wnsm small{font-size:12px;color:var(--sub)}
+.wnh{margin:6px 0 8px;font-size:15px;font-weight:900}
+.wnbars>div{display:grid;grid-template-columns:76px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin-bottom:6px}
+.wnbars span{display:block;background:var(--soft);border-radius:99px;overflow:hidden;height:10px}.wnbars i{display:block;height:10px;border-radius:99px;background:#c45a2a}
+.wnbars em{font-style:normal;font-weight:900;text-align:right}
+.wntip{background:light-dark(#fff3d6,#3a3016);border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0 14px;line-height:1.55}
+.wnit{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.wnit .h{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.wnit .h span{font-size:11.5px;font-weight:900;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--sub)}
+.wnit .h span.hot{background:light-dark(#fde2dc,#4a1e18);color:light-dark(#c0392b,#ff9a8a)}.wnit .h span.n{margin-left:auto;background:transparent;color:light-dark(#c0392b,#ff9a8a)}
+.wnit p{margin:0 0 8px;font-size:14.5px;font-weight:700;line-height:1.5}
+.wnit .a{font-size:14px;background:light-dark(#eefaf1,#163020);border-radius:10px;padding:8px 10px;margin-bottom:6px;line-height:1.5}
+.wnit .a b{color:light-dark(#256b3a,#7fd69a)}
+.wnit .x{font-size:13.5px;color:var(--sub);line-height:1.55}
 .ftab{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:14px;padding:4px;margin:0 0 12px;position:relative}
 .ftab::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 7px);background:var(--card);border-radius:11px;box-shadow:0 1px 4px rgba(0,0,0,.12);transition:transform .28s cubic-bezier(.4,0,.2,1)}
 .ftab.r::before{transform:translateX(calc(100% + 6px))}
@@ -1012,7 +1030,7 @@ let qPos=0,qAns={},qRound=0,H={days:{},wrong:[],tot:0,ok:0};
 function loadQ(){try{const o=JSON.parse(localStorage.getItem("gjq"+qType)||"{}");if(o.d===dayKey()){qAns=o.a||{};qRound=o.r||0}else{qAns={};qRound=0}}catch(_){qAns={};qRound=0}
  try{H=Object.assign({days:{},wrong:[],tot:0,ok:0},JSON.parse(localStorage.getItem("gjqh")||"{}"))}catch(_){}}
 function saveQ(){try{localStorage.setItem("gjq"+qType,JSON.stringify({d:dayKey(),a:qAns,r:qRound}));localStorage.setItem("gjqh",JSON.stringify(H))}catch(_){}}
-function mark(i,k){H.tot++;if(k===QZ[i][2]){H.ok++;H.wrong=H.wrong.filter(x=>x!==i)}else if(!H.wrong.includes(i))H.wrong.push(i)}
+function mark(i,k){H.tot++;if(k===QZ[i][2]){H.ok++;H.wrong=H.wrong.filter(x=>x!==i)}else{H.wc=H.wc||{};H.wc[i]=(H.wc[i]||0)+1;if(!H.wrong.includes(i))H.wrong.push(i)}}
 function streak(){let n=0;const d=new Date();if(!H.days[dayKey(d)])d.setDate(d.getDate()-1);while(H.days[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function qCard(i,a,pos,total,label){const q=QZ[i];
  return `<div class="qz"><div class="bar2"><i style="width:${pos/total*100}%"></i></div><p class="q">${q[5]?'<span class="hot">빈출</span>':""}${label}${pos+1}. ${q[0]}</p><div class="ops">${q[1].map((o,k)=>`<button data-k="${k}" class="${a===undefined?"":k===q[2]?"r":k===a?"w":""}">${k+1}. ${o}</button>`).join("")}</div>${a===undefined?"":`<p class="ex">${a===q[2]?"<b>정답이에요!</b>":"<b>정답은 "+(q[2]+1)+"번이에요.</b>"} ${q[3]}</p>`}<div class="nav"><span>${pos+1} / ${total}</span><button class="btn" style="width:auto;padding:0 22px;min-height:46px" id="qNext" ${a===undefined?"disabled":""}>${pos===total-1?"결과 보기":"다음 문제"}</button></div></div>`}
@@ -1030,8 +1048,28 @@ function renderQ(){const ids=setQ(qRound),g=document.getElementById("gbody");
  g.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(qAns[i]!==undefined)return;qAns[i]=+b.dataset.k;mark(i,qAns[i]);saveQ();renderQ()});
  document.getElementById("qNext").onclick=()=>{qPos++;renderQ()};
 }
+/* 오답 정리 (2026-12-05) */
+let wMode="r";
+const WCAT=[["위생·안전",/위생|식중독|세균|미생물|곰팡이|보존료|살균|소독|감염|기생충|식품위생|첨가물|독소|독성|HACCP|해썹|오염|바이러스|알레르기|중금속|부패|변질|방부|살모넬라|포도상구균|보툴리|노로|대장균|병원|산패|안전|화재|장신구|해충|방충|선입선출|쥐/,"위생복·식중독·보존료처럼 시험에 자주 나오는 규칙부터 외워 두세요."],
+ ["영양",/영양|비타민|무기질|칼슘|철분|열량|칼로리|kcal|소화|흡수(?!율)|필수 ?아미노산|탄수화물|지방산|결핍|에너지|당질|섬유소|콜레스테롤|기초대사/,"영양소별 역할과 결핍 증상을 짝지어 정리해 보세요."],
+ ["재료 과학",/밀가루|글루텐|전분|유지|설탕|이스트|효모|달걀|계란|전란|난황|난백|우유|분유|소금|버터|쇼트닝|마가린|팽창제|베이킹파우더|베이킹소다|유화제|효소|단백질|향료|바닐라|초콜릿|코코아|젤라틴|한천|안정제|감미|과당|포도당|맥아|물엿|견과|아몬드|환원제|산화제|개량제/,"밀가루·유지·당·달걀이 반죽에서 하는 역할부터 다시 보세요."],
+ ["제조 공정",/반죽|발효|굽기|성형|분할|믹싱|오븐|둥글리기|펀치|비중|팬닝|패닝|제법|공정|휴지|굽는|냉각|정형|스트레이트|스펀지|노화|포장|껍질|부피|기공|충전|아이싱|크림법|공립법|별립법|머랭|온도|시간|팬|원가/,"반죽법별 순서와 온도·시간 숫자를 표로 정리해 보세요."]];
+function wCat(i){const q=QZ[i],t=q[0]+" "+q[1].join(" ");for(const c of WCAT)if(c[1].test(t))return c[0];return "기타"}
+function wTab(m){wMode=m;const g=document.getElementById("gbody");
+ g.innerHTML=`<div class="wnsw"><button type="button" data-wm="r"${m==="r"?' class="on"':""}>다시 풀기</button><button type="button" data-wm="n"${m==="n"?' class="on"':""}>오답 정리</button></div><div id="wbody"></div>`;
+ g.querySelectorAll("[data-wm]").forEach(b=>b.onclick=()=>{if(b.dataset.wm!==wMode)wTab(b.dataset.wm)});
+ if(m==="n")renderN();else renderW(true)}
+function renderN(){const g=document.getElementById("wbody");
+ const L=H.wrong.filter(i=>QZ[i]&&(QZ[i][4]===qType||QZ[i][4]==="C")).slice().reverse();
+ if(!L.length){g.innerHTML=`<div class="qz qdone"><p class="q">정리할 오답이 없어요</p><p class="ex">문제를 풀다 틀린 문제가 여기에 정답·해설과 함께 정리돼요.</p></div>`;return}
+ const wc=H.wc||{},cnt=i=>wc[i]||1,cs={};L.forEach(i=>{const c=wCat(i);cs[c]=(cs[c]||0)+1});
+ const rk=Object.entries(cs).sort((a,b)=>b[1]-a[1]),mx=rk[0][1],top=WCAT.find(c=>c[0]===rk[0][0]);
+ g.innerHTML=`<div class="wnsm"><div><b>${L.length}</b><small>오답 문제</small></div><div><b>${L.filter(i=>QZ[i][5]).length}</b><small>빈출 오답</small></div><div><b>${L.filter(i=>cnt(i)>=2).length}</b><small>2번 이상 틀림</small></div></div>
+<div class="wnh">내가 약한 분야</div><div class="wnbars">${rk.map(([c,n])=>`<div>${esc(c)}<span><i style="width:${Math.max(8,n/mx*100)}%"></i></span><em>${n}</em></div>`).join("")}</div>
+${top?`<div class="wntip">💡 <b>${esc(top[0])}</b>에서 가장 많이 틀렸어요. ${top[2]}</div>`:'<div style="height:10px"></div>'}
+<div class="wnh">틀린 문제 정리</div>${L.slice().sort((a,b)=>cnt(b)-cnt(a)).map(i=>{const q=QZ[i];return `<div class="wnit"><div class="h">${q[5]?'<span class="hot">빈출</span>':""}<span>${esc(wCat(i))}</span><span class="n">${cnt(i)}번 틀림</span></div><p>${q[0]}</p><div class="a"><b>✅ 정답</b> ${q[1][q[2]]}</div>${q[3]?`<div class="x">${q[3]}</div>`:""}</div>`}).join("")}`}
 let wList=[],wPos=0,wAns={};
-function renderW(fresh){const g=document.getElementById("gbody");
+function renderW(fresh){const g=document.getElementById("wbody")||document.getElementById("gbody");
  if(fresh){wList=H.wrong.filter(i=>QZ[i]&&(QZ[i][4]===qType||QZ[i][4]==="C")).slice(-QN).reverse();wPos=0;wAns={}}
  if(!wList.length){g.innerHTML=`<div class="qz qdone"><p class="q">오답 노트가 비어 있어요</p><p class="ex">문제를 풀다 틀린 문제가 여기에 모여요. 다시 풀어서 맞히면 노트에서 빠져요.</p></div>`;return}
  if(wPos>=wList.length){const ok=wList.filter(i=>wAns[i]===QZ[i][2]).length;
@@ -1071,7 +1109,7 @@ function renderP(){const g=document.getElementById("gbody");let ck={};try{ck=JSO
  <p class="ex" style="color:var(--sub);font-size:13px;margin-top:10px">큐넷 공개문제의 수험자 유의사항을 바탕으로 정리했어요. 시험 전 큐넷 공개문제 최신본도 꼭 확인하세요.</p>`;
  g.querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>{ck[c.dataset.c]=c.checked;try{localStorage.setItem("gjpck",JSON.stringify(ck))}catch(_){}});
 }
-function tab(k){document.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-selected",x.dataset.g===k));({q:renderQ,w:()=>renderW(true),s:renderS,p:renderP})[k]()}
+function tab(k){document.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-selected",x.dataset.g===k));({q:renderQ,w:()=>wTab(wMode),s:renderS,p:renderP})[k]()}
 function setQType(t){qType=t;try{localStorage.setItem("gjqt",t)}catch(_){}setTimeout(drawPass);
  document.querySelectorAll("[data-qt]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.qt===t);b.innerHTML=(b.dataset.qt==="K"?"제과기능사":"제빵기능사")+" 필기<small>"+QZ.filter(q=>q[4]===b.dataset.qt||q[4]==="C").length+"문제 · 빈출 "+QZ.filter(q=>q[5]&&(q[4]===b.dataset.qt||q[4]==="C")).length+"</small>"})}
 function bindGuide(){if(!document.getElementById("gbody"))return;let st=null;try{st=localStorage.getItem("gjqt")}catch(_){}setQType(st||qDefType());
@@ -1217,7 +1255,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v99";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v100";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

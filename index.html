@@ -267,6 +267,10 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .fee .sub .sum p{display:flex;justify-content:space-between;margin:0;padding:3px 0;font-size:14px;color:var(--ink)}
 .fee .sub .sum p.me{font-weight:900;font-size:16px;color:var(--crust)}
 .fee .sub .sum .sv2{margin-top:8px;text-align:center;font-weight:900;font-size:14px;background:#2a1810;color:#f9c53a;border-radius:10px;padding:8px}
+.fee .tier .gift2{display:flex;justify-content:flex-end;margin-top:6px}
+.fee .tier .gift2 span{font-size:12.5px;font-weight:900;border-radius:10px;padding:5px 10px;background:light-dark(#fff3d6,#3a3016);color:light-dark(#8a4b00,#ffd98a);word-break:keep-all;text-align:right}
+.fee .tier.best .gift2 span{background:#f9c53a;color:#2a1810}
+.fee .sub .sum p.gf{justify-content:flex-end;font-size:12.5px;font-weight:900;color:light-dark(#8a4b00,#ffd98a);padding-top:0}
 .fee details.cfee{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin-top:4px}
 .fee details.cfee summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:900;font-size:15px;cursor:pointer}
 .fee details.cfee summary::-webkit-details-marker{display:none}
@@ -894,8 +898,8 @@ function feeHTML(key){
  if(!cs.some(r=>r.w)&&!pk.length)return `<div class="fee"><p class="nt" style="margin:0 0 4px">아직 수강료가 입력되지 않았어요. 학원 시트 '수강료' 탭에 금액을 넣으면 여기에 바로 나와요.</p></div>`;
  const price=n=>{const r=cs.find(x=>feeN(x.n)===feeN(n));return r?feeNum(r.w):0};
  const tiers=pk.map((p,i)=>{const inc=p.inc?p.inc.split(/[,，]/).map(x=>x.trim()).filter(String):[],rs=inc.map(n=>cs.find(x=>feeN(x.n)===feeN(n))).filter(Boolean),all=inc.length&&rs.length===inc.length&&rs.every(r=>feeNum(r.w)),sum=all?rs.reduce((a,r)=>a+feeNum(r.w),0):0,me=feeNum(p.w),save=me&&sum>me;
-  const sub=rs.length?`<div class="sub">${rs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}<div class="sum">${sum?`<p><span>따로 들으면 합계</span><span>${feeWon(sum)}</span></p>`:""}<p class="me"><span>패키지 수강료</span><span>${feeWon(p.w)}</span></p>${save?`<div class="sv2">${feeWon(sum-me)} 아껴요</div>`:""}</div></div>`:"";
-  const head=`<div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<div class="inc">${inc.map(x=>`<em>${esc(x)}</em>`).join("")}</div>`:""}<div class="pr"><small>수강료</small><span>${save?`<del>${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></span></div>`;
+  const sub=rs.length?`<div class="sub">${rs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}<div class="sum">${sum?`<p><span>따로 들으면 합계</span><span>${feeWon(sum)}</span></p>`:""}<p class="me"><span>패키지 수강료</span><span>${feeWon(p.w)}</span></p>${p.b?`<p class="gf">🎁 ${esc(p.b)}</p>`:""}${save?`<div class="sv2">${feeWon(sum-me)} 아껴요</div>`:""}</div></div>`:"";
+  const head=`<div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<div class="inc">${inc.map(x=>`<em>${esc(x)}</em>`).join("")}</div>`:""}<div class="pr"><small>수강료</small><span>${save?`<del>${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></span></div>${p.b?`<div class="gift2"><span>🎁 ${esc(p.b)}</span></div>`:""}`;
   return sub?`<details class="tier${i===sel?" best":""}" data-ti="${i}"><summary>${head}<div class="more"><span class="o">배우는 과목 보기</span><span class="c">배우는 과목 접기</span><i>⌄</i></div></summary>${sub}</details>`:`<div class="tier${i===sel?" best":""}" data-ti="${i}">${head}</div>`}).join("");
  const list=cs.length?`<div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}</div>`:"";
  const courses=!cs.length?"":pk.length?`<details class="cfee"><summary><span>과정별 수강료<small>${cs.length}과정</small></span><i>⌄</i></summary>${list}</details>`:`<h4>과정별 수강료</h4>${list}`;

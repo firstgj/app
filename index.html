@@ -679,10 +679,10 @@ function mySeed(){const o=XS.get();Object.assign(o,{sgrade:"고2",sgoal:"4년제
 function myLock(e){const t=e.target.closest("input,select,label.ck,.cc,.two");if(!t)return;e.preventDefault();e.stopPropagation();
  const p=document.getElementById("myLock");if(p){p.hidden=false;clearTimeout(myLock.t);myLock.t=setTimeout(()=>p.hidden=true,4000)}}
 function myHTML(k){XM="s";mySeed();const ip=k==="ipsi-my",cls=ip?"c-ipsi":"c-startup";
- return `<div class="dhead ${cls}"><a class="back" href="#${ip?"ipsi":"startup"}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>돌아가기</a><br><span class="tag">수강생 전용 · 미리보기</span><h2>${ip?"내 입시":"내 창업 준비"}</h2><p>${ip?"입시 전문 과정":"카페창업 전문 과정"} 등록 후 '수강생' 탭에서 쓰는 화면의 예시예요. 등록하면 내 기록을 직접 체크하고 저장할 수 있어요.</p></div>
+ return `<div class="dhead ${cls}"><a class="back" href="#${ip?"ipsi":"startup"}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>돌아가기</a><br><span class="tag">수강생 전용 · 미리보기</span><h2>${ip?"내 입시":"내 창업 준비"}</h2><p>${ip?"입시 전문 과정":"카페창업 전문 과정"} 수강생이 쓰는 화면을 미리 보여 드려요. 퍼스트 수강생은 이 화면에서 내 기록을 직접 체크하고 저장하며 끝까지 준비해요.</p></div>
  <div class="wrap"><div id="stu-${ip?"ipsi":"startup"}">${ip?ipsiCards():startupCards()}</div>
  <a class="btn" href="https://url.kr/9nlh29" style="background:#2a1810;color:#fff">상담 신청하기</a></div>
- <div id="myLock" class="mylock" hidden><b>🔒 수강생 전용 기능이에요</b><span>등록하면 내 기록을 직접 체크하고 저장할 수 있어요.</span><a href="https://url.kr/9nlh29">상담 신청하기 ›</a></div>`}
+ <div id="myLock" class="mylock" hidden><b>🔒 퍼스트 수강생 혜택이에요</b><span>수강생이 되면 내 준비 기록을 직접 체크하고 저장할 수 있어요.</span><a href="https://url.kr/9nlh29">상담 신청하기 ›</a></div>`}
 
 </script>
 <script>
@@ -963,7 +963,7 @@ function render(){
   m.querySelectorAll("input,select").forEach(x=>{x.tabIndex=-1;if(x.type==="number")x.readOnly=true});
   {const box=m.querySelector("#stu-ipsi,#stu-startup"),cs=box?[...box.querySelectorAll(":scope>.card")]:[];if(cs.length>1){const w=document.createElement("div");w.className="lockwrap";cs[1].before(w);
    const inr=document.createElement("div");inr.className="blr";inr.setAttribute("aria-hidden","true");cs.slice(1).forEach(c=>inr.appendChild(c));w.appendChild(inr);
-   w.insertAdjacentHTML("beforeend",`<div class="lockov"><div><b>🔒 등록하면 볼 수 있어요</b><span>${cs.length-1}가지 수강생 전용 기능이 더 있어요.</span><a class="btn" href="https://url.kr/9nlh29">상담 신청하기</a></div></div>`)}}
+   w.insertAdjacentHTML("beforeend",`<div class="lockov"><div><b>🔒 여기서부터는 수강생 혜택이에요</b><span>혼자서는 놓치기 쉬운 부분까지 챙겨 주는, 퍼스트에서만 얻을 수 있는 혜택과 기능이에요.</span><a class="btn" href="https://url.kr/9nlh29">상담 신청하기</a></div></div>`)}}
   if(!m.dataset.lk){m.dataset.lk="1";m.addEventListener("click",myLock,true);m.addEventListener("change",e=>{if(m.classList.contains("ro"))e.stopPropagation()},true)}}
  else if(k==="notice"){document.getElementById("v-notice").classList.add("on");seeNotice()}
  else if(C[k]){

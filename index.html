@@ -227,6 +227,29 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .fee .pk .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .fee .pk .pr del{opacity:.6;font-size:14px}.fee .pk .pr strong{font-size:28px;color:#f9c53a}
 .fee .pk .sv{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;background:rgba(255,255,255,.14);border-radius:10px;padding:5px 10px}
+.fee .tier{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;background:var(--card)}
+.fee .tier.best{background:linear-gradient(135deg,#3a2014,#6b3c22);color:#fff;border:0}
+.fee .tier .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fee .tier .t b{font-size:17px}
+.fee .tier .t span{font-size:12px;font-weight:900;border-radius:99px;padding:3px 10px;background:#f9c53a;color:#2a1810;white-space:nowrap}
+.fee .tier .inc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.fee .tier .inc em{font-style:normal;font-size:13px;font-weight:700;border-radius:10px;padding:5px 10px;background:var(--soft);color:var(--ink)}
+.fee .tier.best .inc em{background:rgba(255,255,255,.14);color:#fff}
+.fee .tier .inc em::before{content:"✓ ";color:#2f8a4c;font-weight:900}
+.fee .tier.best .inc em::before{color:#f9c53a}
+.fee .tier .pr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fee .tier .pr small{font-size:12.5px;color:var(--sub)}.fee .tier.best .pr small{color:rgba(255,255,255,.7)}
+.fee .tier .pr del{font-size:13.5px;opacity:.65;margin-right:6px}
+.fee .tier .pr strong{font-size:24px;color:var(--crust)}.fee .tier.best .pr strong{color:#f9c53a}
+.fee .tier .sv{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;background:var(--soft);border-radius:10px;padding:5px 10px}
+.fee .tier.best .sv{background:rgba(255,255,255,.14)}
+.fee details.cfee{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin-top:4px}
+.fee details.cfee summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:900;font-size:15px;cursor:pointer}
+.fee details.cfee summary::-webkit-details-marker{display:none}
+.fee details.cfee summary small{font-weight:500;color:var(--sub);font-size:13px;margin-left:6px}
+.fee details.cfee summary i{font-style:normal;color:var(--sub);transition:transform .2s}
+.fee details.cfee[open] summary i{transform:rotate(180deg)}
+.fee details.cfee .ls{border:0;border-top:1px solid var(--line);border-radius:0}
 .fee h4{margin:4px 0 8px;font-size:15px}
 .fee .ls{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
 .fee .ls>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -844,8 +867,11 @@ function feeHTML(key){
  const rows=(FEE||[]).filter(r=>r.p===FEE_P[key]),cs=rows.filter(r=>r.k==="과정"),pk=rows.filter(r=>r.k==="패키지"&&r.w),nt=rows.filter(r=>r.k==="안내");
  if(!cs.some(r=>r.w)&&!pk.length)return `<div class="fee"><p class="nt" style="margin:0 0 4px">아직 수강료가 입력되지 않았어요. 학원 시트 '수강료' 탭에 금액을 넣으면 여기에 바로 나와요.</p></div>`;
  const price=n=>{const r=cs.find(x=>feeN(x.n)===feeN(n));return r?feeNum(r.w):0};
- return `<div class="fee">${pk.map(p=>{const inc=p.inc?p.inc.split(/[,，]/).map(x=>x.trim()).filter(String):[],sum=inc.length&&inc.every(n=>price(n))?inc.reduce((a,n)=>a+price(n),0):0,me=feeNum(p.w),save=me&&sum>me;
-  return `<div class="pk"><div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<p>${inc.map(esc).join(" + ")}</p>`:""}<div class="pr">${save?`<del>합계 ${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></div>${save?`<span class="sv">따로 들을 때보다 ${feeWon(sum-me)} 아껴요</span>`:""}</div>`}).join("")}${cs.length?`<h4>과정별 수강료</h4><div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}</div>`:""}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}</div>`}
+ const tiers=pk.map((p,i)=>{const inc=p.inc?p.inc.split(/[,，]/).map(x=>x.trim()).filter(String):[],sum=inc.length&&inc.every(n=>price(n))?inc.reduce((a,n)=>a+price(n),0):0,me=feeNum(p.w),save=me&&sum>me;
+  return `<div class="tier${i?"":" best"}"><div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<div class="inc">${inc.map(x=>`<em>${esc(x)}</em>`).join("")}</div>`:""}<div class="pr"><small>수강료</small><span>${save?`<del>${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></span></div>${save?`<span class="sv">따로 들을 때보다 ${feeWon(sum-me)} 아껴요</span>`:""}</div>`}).join("");
+ const list=cs.length?`<div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}</div>`:"";
+ const courses=!cs.length?"":pk.length?`<details class="cfee"><summary><span>과정별 수강료<small>${cs.length}과정</small></span><i>⌄</i></summary>${list}</details>`:`<h4>과정별 수강료</h4>${list}`;
+ return `<div class="fee">${tiers}${courses}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}</div>`}
 function feeTabs(){return FEE?`<div class="ftab"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료 <small>상담용</small></button></div>`:""}
 function feeRedraw(){const c=document.querySelector(".card.curs");if(!c)return;const k=(location.hash||"#home").slice(1),h=courseCards(k);if(h)c.outerHTML=h}
 function feeLoad(){const t=LS("gjat");if(!t)return;fetch(API,{method:"POST",body:JSON.stringify({a:"fee",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.list){FEE=j.list;feeRedraw()}}).catch(()=>{})}

@@ -346,7 +346,7 @@ body.adm-on .tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 .exfull .exlk{max-height:none!important}.expvt{position:sticky;top:0;z-index:4;background:#f9c53a;color:#2a1810;font-weight:900;font-size:14px;text-align:center;padding:9px 12px;border-radius:0 0 14px 14px}
 .exov .exovt,.exlock .exovt{display:block;width:100%;background:#f9c53a;color:#2a1810;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:900;cursor:pointer;margin-bottom:8px}.exov .exovs{display:block;font-size:12.5px;opacity:.85;margin:-2px 0 10px}
 .exov .exov2,.exlock .exov2{display:block;margin-top:8px;border:1.5px solid rgba(255,255,255,.3);background:none!important;color:#fff!important;border-radius:12px;padding:11px;font-weight:700;text-decoration:none}
-.expvf{text-align:left!important;max-height:92vh;overflow:auto}.expvf b{text-align:center}.expvf label.l{display:block;font-size:13px;opacity:.85;margin:10px 0 4px}.expvf input.t{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:12px;font:inherit;font-size:16px;color:#2a1810}
+.expvf{text-align:left!important;max-height:92vh;overflow:auto}.expvf b{text-align:center}.expvf label.l{display:block;font-size:13px;opacity:.85;margin:10px 0 4px}.expvf{color-scheme:light}.expvf input.t{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:12px;font:inherit;font-size:16px;color:#2a1810;-webkit-text-fill-color:#2a1810;background:#f4ece1;caret-color:#2a1810}.expvf input.t::placeholder{color:#9a8572;-webkit-text-fill-color:#9a8572}
 .expvw{display:flex;gap:6px}.expvw button{flex:1;margin:0!important;padding:10px!important}.expvw button.on{background:#f9c53a!important;color:#2a1810!important;border-color:#f9c53a!important}
 .expva{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.55;margin:14px 0 4px;opacity:.95}.expva input{width:20px;height:20px;flex:none;margin-top:2px}.expve{color:#ffb4a0;font-size:13px;min-height:18px;margin:6px 0}
 .exlock{position:fixed;inset:0;z-index:5;background:rgba(20,12,8,.55);display:flex;align-items:center;justify-content:center;padding:20px}.exlock[hidden]{display:none}
@@ -1530,7 +1530,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v116";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v117";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

@@ -216,6 +216,8 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .hkauto{background:var(--soft);border-radius:14px;padding:12px;font-size:14px;margin:4px 0 10px;line-height:1.6}
 .hkauto b{display:block;margin-bottom:4px}
 .hknote{font-size:13px;color:var(--sub);background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.55}
+body.adm-on .card.trial,body.adm-on #trialCta,body.adm-on #v-home .trust,body.adm-on #v-home .visit,body.adm-on #t-trial,body.adm-on #t-fee,body.adm-on .tabbar a.main{display:none!important}
+body.adm-on .tabbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ftab{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:14px;padding:4px;margin:0 0 12px;position:relative}
 .ftab::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 7px);background:var(--card);border-radius:11px;box-shadow:0 1px 4px rgba(0,0,0,.12);transition:transform .28s cubic-bezier(.4,0,.2,1)}
 .ftab.r::before{transform:translateX(calc(100% + 6px))}
@@ -908,9 +910,9 @@ function feeOut(){return `<button type="button" onclick="admOut()" style="displa
 function feeTabs(){return FEE?`<div class="ftab${FEETAB==="fee"?" r":""}"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료 <small>상담용</small></button></div>`:""}
 function feeRedraw(){const c=document.querySelector(".card.curs");if(!c)return;const k=(location.hash||"#home").slice(1),h=courseCards(k);if(h)c.outerHTML=h}
 function admExpired(){const t=LS("gjat");if(!t)return true;const at=Number(LS("gjatT")||0);if(!at||Date.now()-at>864e5){admClear();return true}return false}
-function admClear(){try{localStorage.removeItem("gjat");localStorage.removeItem("gjatT")}catch(_){}FEE=null;FEETAB="cur"}
+function admClear(){try{localStorage.removeItem("gjat");localStorage.removeItem("gjatT")}catch(_){}FEE=null;FEETAB="cur";document.body.classList.remove("adm-on")}
 function admOut(){const t=LS("gjat");if(t)try{fetch(API,{method:"POST",body:JSON.stringify({a:"admout",k:t})})}catch(_){}admClear();try{document.getElementById("code").value=""}catch(_){}setTimeout(()=>{location.href=location.pathname+"#home";location.reload()},300)}
-function feeLoad(){if(admExpired()){feeRedraw();return}const t=LS("gjat");fetch(API,{method:"POST",body:JSON.stringify({a:"fee",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.list){FEE=j.list;feeRedraw()}else if(j&&j.auth===false){admClear();feeRedraw()}}).catch(()=>{})}
+function feeLoad(){if(admExpired()){feeRedraw();return}document.body.classList.add("adm-on");const t=LS("gjat");fetch(API,{method:"POST",body:JSON.stringify({a:"fee",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.list){FEE=j.list;feeRedraw()}else if(j&&j.auth===false){admClear();feeRedraw()}}).catch(()=>{})}
 setInterval(()=>{if(FEE&&admExpired())feeRedraw()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&FEE&&admExpired())feeRedraw()});
 document.addEventListener("click",e=>{const t=e.target.closest(".fee .tier");if(!t)return;const fee=t.closest(".fee"),k=(location.hash||"#home").slice(1),key=k==="cert"?"cert_"+certTab:k;

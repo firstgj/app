@@ -1211,6 +1211,14 @@ function render(){
 }
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
+/* 새 버전 자동 적용 (2026-12-05): 앱을 다시 볼 때 새 버전을 확인하고, 바뀌었으면 화면을 새로 불러와요. 입력 중일 때는 기다려요. */
+try{if("serviceWorker" in navigator&&location.protocol==="https:"){const had=!!navigator.serviceWorker.controller;let need=false;
+ const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
+ const go=()=>{if(busy()){need=true;return}location.reload()};
+ const chk=()=>{try{navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(_){}};
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)go()});
+ addEventListener("visibilitychange",()=>{if(document.hidden)return;if(need){need=false;go();return}chk()});
+ setInterval(()=>{if(!document.hidden){if(need&&!busy()){location.reload();return}chk()}},10*60*1000)}}catch(_){}
 const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
 document.getElementById("codeForm").addEventListener("submit",async e=>{e.preventDefault();
  const msg=document.getElementById("codeMsg"),btn=e.target.querySelector("button");

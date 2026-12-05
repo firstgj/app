@@ -216,9 +216,12 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 .hkauto{background:var(--soft);border-radius:14px;padding:12px;font-size:14px;margin:4px 0 10px;line-height:1.6}
 .hkauto b{display:block;margin-bottom:4px}
 .hknote{font-size:13px;color:var(--sub);background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.55}
-.ftab{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:14px;padding:4px;margin:0 0 12px}
-.ftab button{min-height:42px;border:0;border-radius:11px;background:transparent;font:inherit;font-weight:900;font-size:15px;color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
-.ftab button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.ftab{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:14px;padding:4px;margin:0 0 12px;position:relative}
+.ftab::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 7px);background:var(--card);border-radius:11px;box-shadow:0 1px 4px rgba(0,0,0,.12);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+.ftab.r::before{transform:translateX(calc(100% + 6px))}
+@media(prefers-reduced-motion:reduce){.ftab::before{transition:none}}
+.ftab button{position:relative;z-index:1;transition:color .28s;min-height:42px;border:0;border-radius:11px;background:transparent;font:inherit;font-weight:900;font-size:15px;color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.ftab button.on{color:var(--ink)}
 .ftab small{font-size:11px;font-weight:700;background:#2a1810;color:#f9c53a;border-radius:99px;padding:1px 7px}
 .fee .pk{border-radius:18px;padding:16px;background:linear-gradient(135deg,#3a2014,#6b3c22);color:#fff;margin-bottom:12px}
 .fee .pk .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -856,7 +859,7 @@ const CUR={
   ["제빵 실무","baking","반죽·발효·성형·굽기 전 과정"],
   ["취업 과정 (숙련도 향상)","job","같은 품목을 시간 안에<br>일정한 품질로 만드는 연습","일3시간 · 4개월"]]},
  ipsi:{lead:"제과제빵 진학에 필요한 과목이 정해져 있어요. 9과목으로 자격증부터 면접까지 준비해요.",list:[
-  ["제과제빵기능사 자격증","baking","제과·제빵 국가자격증 실기 대비","일3시간 · 4개월"],
+  ["제과제빵기능사 합격보장반","baking","제과·제빵 국가자격증 실기 대비","일3시간 · 4개월"],
   ["구움과자 마스터 클래스","hobby","휘낭시에·마들렌 등 구움과자 완성"],
   ["타르트 마스터 클래스","ipsi","반죽부터 필링까지 타르트 완성","","230%:48% 66%"],
   ["마카롱 마스터 클래스","ipsi","꼬끄와 필링, 마카롱 완성","","210%:0% 72%"],
@@ -871,7 +874,7 @@ const CUR={
  cert_barista:{lead:"바리스타 자격증에 필요한 과목이 정해져 있어요. 배운 자리에서 바로 응시해요.",list:[
   ["바리스타 2급 자격증","barista","원두 이해·에스프레소 추출·우유 스티밍"]]},
  cert_baking:{cnt:2,lead:"기능사 실기 40품목을 모두 연습해요. 시험장에서 어떤 품목이 나와도 당황하지 않아요.",list:[
-  ["제과제빵기능사 자격증","baking","제과 20품목 · 제빵 20품목 실기 대비","일3시간 · 4개월"]]}
+  ["제과제빵기능사 합격보장반","baking","제과 20품목 · 제빵 20품목 실기 대비","일3시간 · 4개월"]]}
 };
 /* 상담용 수강료 (관리자 기기에만, 2026-12-05) */
 let FEE=null,FEETAB="cur";
@@ -890,10 +893,10 @@ function feeHTML(key){
  const list=cs.length?`<div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span><strong>${r.w?feeWon(r.w):`<small style="font-weight:500">상담 시 안내</small>`}</strong></div>`).join("")}</div>`:"";
  const courses=!cs.length?"":pk.length?`<details class="cfee"><summary><span>과정별 수강료<small>${cs.length}과정</small></span><i>⌄</i></summary>${list}</details>`:`<h4>과정별 수강료</h4>${list}`;
  return `<div class="fee">${tiers}${courses}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}</div>`}
-function feeTabs(){return FEE?`<div class="ftab"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료 <small>상담용</small></button></div>`:""}
+function feeTabs(){return FEE?`<div class="ftab${FEETAB==="fee"?" r":""}"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료 <small>상담용</small></button></div>`:""}
 function feeRedraw(){const c=document.querySelector(".card.curs");if(!c)return;const k=(location.hash||"#home").slice(1),h=courseCards(k);if(h)c.outerHTML=h}
 function feeLoad(){const t=LS("gjat");if(!t)return;fetch(API,{method:"POST",body:JSON.stringify({a:"fee",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.list){FEE=j.list;feeRedraw()}}).catch(()=>{})}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(!b)return;FEETAB=b.dataset.ft;feeRedraw()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(!b||b.dataset.ft===FEETAB)return;FEETAB=b.dataset.ft;const t=b.parentNode;t.classList.toggle("r",FEETAB==="fee");t.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));clearTimeout(window._ftT);window._ftT=setTimeout(feeRedraw,matchMedia("(prefers-reduced-motion: reduce)").matches?0:280)});
 function courseCards(k){const c=CUR[k==="cert"?"cert_"+certTab:k];if(!c)return "";const a=ACC[k]||"#c45a2a";
  return `<div class="card curs" style="--acc:${a}"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9.5V15c3 2 7 2 10 0V9.5"/></svg></i>교육 과정 <span class="cn">${c.cnt||c.list.length}과목</span></h3>${feeTabs()}${FEE&&FEETAB==="fee"?feeHTML(k==="cert"?"cert_"+certTab:k)+"</div>":`
  <p class="cl">${c.lead}</p>

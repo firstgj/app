@@ -274,6 +274,8 @@ body.adm-on .tabbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fee .tier.best .gift2 span{background:#f9c53a;color:#2a1810}
 .fee .sub .sum p.gf{justify-content:flex-end;font-size:12.5px;font-weight:900;color:light-dark(#8a4b00,#ffd98a);padding-top:0}
 .fee .fpr{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}.fee .fpr del{font-size:12.5px;color:var(--sub)}.fee .fpr em{font-style:normal;font-size:11.5px;font-weight:900;color:#d0342c}.fee .fpr strong{font-size:15.5px}
+.fee .tier.rec{border:2.5px solid #e0a419;overflow:visible;margin-top:22px}.fee .tier.rec.best{border-color:#e0a419}.fee .tier.rec::before{border-radius:16px}.fee .tier.rec>summary,.fee .tier.rec>.rhd{position:relative}
+.fee .rib{position:absolute;top:-27px;left:14px;z-index:2;background:linear-gradient(135deg,#f9c53a,#e0a419);color:#2a1810;font-size:12.5px;font-weight:900;padding:4px 12px;border-radius:99px;box-shadow:0 3px 8px rgba(224,164,25,.45);white-space:nowrap}
 .fee details.cfee{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin-top:4px}
 .fee details.cfee summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:900;font-size:15px;cursor:pointer}
 .fee details.cfee summary::-webkit-details-marker{display:none}
@@ -902,8 +904,8 @@ function feeHTML(key){
  const price=n=>{const r=cs.find(x=>feeN(x.n)===feeN(n));return r?feeNum(r.w):0};
  const tiers=pk.map((p,i)=>{const inc=p.inc?p.inc.split(/[,，]/).map(x=>x.trim()).filter(String):[],rs=inc.map(n=>cs.find(x=>feeN(x.n)===feeN(n))).filter(Boolean),all=inc.length&&rs.length===inc.length&&rs.every(r=>feeNum(r.w)),po=feeNum(p.o),sum=po||(all?rs.reduce((a,r)=>a+feeO(r),0):0),me=feeNum(p.w),save=me&&sum>me;
   const sub=rs.length?`<div class="sub">${rs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span>${feePr(r)}</div>`).join("")}<div class="sum">${sum?`<p><span>${po?"원수강료":"따로 들으면 합계"}</span><span>${feeWon(sum)}</span></p>`:""}<p class="me"><span>패키지 수강료</span><span>${feeWon(p.w)}</span></p>${p.b?`<p class="gf">🎁 ${esc(p.b)}</p>`:""}${save?`<div class="sv2">${feeWon(sum-me)} 아껴요</div>`:""}</div></div>`:"";
-  const head=`<div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<div class="inc">${inc.map(x=>`<em>${esc(x)}</em>`).join("")}</div>`:""}<div class="pr"><small>수강료</small><span>${save?`<del>${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></span></div>${p.b?`<div class="gift2"><span>🎁 ${esc(p.b)}</span></div>`:""}`;
-  return sub?`<details class="tier${i===sel?" best":""}" data-ti="${i}"><summary>${head}<div class="more"><span class="o">배우는 과목 보기</span><span class="c">배우는 과목 접기</span><i>⌄</i></div></summary>${sub}</details>`:`<div class="tier${i===sel?" best":""}" data-ti="${i}">${head}</div>`}).join("");
+  const head=`${p.rec?`<span class="rib">🏆 ${esc(p.rec)}</span>`:""}<div class="t"><b>${esc(p.n)}</b>${p.d?`<span>${esc(p.d)}</span>`:""}</div>${inc.length?`<div class="inc">${inc.map(x=>`<em>${esc(x)}</em>`).join("")}</div>`:""}<div class="pr"><small>수강료</small><span>${save?`<del>${feeWon(sum)}</del>`:""}<strong>${feeWon(p.w)}</strong></span></div>${p.b?`<div class="gift2"><span>🎁 ${esc(p.b)}</span></div>`:""}`;
+  return sub?`<details class="tier${i===sel?" best":""}${p.rec?" rec":""}" data-ti="${i}"><summary>${head}<div class="more"><span class="o">배우는 과목 보기</span><span class="c">배우는 과목 접기</span><i>⌄</i></div></summary>${sub}</details>`:`<div class="tier${i===sel?" best":""}${p.rec?" rec":""}" data-ti="${i}"><div class="rhd">${head}</div></div>`}).join("");
  const list=cs.length?`<div class="ls">${cs.map(r=>`<div><span><b>${esc(r.n)}</b>${r.d?`<small>${esc(r.d)}</small>`:""}</span>${feePr(r)}</div>`).join("")}</div>`:"";
  const courses=!cs.length||pk.length?"":`<h4>과정별 수강료</h4>${list}`;
  return `<div class="fee">${tiers}${courses}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}${feeOut()}</div>`}
@@ -1215,7 +1217,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v98";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v99";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

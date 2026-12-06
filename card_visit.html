@@ -121,7 +121,7 @@ function linkUrl(){const iso=$('d').value,tv=$('t').value;let q=[];if(iso){const
 function mkSms(){const name=$('n').value.trim()||'고객',iso=$('d').value,tv=$('t').value;let date='',time='';
  if(iso){const d=new Date(iso+'T00:00:00');date=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'}
  if(tv){const [hh,mm]=tv.split(':').map(Number);time=(hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'')}
- $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n'+name+'님, 방문 상담 예약이 확정됐어요.\n📅 '+(date||'날짜 확인 중')+' '+time+'\n📍 광주 서구 상무중앙로 43 BYC빌딩 6층\n\n상담 전에 3분만 봐 주세요. 상담 때 받아 가실 것들을 먼저 보여 드려요.\n'+linkUrl()+'\n\n시간이 안 맞으면 취소 대신 연락 주세요. 편한 시간으로 바꿔 드려요.\n☎ 062-714-2605\n학원 앱 https://url.kr/egezfn';
+ $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 방문 상담 예약이 확정됐어요.\n\n📅 '+(date||'날짜 확인 중')+' '+time+'\n📍 광주 서구 상무중앙로 43 BYC빌딩 6층\n\n상담 전에 3분만 봐 주세요.\n상담 때 받아 가실 것들을 먼저 보여 드려요.\n👉 '+linkUrl()+'\n\n시간이 안 맞으면 취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 062-714-2605\nhttps://firstgj.kr';
  $('pv').href=linkUrl()}
 $('smsGo').onclick=()=>{const tel=$('p').value.replace(/\D/g,'');location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms').value)};
 $('copy').onclick=async()=>{const m=$('msg');try{await navigator.clipboard.writeText($('sms').value);m.textContent='안내 문구를 복사했어요. 카톡 대화창에 붙여넣어 주세요.'}catch(_){$('sms').select();document.execCommand('copy');m.textContent='안내 문구를 복사했어요.'}};

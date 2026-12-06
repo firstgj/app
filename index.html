@@ -1230,7 +1230,7 @@ async function exCheerSave(i,btn){const it=EXAL[i];if(!it)return;const m=(docume
 document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-exadm]")){e.preventDefault();exAdm();return}const c=t.closest("#fiW [data-excs]");if(c)exCheerSave(+c.dataset.excs,c)},true);
 /* 1시간 미리 보기 신청 목록 (관리자 · 2026-12-06) */
 let PVL=[];const PV_VW={"내신":"내신 성적 관리","입시":"합격까지 필요한 관리","카페창업":"창업 준비부터 운영까지 체계적인 관리"};
-function pvSms(it){const msg="[퍼스트바리스타제과제빵학원 광주점]\n"+it.n+"님, 학원 앱 미리 보기를 신청해 주셔서 감사해요 😊\n\n방금 보신 화면처럼 퍼스트 수강생은 "+(PV_VW[it.v]||"맞춤 관리")+"를 받아요.\n상담 때 수강료와 받으실 수 있는 혜택을 자세히 안내해 드릴게요.\n\n편한 시간을 답장으로 알려 주시면 연락드릴게요.\n📱 퍼스트 광주 앱 https://url.kr/egezfn\n☎ 062-714-2605";const tel=String(it.tel).replace(/\D/g,"");return "sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)}
+function pvSms(it){const msg="[퍼스트바리스타제과제빵학원 광주점]\n\n"+it.n+"님, 학원 앱 미리 보기를 신청해 주셔서 감사해요 😊\n\n방금 보신 화면처럼 퍼스트 수강생은 "+(PV_VW[it.v]||"맞춤 관리")+"를 받아요.\n상담 때 수강료와 받으실 수 있는 혜택을 자세히 안내해 드릴게요.\n\n편한 시간을 답장으로 알려 주시면 연락드릴게요.\nhttps://firstgj.kr\n☎ 062-714-2605";const tel=String(it.tel).replace(/\D/g,"");return "sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)}
 function pvCount(){const t=LS("gjat"),el=document.getElementById("pvn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"pvq",k:t})}).then(r=>r.json()).then(j=>{if(j.list)el.textContent=j.list.length?j.list.length+"명":""}).catch(()=>{})}
 async function pvList(){if(admExpired()){toast("관리자 모드로 들어가면 볼 수 있어요.");return}const w=fiW();w.innerHTML=`<div class="fit"><b>👀 1시간 미리 보기 신청</b><button type="button" data-pvx="1">✕</button></div><div class="fib"><p class="fip">불러오는 중이에요…</p></div>`;w.classList.add("on");
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"pvq",k:LS("gjat")})}).then(r=>r.json());if(j.auth===false){admClear();w.querySelector(".fib").innerHTML=`<p class="fip">관리자 확인이 풀렸어요. 다시 들어가 주세요.</p>`;return}PVL=j.list||[]}catch(_){w.querySelector(".fib").innerHTML=`<p class="fip">인터넷 연결을 확인해 주세요.</p>`;return}
@@ -1256,7 +1256,7 @@ function rgRcpt(){const c=rgCalc(),W=1080,P=72,F='"Noto Sans KR",system-ui,sans-
  fo(600,28);x.fillStyle="#6b5d52";x.fillText((RG.pay==="card"?"카드":"이체")+" 결제",W-P-40,by+56);x.textAlign="left";y+=bh+60;
  fo(400,26);x.fillStyle="#8a7a6c";wrap("이 확인서는 수강 등록과 결제 금액을 확인하는 용도예요. 수업 배정이 끝나면 학원 앱에서 일정을 확인할 수 있어요.",W-2*P).forEach(l=>{x.fillText(l,P,y);y+=40});y+=24;
  x.fillStyle="#2a1810";x.fillRect(0,y,W,230);let fy=y+66;fo(800,30);x.fillStyle="#f9c53a";x.fillText("퍼스트바리스타제과제빵학원 광주점",P,fy);fy+=48;fo(400,25);x.fillStyle="#e9dfd3";
- ["대표 김윤희 · 사업자등록번호 514-94-19410","광주시 서구 상무중앙로 43 BYC빌딩 6층 · ☎ 062-714-2605","학원 앱 https://url.kr/egezfn"].forEach(l=>{x.fillText(l,P,fy);fy+=40});y+=230;
+ ["대표 김윤희 · 사업자등록번호 514-94-19410","광주시 서구 상무중앙로 43 BYC빌딩 6층 · ☎ 062-714-2605","학원 앱 https://firstgj.kr"].forEach(l=>{x.fillText(l,P,fy);fy+=40});y+=230;
  const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(cv,0,0);return o}
 function rgRcptFile(){return RG.blob?new File([RG.blob],"등록확인서_"+RG.name.trim()+"_"+RG.date+".png",{type:"image/png"}):null}
 async function rgKakao(btn){const f=rgRcptFile();if(!f){rgErr("확인서를 만드는 중이에요. 잠시 후 다시 눌러 주세요.");return}
@@ -1264,7 +1264,7 @@ async function rgKakao(btn){const f=rgRcptFile();if(!f){rgErr("확인서를 만�
  try{await navigator.share({files:[f],title:"수강 등록 확인서"})}catch(e){if(e&&e.name==="AbortError")return;rgErr("보내지 못했어요. 다시 눌러 주세요.");return}
  RG.sent=1;btn.textContent="✓ 카톡 발송 완료 · 다시 보내기";
  try{await fetch(API,{method:"POST",body:JSON.stringify({a:"regsent",k:LS("gjat"),row:RG.res&&RG.res.row,name:RG.name.trim(),tel:RG.tel.replace(/\D/g,"")})})}catch(_){}}
-function rgSms(tel,cname,wish){const msg=`[퍼스트바리스타제과제빵학원 광주점]\n${RG.name}님, 등록을 진심으로 환영해요! 🎉\n■ 등록 과정: ${cname}\n■ 수업 배정: 희망하신 ${wish} 기준으로 자리를 배정해 연락드릴게요.\n학원 앱에서 내 수업 일정, 결석 알리기, 학원 소식을 확인할 수 있어요. 아래 주소로 들어가 '수강생' 탭에서 이 번호로 로그인해 주세요.\n👉 https://url.kr/egezfn\n문의 062-714-2605`;
+function rgSms(tel,cname,wish){const msg=`[퍼스트바리스타제과제빵학원 광주점]\n\n${RG.name}님, 등록을 진심으로 환영해요! 🎉\n\n■ 등록 과정: ${cname}\n■ 수업 배정: 희망하신 ${wish} 기준으로\n자리를 배정해 연락드릴게요.\n\n학원 앱에서 내 수업 일정, 결석 알리기,\n학원 소식을 확인할 수 있어요.\n\n아래 주소로 들어가 '수강생' 탭에서\n이 번호로 로그인해 주세요.\n👉 https://firstgj.kr\n\n문의 062-714-2605`;
  return "sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)}
 function rgErr(m){const e=document.getElementById("rgErr");if(e)e.textContent=m}
 async function rgSubmit(btn){const c=rgCalc(),tel=RG.tel.replace(/\D/g,"");const t=LS("gjat");if(!t||admExpired()){rgErr("관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.");return}
@@ -1627,7 +1627,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v139";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v141";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

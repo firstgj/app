@@ -1628,7 +1628,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v144";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v145";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2362,19 +2362,21 @@ document.addEventListener("click",e=>{const t=e.target;
  function open(){const d=box();d.innerHTML=`<div class="dmin"><div class="dmh"><b>🎁 1시간 체험 링크</b><button type="button" data-dmx="1" aria-label="닫기">✕</button></div>
   <p class="dmp">다른 원장님이 학원 앱을 상담자·수강생·관리자 입장에서 1시간 동안 써 볼 수 있는 링크예요. 모든 정보는 가상이고, 실제 시트·문자·알림에는 아무것도 남지 않아요.</p>
   <ul class="dmul"><li>링크 하나는 <b>한 분만</b> 쓸 수 있어요. 처음 연 휴대폰 한 대에서만 열려요.</li><li>처음 연 순간부터 <b>1시간</b>이 지나면 링크가 자동으로 삭제돼요.</li><li>보내 놓고 7일 동안 안 열면 그때도 삭제돼요.</li></ul>
+  <label class="dml">보낼 체험판</label><div class="dmk"><button type="button" class="on" data-dmsite="">퍼스트 학원 앱</button><button type="button" data-dmsite="k">국영수 학원 앱<small>퍼스트가 안 보여요</small></button></div>
   <label class="dml">받는 분 (명단에만 보여요)</label><input class="dmi" id="dmName" maxlength="40" placeholder="예: ○○학원 김원장님">
   <button type="button" class="dmgo" data-dmmk="1">체험 링크 만들기</button><div id="dmOut"></div>
   <p class="dml" style="margin-top:18px">최근에 만든 링크</p><div id="dmList"></div></div>`;d.classList.add("on");list()}
  async function make(b){const n=(document.getElementById("dmName").value||"").trim(),o=document.getElementById("dmOut");if(!n){o.innerHTML="<p class='dmerr'>받는 분을 적어 주세요.</p>";return}
   b.disabled=true;b.textContent="만드는 중…";
-  try{const j=await fetch(window.XAPI,{method:"POST",body:JSON.stringify({a:"dmk",k:T(),m:n})}).then(r=>r.json());
+  try{const j=await fetch(window.XAPI,{method:"POST",body:JSON.stringify({a:"dmk",k:T(),m:n,s:(document.querySelector("[data-dmsite].on")||{}).dataset?document.querySelector("[data-dmsite].on").dataset.dmsite:""})}).then(r=>r.json());
    if(!j.ok){o.innerHTML=`<p class='dmerr'>${esc(j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":"만들지 못했어요."))}</p>`;return}
-   window.DMU=j.url;window.DMM=msgOf(j.url);
+   window.DMU=j.url;window.DMM=/hakwonjang/.test(j.url)?"[학원 앱 체험]\n\n안녕하세요. 학원 앱을 1시간 동안 직접 둘러보실 수 있는 체험 링크를 보내 드려요.\n\n👉 "+j.url+"\n\n화면 맨 위의 [상담자] [수강생] [관리자] 버튼을 눌러 입장별로 둘러보세요.\n· 처음 연 휴대폰 한 대에서만, 처음 연 순간부터 1시간 동안 열려요.\n· 1시간이 지나면 링크가 자동으로 삭제돼요.\n· 모든 정보는 가상이라 마음껏 눌러 보셔도 돼요.":msgOf(j.url);
    o.innerHTML=`<div class="dmlink"><small>받는 분: ${esc(j.m)}</small><code>${esc(j.url)}</code><div class="dmbt"><button type="button" data-dmcp="1">안내 글 복사</button><button type="button" data-dmsh="1">카톡·문자로 보내기</button></div></div>`;list()}
   catch(_){o.innerHTML="<p class='dmerr'>인터넷 연결을 확인해 주세요.</p>"}
   finally{b.disabled=false;b.textContent="체험 링크 만들기"}}
  document.addEventListener("click",async e=>{const t=e.target;
   if(t.closest("[data-dmopen]")){e.preventDefault();if(window.GJDEMO){window.gjdmToast&&gjdmToast("체험 화면에서는 체험 링크를 만들 수 없어요.");return}open();return}
+  if(t.closest("[data-dmsite]")){const b=t.closest("[data-dmsite]");b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));return}
   if(t.closest("[data-dmx]")){document.getElementById("dmBox").classList.remove("on");return}
   if(t.closest("[data-dmmk]")){make(t.closest("[data-dmmk]"));return}
   if(t.closest("[data-dmcp]")){try{await navigator.clipboard.writeText(window.DMM);t.textContent="복사했어요 ✓"}catch(_){prompt("아래 글을 길게 눌러 복사해 주세요.",window.DMM)}return}
@@ -2387,6 +2389,7 @@ document.addEventListener("click",e=>{const t=e.target;
 .dmp{color:#6b5444;font-size:14px;line-height:1.6;margin:10px 0}.dmul{margin:0 0 14px;padding-left:18px;color:#3a2a1e;font-size:14px;line-height:1.7}
 .dml{display:block;font-weight:800;font-size:14px;margin:8px 0 6px;color:#2a1810}.dmi{width:100%;box-sizing:border-box;border:1.5px solid #e2d6c8;border-radius:12px;padding:12px;font:inherit;font-size:16px}
 .dmgo{width:100%;margin-top:10px;border:0;border-radius:12px;padding:14px;background:#2a1810;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.dmk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dmk button{border:1.5px solid #e2d6c8;background:#fff;border-radius:12px;padding:11px 6px;font:inherit;font-weight:800;font-size:14.5px;color:#2a1810;cursor:pointer;line-height:1.3}.dmk button small{display:block;font-weight:600;font-size:11.5px;color:#8a7262}.dmk button.on{background:#2a1810;color:#fff;border-color:#2a1810}.dmk button.on small{color:#f3d39a}
 .dmerr{color:#c0392b;font-size:14px;margin:8px 0 0}.dmlink{margin-top:12px;background:#fff7e3;border:1.5px solid #f3d27a;border-radius:14px;padding:12px}.dmlink small{display:block;color:#7a5a20;font-weight:700}
 .dmlink code{display:block;word-break:break-all;font-size:15px;margin:6px 0 10px;color:#2a1810}.dmbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dmbt button{border:0;border-radius:10px;padding:11px 6px;background:#f9c53a;color:#2a1810;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .dmrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f0e8de}.dmrow small{display:block;color:#8a7262;font-size:12.5px;margin-top:2px}

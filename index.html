@@ -352,7 +352,8 @@ body.adm-on .tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 .exov b{display:block;color:#f9c53a;font-size:16px}.exov span{display:block;font-size:13.5px;opacity:.9;margin:6px 0 12px;line-height:1.55}.exov a{display:block;background:#f9c53a;color:#2a1810;border-radius:12px;padding:12px;font-weight:900;text-decoration:none}
 .exbar{position:sticky;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,241,234,0),#f6f1ea 30%)}
 .exbar button{display:block;width:100%;max-width:620px;margin:0 auto;border:0;border-radius:14px;background:#f9c53a;color:#2a1810;font:inherit;font-weight:900;font-size:16px;padding:15px;box-shadow:0 6px 18px rgba(0,0,0,.15);cursor:pointer}
-.exfull .exlk{max-height:none!important}.expvt{position:sticky;top:0;z-index:4;background:#f9c53a;color:#2a1810;font-weight:900;font-size:14px;text-align:center;padding:9px 12px;border-radius:0 0 14px 14px}
+.exfull .exlk{max-height:none!important}.exsr{display:grid;gap:6px;margin:6px 0 4px}.exsr button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid #e6d8c6;background:#fff;border-radius:12px;padding:11px 12px;font:inherit;text-align:left;cursor:pointer;color:#2a1810}.exsr b{font-size:15px}.exsr span{font-size:12px;color:#8a7666;white-space:nowrap}.exsok{margin:6px 0 2px;color:#2e7d32;font-weight:800;font-size:14px}
+.expvt{position:sticky;top:0;z-index:4;background:#f9c53a;color:#2a1810;font-weight:900;font-size:14px;text-align:center;padding:9px 12px;border-radius:0 0 14px 14px}
 .exov .exovt,.exlock .exovt{display:block;width:100%;background:#f9c53a;color:#2a1810;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:900;cursor:pointer;margin-bottom:8px}.exov .exovs{display:block;font-size:12.5px;opacity:.85;margin:-2px 0 10px}
 .exov .exov2,.exlock .exov2{display:block;margin-top:8px;border:1.5px solid rgba(255,255,255,.3);background:none!important;color:#fff!important;border-radius:12px;padding:11px;font-weight:700;text-decoration:none}
 .expvf{text-align:left!important;max-height:92vh;overflow:auto}.expvf b{text-align:center}.expvf label.l{display:block;font-size:13px;opacity:.85;margin:10px 0 4px}.expvf{color-scheme:light}.expvf input.t{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:12px;font:inherit;font-size:16px;color:#2a1810;-webkit-text-fill-color:#2a1810;background:#f4ece1;caret-color:#2a1810}.expvf input.t::placeholder{color:#9a8572;-webkit-text-fill-color:#9a8572}
@@ -1604,7 +1605,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v123";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v124";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2032,7 +2033,7 @@ const EX_DEF={"중":["국어","수학","영어","과학","사회","역사"],"고
 function exDraw(){const w=document.getElementById("exW");let h="";
  if(EXV==="s1"){const sc=EX.school||{};h=exHead("시험 준비 · 1/3","다니는 학교를 알려 주세요")+`<div class="exbd">
 <label class="exl" for="exSch">학교 이름</label><input class="exi" id="exSch" value="${exE(sc.nm||"")}" placeholder="예: 상무중학교" autocomplete="off">
-<p class="exn">곧 학교 이름 몇 글자만 쳐도 목록에서 고를 수 있게 바뀌어요.</p>
+${sc.s?`<p class="exsok">✓ ${exE(sc.nm)}${sc.a?` · ${exE(sc.a.replace("전남광주통합특별시","광주"))}`:""}</p>`:`<p class="exn">학교 이름을 두 글자 이상 치면 목록이 나와요. 목록에서 골라 주세요.</p>`}<div class="exsr" id="exSr"></div>
 <label class="exl">학교</label><div class="exch">${["중","고"].map(k=>`<button type="button" data-exk="${k}"${sc.kind===k?' class="on"':""}>${k}학교</button>`).join("")}</div>
 <label class="exl">학년</label><div class="exch">${[1,2,3].map(g=>`<button type="button" data-exgr="${g}"${EX.grade===g?' class="on"':""}>${g}학년</button>`).join("")}</div>
 <p class="exerr" id="exErr"></p><button type="button" class="exbt" data-exn="s2">다음</button></div>`}
@@ -2040,7 +2041,7 @@ function exDraw(){const w=document.getElementById("exW");let h="";
 <label class="exl">약한 부분 <small>(여러 개 골라도 돼요)</small></label><div class="exch">${["암기","서술형","계산 실수","수행평가","집중력"].map(k=>`<button type="button" data-exw="${k}"${EX.weak.includes(k)?' class="on"':""}>${k}</button>`).join("")}</div>
 <label class="exl">하루에 공부할 수 있는 시간</label><div class="exch">${[[30,"30분"],[60,"1시간"],[120,"2시간"],[180,"3시간 이상"]].map(([v,l])=>`<button type="button" data-exh="${v}"${EX.hours===v?' class="on"':""}>${l}</button>`).join("")}</div>
 <label class="exl" for="exDate">이번 시험 시작일</label><input class="exi" type="date" id="exDate" value="${exE(EX.exam&&EX.exam.date||"")}">
-<p class="exn">곧 학교 학사일정에서 자동으로 들어오게 바뀌어요. 지금은 직접 골라 주세요.</p>
+<p class="exn" id="exAuto">${EX.exam&&EX.exam.auto?`📅 학교 학사일정에서 불러왔어요: ${exE(EX.exam.name)} ${exE(exMD(EX.exam.date))}${EX.exam.end&&EX.exam.end!==EX.exam.date?"~"+exE(exMD(EX.exam.end)):""}`:(EX.school&&EX.school.s?"학교 학사일정을 확인하는 중이에요…":"학교를 목록에서 고르면 시험 날짜가 자동으로 들어와요. 지금은 직접 골라 주세요.")}</p>
 <p class="exerr" id="exErr"></p><button type="button" class="exbt" data-exn="s3">다음</button></div>`}
  else if(EXV==="s3"){const kind=EX.school&&EX.school.kind||"중";EX_DEF[kind].forEach(n=>{if(!EX.subs[n])EX.subs[n]={on:false,r:EXC[exCat(n)].r}});
   h=exHead("시험 준비 · 3/3","과목별 목표를 정해요","s2")+`<div class="exbd"><p class="exn" style="margin-top:0">이번 시험에서 챙길 과목을 누르고, 지난 점수와 목표를 넣어요. 지난 점수를 모르면 비워 둬도 돼요.</p>
@@ -2056,6 +2057,7 @@ ${Object.keys(EX.subs).map(n=>{const s=EX.subs[n];return `<div class="exgl${s.on
  else if(EXV==="ratio")h=exRatio();
  if(EXDEMO){EXFULL=pvState()==="on";w.classList.toggle("exfull",EXFULL);h=(EXFULL?`<div class="expvt" id="exPvT">${pvBar()}</div>`:"")+h+`<div class="exlock" id="exLock" hidden><div>${EXFULL?`<b>🔒 직접 입력은 수강생 혜택이에요</b><span>지금은 예시 학생 화면을 전부 보고 계세요. 내 학교·내 점수를 넣어 쓰는 건 퍼스트 수강생이 되면 할 수 있어요.</span><a href="https://url.kr/9nlh29">상담 신청하기</a>`:pvBtns()}<button type="button" data-exunlock="1">예시 계속 보기</button></div></div>`+(EXFULL?"":pvForm("exPv","ex"));if(EXFULL)pvTick()}
  w.innerHTML=h;
+ if(EXV==="s1")exSchBind();if(EXV==="s2")exAutoExam();
  if(EXDEMO&&EXV==="subj"){const lk=w.querySelector(".exlk"),ov=lk&&lk.querySelector(".exov");if(ov){const L=EXT==="b"?lk.querySelectorAll(".exph"):lk.querySelectorAll(":scope>.exc"),el=L[2];
   const top=el?el.offsetTop:lk.scrollHeight-200;ov.style.top=Math.max(120,top-10)+"px";lk.style.maxHeight=(top+340)+"px"}}}
 /* 1시간 전체 보기 */
@@ -2160,9 +2162,19 @@ ${up!=null?`<p class="${up>=0?"exup":"exdn"}">${up>=0?"▲ "+up+"점":"▼ "+(-u
 <p class="exn" style="margin:6px 0 4px">틀린 이유 (다음 계획에 반영돼요)</p><div class="exch">${R.map(x=>`<button type="button" data-exrr="${exE(k)}|${x}"${(r.why||[]).includes(x)?' class="on"':""}>${x}</button>`).join("")}</div></div>`}).join("")}
 <button type="button" class="exbt" data-exrsave="1">저장하고 다음 시험 준비하기</button><p class="exn">저장하면 이번 점수가 '지난 점수'가 되고, 틀린 이유가 약한 부분에 더해져요.</p></div>`}
 function exErr(m){const e=document.getElementById("exErr");if(e)e.textContent=m}
+let EXSR=[],EXST=null;
+function exSchBind(){const i=document.getElementById("exSch"),box=document.getElementById("exSr");if(!i||!box||EXDEMO)return;
+ i.addEventListener("input",()=>{clearTimeout(EXST);const q=i.value.trim();if(q.length<2){box.innerHTML="";return}
+  EXST=setTimeout(async()=>{box.innerHTML='<p class="exn">찾는 중이에요…</p>';try{const j=await fetch(XAPI+"?a=school&q="+encodeURIComponent(q)).then(r=>r.json());if(i.value.trim()!==q)return;EXSR=j.list||[];
+   box.innerHTML=EXSR.length?EXSR.map((it,k)=>`<button type="button" data-exsch="${k}"><b>${exE(it.n)}</b><span>${exE(String(it.a||"").replace("전남광주통합특별시","광주"))}</span></button>`).join(""):'<p class="exn">찾는 학교가 없어요. 이름을 다시 확인해 주세요.</p>'}catch(_){box.innerHTML='<p class="exn">인터넷 연결을 확인해 주세요. 학교 이름만 적고 넘어가도 돼요.</p>'}},400)})}
+async function exAutoExam(){const sc=EX.school||{},el=document.getElementById("exAuto");if(!sc.s||EXDEMO||(EX.exam&&EX.exam.date&&!EX.exam.auto))return;
+ try{const j=await fetch(XAPI+"?a=exam&o="+encodeURIComponent(sc.o)+"&s="+encodeURIComponent(sc.s)).then(r=>r.json());const x=(j.exams||[])[0];
+  if(EXV!=="s2")return;const el2=document.getElementById("exAuto"),inp=document.getElementById("exDate");
+  if(x){const f=v=>v.slice(0,4)+"-"+v.slice(4,6)+"-"+v.slice(6,8);EX.exam={name:x.name||"이번 시험",date:f(x.start),end:f(x.end),auto:true};if(inp)inp.value=EX.exam.date;exSave();if(el2)el2.textContent="📅 학교 학사일정에서 불러왔어요: "+EX.exam.name+" "+exMD(EX.exam.date)+(EX.exam.end!==EX.exam.date?"~"+exMD(EX.exam.end):"")}
+  else if(el2)el2.textContent="학사일정에 아직 시험 날짜가 올라오지 않았어요. 직접 골라 주세요."}catch(_){const el2=document.getElementById("exAuto");if(el2)el2.textContent="학사일정을 불러오지 못했어요. 직접 골라 주세요."}}
 function exGrab(){const g=id=>{const e=document.getElementById(id);return e?e.value.trim():null};
- if(EXV==="s1"){const v=g("exSch");if(v!=null){EX.school=EX.school||{};EX.school.nm=v}}
- if(EXV==="s2"){const v=g("exDate");if(v!=null){EX.exam=EX.exam||{name:"이번 시험"};EX.exam.date=v}}
+ if(EXV==="s1"){const v=g("exSch");if(v!=null){EX.school=EX.school||{};if(EX.school.s&&v!==EX.school.nm){delete EX.school.s;delete EX.school.o;delete EX.school.a}EX.school.nm=v}}
+ if(EXV==="s2"){const v=g("exDate");if(v!=null){EX.exam=EX.exam||{name:"이번 시험"};if(EX.exam.auto&&v!==EX.exam.date){EX.exam.auto=false;EX.exam.name="이번 시험"}EX.exam.date=v}}
  document.querySelectorAll("#exW [data-exlast]").forEach(i=>{const s=EX.subs[i.dataset.exlast],v=i.value.replace(/\D/g,"");s.last=v===""?null:Math.min(100,+v)});
  document.querySelectorAll("#exW [data-exgoal]").forEach(i=>{const s=EX.subs[i.dataset.exgoal],v=i.value.replace(/\D/g,"");s.goal=v===""?null:Math.min(100,+v)});
  document.querySelectorAll("#exW [data-exr]").forEach(i=>{const v=i.value.replace(/\D/g,"");if(v!=="")EX.subs[i.dataset.exr].r=Math.max(0,Math.min(100,+v))});
@@ -2180,7 +2192,8 @@ document.addEventListener("click",e=>{const t=e.target;
   if(!pvAdm())  if(d.exlock||d.exd||d.excadd||d.exsh||d.exsm||d.exrr||d.exrsave||(d.exn&&/^(res|s1|ratio)$/.test(d.exn))){e.preventDefault();lk.hidden=false;return}}
  exGrab();
  if(d.exg){if(d.exg==="close")exClose();else{EXV=d.exg;exDraw()}exSave();return}
- if(d.exk){EX.school=EX.school||{};EX.school.kind=d.exk}
+ if(d.exsch!=null){const it=EXSR[+d.exsch];if(it){EX.school={nm:it.n,kind:it.k,o:it.o,s:it.s,a:it.a};if(EX.exam&&EX.exam.auto)EX.exam=null}}
+ else if(d.exk){EX.school=EX.school||{};EX.school.kind=d.exk}
  else if(d.exgr)EX.grade=+d.exgr;
  else if(d.exw)EX.weak=EX.weak.includes(d.exw)?EX.weak.filter(v=>v!==d.exw):EX.weak.concat(d.exw);
  else if(d.exh)EX.hours=+d.exh;

@@ -97,10 +97,17 @@
     '#gjdmEnd{position:fixed;inset:0;z-index:2147483600;background:#2a1810;color:#fff;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}' +
     '#gjdmEnd b{display:block;font-size:22px;margin:10px 0 12px}#gjdmEnd p{margin:0 0 8px;line-height:1.6;color:rgba(255,255,255,.85);font-size:15px}#gjdmEnd a{display:inline-block;margin-top:14px;background:#f9c53a;color:#2a1810;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none}' +
     'html.gjdm [data-dmopen]{display:none!important}' +
+    '#gjdmBar .g{background:#f9c53a;color:#2a1810}' +
+    'html.gjdm,html.gjdm *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}html.gjdm input,html.gjdm textarea{-webkit-user-select:text!important;user-select:text!important}' +
+    '#gjdmWm{position:fixed;inset:0;z-index:2147482990;pointer-events:none;overflow:hidden;opacity:.09}#gjdmWm div{position:absolute;left:-30%;width:160%;transform:rotate(-24deg);white-space:nowrap;font:800 15px/1 -apple-system,"Noto Sans KR",sans-serif;color:#000;letter-spacing:1px}' +
+    '@media print{body *{display:none!important}body:after{content:"체험 화면은 인쇄할 수 없어요.";display:block!important;font-size:20px;padding:40px}}' +
     '#gjdmToast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483500;background:rgba(42,24,16,.94);color:#fff;border-radius:12px;padding:11px 16px;font:600 14px/1.4 -apple-system,"Noto Sans KR",sans-serif;max-width:86%;text-align:center}';
   function addCss() { if (document.getElementById('gjdmCss')) return; var s = document.createElement('style'); s.id = 'gjdmCss'; s.textContent = css; (document.head || document.documentElement).appendChild(s); }
   function toast(m) { var t = document.getElementById('gjdmToast'); if (!t) { t = document.createElement('div'); t.id = 'gjdmToast'; document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(toast.k); toast.k = setTimeout(function () { t.hidden = true; }, 2600); }
   window.gjdmToast = toast;
+  function wmText() { return (st.m ? st.m + ' · ' : '') + '체험용 · 무단 배포 금지 · ' + new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  function wmRows(n) { var s = '', w = wmText(); for (var i = 0; i < n; i++) s += '<div style="top:' + (i * 90 - 40) + 'px">' + (w + '　　　').repeat(6) + '</div>'; return s; }
+  function watermark() { if (document.getElementById('gjdmWm')) return; var m = document.createElement('div'); m.id = 'gjdmWm'; m.innerHTML = wmRows(14); document.body.appendChild(m); }
   var ended = false;
   function endScreen(why) {
     if (ended) return; ended = true;
@@ -114,7 +121,7 @@
       : ['1시간 체험이 끝났어요', '체험해 주셔서 감사해요. 이 링크는 이제 삭제돼서 다시 열 수 없어요.'];
     function draw() {
       addCss();
-      var b = document.getElementById('gjdmBar'); if (b) b.remove();
+      ['gjdmBar', 'gjdmWm', 'gjdmWait'].forEach(function (id) { var x = document.getElementById(id); if (x) x.remove(); });
       document.documentElement.classList.remove('gjdm');
       var e = document.createElement('div'); e.id = 'gjdmEnd';
       e.innerHTML = '<div><div style="font-size:44px">' + (why === 'end' ? '⏰' : '🔒') + '</div><b>' + msg[0] + '</b><p>' + msg[1] + '</p><p>학원 앱 도입이 궁금하시면 편하게 연락 주세요.</p><a href="tel:0627142605">📞 062-714-2605</a></div>';
@@ -139,21 +146,22 @@
     var b = document.createElement('div'); b.id = 'gjdmBar';
     var R = [['visit', '상담자'], ['stu', '수강생'], ['adm', '관리자']];
     b.innerHTML = '<span class="t">🎁 체험 · <b id="gjdmLeft"></b></span>' + R.map(function (x) { return '<button type="button" data-r="' + x[0] + '"' + (st.role === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('');
-    b.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; if (x.dataset.r === st.role && !/\/(card|card_visit|hk)\.html$/.test(location.pathname)) { toast('지금 ' + x.textContent + ' 화면이에요.'); return; } setRole(x.dataset.r); });
+    b.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; if (x.dataset.gjg) { guide(true); return; } if (x.dataset.r === st.role && !/\/(card|card_visit|hk)\.html$/.test(location.pathname)) { toast('지금 ' + x.textContent + ' 화면이에요.'); return; } setRole(x.dataset.r); });
     document.body.appendChild(b); tick();
-    if (!st.hi) { st.hi = 1; save(); toast('1시간 동안 상담자·수강생·관리자 화면을 모두 써 볼 수 있어요. 모든 정보는 가상이에요.'); }
+    watermark();
+    if (!st.hi) { st.hi = 1; save(); toast('위쪽 버튼으로 상담자·수강생·관리자 화면을 바꿔 가며 둘러보세요.'); }
   }
   function tick() {
     var l = left(), el = document.getElementById('gjdmLeft');
     if (st.end && l <= 0) { endScreen('end'); return; }
-    if (el) el.textContent = st.end ? '남은 시간 ' + Math.ceil(l / 60000) + '분' : '확인 중…';
+    if (el) el.textContent = st.end ? Math.ceil(l / 60000) + '분 남음' : '확인 중…';
   }
   function verify(first) {
     oFetch('https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec?a=dm&t=' + st.t + '&dv=' + st.dv, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) { endScreen(j.why || 'none'); return; }
-        st.end = Date.now() + j.left * 1000; save();
+        st.end = Date.now() + j.left * 1000; if (j.m) st.m = j.m; save();
         if (j.left <= 0) { endScreen('end'); return; }
         var cv = document.getElementById('gjdmWait'); if (cv) cv.remove();
         if (document.body) bar(); tick();
@@ -172,6 +180,17 @@
   setInterval(tick, 15000);
   setInterval(function () { verify(false); }, 5 * 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); verify(false); } });
+
+  /* 복사·저장·인쇄·길게 누르기 막기 (화면 캡처 자체는 웹에서 막을 수 없어 받는 분 이름 워터마크를 넣어요) */
+  ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (ended) return; var t = e.target; if (ev === 'selectstart' && t && t.closest && t.closest('input,textarea')) return; e.preventDefault(); }, true);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (ended) return; var k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && /^(s|p|c|u|a)$/.test(k) && !(e.target.closest && e.target.closest('input,textarea'))) { e.preventDefault(); toast('체험 화면은 저장·인쇄·복사할 수 없어요.'); }
+    if (k === 'printscreen') { try { navigator.clipboard.writeText(''); } catch (x) {} toast('체험 화면은 캡처할 수 없어요.'); }
+  }, true);
+  window.addEventListener('beforeprint', function () { toast('체험 화면은 인쇄할 수 없어요.'); });
 
   /* 문자 보내기 · 관리자 번호 입력 · 알림 받기는 체험에서 막아요 */
   document.addEventListener('click', function (e) {

@@ -1624,7 +1624,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v130";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v131";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2016,11 +2016,13 @@ function spCur(){if(EXDEMO)return SP_DEMO;if(!SPD){try{SPD=JSON.parse(localStora
 function spPut(o){SPD=o;try{localStorage.setItem("gjsp",JSON.stringify(o))}catch(_){}}
 function spTok(){try{const t=localStorage.getItem("gjat"),at=+localStorage.getItem("gjatT")||0;return t&&Date.now()-at<864e5?t:""}catch(_){return ""}}
 function spFetch(){if(EXDEMO||SPB||!EX||!EX.school||!EX.grade)return;const k=spKey(),c=spCur(),age=c?Date.now()-c.at:1e12;
- if(c&&c.st==="ok"&&age<864e5*2)return;if(c&&c.st==="none"&&age<864e5)return;if(c&&c.st==="wait"&&age<2e4)return;
- const p=exConsult()?"":exPh(),tk=spTok();if(p.length!==11&&!tk)return;
+ if(c&&c.st==="ok"&&age<864e5*2)return;if(c&&c.st==="none"&&age<864e5)return;if(c&&c.st==="deny"&&age<6e5)return;if(c&&c.st==="wait"&&age<2e4)return;
+ const p=exPh(),tk=spTok();if(p.length!==11&&!tk)return;
  SPB=true;(async()=>{try{const j=await fetch(XAPI,{method:"POST",body:JSON.stringify({a:"splan",p,k:tk,nm:EX.school.nm,ad:EX.school.a||"",g:EX.grade})}).then(r=>r.json());
-  if(j&&j.ok){if(j.st==="ok"){spPut({key:k,st:"ok",at:Date.now(),school:j.school,term:j.term,subs:j.subs||[]});spRatio();SPN=0}
+  if(j&&j.ok===false&&j.stu===false)spPut({key:k,st:"deny",at:Date.now()});
+  else if(j&&j.ok){if(j.st==="ok"){spPut({key:k,st:"ok",at:Date.now(),school:j.school,term:j.term,subs:j.subs||[]});spRatio();SPN=0}
    else if(j.st==="none")spPut({key:k,st:"none",at:Date.now()});
+   else if(j.st==="ok"){}
    else{spPut({key:k,st:"wait",at:Date.now()});if(SPN<10){SPN++;clearTimeout(SPTM);SPTM=setTimeout(()=>{SPB=false;spFetch()},25000)}}
    if(spKey()===k&&document.getElementById("exW").classList.contains("on")&&/^(home|subj)$/.test(EXV)){const w=document.getElementById("exW"),sc=w.scrollTop;exDraw();w.scrollTop=sc}}}catch(_){}SPB=false})()}
 function spNm(s){return String(s||"").replace(/[\sⅠⅡⅢⅣ·ㆍ]/g,"").replace(/[12]$/,"")}
@@ -2037,6 +2039,8 @@ function spMon(w){const m=String(w||"").match(/(\d{1,2})\s*월/g);if(!m)return n
 function spPerfLeft(f){const mo=new Date().getMonth()+1;return (f.perfs||[]).filter(p=>{const e=spMon(p.when);return e==null||e>=mo||(mo>=8&&e<3)})}
 function spCard(k){const d=spCur();
  if(!d&&!SPB)return "";if(!d||d.st==="wait")return EX.school&&EX.school.nm?`<div class="exc spc"><p class="exht">🏫 학교 평가계획</p><p class="exn" style="margin:0">${exE(EX.school.nm)} 평가계획을 학교알리미에서 읽는 중이에요. 1~2분 뒤에 이 자리에 나와요.</p></div>`:"";
+ if(d.st==="none")return `<div class="exc spc"><p class="exht">🏫 학교 평가계획</p><p class="exn" style="margin:0">${exE(EX.school.nm)}은 학교알리미 평가계획을 아직 자동으로 읽을 수 없어요. 학교에서 받은 평가계획이 있으면 '과목별 평가 비율'에서 비율을 고쳐 주세요.</p></div>`;
+ if(d.st==="deny")return `<div class="exc spc"><p class="exht">🏫 학교 평가계획</p><p class="exn" style="margin:0">수강생 번호로 로그인하면 내 학교 평가계획이 자동으로 나와요.</p></div>`;
  if(d.st!=="ok")return "";const L=spList(k),f=spPick(k);if(!f)return "";const t=spTest(f),pl=spPerfLeft(f),pd=(f.perfs||[]).filter(p=>!pl.includes(p));
  const seg=[...(f.tests||[]).filter(x=>x.pct).map(x=>[x.n.replace(/정기시험|고사/g,"")+" 시험 "+x.pct,x.pct,x===t?"#2b1810":"#8d6e63"]),...(f.perfs||[]).filter(x=>x.pct).map((x,i)=>["수행 "+x.pct,x.pct,i%2?"#d8b84a":"#c9a227"])],tot=seg.reduce((a,b)=>a+b[1],0)||100;
  return `<div class="exc spc"><p class="exht">🏫 학교 평가계획 <small>${exE(d.term||"")}</small></p>

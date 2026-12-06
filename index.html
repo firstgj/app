@@ -1627,7 +1627,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v141";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v142";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2168,7 +2168,7 @@ ${Object.keys(EX.subs).map(n=>{const s=EX.subs[n];return `<div class="exgl${s.on
  if(EXDEMO){EXFULL=pvState()==="on";w.classList.toggle("exfull",EXFULL);h=(EXFULL?`<div class="expvt" id="exPvT">${pvBar()}</div>`:"")+h+`<div class="exlock" id="exLock" hidden><div>${EXFULL?`<b>🔒 직접 입력은 수강생 혜택이에요</b><span>지금은 예시 학생 화면을 전부 보고 계세요. 내 학교·내 점수를 넣어 쓰는 건 퍼스트 수강생이 되면 할 수 있어요.</span><a href="https://url.kr/9nlh29">상담 신청하기</a>`:pvBtns()}<button type="button" data-exunlock="1">예시 계속 보기</button></div></div>`+(EXFULL?"":pvForm("exPv","ex"));if(EXFULL)pvTick()}
  if(exConsult()&&!EXDEMO)h=`<div class="expvt">🔑 상담용 화면 · 닫으면 지워지고 저장되지 않아요</div>`+h;
  w.innerHTML=h;exKeep();
- if(EXV==="s1")exSchBind();if(EXV==="s2"){exAutoExam();spFetch()}if(EXV==="home")exAiLoad();if(/^(home|subj)$/.test(EXV))spFetch();
+ if(EXV==="s1")exSchBind();if(EXV==="s2"){exAutoExam();spFetch()}if(EXV==="home")exAiLoad();if(/^(home|subj)$/.test(EXV)){spFetch();exAutoExam(1)}
  if(EXDEMO&&EXV==="subj"){const lk=w.querySelector(".exlk"),ov=lk&&lk.querySelector(".exov");if(ov){const L=EXT==="b"?lk.querySelectorAll(".exph"):lk.querySelectorAll(":scope>.exc"),el=L[2];
   const top=el?el.offsetTop:lk.scrollHeight-200;ov.style.top=Math.max(120,top-10)+"px";lk.style.maxHeight=(top+340)+"px"}}}
 /* 1시간 전체 보기 */
@@ -2286,11 +2286,16 @@ function exSchBind(){const i=document.getElementById("exSch"),box=document.getEl
  i.addEventListener("input",()=>{clearTimeout(EXST);const q=i.value.trim();if(q.length<2){box.innerHTML="";return}
   EXST=setTimeout(async()=>{box.innerHTML='<p class="exn">찾는 중이에요…</p>';try{const j=await fetch(XAPI+"?a=school&q="+encodeURIComponent(q)).then(r=>r.json());if(i.value.trim()!==q)return;EXSR=j.list||[];
    box.innerHTML=EXSR.length?EXSR.map((it,k)=>`<button type="button" data-exsch="${k}"><b>${exE(it.n)}</b><span>${exE(String(it.a||"").replace("전남광주통합특별시","광주"))}</span></button>`).join(""):'<p class="exn">찾는 학교가 없어요. 이름을 다시 확인해 주세요.</p>'}catch(_){box.innerHTML='<p class="exn">인터넷 연결을 확인해 주세요. 학교 이름만 적고 넘어가도 돼요.</p>'}},400)})}
-async function exAutoExam(){const sc=EX.school||{},el=document.getElementById("exAuto");if(!sc.s||EXDEMO||(EX.exam&&EX.exam.date&&!EX.exam.auto))return;
- try{const j=await fetch(XAPI+"?a=exam&o="+encodeURIComponent(sc.o)+"&s="+encodeURIComponent(sc.s)).then(r=>r.json());const x=(j.exams||[])[0];
-  if(EXV!=="s2")return;const el2=document.getElementById("exAuto"),inp=document.getElementById("exDate");
-  if(x){const f=v=>v.slice(0,4)+"-"+v.slice(4,6)+"-"+v.slice(6,8);EX.exam={name:x.name||"이번 시험",date:f(x.start),end:f(x.end),auto:true};if(inp)inp.value=EX.exam.date;exSave();if(el2)el2.textContent="📅 학교 학사일정에서 불러왔어요: "+EX.exam.name+" "+exMD(EX.exam.date)+(EX.exam.end!==EX.exam.date?"~"+exMD(EX.exam.end):"")}
-  else if(el2)el2.textContent="학사일정에 아직 시험 날짜가 올라오지 않았어요. 직접 골라 주세요."}catch(_){const el2=document.getElementById("exAuto");if(el2)el2.textContent="학사일정을 불러오지 못했어요. 직접 골라 주세요."}}
+async function exAutoExam(bg){const sc=EX.school||{};if(!sc.s||EXDEMO||!EX.grade||(EX.exam&&EX.exam.date&&!EX.exam.auto))return;
+ if(bg){if(!(EX.exam&&EX.exam.auto)||window.EXAC)return;window.EXAC=1}
+ const say=m=>{const e=document.getElementById("exAuto");if(e&&EXV==="s2")e.textContent=m};
+ try{const j=await fetch(XAPI+"?a=exam&o="+encodeURIComponent(sc.o)+"&s="+encodeURIComponent(sc.s)+"&g="+EX.grade).then(r=>r.json());if(!j.ok)throw 0;
+  const x=(j.exams||[])[0],inp=document.getElementById("exDate"),f=v=>v.slice(0,4)+"-"+v.slice(4,6)+"-"+v.slice(6,8),was=EX.exam&&EX.exam.date;
+  if(x){const cn=v=>String(v||"").replace(/[1-6]([,·~\-]\s*[1-6])*\s*학년\s*/g,"").trim();EX.exam={name:cn(x.name)||"이번 시험",date:f(x.start),end:f(x.end),auto:true};if(inp&&EXV==="s2")inp.value=EX.exam.date;exSave();say("📅 학교 학사일정에서 불러왔어요: "+EX.grade+"학년 "+EX.exam.name+" "+exMD(EX.exam.date)+(EX.exam.end!==EX.exam.date?"~"+exMD(EX.exam.end):""))}
+  else{if(EX.exam&&EX.exam.auto){EX.exam=null;if(inp&&EXV==="s2")inp.value="";exSave()}
+   const p=j.past;say(p?"📅 "+EX.grade+"학년 "+(String(p.name||"").replace(/[1-6]([,·~\-]\s*[1-6])*\s*학년\s*/g,"").trim()||"정기시험")+"은 "+exMD(f(p.start))+(p.end!==p.start?"~"+exMD(f(p.end)):"")+"에 끝났어요. 다음 시험 날짜가 학사일정에 올라오면 자동으로 불러와요. 지금은 직접 골라 주세요.":"학사일정에 아직 "+EX.grade+"학년 시험 날짜가 올라오지 않았어요. 직접 골라 주세요.")}
+  if(bg&&(EX.exam&&EX.exam.date)!==was&&EXV!=="s2"){if(!(EX.exam&&EX.exam.date))EXV="s2";exDraw()}
+ }catch(_){say("학사일정을 불러오지 못했어요. 직접 골라 주세요.")}}
 function exGrab(){const g=id=>{const e=document.getElementById(id);return e?e.value.trim():null};
  if(EXV==="s1"){const v=g("exSch");if(v!=null){EX.school=EX.school||{};if(EX.school.s&&v!==EX.school.nm){delete EX.school.s;delete EX.school.o;delete EX.school.a}EX.school.nm=v}}
  if(EXV==="s2"){const v=g("exDate");if(v!=null){EX.exam=EX.exam||{name:"이번 시험"};if(EX.exam.auto&&v!==EX.exam.date){EX.exam.auto=false;EX.exam.name="이번 시험"}EX.exam.date=v}}

@@ -219,7 +219,15 @@ input{font:inherit;font-size:18px;letter-spacing:.08em;min-height:56px;border-ra
 body.adm-on .card.trial,body.adm-on #trialCta,body.adm-on #v-home .trust,body.adm-on #v-home .visit,body.adm-on #t-trial,body.adm-on #t-fee,body.adm-on .tabbar a.main{display:none!important}
 body.adm-on .tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 #t-reg{display:none!important}body.adm-on #t-reg{display:flex!important}
-.rgx .pk2{display:grid;gap:8px;margin-top:6px}.rgx .pk2 button{border:1.5px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:15.5px;font-weight:900;text-align:left;background:var(--card);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between}.rgx .pk2 button span{color:var(--sub);font-weight:500;font-size:13px}
+.rgx .fisec{border-top:1px dashed var(--line);margin:16px 0 4px;padding-top:14px}.fisec h4{margin:0 0 4px}.fisec p{margin:0 0 10px;color:var(--sub);font-size:13.5px}
+.fich{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fich button{border:0;background:#fff3cf;color:#5a3d00;border-radius:12px;padding:12px 8px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.fiw{position:fixed;inset:0;z-index:95;background:#1d110b;display:none;flex-direction:column;color-scheme:light}.fiw.on{display:flex}
+.fit{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;color:#fff}.fit b{flex:1;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fit button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;flex:none}
+.fib{flex:1;overflow:auto;padding:0 14px 10px}.fiimg{width:100%;max-width:560px;display:block;margin:0 auto;border-radius:12px}.fip{color:#e9dccd;margin:4px 2px 12px}
+.fil{display:grid;gap:8px}.fil button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:14px;padding:16px;background:#fff;color:#2a1810;font:inherit;font-size:16px;font-weight:900;text-align:left;cursor:pointer}.fil button span{color:#8a7666;font-weight:500}
+.fbtn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:54px;margin-top:8px;border:0;border-radius:14px;background:#f4ece1;color:#2a1810;font:inherit;font-size:16px;font-weight:900;text-decoration:none;cursor:pointer}.fbtn.y{background:#f9c53a}.fif{padding:4px 14px calc(14px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}.fif .bb{margin-top:8px}.fif .err{color:#ffb4a0;margin:0;font-size:13px}
+.pk2{display:grid;gap:8px;margin-top:6px}.rgx .pk2 button{border:1.5px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:15.5px;font-weight:900;text-align:left;background:var(--card);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between}.rgx .pk2 button span{color:var(--sub);font-weight:500;font-size:13px}
 .wnsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:12px;padding:4px;margin:0 0 12px}
 .wnsw button{min-height:40px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:900;font-size:14.5px;color:var(--sub);cursor:pointer}
 .wnsw button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -1098,7 +1106,7 @@ const RG_P=[["startup","카페창업"],["job","취업"],["ipsi","입시"],["cert
 function rgHas(k){return (FEE||[]).some(r=>r.p===FEE_P[k]&&(r.k==="패키지"||r.k==="과정")&&feeNum(r.w))}
 function rgStart(){if(!FEE){toast("수강료를 불러오는 중이에요. 잠시 후 다시 눌러 주세요.");feeLoad();return}const k=(location.hash||"#home").slice(1),key=k==="cert"?"cert_"+certTab:k;
  if(FEE_P[key]&&rgHas(key)){rgOpen(key);return}
- RG={step:0};document.getElementById("regBx").innerHTML=`<h4>📝 입학원서</h4><p>어떤 과정으로 등록하나요?</p><div class="pk2">${RG_P.filter(([k])=>rgHas(k)).map(([k,l])=>`<button type="button" data-rgk="${k}">${l}<span>›</span></button>`).join("")||'<p class="err">수강료 탭에 금액이 들어간 과정이 없어요.</p>'}</div><button type="button" class="bb g" data-rg="close">취소</button>`;document.getElementById("regSheet").classList.add("on")}
+ RG={step:0};document.getElementById("regBx").innerHTML=`<h4>📝 입학원서</h4><p>어떤 과정으로 등록하나요?</p><div class="pk2">${RG_P.filter(([k])=>rgHas(k)).map(([k,l])=>`<button type="button" data-rgk="${k}">${l}<span>›</span></button>`).join("")||'<p class="err">수강료 탭에 금액이 들어간 과정이 없어요.</p>'}</div>${fiSec()}<button type="button" class="bb g" data-rg="close">취소</button>`;document.getElementById("regSheet").classList.add("on")}
 function rgItems(){const p=FEE_P[rgKey()];return (FEE||[]).filter(r=>r.p===p&&(r.k==="패키지"||r.k==="과정")&&feeNum(r.w))}
 function rgYmd(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10)}
 function rgNum(v){return Number(String(v||"").replace(/[^\d.]/g,""))||0}
@@ -1139,10 +1147,63 @@ ${RG.open?`<div class="cs">${items.map((r,i)=>`<button type="button" data-rgi="$
   document.getElementById("rgDate").onchange=e=>{RG.date=e.target.value};return}
  const r=RG.res,tel=RG.tel.replace(/\D/g,""),telF=tel.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3"),gd=RG.guard.replace(/\D/g,""),wish=(RG.days.join("·")||"요일 상관없음")+" / "+(RG.times.join("·")||"시간 상관없음");
  b.innerHTML=`${stp}<div class="rdn"><div class="ic">🎉</div><b class="t">등록이 완료됐어요</b><p class="rsub">아래 확인서를 카톡으로 보내 주세요.</p>
-<p class="err" id="rgErr"></p><button type="button" class="bb kk" data-rg="kakao">${RG.sent?"✓ 카톡 발송 완료 · 다시 보내기":"💬 등록 안내 카톡 보내기"}</button><button type="button" class="bb g" data-rg="save">🖼 확인서 이미지 저장</button>
+<p class="err" id="rgErr"></p><button type="button" class="bb kk" data-rg="kakao">${RG.sent?"✓ 카톡 발송 완료 · 다시 보내기":"💬 등록 안내 카톡 보내기"}</button><button type="button" class="bb g" data-rg="save">🖼 확인서 이미지 저장</button><button type="button" class="bb g" data-fik="${RG.key}">💰 등록생용 수강료 이미지 보내기</button>
 <img class="rcpt" id="rgImg" alt="수강 등록 확인서">
 <a class="bb g" href="https://docs.google.com/spreadsheets/d/1VOqnMrdPJ4XAxDFDWsyH5Cn9wo22ZbnzUqN6Kxxa36I/edit#gid=511173399" target="_blank" rel="noopener">수강 배정하러 가기</a><button type="button" class="bb g" data-rg="close">닫기</button></div>`;
  const cv=rgRcpt();document.getElementById("rgImg").src=cv.toDataURL("image/png");cv.toBlob(bl=>{if(RG)RG.blob=bl},"image/png")}
+/* 등록생용 수강료 이미지 (2026-12-06) */
+const FI_L={startup:"카페창업",job:"취업",ipsi:"입시",hobby:"취미",cert_barista:"바리스타 자격증",cert_baking:"제과제빵 자격증"},FI_LK={hobby:1,cert_barista:1,cert_baking:1};
+let FIO=null,FIB=null,FIK="";
+function fiData(k){const rows=(FEE||[]).filter(r=>r.p===FEE_P[k]),cs=rows.filter(r=>r.k==="과정"&&feeNum(r.w)),pk=rows.filter(r=>r.k==="패키지"&&feeNum(r.w)),nt=rows.filter(r=>r.k==="안내"&&String(r.n||"").trim()).map(r=>String(r.n).trim());return {cs,pk,nt}}
+function fiOpts(k){const d=fiData(k),L=FI_L[k],o=[];
+ if(d.pk.length>1){d.pk.forEach(p=>{const inc=String(p.inc||"").split(/[,，]/).map(x=>x.trim()).filter(Boolean),rs=inc.map(n=>d.cs.find(x=>feeN(x.n)===feeN(n))).filter(Boolean);o.push({lab:(p.rec?"🏆 ":"")+p.n,title:L+" · "+p.n,pk:[p],cs:rs,cst:rs.length?"포함 과정 ("+rs.length+"개)":"",chips:!rs.length,nt:d.nt,lk:FI_LK[k]})});if(d.cs.length)o.push({lab:"과정별 수강료",title:L+" · 과정별 수강료",pk:[],cs:d.cs,cst:"",nt:d.nt,lk:FI_LK[k]})}
+ else o.push({lab:L,title:L+" 수강료 안내",pk:d.pk,cs:d.cs,cst:d.pk.length&&d.cs.length?"과정별 수강료":"",chips:true,nt:d.nt,lk:FI_LK[k]});
+ return o}
+function fiWon(n){return n%10000===0?(n/10000).toLocaleString()+"만 원":n.toLocaleString()+"원"}
+function fiCanvas(op){const W=1080,P=40,F='"Noto Sans KR",system-ui,sans-serif',cv=document.createElement("canvas");cv.width=W;cv.height=8000;const x=cv.getContext("2d");x.textBaseline="alphabetic";
+ const fo=(w,z)=>{x.font=w+" "+z+"px "+F},tw=t=>x.measureText(t).width;
+ const rr=(X,Y,w,h,r,fill,stroke,lw)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke()}};
+ const wrap=(t,mw)=>{const o=[];let l="";for(const ch of String(t)){if(tw(l+ch)>mw&&l){o.push(l);l=ch}else l+=ch}if(l)o.push(l);return o};
+ const del=(t,X,Y)=>{x.fillText(t,X,Y);const w=tw(t);x.fillRect(X,Y-x.measureText("가").actualBoundingBoxAscent*.42,w,2)};
+ x.fillStyle="#f6f1ea";x.fillRect(0,0,W,8000);
+ const hg=x.createLinearGradient(0,0,W,250);hg.addColorStop(0,"#3a2216");hg.addColorStop(1,"#2a1810");x.fillStyle=hg;x.fillRect(0,0,W,250);
+ fo(700,26);x.fillStyle="#f9c53a";x.fillText("퍼스트바리스타제과제빵학원 광주점",52,78);
+ fo(900,54);x.fillStyle="#fff";let tl=wrap(op.title,W-104),ty=150;if(tl.length>1){fo(900,44);tl=wrap(op.title,W-104);ty=136}tl.slice(0,2).forEach((l,i)=>x.fillText(l,52,ty+i*54));
+ const dd=new Date(Date.now()+9*3600e3);fo(400,26);x.fillStyle="rgba(255,255,255,.7)";x.fillText(dd.getUTCFullYear()+"년 "+(dd.getUTCMonth()+1)+"월 "+dd.getUTCDate()+"일 기준",52,222);
+ let y=290;const CW=W-2*P;
+ op.pk.forEach(p=>{const inc=op.chips?String(p.inc||"").split(/[,，]/).map(v=>v.trim()).filter(Boolean):[],w=feeNum(p.w),o=Math.max(feeNum(p.o),w),bx=P,by=y+(p.rec?16:0),ix=bx+36;
+  let h=36+44;fo(500,24);let cy=0,cx=0;const chipPos=[];inc.forEach(c=>{const cwid=tw(c)+32;if(cx+cwid>CW-72&&cx>0){cx=0;cy+=54}chipPos.push([cx,cy,c,cwid]);cx+=cwid+10});if(inc.length)h+=cy+54+16;h+=(o>w?34:0)+62+30;if(p.b)h+=90;
+  rr(bx,by,CW,h,36,"#fff","#f9c53a",4);
+  if(p.rec){fo(800,24);const rw=tw("🏆 "+p.rec)+40;rr(bx+32,by-24,rw,48,24,"#c0392b");x.fillStyle="#fff";x.fillText("🏆 "+p.rec,bx+52,by+8)}
+  let yy=by+36+40;fo(900,38);x.fillStyle="#2a1810";x.fillText(p.n,ix,yy);if(p.d){const nx=ix+tw(p.n)+14;fo(700,24);const dw=tw(p.d)+28;rr(nx,yy-32,dw,40,12,"#2a1810");x.fillStyle="#f9c53a";x.fillText(p.d,nx+14,yy-4)}
+  yy+=20;if(inc.length){fo(500,24);chipPos.forEach(([cx2,cy2,c,cwid])=>{rr(ix+cx2,yy+cy2,cwid,44,16,"#f4ece1");x.fillStyle="#5a4636";x.fillText(c,ix+cx2+16,yy+cy2+30)});yy+=cy+54+16}
+  if(o>w){fo(500,28);x.fillStyle="#a8968a";del(fiWon(o),ix,yy+28);yy+=34}
+  fo(900,54);x.fillStyle="#2a1810";x.fillText(fiWon(w),ix,yy+56);
+  if(o>w){fo(800,26);const s=fiWon(o-w)+" 할인",sw=tw(s)+40;rr(bx+CW-36-sw,yy+6,sw,56,16,"#fde8e4");x.fillStyle="#c0392b";x.fillText(s,bx+CW-36-sw+20,yy+44)}
+  yy+=62+20;if(p.b){rr(ix,yy,CW-72,70,20,"#fff8e6");fo(700,27);x.fillStyle="#7a5200";x.fillText("🎁 "+p.b,ix+24,yy+45);yy+=90}
+  y=by+h+28});
+ if(op.cs.length){if(op.cst){fo(800,32);x.fillStyle="#2a1810";x.fillText(op.cst,P+8,y+34);y+=58}
+  const rh=96,h=op.cs.length*rh+8;rr(P,y,CW,h,32,"#fff");op.cs.forEach((r,i)=>{const ry=y+4+i*rh,w=feeNum(r.w),o=Math.max(feeNum(r.o),w);fo(800,30);x.fillStyle="#2a1810";const nm=wrap(r.n,CW-330)[0];x.fillText(nm,P+32,ry+46);if(r.d){fo(400,24);x.fillStyle="#8a7666";x.fillText(r.d,P+32,ry+80)}
+   x.textAlign="right";if(o>w){fo(500,24);x.fillStyle="#a8968a";const t=fiWon(o);x.fillText(t,P+CW-32,ry+38);x.fillRect(P+CW-32-tw(t),ry+29,tw(t),2)}fo(900,32);x.fillStyle="#2a1810";x.fillText(fiWon(w),P+CW-32,ry+(o>w?78:62));x.textAlign="left";
+   if(i<op.cs.length-1){x.fillStyle="#eee3d6";x.fillRect(P+32,ry+rh-1,CW-64,2)}});y+=h+24}
+ if(op.lk){rr(P,y,CW,124,32,"#2a1810");fo(900,32);x.fillStyle="#f9c53a";x.fillText("🎁 수료 전 연계 등록 시 20% 할인",P+32,y+52);fo(400,25);x.fillStyle="rgba(255,255,255,.85)";x.fillText("지금 과정이 끝나기 전에 다음 과정을 등록하면 받을 수 있어요.",P+32,y+94);y+=148}
+ op.nt.forEach(t=>{fo(500,26);x.fillStyle="#5a4636";wrap("✔ "+t,CW-16).forEach(l=>{x.fillText(l,P+8,y+30);y+=40})});
+ y+=24;x.fillStyle="#2a1810";x.fillRect(0,y,W,140);x.textAlign="center";fo(900,34);x.fillStyle="#f9c53a";x.fillText("수강 문의 062-714-2605",W/2,y+58);fo(400,24);x.fillStyle="rgba(255,255,255,.8)";x.fillText("광주 서구 상무중앙로 43 BYC빌딩 6층 · app.firstgj.kr",W/2,y+102);x.textAlign="left";y+=140;
+ const out=document.createElement("canvas");out.width=W;out.height=y;out.getContext("2d").drawImage(cv,0,0);return out}
+function fiW(){let w=document.getElementById("fiW");if(!w){w=document.createElement("div");w.id="fiW";w.className="fiw";document.body.appendChild(w)}return w}
+function fiList(k){FIK=k;const o=fiOpts(k);if(o.length===1)return fiShow(o[0],false);FIO=o;const w=fiW();
+ w.innerHTML=`<div class="fit"><b>💰 ${esc(FI_L[k])} 수강료 이미지</b><button type="button" data-fix="1">✕</button></div><div class="fib"><p class="fip">보낼 반을 골라 주세요.</p><div class="fil">${o.map((v,i)=>`<button type="button" data-fio="${i}">${esc(v.lab)}<span>›</span></button>`).join("")}</div></div>`;w.classList.add("on")}
+function fiShow(op,back){const w=fiW(),cv=fiCanvas(op);FIB=null;cv.toBlob(b=>{FIB=b},"image/png");
+ w.innerHTML=`<div class="fit">${back?`<button type="button" data-fiback="1">‹</button>`:""}<b>${esc(op.title)}</b><button type="button" data-fix="1">✕</button></div><div class="fib"><img class="fiimg" src="${cv.toDataURL("image/png")}" alt="${esc(op.title)}"></div>
+<div class="fif"><p class="err" id="fiErr"></p><button type="button" class="fbtn y" data-fisend="1">📤 카톡·문자로 보내기</button><a class="fbtn" download="수강료_${esc(op.title).replace(/[\s·]+/g,"_")}.png" href="${cv.toDataURL("image/png")}">⬇️ 이미지 저장</a></div>`;w.dataset.t=op.title;w.classList.add("on");w.querySelector(".fib").scrollTop=0}
+async function fiSend(){const e=document.getElementById("fiErr");if(!FIB){e.textContent="이미지를 만드는 중이에요. 잠시 후 다시 눌러 주세요.";return}const t=fiW().dataset.t||"수강료",f=new File([FIB],"수강료_"+t.replace(/[\s·]+/g,"_")+".png",{type:"image/png"});
+ if(!(navigator.canShare&&navigator.canShare({files:[f]}))){e.textContent="이 기기에서는 바로 보내기가 안 돼요. '이미지 저장' 후 카톡에 첨부해 주세요.";return}
+ try{await navigator.share({files:[f],title:t})}catch(er){if(er&&er.name==="AbortError")return;e.textContent="보내지 못했어요. 다시 눌러 주세요."}}
+function fiSec(){const ks=RG_P.filter(([k])=>rgHas(k));if(!ks.length)return "";return `<div class="fisec"><h4>💰 등록생용 수강료 이미지</h4><p>등록한 분께 보낼 수강료 이미지예요. 상담 중에는 열지 말아 주세요.</p><div class="fich">${ks.map(([k])=>`<button type="button" data-fik="${k}">${esc(FI_L[k])}</button>`).join("")}</div></div>`}
+document.addEventListener("click",e=>{const t=e.target,k=t.closest("[data-fik]");if(k){e.preventDefault();e.stopPropagation();if(!FEE){toast("수강료를 불러오는 중이에요. 잠시 후 다시 눌러 주세요.");return}fiList(k.dataset.fik);return}
+ if(!t.closest("#fiW"))return;const d=(t.closest("[data-fix],[data-fio],[data-fiback],[data-fisend]")||{}).dataset;if(!d)return;
+ if(d.fix){fiW().classList.remove("on");return}if(d.fio!=null){fiShow(FIO[+d.fio],true);return}if(d.fiback){fiList(FIK);return}if(d.fisend){fiSend()}},true);
+
 function rgRcpt(){const c=rgCalc(),W=1080,P=72,F='"Noto Sans KR",system-ui,sans-serif',cv=document.createElement("canvas");cv.width=W;cv.height=3200;const x=cv.getContext("2d");
  const fo=(w,z)=>{x.font=w+" "+z+"px "+F},wrap=(t,mw)=>{const o=[];let l="";String(t).split(/(\s+)/).forEach(w=>{if(!w)return;if(x.measureText(l+w).width<=mw||!l.trim()){if(x.measureText(w).width>mw&&!l.trim()){for(const ch of w){if(x.measureText(l+ch).width>mw&&l){o.push(l);l=ch}else l+=ch}}else l+=w}else{o.push(l.trimEnd());l=w.trimStart()}});if(l.trim())o.push(l.trim());return o};
  const rr=(X,Y,w,h,r,col)=>{x.fillStyle=col;x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);x.fill()};
@@ -1531,7 +1592,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v121";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v122";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

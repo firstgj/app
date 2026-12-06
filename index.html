@@ -1627,7 +1627,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v135";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v136";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2101,7 +2101,7 @@ function exDemo(){const T=new Date(Date.now()+9*3600e3),dk=n=>{const d=new Date(
   done:{},cards:[{s:"국어",f:"직유법",b:"'~처럼, ~같이'를 써서 빗대는 표현",due:dk(0)},{s:"영어",f:"despite",b:"~에도 불구하고 (뒤에 명사)",due:dk(0)}],
   res:[{k:"국어",d:dk(-60),from:49,v:58,goal:60},{k:"수학",d:dk(-60),from:38,v:45,goal:48}],share:{on:true,mode:"sc"}};
  for(let i=1;i<=4;i++)EX.done[dk(-i)]=["x"];EXV="home";EXS="";const w=document.getElementById("exW");w.classList.add("on");exPush();document.body.style.overflow="hidden";exDraw();w.scrollTop=0;
- const t=exTasks();if(t[0])EX.done[dk(0)]=[t[0].id];exDraw()}
+ const t=exTasks();if(t[0])EX.done[dk(0)]=[t[0].id];EXV="subj";EXS="수학";EXT="a";exDraw();w.scrollTop=0}
 let EXBK=false,PVT2=null;
 function myTick(){clearInterval(PVT2);PVT2=setInterval(()=>{if(!/^#(ipsi|startup)-my$/.test(location.hash)){clearInterval(PVT2);return}
  if(pvState()!=="on"){clearInterval(PVT2);dispatchEvent(new HashChangeEvent("hashchange"));return}

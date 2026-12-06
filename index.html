@@ -311,7 +311,10 @@ body.adm-on .tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 .exgl input.t{border-color:#e0a419;background:#fff8e6;font-weight:900;color:#b3741a}.exgl input:disabled{opacity:.4}
 .exadd{display:grid;grid-template-columns:1fr 80px;gap:8px;margin-top:12px}.exadd button{border:0;border-radius:14px;background:#2a1810;color:#fff;font:inherit;font-weight:900;cursor:pointer}
 .exc{background:#fff;border:1px solid #eadfd2;border-radius:18px;padding:16px;margin-bottom:12px}
-.spc{border-color:#e9cf7a;background:#fffdf6}.spnm{font-weight:800;margin:0 0 8px}.spch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.spch button{border:1px solid #d9c9b8;background:#fff;border-radius:20px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;color:#5a4a3e;cursor:pointer}.spch button.on{background:#2a1810;color:#f4c542;border-color:#2a1810}
+.spc{border-color:#e9cf7a;background:#fffdf6}
+.spld{border:2px solid #f4c542;background:#fff8e1}.spld1{display:flex;align-items:center;gap:10px;font-size:16px}.spld1 b{font-weight:900;color:#2a1810}
+.spspin{width:22px;height:22px;border-radius:50%;border:3px solid #f1dfa6;border-top-color:#c9921a;animation:spsp .8s linear infinite;flex:none}@keyframes spsp{to{transform:rotate(360deg)}}
+.spprog{height:6px;border-radius:6px;background:#f1e6c8;overflow:hidden;margin-top:12px;position:relative}.spprog i{position:absolute;top:0;bottom:0;width:35%;border-radius:6px;background:#c9921a;animation:sppg 1.4s ease-in-out infinite}@keyframes sppg{0%{left:-35%}100%{left:100%}}.spnm{font-weight:800;margin:0 0 8px}.spch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.spch button{border:1px solid #d9c9b8;background:#fff;border-radius:20px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;color:#5a4a3e;cursor:pointer}.spch button.on{background:#2a1810;color:#f4c542;border-color:#2a1810}
 .spbar{display:flex;height:28px;border-radius:9px;overflow:hidden}.spbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden}
 .spbig{background:#fff7dc;border:1.5px solid #f4c542;border-radius:12px;padding:12px;margin-top:10px}.spbig>b{display:block;font-size:15px;margin-bottom:4px}.sprw{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px dashed #eadfd3}.sprw:last-child{border:0}
 .spsc{display:flex;flex-wrap:wrap;gap:6px}.spsc span{background:#f3ece4;border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600}
@@ -1624,7 +1627,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v131";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v133";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2011,7 +2014,7 @@ let EXAIB=false;
 /* 학교 평가계획 (학교알리미) */
 let SPD=null,SPB=false,SPN=0,SPTM=null;
 const SP_DEMO={key:"demo",st:"ok",at:0,school:"예시 학교",term:"2026학년도 2학기 (예시)",subs:[{name:"미적분Ⅰ",exam:60,perf:40,essay:52,tests:[{n:"1차",pct:30,mc:24,es:6,when:"9-10월",scope:["함수의 극한과 연속","미분계수와 도함수","접선의 방정식","증가·감소와 극값"]},{n:"2차",pct:30,mc:24,es:6,when:"12월",scope:["함수 그래프 개형","방정식·부등식 활용","속도와 가속도","부정적분","정적분","곡선과 넓이","속도와 거리"]}],perfs:[{name:"함수의 극한과 연속 주제탐구",when:"9월",pct:20},{name:"미분 문제 만들기",when:"11월",pct:20}]}]};
-function spKey(){const sc=EX&&EX.school||{};return sc.nm&&EX.grade?sc.nm+"|"+EX.grade:""}
+function spKey(){const sc=EX&&EX.school||{};return sc.nm&&EX.grade?sc.nm+"|"+EX.grade+"|2":""}
 function spCur(){if(EXDEMO)return SP_DEMO;if(!SPD){try{SPD=JSON.parse(localStorage.getItem("gjsp")||"null")}catch(_){SPD=null}}const k=spKey();return SPD&&k&&SPD.key===k?SPD:null}
 function spPut(o){SPD=o;try{localStorage.setItem("gjsp",JSON.stringify(o))}catch(_){}}
 function spTok(){try{const t=localStorage.getItem("gjat"),at=+localStorage.getItem("gjatT")||0;return t&&Date.now()-at<864e5?t:""}catch(_){return ""}}
@@ -2027,8 +2030,8 @@ function spFetch(){if(EXDEMO||SPB||!EX||!EX.school||!EX.grade)return;const k=spK
    if(spKey()===k&&document.getElementById("exW").classList.contains("on")&&/^(home|subj)$/.test(EXV)){const w=document.getElementById("exW"),sc=w.scrollTop;exDraw();w.scrollTop=sc}}}catch(_){}SPB=false})()}
 function spNm(s){return String(s||"").replace(/[\sⅠⅡⅢⅣ·ㆍ]/g,"").replace(/[12]$/,"")}
 function spCat(n){n=String(n);return /역학|에너지|물질|세포|대사|생물|과학/.test(n)&&!/사회/.test(n)?"sci":exCat(n)}
-function spList(k){const d=spCur();if(!d||d.st!=="ok")return [];const L=(d.subs||[]).filter(x=>(x.tests&&x.tests.length)||x.exam),nk=spNm(k),c=spCat(k);
- return L.filter(x=>{const n=spNm(x.name);return n===nk||n.includes(nk)||nk.includes(n)||(c!=="etc"&&spCat(x.name)===c)})}
+function spList(k){const d=spCur();if(!d||d.st!=="ok")return [];const L=d.subs||[],nk=spNm(k),c=spCat(k),ex=x=>(x.tests&&x.tests.length)||x.exam>0;
+ return L.filter(x=>{const n=spNm(x.name);return ((n===nk||n.includes(nk)||nk.includes(n))&&(ex(x)||(x.perfs&&x.perfs.length)))||(c!=="etc"&&spCat(x.name)===c&&ex(x))})}
 function spPick(k){const L=spList(k);if(!L.length)return null;const s=EX.subs[k]||{},nk=spNm(k);return L.find(x=>x.name===s.ps)||L.find(x=>spNm(x.name)===nk)||L.find(x=>spNm(x.name).includes(nk)||nk.includes(spNm(x.name)))||L[0]}
 function spTest(f){const T=(f&&f.tests||[]).filter(t=>t.pct||(t.scope&&t.scope.length));if(!T.length)return null;const nm=String(EX.exam&&EX.exam.name||"");let i=-1;
  if(/1차|중간/.test(nm))i=T.findIndex(t=>/1|중간/.test(t.n));else if(/2차|기말/.test(nm))i=T.findIndex(t=>/2|기말/.test(t.n));
@@ -2037,16 +2040,19 @@ function spTest(f){const T=(f&&f.tests||[]).filter(t=>t.pct||(t.scope&&t.scope.l
 function spRatio(){if(!EX||!EX.subs)return;let ch=false;Object.keys(EX.subs).forEach(k=>{const s=EX.subs[k],f=spPick(k);if(f&&f.exam>0&&f.exam<100&&!s.rm&&s.r!==f.exam){s.r=f.exam;ch=true}});if(ch&&!EXDEMO)exSave()}
 function spMon(w){const m=String(w||"").match(/(\d{1,2})\s*월/g);if(!m)return null;return Math.max(...m.map(x=>+x.replace(/\D/g,"")))}
 function spPerfLeft(f){const mo=new Date().getMonth()+1;return (f.perfs||[]).filter(p=>{const e=spMon(p.when);return e==null||e>=mo||(mo>=8&&e<3)})}
+function spIsLoading(){const d=spCur();return !EXDEMO&&!!(EX&&EX.school&&EX.school.nm)&&((!d&&SPB)||(d&&d.st==="wait"))}
+function spLoading(){return EX&&EX.school&&EX.school.nm?`<div class="exc spc spld"><p class="exht">🏫 학교 평가계획</p><div class="spld1"><i class="spspin"></i><b>평가계획 불러오는 중…</b></div><p class="exn" style="margin:8px 0 0">잠시만 기다려 주세요. ${exE(EX.school.nm)} 평가계획을 학교알리미에서 읽고 있어요.<br>처음 접속 시 1~2분 뒤에 이 자리에 나와요.</p><div class="spprog"><i></i></div></div>`:""}
 function spCard(k){const d=spCur();
- if(!d&&!SPB)return "";if(!d||d.st==="wait")return EX.school&&EX.school.nm?`<div class="exc spc"><p class="exht">🏫 학교 평가계획</p><p class="exn" style="margin:0">${exE(EX.school.nm)} 평가계획을 학교알리미에서 읽는 중이에요. 1~2분 뒤에 이 자리에 나와요.</p></div>`:"";
+ if(!d&&!SPB)return "";if(!d||d.st==="wait")return spLoading();
  if(d.st==="none")return `<div class="exc spc"><p class="exht">🏫 학교 평가계획</p><p class="exn" style="margin:0">${exE(EX.school.nm)}은 학교알리미 평가계획을 아직 자동으로 읽을 수 없어요. 학교에서 받은 평가계획이 있으면 '과목별 평가 비율'에서 비율을 고쳐 주세요.</p></div>`;
  if(d.st==="deny")return `<div class="exc spc"><p class="exht">🏫 학교 평가계획</p><p class="exn" style="margin:0">수강생 번호로 로그인하면 내 학교 평가계획이 자동으로 나와요.</p></div>`;
- if(d.st!=="ok")return "";const L=spList(k),f=spPick(k);if(!f)return "";const t=spTest(f),pl=spPerfLeft(f),pd=(f.perfs||[]).filter(p=>!pl.includes(p));
+ if(d.st!=="ok")return "";const L=spList(k),f=spPick(k);
+ if(!f){const al=(d.subs||[]).filter(x=>(x.tests&&x.tests.length)||x.exam>0).map(x=>x.name);return `<div class="exc spc"><p class="exht">🏫 학교 평가계획 <small>${exE(d.term||"")}</small></p><p class="exn" style="margin:0">${exE(EX.school.nm)} ${EX.grade}학년 평가계획에서 '${exE(k)}'과 맞는 과목을 찾지 못했어요.${al.length?` 이 학년 정기시험 과목은 <b>${al.map(exE).join(", ")}</b>예요. 과목 목표 화면에서 같은 이름으로 과목을 추가하면 연결돼요.`:""}</p></div>`}const t=spTest(f),pl=spPerfLeft(f),pd=(f.perfs||[]).filter(p=>!pl.includes(p));
  const seg=[...(f.tests||[]).filter(x=>x.pct).map(x=>[x.n.replace(/정기시험|고사/g,"")+" 시험 "+x.pct,x.pct,x===t?"#2b1810":"#8d6e63"]),...(f.perfs||[]).filter(x=>x.pct).map((x,i)=>["수행 "+x.pct,x.pct,i%2?"#d8b84a":"#c9a227"])],tot=seg.reduce((a,b)=>a+b[1],0)||100;
  return `<div class="exc spc"><p class="exht">🏫 학교 평가계획 <small>${exE(d.term||"")}</small></p>
 ${L.length>1?`<div class="spch">${L.map(x=>`<button type="button" data-sps="${exE(k)}|${exE(x.name)}"${x===f?' class="on"':""}>${exE(x.name)}</button>`).join("")}</div>`:`<p class="spnm">${exE(f.name)}</p>`}
 ${seg.length?`<div class="spbar">${seg.map(([l,v,c])=>`<i style="width:${(v/tot*100).toFixed(1)}%;background:${c}">${v/tot>=.14?exE(l):""}</i>`).join("")}</div>`:""}
-<p class="exn" style="margin:6px 0 0">${f.exam!=null?`정기시험 ${f.exam}%`:""}${f.perf!=null?` · 수행평가 ${f.perf}%`:""}${f.essay?` · <b>서술·논술형 ${f.essay}%</b>`:""}</p>
+${!t&&!(f.exam>0)?`<p class="exn" style="margin:6px 0 0"><b>이 과목은 정기시험 없이 수행평가로만 평가해요.</b></p>`:""}<p class="exn" style="margin:6px 0 0">${f.exam!=null?`정기시험 ${f.exam}%`:""}${f.perf!=null?` · 수행평가 ${f.perf}%`:""}${f.essay?` · <b>서술·논술형 ${f.essay}%</b>`:""}</p>
 ${t?`<div class="spbig"><b>🎯 이번 ${exE(t.n)} 시험${t.when?` (${exE(t.when)})`:""}</b>${t.pct?`<div class="sprw"><span>전체 성적에서</span><b>${t.pct}%</b></div>`:""}${t.mc!=null&&t.es!=null&&(t.mc||t.es)?`<div class="sprw"><span>선택형·단답형</span><b>${t.mc}%</b></div><div class="sprw"><span>서술·논술형</span><b>${t.es}%</b></div>`:""}</div>
 ${t.scope&&t.scope.length?`<p class="exht" style="margin:12px 0 4px;font-size:14px">📖 시험 범위 <small>학교 계획서 기준</small></p><div class="spsc">${t.scope.map(x=>`<span>${exE(x)}</span>`).join("")}</div>`:""}`:""}
 ${(f.perfs||[]).length?`<p class="exht" style="margin:12px 0 4px;font-size:14px">✏️ 수행평가</p>${pl.map(p=>`<div class="sppf">${exE(p.name)}<small>${exE(p.when||"")}${p.pct?` · ${p.pct}%`:""}</small></div>`).join("")}${pd.map(p=>`<div class="sppf dn">${exE(p.name)}<small>${exE(p.when||"")}${p.pct?` · ${p.pct}%`:""} · 지난 일정</small></div>`).join("")}`:""}
@@ -2211,7 +2217,7 @@ ${ended?`<button type="button" class="exc exres" data-exn="res"><b>📝 시험 �
 <div class="exc"><p class="exht">오늘 할 일 · ${exMD(exToday())} <small>${["이해하기","외우기·익히기","문제 풀기","마무리"][exPhase()]} 단계</small></p>
 ${t.map(x=>`<button type="button" class="extd${dn.includes(x.id)?" on":""}" data-exd="${exE(x.id)}"><i>${dn.includes(x.id)?"✓":""}</i><span><b>${exE(x.k)}</b> ${exE(x.t)}<small> · ${x.m}분</small></span></button>`).join("")||`<p class="exn">과목을 골라 주세요.</p>`}
 <div class="exwk">${wk.map(([d,o])=>`<b${o?' class="on"':""}>${d}</b>`).join("")}</div>${st?`<p class="excheer">🔥 ${st}일 연속 했어요! ${st>=3?"잘하고 있어요":"내일도 이어 가요"}</p>`:""}</div>
-<div class="exc"><p class="exht">과목별 공부 방향 <small>${(()=>{const d=spCur();return d&&d.st==="ok"&&!EXDEMO?"🏫 학교 평가계획 반영 · 눌러서 자세히":d&&d.st==="wait"?"학교 평가계획 읽는 중…":"눌러서 자세히"})()}</small></p>${exList().map(k=>{const s=EX.subs[k],n=exNeed(s);return `<button type="button" class="exsj" data-exsub="${exE(k)}"><b>${exE(k)}</b><span>${s.last!=null&&s.last!==""?s.last+" → ":""}<em>${s.goal}점</em> · 시험 ${n.need>100?"100+":n.need}점 필요</span><i>›</i></button>`}).join("")}
+${spIsLoading()?spLoading():""}<div class="exc"><p class="exht">과목별 공부 방향 <small>${(()=>{const d=spCur();return d&&d.st==="ok"&&!EXDEMO?"🏫 학교 평가계획 반영 · 눌러서 자세히":"눌러서 자세히"})()}</small></p>${exList().map(k=>{const s=EX.subs[k],n=exNeed(s);return `<button type="button" class="exsj" data-exsub="${exE(k)}"><b>${exE(k)}</b><span>${s.last!=null&&s.last!==""?s.last+" → ":""}<em>${s.goal}점</em> · 시험 ${n.need>100?"100+":n.need}점 필요</span><i>›</i></button>`}).join("")}
 ${EXDEMO?"":`<button type="button" class="exlink" data-exn="ratio">과목별 평가 비율(지필:수행) 확인·수정 ›</button>`}</div>
 ${hist.length?`<div class="exc"><p class="exht">📈 지난 시험 결과</p>${hist.map(r=>`<div class="exhs"><b>${exE(r.k)}</b><span>${r.from!=null?r.from+" → ":""}<em>${r.v}점</em></span><i class="${r.from==null||r.v>=r.from?"u":"d"}">${r.from==null?"":r.v>=r.from?"▲ "+(r.v-r.from):"▼ "+(r.from-r.v)}</i></div>`).join("")}</div>`:""}
 ${EXDEMO?`<div class="exc"><p class="exht">🔔 놓치지 않게 알려 줘요</p><div class="exnt"><b>📝 수행평가 마감 3일 전</b>수학 탐구 보고서 · 12월 3주 마감이에요. 오늘 개요부터 써 볼까요?</div><div class="exnt"><b>📅 기말고사 D-7</b>오늘부터 '문제 풀기' 단계예요. 오늘 할 일 2개가 준비됐어요.</div><p class="exn">수행평가 마감, 시험 D-7·D-3·전날에 휴대폰 알림이 와요.</p></div>
@@ -2241,7 +2247,7 @@ ${EX.weak.length?EX.weak.filter(w=>EXW[w]).map(w=>`<div class="exc"><p class="ex
   let lp=-1;body=`<div class="exc"><p class="exht">🗓 날짜별 ${exE(k)} 계획</p>${L.length?L.map(([d,p,t])=>{const hd=p!==lp?`<p class="exph">${p+1}단계 · ${EXP[p]}</p>`:"";lp=p;return hd+`<div class="exdy${d===D?" t":""}"><b>${d===D?"오늘 ":""}D-${d}</b><span>${exE(t)}</span></div>`}).join(""):`<p class="exn">시험 날짜를 넣으면 날짜별 계획이 나와요.</p>`}
 <p class="exn">하루를 못 하면 다음 날로 이어서 하면 돼요. 마지막 이틀은 새로 공부하지 말고 틀린 것만 봐요.</p></div>
 <div class="exc"><p class="exht">✅ 중간 점검</p><p class="exhow">'문제 풀기' 단계에 들어가기 전에 기출 10문제를 풀어 봐요.<br><b>7개 이상</b> → 그대로 진행<br><b>6개 이하</b> → 외우기 단계를 하루 더 하고 넘어가요.</p></div>`}
- else body=(spHow(k).length?`<div class="exc spc"><p class="exht">🏫 우리 학교에 맞춘 공부 방법</p>${spHow(k).map(x=>`<div class="exck">${exE(x)}</div>`).join("")}</div>`:"")+c.how.concat(hi&&c.hi?[c.hi]:[]).map(([t,x])=>`<div class="exc"><p class="exht">${exE(t)}</p><p class="exhow">${exE(x).replace(/\n/g,"<br>")}</p></div>`).join("")+
+ else body=(spIsLoading()?spLoading():"")+(spHow(k).length?`<div class="exc spc"><p class="exht">🏫 우리 학교에 맞춘 공부 방법</p>${spHow(k).map(x=>`<div class="exck">${exE(x)}</div>`).join("")}</div>`:"")+c.how.concat(hi&&c.hi?[c.hi]:[]).map(([t,x])=>`<div class="exc"><p class="exht">${exE(t)}</p><p class="exhow">${exE(x).replace(/\n/g,"<br>")}</p></div>`).join("")+
   `<div class="exc"><p class="exht">⏱ 시험 당일 요령</p>${c.day.map(x=>`<div class="exck">${exE(x)}</div>`).join("")}</div><div class="exno"><b>🚫 이번 시험엔 하지 마세요</b>${c.no.map(exE).join(" · ")}</div>`;
   if(EXDEMO)body=(EXT!=="c"?`<div class="exdemo">👀 예시 학생 화면이에요. 퍼스트 수강생은 <b>내 학교·내 점수</b>로 이 계획을 받아요.</div>`:"")+`<div class="exlk">${body}${exLockBox()}</div>`;
  return exHead(k+" · 공부 방향","이번 시험, 이렇게 준비해요","home")+`<div class="exbd">${tabs}${body}</div>`}

@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="demo.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2a1810">
 <link rel="manifest" href="manifest.json">
@@ -1627,7 +1628,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v143";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v144";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1653,7 +1654,7 @@ function admLogin(v){fetch(API,{method:"POST",body:JSON.stringify({a:"adm",c:v})
 function tqCount(){const t=LS("gjat"),el=document.getElementById("tqn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"tq",k:t})}).then(r=>r.json()).then(j=>{if(j.list)el.textContent=j.list.length+"명"}).catch(()=>{})}
 function hkCount(){const t=LS("gjat"),el=document.getElementById("hkn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"hkq",k:t})}).then(r=>r.json()).then(j=>{if(j.list){const n=j.list.filter(x=>x.st!=="휴학 중").length;el.textContent=n?n+"건":""}}).catch(()=>{})}
 function showAdmin(){LS("gjadm","1");try{tagPush()}catch(_){}const m=document.getElementById("mine");XM="";document.getElementById("perk").style.display="none";
- m.innerHTML=`<div class="adm" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>관리자 모드</b><button type="button" onclick="admOut()" style="border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">관리자 나가기</button></div><p>수강생 전용 화면을 제한 없이 모두 볼 수 있어요. 여기서 누른 합격 체크는 시트에 기록되지 않아요.</p><div class="admk"><a href="card.html" style="grid-column:1/-1;background:#f9c53a;color:#2a1810">🧁 체험 확정 대기 <span id="tqn" style="margin-left:6px"></span></a><a href="javascript:void(0)" data-exadm="1" style="grid-column:1/-1;background:#fff3cf;color:#5a3d00">📊 시험 준비 현황 · 응원 남기기</a><a href="javascript:void(0)" data-pvopen="1" style="grid-column:1/-1;background:#e6f4ea;color:#14532d">👀 1시간 미리 보기 신청 <span id="pvn" style="margin-left:6px"></span></a><a href="hk.html" style="grid-column:1/-1;background:#dfe8ff;color:#1c2a55">⏸ 휴학·복학 처리 <span id="hkn" style="margin-left:6px"></span></a><a href="card_visit.html" style="grid-column:1/-1;background:#fff;color:#2a1810">🗓️ 상담 예약 확정 카드 · 안내 보내기</a><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a><a href="javascript:void(0)" onclick="document.getElementById('stu-startup').scrollIntoView({behavior:'smooth'})">창업 준비</a><a href="javascript:void(0)" onclick="document.getElementById('stu-ipsi').scrollIntoView({behavior:'smooth'})">입시 준비</a><a href="javascript:void(0)" onclick="exDemo()">내신 준비</a></div></div><p class="wh sample" style="grid-column:1/-1">합격 가이드 · 제과·제빵 모두 열람</p>`+guideHTML(true)+`<p class="hi" style="grid-column:1/-1;margin-top:8px">창업에 필요한 모든 것</p><div id="stu-startup" style="grid-column:1/-1">${startupCards()}</div><p class="hi" style="grid-column:1/-1;margin-top:8px">합격까지 필요한 모든 것</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;
+ m.innerHTML=`<div class="adm" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>관리자 모드</b><button type="button" onclick="admOut()" style="border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">관리자 나가기</button></div><p>수강생 전용 화면을 제한 없이 모두 볼 수 있어요. 여기서 누른 합격 체크는 시트에 기록되지 않아요.</p><div class="admk"><a href="card.html" style="grid-column:1/-1;background:#f9c53a;color:#2a1810">🧁 체험 확정 대기 <span id="tqn" style="margin-left:6px"></span></a><a href="javascript:void(0)" data-exadm="1" style="grid-column:1/-1;background:#fff3cf;color:#5a3d00">📊 시험 준비 현황 · 응원 남기기</a><a href="javascript:void(0)" data-pvopen="1" style="grid-column:1/-1;background:#e6f4ea;color:#14532d">👀 1시간 미리 보기 신청 <span id="pvn" style="margin-left:6px"></span></a><a href="javascript:void(0)" data-dmopen="1" style="grid-column:1/-1;background:#e6f0ff;color:#14305c">🎁 다른 원장님께 보낼 1시간 체험 링크</a><a href="hk.html" style="grid-column:1/-1;background:#dfe8ff;color:#1c2a55">⏸ 휴학·복학 처리 <span id="hkn" style="margin-left:6px"></span></a><a href="card_visit.html" style="grid-column:1/-1;background:#fff;color:#2a1810">🗓️ 상담 예약 확정 카드 · 안내 보내기</a><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a><a href="javascript:void(0)" onclick="document.getElementById('stu-startup').scrollIntoView({behavior:'smooth'})">창업 준비</a><a href="javascript:void(0)" onclick="document.getElementById('stu-ipsi').scrollIntoView({behavior:'smooth'})">입시 준비</a><a href="javascript:void(0)" onclick="exDemo()">내신 준비</a></div></div><p class="wh sample" style="grid-column:1/-1">합격 가이드 · 제과·제빵 모두 열람</p>`+guideHTML(true)+`<p class="hi" style="grid-column:1/-1;margin-top:8px">창업에 필요한 모든 것</p><div id="stu-startup" style="grid-column:1/-1">${startupCards()}</div><p class="hi" style="grid-column:1/-1;margin-top:8px">합격까지 필요한 모든 것</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;
  bindGuide();ccCalc();tqCount();hkCount();try{pvCount()}catch(_){}try{if(localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}}
 /* 공지 · 알림 · 통계 */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
@@ -1709,7 +1710,7 @@ function pushUI(on){pushBtn.textContent=on?"알림 켜짐":"알림 받기";pushB
 async function spSet(v){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("fg:"+v));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16);if(LS("gjsp")!==h){LS("gjsp",h);tagPush()}}catch(_){}}
 function tagPush(){OneSignalDeferred.push(async O=>{try{const t={gjapp:"1",student:isStu()?"1":"0",cert:LS("gjcert")==="1"?"1":"0"};if(LS("gjsp"))t.sp=LS("gjsp");if(LS("gjadm")==="1")t.admin="1";await O.User.addTags(t);try{await O.User.removeTag("app")}catch(_){}}catch(_){}})}
 let OS=null,osErr="";
-if((location.hostname==="firstgj.github.io"||location.hostname==="app.firstgj.kr")){
+if(!window.GJDEMO&&(location.hostname==="firstgj.github.io"||location.hostname==="app.firstgj.kr")){
  const sc=document.createElement("script");sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";sc.defer=true;
  sc.onerror=()=>{osErr="알림 서버(OneSignal) 파일을 불러오지 못했어요"};document.head.appendChild(sc);
  OneSignalDeferred.push(async O=>{
@@ -2346,5 +2347,49 @@ document.addEventListener("click",e=>{const t=e.target;
  exSave();const sc=document.getElementById("exW").scrollTop;exDraw();if(!d.exn&&!d.exsub&&!d.exg)document.getElementById("exW").scrollTop=sc;else document.getElementById("exW").scrollTop=0});
 
 </script>
+<script>
+/* 1시간 체험 링크 만들기 (관리자 · 2026-12-06) */
+(function(){
+ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+ const box=()=>{let d=document.getElementById("dmBox");if(d)return d;d=document.createElement("div");d.id="dmBox";d.className="dmbox";document.body.appendChild(d);return d};
+ const T=()=>localStorage.getItem("gjat")||"";
+ const msgOf=u=>"[퍼스트 광주 학원 앱 체험]\n\n안녕하세요. 학원 앱을 1시간 동안 직접 써 보실 수 있는 체험 링크를 보내 드려요.\n상담자·수강생·관리자 화면을 모두 볼 수 있어요.\n\n👉 "+u+"\n\n· 처음 연 휴대폰 한 대에서만, 처음 연 순간부터 1시간 동안 쓸 수 있어요.\n· 1시간이 지나면 링크가 자동으로 삭제돼요.\n· 모든 정보는 가상이라 마음껏 눌러 보셔도 돼요.\n\n퍼스트바리스타제과제빵학원 광주점 ☎ 062-714-2605";
+ async function list(){const el=document.getElementById("dmList");if(!el)return;el.textContent="불러오는 중…";
+  try{const j=await fetch(window.XAPI,{method:"POST",body:JSON.stringify({a:"dml",k:T()})}).then(r=>r.json());
+   if(!j.ok){el.textContent=j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":"불러오지 못했어요.");return}
+   el.innerHTML=j.list.length?j.list.map(x=>`<div class="dmrow"><div><b>${esc(x.m)}</b><small>${esc(x.at)} 만듦${x.open?" · "+esc(x.open)+" 열어 봄":""}</small></div><span class="dmst ${/사용 중/.test(x.st)?"on":/삭제/.test(x.st)?"off":""}">${esc(x.st)}</span></div>`).join(""):"<p class='dmp'>아직 만든 링크가 없어요.</p>"}
+  catch(_){el.textContent="인터넷 연결을 확인해 주세요."}}
+ function open(){const d=box();d.innerHTML=`<div class="dmin"><div class="dmh"><b>🎁 1시간 체험 링크</b><button type="button" data-dmx="1" aria-label="닫기">✕</button></div>
+  <p class="dmp">다른 원장님이 학원 앱을 상담자·수강생·관리자 입장에서 1시간 동안 써 볼 수 있는 링크예요. 모든 정보는 가상이고, 실제 시트·문자·알림에는 아무것도 남지 않아요.</p>
+  <ul class="dmul"><li>링크 하나는 <b>한 분만</b> 쓸 수 있어요. 처음 연 휴대폰 한 대에서만 열려요.</li><li>처음 연 순간부터 <b>1시간</b>이 지나면 링크가 자동으로 삭제돼요.</li><li>보내 놓고 7일 동안 안 열면 그때도 삭제돼요.</li></ul>
+  <label class="dml">받는 분 (명단에만 보여요)</label><input class="dmi" id="dmName" maxlength="40" placeholder="예: ○○학원 김원장님">
+  <button type="button" class="dmgo" data-dmmk="1">체험 링크 만들기</button><div id="dmOut"></div>
+  <p class="dml" style="margin-top:18px">최근에 만든 링크</p><div id="dmList"></div></div>`;d.classList.add("on");list()}
+ async function make(b){const n=(document.getElementById("dmName").value||"").trim(),o=document.getElementById("dmOut");if(!n){o.innerHTML="<p class='dmerr'>받는 분을 적어 주세요.</p>";return}
+  b.disabled=true;b.textContent="만드는 중…";
+  try{const j=await fetch(window.XAPI,{method:"POST",body:JSON.stringify({a:"dmk",k:T(),m:n})}).then(r=>r.json());
+   if(!j.ok){o.innerHTML=`<p class='dmerr'>${esc(j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":"만들지 못했어요."))}</p>`;return}
+   window.DMU=j.url;window.DMM=msgOf(j.url);
+   o.innerHTML=`<div class="dmlink"><small>받는 분: ${esc(j.m)}</small><code>${esc(j.url)}</code><div class="dmbt"><button type="button" data-dmcp="1">안내 글 복사</button><button type="button" data-dmsh="1">카톡·문자로 보내기</button></div></div>`;list()}
+  catch(_){o.innerHTML="<p class='dmerr'>인터넷 연결을 확인해 주세요.</p>"}
+  finally{b.disabled=false;b.textContent="체험 링크 만들기"}}
+ document.addEventListener("click",async e=>{const t=e.target;
+  if(t.closest("[data-dmopen]")){e.preventDefault();if(window.GJDEMO){window.gjdmToast&&gjdmToast("체험 화면에서는 체험 링크를 만들 수 없어요.");return}open();return}
+  if(t.closest("[data-dmx]")){document.getElementById("dmBox").classList.remove("on");return}
+  if(t.closest("[data-dmmk]")){make(t.closest("[data-dmmk]"));return}
+  if(t.closest("[data-dmcp]")){try{await navigator.clipboard.writeText(window.DMM);t.textContent="복사했어요 ✓"}catch(_){prompt("아래 글을 길게 눌러 복사해 주세요.",window.DMM)}return}
+  if(t.closest("[data-dmsh]")){try{if(navigator.share){await navigator.share({text:window.DMM});return}}catch(_){return}location.href="sms:?body="+encodeURIComponent(window.DMM)}});
+})();
+</script>
+<style>.dmbox{position:fixed;inset:0;z-index:60;background:rgba(20,10,5,.55);display:none;align-items:flex-end;justify-content:center}.dmbox.on{display:flex}
+.dmin{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+.dmh{display:flex;justify-content:space-between;align-items:center;font-size:18px}.dmh button{border:0;background:#f3ece4;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer}
+.dmp{color:#6b5444;font-size:14px;line-height:1.6;margin:10px 0}.dmul{margin:0 0 14px;padding-left:18px;color:#3a2a1e;font-size:14px;line-height:1.7}
+.dml{display:block;font-weight:800;font-size:14px;margin:8px 0 6px;color:#2a1810}.dmi{width:100%;box-sizing:border-box;border:1.5px solid #e2d6c8;border-radius:12px;padding:12px;font:inherit;font-size:16px}
+.dmgo{width:100%;margin-top:10px;border:0;border-radius:12px;padding:14px;background:#2a1810;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.dmerr{color:#c0392b;font-size:14px;margin:8px 0 0}.dmlink{margin-top:12px;background:#fff7e3;border:1.5px solid #f3d27a;border-radius:14px;padding:12px}.dmlink small{display:block;color:#7a5a20;font-weight:700}
+.dmlink code{display:block;word-break:break-all;font-size:15px;margin:6px 0 10px;color:#2a1810}.dmbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dmbt button{border:0;border-radius:10px;padding:11px 6px;background:#f9c53a;color:#2a1810;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.dmrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f0e8de}.dmrow small{display:block;color:#8a7262;font-size:12.5px;margin-top:2px}
+.dmst{font-size:12.5px;font-weight:800;border-radius:8px;padding:5px 8px;background:#f3ece4;color:#6b5444;white-space:nowrap}.dmst.on{background:#e6f6ea;color:#1e7a3a}.dmst.off{background:#f1f1f1;color:#999}</style>
 </body>
 </html>

@@ -59,12 +59,8 @@
         done: [ymd(-4), ymd(-3), ymd(-2), ymd(-1), ymd(0)], subs: { '국어': { last: 61, goal: 72 }, '수학': { last: 48, goal: 62 }, '영어': { last: 70, goal: 80 } } },
       { r: 3, tel: '010-0000-5555', n: '한소윤(가상)', sc: '○○중학교', g: '3', ex: '2차 정기시험', date: ymd(12), mode: '실천만', cheer: '이번 주도 잘하고 있어요!', at: at(-1, '21:30'),
         done: [ymd(-2), ymd(-1)], subs: { '수학': { last: 75, goal: 85 } } }
-    ] },
-    fee: { ok: true, list: [
-      { p: '입시', k: '1:1 대학 합격 코칭반', n: '체험용 예시 과정', d: '주2회 · 3시간', w: '6개월', inc: '실습 재료 포함', b: '1,000,000', o: '1,200,000', rec: '추천' },
-      { p: '취미', k: '디저트반', n: '구움과자(예시)', d: '주2회 · 3시간', w: '1개월', inc: '실습 재료 포함', b: '300,000', o: '', rec: '' },
-      { p: '창업', k: '카페 창업 과정', n: '카페 창업(예시)', d: '하루 7시간', w: '3개월', inc: '실습 재료 포함', b: '2,000,000', o: '2,400,000', rec: '' }
     ] }
+
   };
 
   function reply(o) { return Promise.resolve(new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } })); }
@@ -84,6 +80,7 @@
     var q = {}; try { q = JSON.parse(init.body || '{}'); } catch (e) {}
     if (q.a === 'adm') return reply({ ok: true, t: FAKE_TOKEN });
     if (q.a === 'splan') { var b = Object.assign({}, q, { p: '01020202632', k: '' }); return oFetch(url, { method: 'POST', body: JSON.stringify(b) }); }
+    if (q.a === 'fee') return oFetch(url, { method: 'POST', body: JSON.stringify({ a: 'fee', dm: st.t, dv: st.dv }) }); // 수강료는 실제 금액
     if (q.a === 'exget') return reply({ ok: true, d: '' });
     if (q.a === 'extip') return reply({ ok: false });
     if (q.a === 'reg') return reply({ ok: true, row: 999 });
@@ -165,10 +162,10 @@
   }
   /* 첫 확인 전에는 화면을 가려요 */
   var ok0 = st.end && left() > 0;
-  function cover() { if (ok0 || document.getElementById('gjdmWait')) return; addCss(); var c = document.createElement('div'); c.id = 'gjdmWait'; c.style.cssText = 'position:fixed;inset:0;z-index:2147483400;background:#f7f1ea;display:flex;align-items:center;justify-content:center;font:700 16px -apple-system,"Noto Sans KR",sans-serif;color:#5a3a1a'; c.textContent = '체험 링크를 확인하고 있어요…'; document.body.appendChild(c); }
+  function cover() { if (ok0 || (st.end && left() > 0) || document.getElementById('gjdmWait')) return; addCss(); var c = document.createElement('div'); c.id = 'gjdmWait'; c.style.cssText = 'position:fixed;inset:0;z-index:2147483400;background:#f7f1ea;display:flex;align-items:center;justify-content:center;font:700 16px -apple-system,"Noto Sans KR",sans-serif;color:#5a3a1a'; c.textContent = '체험 링크를 확인하고 있어요…'; document.body.appendChild(c); }
   if (st.used) { endScreen('none'); return; }
   document.addEventListener('DOMContentLoaded', function () {
-    cover(); if (ok0) bar();
+    cover(); if (ok0 || (st.end && left() > 0)) bar();
     if (st.role === 'adm' && typeof window.showAdmin === 'function' && /student/.test(location.hash)) { try { var ci = document.getElementById('code'); if (ci) ci.value = ''; window.showAdmin(); } catch (e) {} }
   });
   verify(!ok0);

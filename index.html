@@ -1618,7 +1618,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v126";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v127";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1997,16 +1997,17 @@ const exE=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const EX_SHARE=true;/* 원장님 화면 연결됨 (2026-12-06) */
 let EXDEMO=false,EX=null,EXV="home",EXS="",EXT="a";
 function exLoad(){try{EX=JSON.parse(localStorage.getItem("gjex")||"null")}catch(_){EX=null}if(!EX)EX={v:1,step:1,subs:{},done:{},cards:[],res:[],weak:[],hours:60,share:{on:false,mode:"do"}};return EX}
-function exSave(){if(EXDEMO)return;try{localStorage.setItem("gjex",JSON.stringify(EX))}catch(_){}exSyncLater()}
+function exSave(){if(EXDEMO||exConsult())return;try{localStorage.setItem("gjex",JSON.stringify(EX))}catch(_){}exSyncLater()}
+const EX_CONSULT=["01020202632"];function exConsult(){try{return EX_CONSULT.includes((localStorage.getItem("gjp")||"").replace(/\D/g,""))}catch(_){return false}}
 let EXSY=null;function exPh(){try{return (localStorage.getItem("gjp")||"").replace(/\D/g,"")}catch(_){return ""}}
-function exSyncLater(){const p=exPh();if(p.length!==11||EXDEMO)return;clearTimeout(EXSY);EXSY=setTimeout(()=>{const o=Object.assign({},EX);delete o.cheer;delete o.ai;delete o.aiTry;fetch(XAPI,{method:"POST",body:JSON.stringify({a:"exsync",p,d:JSON.stringify(o)})}).then(r=>r.json()).then(j=>{if(j&&j.ok&&String(j.cheer||"")!==String(EX.cheer||"")){EX.cheer=j.cheer;try{localStorage.setItem("gjex",JSON.stringify(EX))}catch(_){}if(EXV==="home"&&document.getElementById("exW").classList.contains("on"))exDraw()}}).catch(()=>{})},2500)}
+function exSyncLater(){const p=exPh();if(p.length!==11||EXDEMO||exConsult())return;clearTimeout(EXSY);EXSY=setTimeout(()=>{const o=Object.assign({},EX);delete o.cheer;delete o.ai;delete o.aiTry;fetch(XAPI,{method:"POST",body:JSON.stringify({a:"exsync",p,d:JSON.stringify(o)})}).then(r=>r.json()).then(j=>{if(j&&j.ok&&String(j.cheer||"")!==String(EX.cheer||"")){EX.cheer=j.cheer;try{localStorage.setItem("gjex",JSON.stringify(EX))}catch(_){}if(EXV==="home"&&document.getElementById("exW").classList.contains("on"))exDraw()}}).catch(()=>{})},2500)}
 let EXAIB=false;
-async function exAiLoad(){if(EXDEMO||EXAIB||exPh().length!==11||!EX||!EX.exam||(EX.ai&&EX.ai.d===exToday())||EX.aiTry===exToday())return;EXAIB=true;
+async function exAiLoad(){if(EXDEMO||EXAIB||exConsult()||exPh().length!==11||!EX||!EX.exam||(EX.ai&&EX.ai.d===exToday())||EX.aiTry===exToday())return;EXAIB=true;
  try{const subs=exList().map(k=>{const s=EX.subs[k],n=exNeed(s);return {k,last:s.last,goal:s.goal,need:n&&n.need}});const t=exTasks(),dn=(EX.done[exToday()]||[]).length;
   const c={kind:EX.school&&EX.school.kind,grade:EX.grade,d:exDays(),phase:["이해하기","외우기·익히기","문제 풀기","마무리"][exPhase()],hours:EX.hours,weak:EX.weak,total:t.length,doneN:dn,streak:exStreak(),subs};
   const j=await fetch(XAPI,{method:"POST",body:JSON.stringify({a:"extip",p:exPh(),c})}).then(r=>r.json());
   if(j&&j.ok&&j.t){EX.ai={d:exToday(),t:j.t};try{localStorage.setItem("gjex",JSON.stringify(EX))}catch(_){}const el=document.getElementById("exAiT");if(el){el.textContent=j.t;const k=document.querySelector("#exAi .k");if(k)k.textContent="🤖 오늘의 맞춤 한마디"}}else EX.aiTry=exToday()}catch(_){}EXAIB=false}
-async function exPull(){const p=exPh();if(p.length!==11||EXDEMO)return;try{const j=await fetch(XAPI,{method:"POST",body:JSON.stringify({a:"exget",p})}).then(r=>r.json());if(!j||!j.ok)return;let ch=false;
+async function exPull(){const p=exPh();if(p.length!==11||EXDEMO||exConsult())return;try{const j=await fetch(XAPI,{method:"POST",body:JSON.stringify({a:"exget",p})}).then(r=>r.json());if(!j||!j.ok)return;let ch=false;
  if(j.d&&(!EX||!EX.exam&&!Object.keys(EX.subs||{}).length)){try{const o=JSON.parse(j.d);if(o&&o.subs){EX=Object.assign(o,{cheer:j.cheer||""});ch=true}}catch(_){}}
  if(String(j.cheer||"")!==String(EX.cheer||"")){EX.cheer=j.cheer||"";ch=true}
  if(ch){try{localStorage.setItem("gjex",JSON.stringify(EX))}catch(_){}if(!EXDEMO&&document.getElementById("exW").classList.contains("on")){if(EX.exam&&EX.step>=3&&/^s\d/.test(EXV))EXV="home";exDraw()}}}catch(_){}}
@@ -2026,8 +2027,9 @@ function exTip(){if(EXDEMO)return "예시) 하루 1시간이라면 이번 주는
  const t=w&&EXW[w]?EXW[w][0]:EXC[exCat(k)].p[exPhase()][0];return `하루 ${h}이라면 이번 주는 ${k}부터 챙겨요. ${w?w+exJ(w)+" 약하니까 ":""}${t.replace(/ → .*/,"")}부터 시작해 보세요.`}
 function exEntry(){exLoad();const D=exDays(),t=exTasks(),dn=(EX.done[exToday()]||[]).length;
  const sub=EX.step<9?"내 학교 시험 일정과 과목별 평가 방법을 보고, 목표 점수에 맞춘 공부 계획을 받아요.":t.length?`오늘 할 일 ${t.length}개 중 ${Math.min(dn,t.length)}개 했어요${exStreak()?" · 🔥 "+exStreak()+"일 연속":""}`:"과목과 목표를 정해 주세요.";
+ if(exConsult())return `<button type="button" class="exin" data-exo="1" style="grid-column:1/-1"><small>🔑 원장님 상담용</small><b>📚 시험 준비 · 학생별로 새로 작성</b><span>상담하는 학생의 학교·점수를 넣어 바로 보여 줄 수 있어요. 닫으면 지워지고, 저장되지 않아요.</span><em>새로 작성하기 ›</em></button>`;
  return `<button type="button" class="exin" data-exo="1" style="grid-column:1/-1"><small>✨ 학생 전용</small><b>📚 시험 준비${D!=null&&EX.step>=9?` · ${D>0?"D-"+D:D===0?"D-day":"시험 끝"}`:""}</b><span>${exE(sub)}</span><em>${EX.step<9?"시작하기 ›":"이어서 하기 ›"}</em></button>`}
-function exOpen(v,s){exLoad();EXV=v||(EX.step<9?"s"+EX.step:"home");EXS=s||"";const w=document.getElementById("exW");w.classList.add("on");exPush();document.body.style.overflow="hidden";exDraw();w.scrollTop=0;exPull()}
+function exOpen(v,s){if(exConsult()&&!v){try{localStorage.removeItem("gjex")}catch(_){}EX={v:1,step:1,subs:{},done:{},cards:[],res:[],weak:[],hours:60,share:{on:false,mode:"do"},perf:[]}}else exLoad();EXV=v||(EX.step<9?"s"+EX.step:"home");EXS=s||"";const w=document.getElementById("exW");w.classList.add("on");exPush();document.body.style.overflow="hidden";exDraw();w.scrollTop=0;exPull()}
 
 if(/^#(ipsi|ipsi-my|startup-my)$/.test(location.hash))setTimeout(()=>window.dispatchEvent(new HashChangeEvent("hashchange")),0);
 function exPreviewLink(){return `<a class="card smpl" href="#" data-exdemo="1" style="background:linear-gradient(135deg,#1f3560,#16264a);border-color:#8fb4ff"><span class="ico" aria-hidden="true" style="font-size:22px">📚</span><span class="tx"><small>🔒 수강생 전용 · 중고등학생</small><b>내신 성적, 이렇게 올려요</b><em>시험 분석 · 목표 점수 · 공부 계획 · 결과 관리</em></span><span class="go">보기 ›</span></a>`}
@@ -2081,6 +2083,7 @@ ${Object.keys(EX.subs).map(n=>{const s=EX.subs[n];return `<div class="exgl${s.on
  else if(EXV==="res")h=exRes();
  else if(EXV==="ratio")h=exRatio();
  if(EXDEMO){EXFULL=pvState()==="on";w.classList.toggle("exfull",EXFULL);h=(EXFULL?`<div class="expvt" id="exPvT">${pvBar()}</div>`:"")+h+`<div class="exlock" id="exLock" hidden><div>${EXFULL?`<b>🔒 직접 입력은 수강생 혜택이에요</b><span>지금은 예시 학생 화면을 전부 보고 계세요. 내 학교·내 점수를 넣어 쓰는 건 퍼스트 수강생이 되면 할 수 있어요.</span><a href="https://url.kr/9nlh29">상담 신청하기</a>`:pvBtns()}<button type="button" data-exunlock="1">예시 계속 보기</button></div></div>`+(EXFULL?"":pvForm("exPv","ex"));if(EXFULL)pvTick()}
+ if(exConsult()&&!EXDEMO)h=`<div class="expvt">🔑 상담용 화면 · 닫으면 지워지고 저장되지 않아요</div>`+h;
  w.innerHTML=h;
  if(EXV==="s1")exSchBind();if(EXV==="s2")exAutoExam();if(EXV==="home")exAiLoad();
  if(EXDEMO&&EXV==="subj"){const lk=w.querySelector(".exlk"),ov=lk&&lk.querySelector(".exov");if(ov){const L=EXT==="b"?lk.querySelectorAll(".exph"):lk.querySelectorAll(":scope>.exc"),el=L[2];

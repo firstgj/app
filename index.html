@@ -1603,7 +1603,7 @@ function render(){
  if(k==="student"){document.getElementById("v-student").classList.add("on");{const mi=document.getElementById("mine");if(mi.querySelector(".wh.sample")&&!mi.querySelector(".adm")){if(MINE)showMine(MINE.name,MINE.list);else{mi.innerHTML="";const pk=document.getElementById("perk");if(pk)pk.style.display=""}}}const cf=document.getElementById("codeForm"),cv=document.getElementById("code").value.replace(/\D/g,"");if(!MINE&&cv.length===11&&hv(cv)!==3597489321&&!cf.dataset.auto){cf.dataset.auto="1";setTimeout(()=>cf.requestSubmit(),0)}}
  else if(k==="online")document.getElementById("v-online").classList.add("on");
  else if(k==="guide"){document.getElementById("v-student").classList.add("on");document.getElementById("mine").innerHTML=`<p class="wh sample" style="grid-column:1/-1">샘플 화면 · 제과·제빵기능사 과정 등록 시 제공돼요</p>`+guideHTML(true);bindGuide()}
- else if(k==="ipsi-my"||k==="startup-my"){const m=document.getElementById("v-my");m.innerHTML=myHTML(k);m.classList.add("on","ro");ccCalc();
+ else if(k==="ipsi-my"||k==="startup-my"){window.PVSC=k==="ipsi-my"?"ipsi":"startup";const m=document.getElementById("v-my");m.innerHTML=myHTML(k);m.classList.add("on","ro");ccCalc();
   m.querySelectorAll("input,select").forEach(x=>{x.tabIndex=-1;if(x.type==="number")x.readOnly=true});
   const PV=typeof pvState==="function",PK=k==="ipsi-my"?"ipsi":"startup",FULL=PV&&pvState()==="on";
   if(FULL){m.insertAdjacentHTML("afterbegin",`<div class="expvt" id="myPvT">${pvBar()}</div>`);myTick()}
@@ -1627,7 +1627,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v142";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v143";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1642,7 +1642,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  if(v.length!==11){msg.textContent="휴대폰 번호 11자리를 입력해 주세요.";return}
  msg.textContent="조회 중이에요...";btn.disabled=true;
  try{const r=await fetch(API+"?p="+v);const d=await r.json();
-  if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"")}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);return}
+  if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"")}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 입시 정보를 모두 볼 수 있고, 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);return}
   if(d.ok&&d.list&&d.list.length){msg.textContent="";window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";window.HK=d.hk||null;showMine(d.name||"수강생",d.list);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs");localStorage.setItem("gjs","1");if(was!=="1"){stat(true);tagPush();drawNotice()}}catch(_){}}
   else msg.textContent="이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
  }catch(_){msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
@@ -2095,7 +2095,7 @@ function exOpen(v,s){if(exConsult()&&!v){try{localStorage.removeItem("gjex")}cat
 
 if(/^#(ipsi|ipsi-my|startup-my)$/.test(location.hash))setTimeout(()=>window.dispatchEvent(new HashChangeEvent("hashchange")),0);
 function exPreviewLink(){return `<a class="card smpl" href="#" data-exdemo="1" style="background:linear-gradient(135deg,#1f3560,#16264a);border-color:#8fb4ff"><span class="ico" aria-hidden="true" style="font-size:22px">📚</span><span class="tx"><small>🔒 수강생 전용 · 중고등학생</small><b>내신 성적, 이렇게 올려요</b><em>시험 분석 · 목표 점수 · 공부 계획 · 결과 관리</em></span><span class="go">보기 ›</span></a>`}
-function exDemo(){const T=new Date(Date.now()+9*3600e3),dk=n=>{const d=new Date(T);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+function exDemo(){window.PVSC="ipsi";const T=new Date(Date.now()+9*3600e3),dk=n=>{const d=new Date(T);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
  EXDEMO=true;EX={v:1,step:9,school:{nm:"○○고등학교",kind:"고"},grade:2,exam:{name:"2학기 기말고사",date:dk(12)},span:16,weak:["서술형","계산 실수"],hours:60,
   subs:{"국어":{on:true,r:60,last:58,goal:70},"수학":{on:true,r:70,last:45,goal:58},"영어":{on:true,r:60,last:62,goal:72},"통합과학":{on:true,r:60,last:50,goal:62}},
   done:{},cards:[{s:"국어",f:"직유법",b:"'~처럼, ~같이'를 써서 빗대는 표현",due:dk(0)},{s:"영어",f:"despite",b:"~에도 불구하고 (뒤에 명사)",due:dk(0)}],
@@ -2174,8 +2174,8 @@ ${Object.keys(EX.subs).map(n=>{const s=EX.subs[n];return `<div class="exgl${s.on
 /* 1시간 전체 보기 */
 const PV_MS=3600e3;let EXFULL=false,PVT=null,PVW="";
 function pvGet(){try{return JSON.parse(localStorage.getItem("gjpv")||"null")}catch(_){return null}}
-function pvAdm(){try{return typeof admExpired==="function"?!admExpired():!!localStorage.getItem("gjat")}catch(_){return false}}
-function pvBar(){return pvAdm()?"🔑 관리자 모드 · 전체 보기 (시간 제한 없음)":"⏱ 미리 보기 중 · 남은 시간 "+pvLeft()+"분"}
+function pvStaff(){try{return localStorage.getItem("gjstaff")==="1"&&window.PVSC!=="startup"}catch(_){return false}} function pvAdm(){try{return (typeof admExpired==="function"?!admExpired():!!localStorage.getItem("gjat"))||pvStaff()}catch(_){return false}}
+function pvBar(){return pvAdm()?((typeof admExpired==="function"?admExpired():!localStorage.getItem("gjat"))?"🔑 강사 모드 · 입시 정보 전체 보기 (시간 제한 없음)":"🔑 관리자 모드 · 전체 보기 (시간 제한 없음)"):"⏱ 미리 보기 중 · 남은 시간 "+pvLeft()+"분"}
 function pvState(){if(pvAdm())return "on";const v=pvGet();if(!v||!v.t0)return "new";return Date.now()-v.t0<PV_MS?"on":"end"}
 function pvLeft(){const v=pvGet();return v?Math.max(0,Math.ceil((v.t0+PV_MS-Date.now())/60000)):0}
 function pvBtns(){const st=pvState();

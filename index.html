@@ -1652,7 +1652,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v155";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v156";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1733,7 +1733,7 @@ function pushUI(on){pushBtn.textContent=on?"알림 켜짐":"알림 받기";pushB
  else if(isIOS&&!inApp())pushMsg.textContent="아이폰은 홈 화면에 추가한 앱에서 알림을 켤 수 있어요.";}
 async function spSet(v){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("fg:"+v));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16);if(LS("gjsp")!==h){LS("gjsp",h);tagPush()}}catch(_){}}
 function tagPush(){OneSignalDeferred.push(async O=>{try{const t={gjapp:"1",student:isStu()?"1":"0",cert:LS("gjcert")==="1"?"1":"0"};if(LS("gjsp"))t.sp=LS("gjsp");if(LS("gjadm")==="1")t.admin="1";await O.User.addTags(t);try{await O.User.removeTag("app")}catch(_){}}catch(_){}adSub(O)})}
-async function adPushTest(){const s=document.getElementById("adps"),say=t=>{if(s)s.textContent=t};const k=LS("gjat");
+window.adPushTest=async function(){const s=document.getElementById("adps"),say=t=>{if(s)s.textContent=t};const k=LS("gjat");
  if(!k||admExpired()){say("관리자 번호를 다시 넣어 주세요");return}
  if(!("Notification" in window)){say("여기서는 알림을 쓸 수 없어요. 홈 화면에 설치한 앱에서 눌러 주세요");return}
  try{if(Notification.permission==="denied"){say("알림이 차단돼 있어요. 휴대폰 설정 → 애플리케이션 → 퍼스트 광주 → 알림 허용");return}
@@ -1748,7 +1748,7 @@ async function adPushTest(){const s=document.getElementById("adps"),say=t=>{if(s
   if(j.auth===false){admClear();say("관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요");return}
   if(!j.ok){say("저장하지 못했어요 "+(j.msg||""));return}
   LS("gjads",id+"|"+k);say(j.push&&j.push.ok?"연결됐어요. 시험 알림을 보냈어요 — 잠시 뒤 휴대폰에 떠요":"연결은 됐는데 시험 알림이 안 갔어요 ("+(j.push&&j.push.msg||"")+")")}
- catch(e){say("연결 오류: "+(e&&e.message||e))}}
+ catch(e){say("연결 오류: "+(e&&e.message||e))}};
 function adSub(O){try{const id=O&&O.User&&O.User.PushSubscription&&O.User.PushSubscription.id,k=LS("gjat");if(id&&k&&LS("gjadm")==="1"&&O.User.PushSubscription.optedIn&&LS("gjads")!==id+"|"+k)fetch(API,{method:"POST",body:JSON.stringify({a:"adsub",k,id})}).then(r=>r.json()).then(j=>{if(j&&j.ok)LS("gjads",id+"|"+k)}).catch(()=>{})}catch(_){}}
 let OS=null,osErr="";
 if(!window.GJDEMO&&(location.hostname==="firstgj.github.io"||location.hostname==="app.firstgj.kr")){

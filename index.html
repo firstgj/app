@@ -749,7 +749,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
   <div class="wrap">
     <form class="code" id="codeForm">
       <label for="code">휴대폰 번호 11자리</label>
-      <input id="code" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="01012345678">
+      <input id="code" inputmode="numeric" enterkeyhint="go" autocomplete="off" name="gj-code-nofill" maxlength="13" placeholder="01012345678">
       <button class="btn" type="submit">확인하기</button>
       <p class="msg" id="codeMsg">번호로 조회가 안 되면 원장님 카톡이나 전화로 문의해 주세요.</p>
     </form>
@@ -1657,7 +1657,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v158";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v159";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1666,7 +1666,7 @@ try{if(location.protocol==="https:"){const APPV="gjapp-v158";let need=false;
 const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
 document.getElementById("codeForm").addEventListener("submit",async e=>{e.preventDefault();
  const msg=document.getElementById("codeMsg"),btn=e.target.querySelector("button");
- const v=document.getElementById("code").value.replace(/\D/g,"");
+ const v=document.getElementById("code").value.replace(/\D/g,"");try{document.getElementById("code").blur()}catch(_){}
  if(hv(v)===3597489321){msg.textContent="";document.getElementById("code").value="";admLogin(v);showAdmin();return}
  showMine("",[]);
  if(v.length!==11){msg.textContent="휴대폰 번호 11자리를 입력해 주세요.";return}
@@ -1677,7 +1677,8 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
   else msg.textContent="이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
  }catch(_){msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
  btn.disabled=false;});
-try{const sv=localStorage.getItem("gjp");if(sv)document.getElementById("code").value=sv}catch(_){}
+/* 번호 칸은 접속할 때마다 빈칸 (2026-12-08) · 숫자패드 엔터/이동으로 바로 확인 + 숫자패드 내리기 */
+try{const ci=document.getElementById("code");ci.value="";addEventListener("pageshow",()=>{ci.value=""});ci.addEventListener("keydown",e=>{if(e.key==="Enter"||e.keyCode===13){e.preventDefault();ci.blur();const f=document.getElementById("codeForm");f.requestSubmit?f.requestSubmit():f.querySelector("button[type=submit]").click()}})}catch(_){}
 function hv(v){let h=0;for(const c of v)h=(h*131+c.charCodeAt(0))>>>0;return h}
 function admLogin(v){fetch(API,{method:"POST",body:JSON.stringify({a:"adm",c:v})}).then(r=>r.json()).then(j=>{if(j.ok&&j.t){LS("gjat",j.t);LS("gjatT",String(Date.now()));tqCount();feeLoad();try{tagPush()}catch(_){}}}).catch(()=>{})}
 function tqCount(){const t=LS("gjat"),el=document.getElementById("tqn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"tq",k:t})}).then(r=>r.json()).then(j=>{if(j.list)el.textContent=j.list.length+"명"}).catch(()=>{})}

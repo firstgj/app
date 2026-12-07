@@ -62,7 +62,8 @@ let L=[];
 function ymNow(){return $("ym").value}
 function pdOf(ym){let [y,m]=ym.split("-").map(Number);m++;if(m>12){m=1;y++}return y+"년 "+m+"월 "+lastDay(y,m)+"일"} /* 급여는 일한 달의 다음 달 말일 지급 (2026-12-08) */
 function ymTxt(ym){const [y,m]=ym.split("-").map(Number);return y+"년 "+m+"월"}
-(function(){const d=new Date(),o=[];for(let i=-3;i<=0;i++){const t=new Date(d.getFullYear(),d.getMonth()+i,1),v=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");o.push(`<option value="${v}"${i===-1?" selected":""}>${ymTxt(v)}분 (${pdOf(v).replace(/^\d+년 /,"")} 지급)</option>`)}$("ym").innerHTML=o.join("");$("pd").textContent=pdOf($("ym").value);$("ym").onchange=()=>{$("pd").textContent=pdOf(ymNow());draw()}})();
+function pmTxt(ym){let [y,m]=ym.split("-").map(Number);m++;if(m>12){m=1;y++}return y+"년 "+m+"월"} /* 지급 달 (명세서 제목은 지급 달 기준 "○월분") */
+(function(){const d=new Date(),o=[];for(let i=-3;i<=0;i++){const t=new Date(d.getFullYear(),d.getMonth()+i,1),v=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");o.push(`<option value="${v}"${i===-1?" selected":""}>${pmTxt(v)}분 (귀속 ${+v.slice(5)}월 · ${pdOf(v).replace(/^\d+년 /,"")} 지급)</option>`)}$("ym").innerHTML=o.join("");$("pd").textContent=pdOf($("ym").value);$("ym").onchange=()=>{$("pd").textContent=pdOf(ymNow());draw()}})();
 function card(p,i){const r=calc(p,num(p.total)),isB=p.type==="사업소득",want=num(p.want),adj=want?r.net-want:0;
  const line=(k,v)=>`<div><span>${k}</span><b>${won(v)}</b></div>`;
  return `<div class="it" data-i="${i}"><div class="hd"><b>${esc(p.name)}</b><span class="tg${isB?" b":""}">${isB?"사업소득 3.3%":"정규직 · 4대보험"}</span></div>
@@ -96,8 +97,8 @@ function slip(p,r,adj){const W=1080,P=64,isB=p.type==="사업소득",ded=[];
  const rr=(a,b,c,d,e)=>{x.beginPath();x.roundRect?x.roundRect(a,b,c,d,e):x.rect(a,b,c,d);x.fill()};
  x.fillStyle="#f6efe6";x.fillRect(0,0,W,H);x.fillStyle="#fff";rr(32,32,W-64,H-64,36);x.fillStyle="#2a1810";rr(32,32,W-64,250,36);x.fillRect(32,200,W-64,82);
  x.fillStyle="#f3b43c";x.font=`700 34px ${F}`;x.fillText("퍼스트바리스타제과제빵학원 광주점",P+16,110);
- x.fillStyle="#fff";x.font=`800 60px ${F}`;x.fillText(`${ymTxt(ymNow())} ${isB?"지급명세서":"급여명세서"}`,P+16,200);
- x.fillStyle="#d9c8b4";x.font=`500 30px ${F}`;x.fillText(`지급일 ${pdOf(ymNow())}`,P+16,256);
+ x.fillStyle="#fff";x.font=`800 60px ${F}`;x.fillText(`${pmTxt(ymNow())}분 ${isB?"지급명세서":"급여명세서"}`,P+16,200);
+ x.fillStyle="#d9c8b4";x.font=`500 30px ${F}`;x.fillText(`귀속 ${ymTxt(ymNow())}  |  지급일 ${pdOf(ymNow())}`,P+16,256);
  let y=350;x.fillStyle="#7a6656";x.font=`500 30px ${F}`;x.fillText("성명",P+16,y);x.fillStyle="#2a1810";x.font=`800 44px ${F}`;x.fillText(`${p.name} 님`,P+130,y+4);
  x.fillStyle="#7a6656";x.font=`500 28px ${F}`;x.textAlign="right";x.fillText(isB?"사업소득 (3.3%)":"정규직",W-P-16,y);x.textAlign="left";
  const line=yy=>{x.fillStyle="#eadfd2";x.fillRect(P+16,yy,W-2*P-32,2)},sec=(t,yy)=>{x.fillStyle="#c45a2a";x.font=`800 32px ${F}`;x.fillText(t,P+16,yy)};

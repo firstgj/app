@@ -1657,7 +1657,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v160";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v161";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1705,10 +1705,16 @@ function drawNotice(){const box=document.getElementById("ntcList"),seen=+(LS("gj
  const P=L.slice((nPage-1)*5,nPage*5);
  if(ntGo){const ix=L.findIndex(n=>n.id===ntGo);if(ix>-1){nPage=Math.floor(ix/5)+1}}
  const P2=L.slice((nPage-1)*5,nPage*5);
- box.innerHTML=L.length?P2.map(n=>`<details class="card ntc${isPin(n)?" pin":""}" id="ntc-${n.id}"><summary><h3>${esc(pTitle(n))}</h3><div class="mt"><time>${esc(n.date)}</time>${isPin(n)?'<span class="pn">📌 고정</span>':""}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"||n.to==="기능사"?`<span class="st">${n.to}</span>`:""}</div></summary><div class="bd">${linkify(n.body)}</div></details>`).join("")+
+ box.innerHTML=L.length?P2.map(n=>`<details class="card ntc${isPin(n)?" pin":""}" id="ntc-${n.id}"><summary><h3>${esc(pTitle(n))}</h3><div class="mt"><time>${esc(n.date)}</time>${isPin(n)?'<span class="pn">📌 고정</span>':""}${n.id>seen?'<span class="nw">NEW</span>':""}${n.to==="수강생"||n.to==="기능사"?`<span class="st">${n.to}</span>`:""}${nAdm()?`<span class="st" style="background:#e6f0ff;color:#14305c">👀 ${n.v||0}명${n.sv?" (수강생 "+n.sv+")":""}</span>`:""}</div></summary><div class="bd">${linkify(n.body)}</div></details>`).join("")+
   (pages>1?`<nav class="pager" aria-label="공지 페이지"><button type="button" data-pg="${nPage-1}" ${nPage===1?"disabled":""} aria-label="이전 페이지">‹</button>${Array.from({length:pages},(_,k)=>k).filter(k=>Math.abs(k+1-Math.min(Math.max(nPage,3),Math.max(pages-2,1)))<=2).map(k=>`<button type="button" data-pg="${k+1}" class="${k+1===nPage?"on":""}" ${k+1===nPage?'aria-current="page"':""}>${k+1}</button>`).join("")}<button type="button" data-pg="${nPage+1}" ${nPage===pages?"disabled":""} aria-label="다음 페이지">›</button></nav>`:"")
   :'<p class="empty">아직 올라온 소식이 없어요.</p>';
  box.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{nPage=+b.dataset.pg;drawNotice();box.scrollIntoView({block:"start",behavior:"smooth"})});}
+/* 공지별 조회수 (2026-12-08): 공지를 펼치면 기기당 1번만 셈, 관리자·선생님 기기는 빼고, 숫자는 관리자 모드에서만 보임 */
+function nAdm(){try{return LS("gjadm")==="1"&&!admExpired()}catch(_){return false}}
+function nView(id){try{if(window.GJDEMO||nAdm()||LS("gjadm")==="1"||LS("gjstaff")==="1")return;const k="gjnv",S=JSON.parse(LS(k)||"[]");if(S.includes(id))return;
+ const n=(NT||[]).find(x=>String(x.id)===String(id));if(!n)return;S.push(id);LS(k,JSON.stringify(S.slice(-300)));
+ fetch(API+"?a=nview&id="+encodeURIComponent(id)+"&t="+encodeURIComponent(n.title)+"&s="+(isStu()?1:0)).catch(()=>{})}catch(_){}}
+document.getElementById("ntcList").addEventListener("toggle",e=>{const d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&/^ntc-/.test(d.id))nView(+d.id.slice(4))},true);
 function startTick(T,seen){const el=document.getElementById("nLatest");clearInterval(tickT);tickI=0;tickL=T;
  if(!T.length)return;const txt=n=>(n.id>seen?"새 소식 · ":"")+pTitle(n);el.textContent=txt(T[0]);
  if(T.length<2)return;

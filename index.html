@@ -1652,7 +1652,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v153";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v154";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1674,7 +1674,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  btn.disabled=false;});
 try{const sv=localStorage.getItem("gjp");if(sv)document.getElementById("code").value=sv}catch(_){}
 function hv(v){let h=0;for(const c of v)h=(h*131+c.charCodeAt(0))>>>0;return h}
-function admLogin(v){fetch(API,{method:"POST",body:JSON.stringify({a:"adm",c:v})}).then(r=>r.json()).then(j=>{if(j.ok&&j.t){LS("gjat",j.t);LS("gjatT",String(Date.now()));tqCount();feeLoad()}}).catch(()=>{})}
+function admLogin(v){fetch(API,{method:"POST",body:JSON.stringify({a:"adm",c:v})}).then(r=>r.json()).then(j=>{if(j.ok&&j.t){LS("gjat",j.t);LS("gjatT",String(Date.now()));tqCount();feeLoad();try{tagPush()}catch(_){}}}).catch(()=>{})}
 function tqCount(){const t=LS("gjat"),el=document.getElementById("tqn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"tq",k:t})}).then(r=>r.json()).then(j=>{if(j.list)el.textContent=j.list.length+"명"}).catch(()=>{})}
 function hkCount(){const t=LS("gjat"),el=document.getElementById("hkn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"hkq",k:t})}).then(r=>r.json()).then(j=>{if(j.list){const n=j.list.filter(x=>x.st!=="휴학 중").length;el.textContent=n?n+"건":""}}).catch(()=>{})}
 function showAdmin(){LS("gjadm","1");try{tagPush()}catch(_){}const m=document.getElementById("mine");XM="";document.getElementById("perk").style.display="none";
@@ -1732,7 +1732,8 @@ function pushUI(on){pushBtn.textContent=on?"알림 켜짐":"알림 받기";pushB
  if(on)pushMsg.textContent="새 소식이 올라오면 바로 알려 드려요.";
  else if(isIOS&&!inApp())pushMsg.textContent="아이폰은 홈 화면에 추가한 앱에서 알림을 켤 수 있어요.";}
 async function spSet(v){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("fg:"+v));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16);if(LS("gjsp")!==h){LS("gjsp",h);tagPush()}}catch(_){}}
-function tagPush(){OneSignalDeferred.push(async O=>{try{const t={gjapp:"1",student:isStu()?"1":"0",cert:LS("gjcert")==="1"?"1":"0"};if(LS("gjsp"))t.sp=LS("gjsp");if(LS("gjadm")==="1")t.admin="1";await O.User.addTags(t);try{await O.User.removeTag("app")}catch(_){}}catch(_){}})}
+function tagPush(){OneSignalDeferred.push(async O=>{try{const t={gjapp:"1",student:isStu()?"1":"0",cert:LS("gjcert")==="1"?"1":"0"};if(LS("gjsp"))t.sp=LS("gjsp");if(LS("gjadm")==="1")t.admin="1";await O.User.addTags(t);try{await O.User.removeTag("app")}catch(_){}}catch(_){}adSub(O)})}
+function adSub(O){try{const id=O&&O.User&&O.User.PushSubscription&&O.User.PushSubscription.id,k=LS("gjat");if(id&&k&&LS("gjadm")==="1"&&O.User.PushSubscription.optedIn&&LS("gjads")!==id+"|"+k)fetch(API,{method:"POST",body:JSON.stringify({a:"adsub",k,id})}).then(r=>r.json()).then(j=>{if(j&&j.ok)LS("gjads",id+"|"+k)}).catch(()=>{})}catch(_){}}
 let OS=null,osErr="";
 if(!window.GJDEMO&&(location.hostname==="firstgj.github.io"||location.hostname==="app.firstgj.kr")){
  const sc=document.createElement("script");sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";sc.defer=true;

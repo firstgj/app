@@ -124,19 +124,22 @@ let REQ=0;
 async function load(s,quiet){
  if(!TK){$("msg").textContent="학원 앱 수강생 탭에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
  const my=++REQ,f=F;let cached=false;
- if(!s&&!quiet){const c=cGet(f);if(c){L=c.l;draw();$("msg").textContent=(L.length?L.length+"건 · ":"")+"새로 확인 중...";cached=true}}
+ if(!s&&!quiet){const c=cGet(f);if(c){L=srt(c.l,f);draw();$("msg").textContent=(L.length?L.length+"건 · ":"")+"새로 확인 중...";cached=true}}
  if(!quiet&&!cached){$("msg").textContent="불러오는 중...";$("list").innerHTML=""}
  try{const j=await post({a:"csl",f:f,s:s||""});
   if(my!==REQ)return;
   if(j.auth===false){cClear();L=[];$("list").innerHTML="";$("msg").textContent="관리자 확인이 끝났어요. 학원 앱에서 관리자 모드로 다시 들어와 주세요.";return}
   if(!j.ok){$("msg").textContent=j.msg||"불러오지 못했어요.";return}
-  const nl=j.list||[];if(!s)cSet(f,nl);
+  const nl=srt(j.list||[],s?"":f);if(!s)cSet(f,nl);
   if((cached||quiet)&&isBusy()){$("msg").textContent=L.length+"건";return}
   const old=new Set(L.map(x=>x.id)),nw=nl.filter(x=>!old.has(x.id)).length;L=nl;LAST=Date.now();draw();if((quiet||cached)&&nw&&old.size)toast("새 문의 "+nw+"건이 들어왔어요");
   if(!s&&!quiet&&!load.pf){load.pf=1;setTimeout(prefetch,300)}}catch(_){if(my!==REQ)return;$("msg").textContent=cached?L.length+"건 · 인터넷이 느려 저장된 목록을 보여드려요":"불러오지 못했어요. 잠시 후 다시 열어 주세요."}
 }
+/* 시간순 정리 (2026-12-08): 최근 접수가 맨 위 · 오늘·내일은 상담 시간 빠른 순 · 꼭 확인은 묶음 안에서 최근 접수 순 */
+const AT=x=>String(x.at||""),DT=x=>x.d?String(x.d)+" "+String(x.t||"99:99"):"9999";
+function srt(l,f){return l.slice().sort((a,b)=>f==="soon"?(DT(a)<DT(b)?-1:DT(a)>DT(b)?1:AT(b).localeCompare(AT(a))):f==="chk"&&a.grp!==b.grp?(a.grp||0)-(b.grp||0):AT(b).localeCompare(AT(a)))}
 /* 다른 탭도 미리 받아 두기 → 탭을 눌러도 바로 보임 */
-function prefetch(){["todo","soon","chk","all"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,j.list||[])}).catch(()=>{}),i*400))}
+function prefetch(){["todo","soon","chk","all"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,srt(j.list||[],f))}).catch(()=>{}),i*400))}
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,[data-f]");if(!t)return;
  if(t.parentElement&&t.parentElement.id==="tabs"){

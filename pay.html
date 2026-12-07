@@ -60,9 +60,9 @@ function calc(p,total){const g=Math.max(0,total);
 const lastDay=(y,m)=>new Date(y,m,0).getDate();
 let L=[];
 function ymNow(){return $("ym").value}
-function pdOf(ym){const [y,m]=ym.split("-").map(Number);return y+"년 "+m+"월 "+lastDay(y,m)+"일"}
+function pdOf(ym){let [y,m]=ym.split("-").map(Number);m++;if(m>12){m=1;y++}return y+"년 "+m+"월 "+lastDay(y,m)+"일"} /* 급여는 일한 달의 다음 달 말일 지급 (2026-12-08) */
 function ymTxt(ym){const [y,m]=ym.split("-").map(Number);return y+"년 "+m+"월"}
-(function(){const d=new Date(),o=[];for(let i=-2;i<=1;i++){const t=new Date(d.getFullYear(),d.getMonth()+i,1),v=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");o.push(`<option value="${v}"${i===0?" selected":""}>${ymTxt(v)}분</option>`)}$("ym").innerHTML=o.join("");$("pd").textContent=pdOf($("ym").value);$("ym").onchange=()=>{$("pd").textContent=pdOf(ymNow());draw()}})();
+(function(){const d=new Date(),o=[];for(let i=-3;i<=0;i++){const t=new Date(d.getFullYear(),d.getMonth()+i,1),v=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");o.push(`<option value="${v}"${i===-1?" selected":""}>${ymTxt(v)}분 (${pdOf(v).replace(/^\d+년 /,"")} 지급)</option>`)}$("ym").innerHTML=o.join("");$("pd").textContent=pdOf($("ym").value);$("ym").onchange=()=>{$("pd").textContent=pdOf(ymNow());draw()}})();
 function card(p,i){const r=calc(p,num(p.total)),isB=p.type==="사업소득",want=num(p.want),adj=want?r.net-want:0;
  const line=(k,v)=>`<div><span>${k}</span><b>${won(v)}</b></div>`;
  return `<div class="it" data-i="${i}"><div class="hd"><b>${esc(p.name)}</b><span class="tg${isB?" b":""}">${isB?"사업소득 3.3%":"정규직 · 4대보험"}</span></div>

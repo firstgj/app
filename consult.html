@@ -91,7 +91,7 @@ const TM=["","10:00","10:30","11:00","11:30","12:00","13:00","14:00","14:30","15
 const opt=(a,v)=>a.map(x=>`<option value="${esc(x)}"${x===v?" selected":""}>${x?esc(x):"선택 안 함"}</option>`).join("");
 const pc=s=>/접수대기|재전화|부재|앱접수|폼접수/.test(s)?"p-wait":s==="상담예정"?"p-plan":/등록|상담완료/.test(s)?"p-done":/오류/.test(s)?"p-no":"";
 const md=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?Number(m[2])+"/"+Number(m[3]):""};
-let F="todo",L=[];
+let F="todo",L=[],LAST=0;
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2200)}
 function card(it,i){
  const app=(it.app||[]).slice().reverse().map(h=>`<div>· ${esc(md(h.at))} ${esc(h.at.slice(11))} <b>${esc(h.st)}</b>${h.d?" ("+esc(md(h.d))+(h.t?" "+esc(h.t):"")+")":""} ${esc(h.memo)}</div>`).join("");
@@ -110,13 +110,13 @@ function card(it,i){
  <div class="acts"><button type="button" data-x="${i}">닫기</button><button type="submit" class="e">저장</button></div>
  </form></div>`}
 function draw(){$("list").innerHTML=L.map(card).join("");$("msg").textContent=L.length?L.length+"건":(F==="todo"?"처리할 문의가 없어요 👍":"해당하는 문의가 없어요")}
-async function load(s){
+async function load(s,quiet){
  if(!TK){$("msg").textContent="학원 앱 수강생 탭에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
- $("msg").textContent="불러오는 중...";$("list").innerHTML="";
+ if(!quiet){$("msg").textContent="불러오는 중...";$("list").innerHTML=""}
  try{const j=await post({a:"csl",f:F,s:s||""});
   if(j.auth===false){$("msg").textContent="관리자 확인이 끝났어요. 학원 앱에서 관리자 모드로 다시 들어와 주세요.";return}
   if(!j.ok){$("msg").textContent=j.msg||"불러오지 못했어요.";return}
-  L=j.list||[];draw()}catch(_){$("msg").textContent="불러오지 못했어요. 잠시 후 다시 열어 주세요."}
+  const old=new Set(L.map(x=>x.id)),nw=(j.list||[]).filter(x=>!old.has(x.id)).length;L=j.list||[];LAST=Date.now();draw();if(quiet&&nw&&old.size)toast("새 문의 "+nw+"건이 들어왔어요")}catch(_){$("msg").textContent="불러오지 못했어요. 잠시 후 다시 열어 주세요."}
 }
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,[data-f]");if(!t)return;
@@ -149,6 +149,15 @@ document.addEventListener("submit",async e=>{
 });
 $("nb").querySelector("[name=st]").innerHTML=opt(ST,"접수대기");
 $("nb").querySelector("[name=t]").innerHTML=opt(TM,"");
+/* 자동 새로 불러오기 (2026-12-07): 상담문의DB 갱신(09~20시 30분마다, 그 밖 1시간마다) 직후에 맞춰 다시 불러옴 */
+function kst(){return new Date(Date.now()+9*36e5)}
+function isDay(){const h=kst().getUTCHours();return h>=9&&h<20}
+function nextDelay(){const k=kst(),m=k.getUTCMinutes(),s=k.getUTCSeconds();const c=isDay()?[16,46]:[16];for(const x of c)if(x>m)return((x-m)*60-s)*1e3;return((76-m)*60-s)*1e3}
+function autoTick(){const busy=document.querySelector("form.ed.on")||$("nb").classList.contains("on")||$("q").value.trim();
+ if(busy||document.hidden){setTimeout(autoTick,6e4);return}
+ Promise.resolve(load(undefined,1)).finally(()=>setTimeout(autoTick,nextDelay()))}
+setTimeout(autoTick,nextDelay());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Date.now()-LAST>(isDay()?30:60)*6e4&&!document.querySelector("form.ed.on")&&!$("nb").classList.contains("on")&&!$("q").value.trim())load(undefined,1)});
 load();
 </script>
 </body>

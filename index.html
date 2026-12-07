@@ -1652,7 +1652,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v156";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v157";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1743,7 +1743,12 @@ window.adPushTest=async function(){const s=document.getElementById("adps"),say=t
  if(!(O&&O.User&&O.User.PushSubscription)){say("알림 서버를 불러오지 못했어요 "+(typeof osErr==="string"&&osErr?"("+osErr+")":""));return}
  if(!O.User.PushSubscription.optedIn){try{await O.User.PushSubscription.optIn()}catch(_){}}
  for(let i=0;i<20&&!O.User.PushSubscription.id;i++)await pause(500);
- const id=O.User.PushSubscription.id;if(!id){say("휴대폰 알림 번호표를 받지 못했어요. 앱을 껐다 켜고 다시 눌러 주세요");return}
+ if(!O.User.PushSubscription.id){say("번호표를 다시 받는 중이에요…");try{await navigator.serviceWorker.register("/sw.js",{scope:"/"})}catch(_){}
+  try{await O.User.PushSubscription.optOut()}catch(_){}await pause(800);try{await O.User.PushSubscription.optIn()}catch(_){}
+  for(let i=0;i<24&&!O.User.PushSubscription.id;i++)await pause(500)}
+ const id=O.User.PushSubscription.id;if(!id){let sc="";try{sc=(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope.replace(location.origin,"")).join(" ")}catch(_){}
+  let ps="";try{const r=await navigator.serviceWorker.getRegistration("/");const x=r&&await r.pushManager.getSubscription();ps=x?"있음":"없음"}catch(e){ps="오류"}
+  say("번호표 없음 · 구독 "+(O.User.PushSubscription.optedIn?"켜짐":"꺼짐")+" · 토큰 "+(O.User.PushSubscription.token?"있음":"없음")+" · 휴대폰 구독 "+ps+" · 등록 위치 "+(sc||"없음")+(typeof osErr==="string"&&osErr?" · "+osErr:"")+" — 이 화면을 캡처해 보내 주세요");return}
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"adsub",k,id,test:1})}).then(r=>r.json());
   if(j.auth===false){admClear();say("관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요");return}
   if(!j.ok){say("저장하지 못했어요 "+(j.msg||""));return}

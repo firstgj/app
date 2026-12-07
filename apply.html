@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1810">
+<title>입학원서 · 퍼스트바리스타제과제빵학원 광주점</title>
+<meta property="og:title" content="입학원서 작성 안내">
+<meta property="og:description" content="퍼스트바리스타제과제빵학원 광주점 입학원서를 작성해 주세요.">
+<meta property="og:image" content="https://app.firstgj.kr/og.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a1810}
+.top{background:#2a1810;color:#fff;padding:26px 20px 22px}.top small{color:#f3b43c;font-weight:700;font-size:13px}.top h1{margin:6px 0 4px;font-size:24px}.top p{margin:0;color:#d9c8b4;font-size:13.5px;line-height:1.55}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 60px}
+.box{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;border:1.5px solid #eadfd2}
+.box h2{font-size:16px;margin:0 0 6px}
+.crs b{display:block;font-size:17px}.crs small{display:block;color:#7a6555;font-size:13px;margin-top:3px;line-height:1.5}
+.pv{background:#fbf6ef;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}.pv p{display:flex;justify-content:space-between;margin:3px 0}.pv del{color:#a0948a}
+.fin{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #eadfd2}.fin b{font-size:15px}.fin strong{font-size:22px;color:#b3741a}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}label small{font-weight:500;color:#8a7766}
+input,select{width:100%;border:1.5px solid #e6d8c6;border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.opt button{border:1.5px solid #e6d8c6;background:#fff;border-radius:99px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;color:#5a4636;cursor:pointer}
+.chips button.on,.opt button.on{background:#2a1810;color:#fff;border-color:#2a1810}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt button{border-radius:14px;padding:12px 8px}.opt small{display:block;font-weight:500;font-size:12px;opacity:.8;margin-top:2px}
+.pay{background:#fff8ec;border:1.5px solid #f3c56b;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.6}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0}.acct b{font-size:16px;letter-spacing:.3px}.acct button{border:0;background:#2a1810;color:#fff;border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.agree{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid #e6d8c6;background:#fff;border-radius:14px;padding:12px;font:inherit;font-size:13.5px;line-height:1.5;color:#4a3a2e;cursor:pointer;margin-top:12px}
+.agree i{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #c9b69f;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900}.agree.on i{background:#2a1810;border-color:#2a1810;color:#fff}
+.bb{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-size:16px;font-weight:900;background:#f3b43c;color:#2a1810;margin-top:14px;cursor:pointer}.bb:disabled{opacity:.6}
+.err{color:#b3261e;font-size:13.5px;min-height:18px;margin:8px 0 0}
+.msg{text-align:center;padding:50px 10px;color:#5a4636;line-height:1.7}.msg b{display:block;font-size:20px;color:#2a1810;margin:10px 0 4px}.msg .ic{font-size:44px}
+.foot{text-align:center;font-size:12px;color:#9a8676;margin-top:18px;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a1810;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<div class="top"><small>퍼스트바리스타제과제빵학원 광주점</small><h1>📝 입학원서</h1><p>등록하실 분이 직접 작성해 주세요. 보내 주시면 원장님이 확인 후 연락드려요.</p></div>
+<div class="wrap" id="app"><p class="msg">원서를 불러오는 중이에요…</p></div>
+<div class="wrap" style="padding-top:0"><p class="foot">퍼스트바리스타제과제빵학원 광주점 · 대표 김윤희<br>광주시 서구 상무중앙로 43 BYC빌딩 6층 · ☎ 062-714-2605<br>학원 앱 https://firstgj.kr</p></div>
+<div id="toast"></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+const ACCT={bank:"하나은행",no:"724-910583-60607",who:"김윤희(퍼스트커피바리스타제과제빵학원)"};
+const CH=[["인터넷 검색","온라인"],["SNS","SNS"],["지인 추천","추천"],["전화 문의","전화"],["방문","내사"],["기존 수강생","추가"]];
+const CARDS=["신한","삼성","현대","KB국민","롯데","하나","우리","BC","NH농협","기타"];
+const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const won=n=>(Math.round(+n||0)).toLocaleString("ko-KR")+"원";
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2400)}
+const T=new URLSearchParams(location.search).get("t")||"";
+let D=null,F={name:"",birth:"",tel:"",guard:"",days:[],times:[],ch:"",pay:"bank",payer:"",card:"",inst:"일시불",agree:false};
+function calc(){const rt=D.todayOn?(F.pay==="card"?.1:.2):0,afT=Math.round(D.base*(1-rt)),xv=+D.extra||0,xd=D.unit==="pct"?Math.round(afT*Math.min(xv,100)/100):Math.min(xv,afT);return {rt,xd,fin:Math.max(0,afT-xd)}}
+function draw(){const c=calc(),ch=(a,v)=>a.includes(v)?' class="on"':"";
+ $("app").innerHTML=`<div class="box crs"><h2>등록 과정</h2><b>${esc(D.cname)}</b>${D.inc?`<small>포함: ${esc(D.inc)}</small>`:""}
+ <div class="pv">${D.orig>D.base?`<p><span>원수강료</span><del>${won(D.orig)}</del></p>`:""}<p><span>할인 수강료</span><b>${won(D.base)}</b></p>${c.rt?`<p><span>당일 등록 ${F.pay==="card"?"카드":"이체"} ${c.rt*100}% 할인</span><b>−${won(D.base*c.rt)}</b></p>`:""}${c.xd?`<p><span>추가 할인</span><b>−${won(c.xd)}</b></p>`:""}
+ <div class="fin"><b>최종 수강료</b><strong>${won(c.fin)}</strong></div></div>
+ ${D.todayOn?`<p style="font-size:12.5px;color:#7a6555;margin:6px 2px 0">당일 등록 할인은 결제 방법에 따라 달라져요. (이체 20% · 카드 10%)</p>`:""}</div>
+ <div class="box"><h2>기본 정보</h2>
+ <div class="row2"><div><label for="fName">이름</label><input id="fName" value="${esc(F.name)}" autocomplete="name"></div><div><label for="fBirth">생년월일</label><input id="fBirth" value="${esc(F.birth)}" inputmode="numeric" placeholder="예: 20090315"></div></div>
+ <label for="fTel">연락처</label><input id="fTel" value="${esc(F.tel)}" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+ <label for="fGuard">보호자 연락처 <small>(학생일 때)</small></label><input id="fGuard" value="${esc(F.guard)}" inputmode="tel"></div>
+ <div class="box"><h2>수업 희망</h2>
+ <label>희망 요일</label><div class="chips">${["월화","목금","토일"].map(d=>`<button type="button" data-d="${d}"${ch(F.days,d)}>${d}</button>`).join("")}</div>
+ <label>희망 시간대</label><div class="chips">${["오전","오후","저녁"].map(d=>`<button type="button" data-h="${d}"${ch(F.times,d)}>${d}</button>`).join("")}</div>
+ <label>학원을 알게 된 경로</label><div class="chips">${CH.map(([l,v])=>`<button type="button" data-c="${v}"${F.ch===v?' class="on"':""}>${l}</button>`).join("")}</div></div>
+ <div class="box"><h2>결제 방법</h2><div class="opt"><button type="button" data-p="bank"${F.pay==="bank"?' class="on"':""}>🏦 계좌 이체</button><button type="button" data-p="card"${F.pay==="card"?' class="on"':""}>💳 카드</button></div>
+ ${F.pay==="bank"?`<div class="pay">아래 계좌로 <b>${won(c.fin)}</b>을 입금해 주세요.<div class="acct"><div><small>${esc(ACCT.bank)}</small><br><b>${esc(ACCT.no)}</b></div><button type="button" data-cp="1">계좌 복사</button></div><small>예금주 ${esc(ACCT.who)}</small>
+ <label for="fPayer" style="margin-top:10px">입금자명 <small>(등록하시는 분과 다를 때만)</small></label><input id="fPayer" value="${esc(F.payer)}"></div>`
+ :`<div class="pay">💳 카드 결제는 원서를 보내 주시면 <b>원장님이 전화로 결제</b>해 드려요. 카드번호는 여기에 적지 않아요.
+ <div class="row2"><div><label for="fCard">카드사</label><select id="fCard"><option value="">선택</option>${CARDS.map(x=>`<option${F.card===x?" selected":""}>${x}</option>`).join("")}</select></div><div><label for="fInst">할부</label><select id="fInst">${["일시불","2개월","3개월","4개월","5개월","6개월","7개월","8개월","9개월","10개월","11개월","12개월"].map(x=>`<option${F.inst===x?" selected":""}>${x}</option>`).join("")}</select></div></div></div>`}</div>
+ <button type="button" class="agree${F.agree?" on":""}" data-a="1"><i>${F.agree?"✓":""}</i><span>개인정보 수집·이용에 동의해요. (이름·생년월일·연락처, 수강 관리 목적, 수료 후 3년 보관)</span></button>
+ <p class="err" id="err"></p><button type="button" class="bb" id="go">입학원서 보내기</button>`;
+ ["fName","fBirth","fTel","fGuard","fPayer"].forEach(id=>{const e=$(id);if(e)e.oninput=()=>{F[{fName:"name",fBirth:"birth",fTel:"tel",fGuard:"guard",fPayer:"payer"}[id]]=e.value}});
+ ["fCard","fInst"].forEach(id=>{const e=$(id);if(e)e.onchange=()=>{F[id==="fCard"?"card":"inst"]=e.value}});
+ $("go").onclick=send}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!D)return;
+ if(t.dataset.d){const v=t.dataset.d;F.days=F.days.includes(v)?F.days.filter(x=>x!==v):F.days.concat(v);draw()}
+ else if(t.dataset.h){const v=t.dataset.h;F.times=F.times.includes(v)?F.times.filter(x=>x!==v):F.times.concat(v);draw()}
+ else if(t.dataset.c){F.ch=F.ch===t.dataset.c?"":t.dataset.c;draw()}
+ else if(t.dataset.p){F.pay=t.dataset.p;draw()}
+ else if(t.dataset.a){F.agree=!F.agree;draw()}
+ else if(t.dataset.cp){const s=ACCT.bank+" "+ACCT.no;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast("계좌번호를 복사했어요."),()=>toast(s))}});
+async function send(){const er=$("err"),tel=F.tel.replace(/\D/g,"");er.textContent="";
+ if(!F.name.trim())return er.textContent="이름을 적어 주세요.";if(tel.length<10)return er.textContent="연락처를 다시 확인해 주세요.";
+ if(F.pay==="card"&&!F.card)return er.textContent="카드사를 골라 주세요.";if(!F.agree)return er.textContent="개인정보 수집·이용에 동의해 주세요.";
+ const b=$("go");b.disabled=true;b.textContent="보내는 중…";
+ try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"rgs",t:T,name:F.name.trim(),birth:F.birth,tel,guard:F.guard,days:F.days.join("·"),times:F.times.join("·"),ch:F.ch,pay:F.pay,payer:F.payer.trim(),card:F.card,inst:F.inst,agree:1})}).then(r=>r.json());
+  if(j.ok){const c=calc();$("app").innerHTML=`<div class="box msg"><div class="ic">🎉</div><b>입학원서를 보냈어요</b>${F.name.trim()}님, 등록을 진심으로 환영해요!<br>${F.pay==="bank"?`아직 입금 전이라면 <b style="display:inline;font-size:inherit">${ACCT.bank} ${ACCT.no}</b>로<br>${won(c.fin)}을 입금해 주세요.`:"원장님이 확인 후 전화로 카드 결제를 도와드려요."}<br><br>수업 배정이 끝나면 학원 앱 '수강생' 탭에서<br>이 번호로 일정을 확인할 수 있어요.<br><a href="https://firstgj.kr" style="color:#c45a2a;font-weight:700">학원 앱 열기 ›</a></div>`;window.scrollTo(0,0);return}
+  er.textContent=j.msg||(j.why==="used"?"이미 제출된 원서예요.":"보내지 못했어요. 다시 눌러 주세요.")}catch(_){er.textContent="인터넷 연결을 확인하고 다시 눌러 주세요."}
+ b.disabled=false;b.textContent="입학원서 보내기"}
+(async()=>{if(!T){$("app").innerHTML=`<div class="box msg"><div class="ic">📝</div><b>원서 링크를 확인해 주세요</b>학원에서 받은 입학원서 링크로 열어 주세요.<br>문의 062-714-2605</div>`;return}
+ try{const j=await fetch(API+"?a=rga&t="+encodeURIComponent(T)).then(r=>r.json());
+  if(!j.ok){$("app").innerHTML=`<div class="box msg"><div class="ic">${j.why==="used"?"✅":"⏰"}</div><b>${j.why==="used"?"이미 제출된 원서예요":"열 수 없는 원서 링크예요"}</b>${j.why==="used"?"보내 주신 원서는 원장님이 확인하고 있어요.":"링크가 만료됐거나 잘못된 주소예요. 학원에 문의해 주세요."}<br>문의 062-714-2605</div>`;return}
+  D=j;draw()}catch(_){$("app").innerHTML=`<div class="box msg"><b>원서를 불러오지 못했어요</b>인터넷 연결을 확인하고 다시 열어 주세요.</div>`}})();
+</script>
+</body></html>

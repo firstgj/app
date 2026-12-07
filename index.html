@@ -1149,7 +1149,7 @@ ${RG.open?`<div class="cs">${items.map((r,i)=>`<button type="button" data-rgi="$
 <label class="lb">당일 등록 적용</label><div class="opt3"><button type="button" data-rgt="none"${RG.today==="none"?' class="on"':""}>적용 안 함</button><button type="button" data-rgt="card"${RG.today==="card"?' class="on"':""}>카드<small>10% 추가 할인</small></button><button type="button" data-rgt="bank"${RG.today==="bank"?' class="on"':""}>이체<small>20% 추가 할인</small></button></div>
 <label class="lb" for="rgExtra">추가 등록 적용</label><div class="addr"><input class="in" id="rgExtra" value="${esc(RG.extra)}" inputmode="numeric" placeholder="0" autocomplete="off"><div class="unit"><button type="button" data-rgu="pct"${RG.unit==="pct"?' class="on"':""}>%</button><button type="button" data-rgu="won"${RG.unit==="won"?' class="on"':""}>원</button></div></div>
 <div class="fin"><b>최종 수강료<small id="rgF">${esc(c.f)}</small></b><strong id="rgFin">${feeWon(c.fin)}</strong></div>
-<p class="err" id="rgErr"></p><button type="button" class="bb" data-rg="next">다음</button><button type="button" class="bb g" data-rg="close">취소</button>`;
+<p class="err" id="rgErr"></p><button type="button" class="bb" data-rg="next">다음 (지금 여기서 작성)</button><button type="button" class="bb kk" data-rg="link">📨 상담자에게 원서 링크 보내기</button><button type="button" class="bb g" data-rg="close">취소</button>`;
   ["rgExtra"].forEach(id=>document.getElementById(id).oninput=()=>{rgSave();const c2=rgCalc();document.getElementById("rgF").textContent=c2.f;document.getElementById("rgFin").textContent=feeWon(c2.fin)});
   return}
  if(RG.step===2){const ch=c=>RG.days.includes(c)?' class="on"':"";b.innerHTML=`<h4>📝 입학원서</h4><p>수업 정보를 골라 주세요.</p>${stp}
@@ -1269,6 +1269,14 @@ async function rgKakao(btn){const f=rgRcptFile();if(!f){rgErr("확인서를 만�
  try{await fetch(API,{method:"POST",body:JSON.stringify({a:"regsent",k:LS("gjat"),row:RG.res&&RG.res.row,name:RG.name.trim(),tel:RG.tel.replace(/\D/g,"")})})}catch(_){}}
 function rgSms(tel,cname,wish){const msg=`[퍼스트바리스타제과제빵학원 광주점]\n\n${RG.name}님, 등록을 진심으로 환영해요! 🎉\n\n■ 등록 과정: ${cname}\n■ 수업 배정: 희망하신 ${wish} 기준으로\n자리를 배정해 연락드릴게요.\n\n학원 앱에서 내 수업 일정, 결석 알리기,\n학원 소식을 확인할 수 있어요.\n\n아래 주소로 들어가 '수강생' 탭에서\n이 번호로 로그인해 주세요.\n👉 https://firstgj.kr\n\n문의 062-714-2605`;
  return "sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)}
+/* 입학원서 링크 (2026-12-07): 과정·금액을 정해 링크를 만들고 상담자가 직접 작성 */
+async function rgLink(btn){const c=rgCalc(),t=LS("gjat");if(!t||admExpired()){rgErr("관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.");return}
+ btn.disabled=true;btn.textContent="링크 만드는 중…";const inc=[];c.it.forEach(r=>String(r.inc||"").split(/\s*,\s*/).filter(Boolean).forEach(v=>inc.push(v)));
+ try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"rgl",k:t,cname:c.it.map(r=>r.n).join(", "),inc:inc.join(" · "),orig:c.orig,base:c.base,todayOn:RG.today!=="none",extra:rgNum(RG.extra),unit:RG.unit,key:RG.key,m:RG.name.trim()})}).then(r=>r.json());
+  if(!j.ok){btn.disabled=false;btn.textContent="📨 상담자에게 원서 링크 보내기";rgErr(j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":"링크를 만들지 못했어요."));return}
+  const nm=RG.name.trim();RG.lurl=j.url;RG.lmsg=`[퍼스트바리스타제과제빵학원 광주점]\n\n${nm?nm+"님, ":""}상담해 주셔서 감사해요.\n아래 링크에서 입학원서를 작성해 보내 주세요.\n\n📝 ${j.url}\n\n· 결제는 계좌 이체 또는 카드(원장님 전화 결제) 중에 고를 수 있어요.\n· 링크는 7일 동안 열려요.\n\n학원 앱 https://firstgj.kr\n☎ 062-714-2605`;
+  document.getElementById("regBx").innerHTML=`<h4>📨 원서 링크를 만들었어요</h4><p>상담자에게 보내 주세요. 작성해서 보내면 매출현황·수강등록에 자동으로 들어가고 알림이 와요.</p><div class="selbox"><b>${esc(c.it.map(r=>r.n).join(", "))}</b><small>${esc(nm?nm+" · ":"")}할인 수강료 ${rgWon(c.base)}${RG.today!=="none"?" · 당일 등록 할인 적용":""}</small></div><div class="selbox" style="word-break:break-all"><small>${esc(j.url)}</small></div><button type="button" class="bb kk" data-rg="lshare">💬 카톡·문자로 보내기</button><button type="button" class="bb g" data-rg="lcopy">링크만 복사</button><button type="button" class="bb g" data-rg="close">닫기</button>`}
+ catch(_){btn.disabled=false;btn.textContent="📨 상담자에게 원서 링크 보내기";rgErr("인터넷 연결을 확인해 주세요.")}}
 function rgErr(m){const e=document.getElementById("rgErr");if(e)e.textContent=m}
 async function rgSubmit(btn){const c=rgCalc(),tel=RG.tel.replace(/\D/g,"");const t=LS("gjat");if(!t||admExpired()){rgErr("관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.");return}
  btn.disabled=true;btn.textContent="입력하는 중…";
@@ -1293,7 +1301,10 @@ document.addEventListener("click",e=>{const t=e.target;
  else{const a=x.dataset.rg;
   if(a==="tog")RG.open=!RG.open;
   else if(a==="close"){if(RG.step===1&&(RG.name||RG.tel)&&!confirm("작성 중인 입학원서를 닫을까요?"))return;rgClose();return}
-  else if(a==="next"){const tel=RG.tel.replace(/\D/g,""),c=rgCalc();
+  else if(a==="link"){const c=rgCalc();if(!c.it.length)return rgErr("등록 과정을 골라 주세요.");if(!(c.fin>0))return rgErr("최종 수강료를 확인해 주세요.");rgLink(x);return}
+   else if(a==="lshare"){const t=RG.lmsg;(async()=>{try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(t);toast("안내 글을 복사했어요. 카톡에 붙여넣기 해 주세요.")}catch(_){toast(t)}})();return}
+   else if(a==="lcopy"){(navigator.clipboard?navigator.clipboard.writeText(RG.lurl):Promise.reject()).then(()=>toast("링크를 복사했어요."),()=>toast(RG.lurl));return}
+   else if(a==="next"){const tel=RG.tel.replace(/\D/g,""),c=rgCalc();
    if(!RG.name.trim())return rgErr("이름을 적어 주세요.");if(tel.length<10)return rgErr("연락처를 다시 확인해 주세요.");if(!c.it.length)return rgErr("등록 과정을 골라 주세요.");if(!(c.fin>0))return rgErr("최종 수강료를 확인해 주세요.");RG.step=2}
   else if(a==="save"){const f=rgRcptFile();if(!f)return;const u=URL.createObjectURL(f),l=document.createElement("a");l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return}
   else if(a==="kakao"){rgKakao(x);return}
@@ -1641,7 +1652,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v150";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v151";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

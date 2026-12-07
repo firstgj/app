@@ -74,6 +74,7 @@ textarea{min-height:70px;resize:vertical}
 <div class="row2"><div><label>진행상태</label><select name="st"></select></div><div><label>상담 날짜</label><input type="date" name="d"></div></div>
 <label>상담 시간</label><select name="t"></select>
 <label>메모</label><textarea name="memo"></textarea>
+<label style="display:flex;gap:10px;align-items:flex-start;background:#fff4dc;border:1.5px solid #f3b43c;border-radius:10px;padding:10px;margin-top:10px;font-weight:400;cursor:pointer"><input type="checkbox" name="priv" style="width:20px;height:20px;flex:none;margin:1px 0 0"><span><b>📌 관리자 체크만 (시트에 올리지 않음)</b><br><small style="color:#5a3d00">기존 수강생 통화처럼 나만 챙길 일정이에요. 상담문의DB·재연락·상담예정에 안 들어가고 자동 문자도 나가지 않아요.</small></span></label>
 <div class="acts"><button type="button" data-cancel="1">취소</button><button type="submit" class="e">등록</button></div>
 </form>
 
@@ -98,7 +99,7 @@ function card(it,i){
  const app=(it.app||[]).slice().reverse().map(h=>`<div>· ${esc(md(h.at))} ${esc(h.at.slice(11))} <b>${esc(h.st)}</b>${h.d?" ("+esc(md(h.d))+(h.t?" "+esc(h.t):"")+")":""} ${esc(h.memo)}</div>`).join("");
  const tel=String(it.tel||"");
  return `<div class="it" data-i="${i}">
- <div class="hd"><div><b>${esc(it.n)}</b> <span style="font-size:13px;color:#7a6555">${esc(tel)}</span>
+ <div class="hd"><div><b>${esc(it.n)}</b>${it.priv?` <span style="background:#faeeda;color:#633806;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700">📌 시트 미반영</span>`:""} <span style="font-size:13px;color:#7a6555">${esc(tel)}</span>
  <div class="meta">접수 ${esc(md(it.at))} ${esc(String(it.at).slice(11))} · ${esc(it.src||it.acc||"")}${it.subj?"<br>관심: "+esc(String(it.subj).slice(0,60)):""}${it.st==="상담예정"&&it.d?"<br>📅 상담 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.st==="등록예정"&&it.d?"<br>💳 등록 예정 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.why?`<br><b style="color:#a32d2d">⚠️ ${esc(it.why)}</b>`:""}</div></div>
  <span class="pill ${pc(it.st)}">${esc(it.st||"-")}</span></div>
  ${it.memoF?`<div class="memo"><small>${it.fms?"FMS":"접수"} 메모 ${esc(md(it.memoAt))}</small><br>${esc(String(it.memoF).slice(0,300))}</div>`:""}
@@ -110,7 +111,7 @@ function card(it,i){
  <label>메모</label><textarea name="memo" placeholder="통화 내용, 다음 연락 시점 등"></textarea>
  <div class="acts"><button type="button" data-x="${i}">닫기</button><button type="submit" class="e">저장</button></div>
  </form></div>`}
-const GRP=["","상담 날짜가 지났는데 결과 미입력","등록예정인데 날짜가 지났거나 없음","앱·폼 신청 아직 미처리","상담완료 후 등록 안 함 (3~14일)"];
+const GRP=["","상담 날짜가 지났는데 결과 미입력","등록예정인데 날짜가 지났거나 없음","앱·폼 신청 아직 미처리","상담완료 후 등록 안 함 (3~14일)","📌 관리자 체크"];
 function draw(){let h="",g=-1;L.forEach((it,i)=>{if(F==="chk"&&it.grp!==g){g=it.grp;const n=L.filter(x=>x.grp===g).length;h+=`<div style="font-weight:800;color:#993c1d;margin:14px 2px 6px">${esc(GRP[g]||"")} · ${n}</div>`}h+=card(it,i)});$("list").innerHTML=h;
  $("msg").textContent=L.length?L.length+"건":(F==="todo"?"처리할 문의가 없어요 👍":F==="chk"?"지금 꼭 확인할 사람이 없어요 👍":"해당하는 문의가 없어요")}
 async function load(s,quiet){
@@ -136,16 +137,16 @@ $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("
 document.addEventListener("submit",async e=>{
  e.preventDefault();const f=e.target,fd=new FormData(f),b=f.querySelector("[type=submit]");
  if(f.id==="nb"){
-  const o={a:"csn",n:fd.get("n"),tel:fd.get("tel"),subj:fd.get("subj"),st:fd.get("st"),d:fd.get("d"),t:fd.get("t"),memo:fd.get("memo"),src:(f.querySelector(".chips .on")||{}).textContent||"전화"};
+  const o={a:"csn",priv:fd.get("priv")?1:0,n:fd.get("n"),tel:fd.get("tel"),subj:fd.get("subj"),st:fd.get("st"),d:fd.get("d"),t:fd.get("t"),memo:fd.get("memo"),src:(f.querySelector(".chips .on")||{}).textContent||"전화"};
   b.disabled=true;b.textContent="등록 중...";
-  try{const j=await post(o);if(j.ok){toast("새 문의를 등록했어요");f.reset();f.classList.remove("on");load()}else toast(j.msg||"등록하지 못했어요")}catch(_){toast("등록하지 못했어요")}
+  try{const j=await post(o);if(j.ok){toast(o.priv?"📌 관리자 체크로 등록했어요 (시트 미반영)":"새 문의를 등록했어요");f.reset();f.classList.remove("on");load()}else toast(j.msg||"등록하지 못했어요")}catch(_){toast("등록하지 못했어요")}
   b.disabled=false;b.textContent="등록";return}
  const it=L[+f.dataset.f];if(!it)return;
  const o={a:"css",id:it.id,st:fd.get("st"),d:fd.get("d"),t:fd.get("t"),memo:fd.get("memo")};
  if(!o.st){toast("진행상태를 골라 주세요");return}
  if(o.st==="상담예정"&&!o.d){toast("상담 날짜를 골라 주세요");return}
  b.disabled=true;b.textContent="저장 중...";
- try{const j=await post(o);if(j.ok){toast("저장했어요 · 재연락·상담예정에도 반영됐어요");
+ try{const j=await post(o);if(j.ok){toast(it.priv?"저장했어요 (관리자 체크 · 시트 미반영)":"저장했어요 · 재연락·상담예정에도 반영됐어요");
    it.app=(it.app||[]).concat([{at:new Date(Date.now()+9*36e5).toISOString().slice(0,16).replace("T"," "),st:o.st,d:o.d,t:o.t,memo:o.memo}]);it.st=o.st;it.d=o.d;it.t=o.t;draw()}
   else toast(j.msg||"저장하지 못했어요")}catch(_){toast("저장하지 못했어요")}
  b.disabled=false;b.textContent="저장";

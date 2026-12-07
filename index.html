@@ -1592,7 +1592,14 @@ window.showMine=function(name,list){
   if(n>1){const cur=()=>Math.round(dw.scrollLeft/(dw.clientWidth+10));const go=k=>{k=Math.max(0,Math.min(n-1,k));dw.children[k].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"})};
    dw.addEventListener("scroll",()=>{document.getElementById("dwN").textContent=(cur()+1)+" / "+n},{passive:true});
    document.getElementById("dwP").onclick=()=>go(cur()-1);document.getElementById("dwX").onclick=()=>go(cur()+1);}}
- if(all.length){box.insertAdjacentHTML("beforeend",guideHTML()+stuBlock(window.CRS)+referHTML(name));bindGuide();ccCalc();}
+ /* 수강 종료 학생 혜택 잠금 (2026-12-07): 종료일이 지났고 이어지는 수업(수강·휴학·대기)이 없으면 혜택 대신 재등록 안내 */
+ const hkLive=!!(window.HK&&window.HK.st&&["휴학 확인 중","휴학 중","연장 확인 중","복학 배정 대기"].indexOf(String(window.HK.st))>=0);
+ /* 입시 과정 등록생은 장기 과정이라 종료 후에도 잠그지 않음 (2026-12-07) */
+ const ipsiReg=!!window.MC||/입시/.test(all.map(c=>c.course||"").concat(window.REG||[]).join(" "));
+ window.STU_ACTIVE=list.length>0||hkLive||all.some(c=>c.st==="휴학")||ipsiReg;
+ if(all.length&&!window.STU_ACTIVE){try{localStorage.setItem("gjs","0")}catch(_){}
+  box.insertAdjacentHTML("afterbegin",`<div class="endcard" style="grid-column:1/-1;background:#fff8ec;border:1.5px solid #f3c56b;border-radius:18px;padding:18px 16px;margin:4px 0 14px"><b style="display:block;font-size:18px;color:#3a210f;margin-bottom:6px">🔒 수강 기간이 끝났어요</b><p style="margin:0 0 12px;font-size:14.5px;line-height:1.55;color:#5b4636">${esc(name)}님, 그동안 수고 많으셨어요.<br>문제 은행 · 시험 준비 · 창업 준비 관리 같은 <b>수강생 전용 혜택</b>은 다시 등록하시면 바로 열려요.</p><a class="btn" href="https://url.kr/9nlh29" style="margin:0 0 8px">재등록 상담 신청하기 ›</a><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn ghost" href="https://open.kakao.com/o/s1q7R1Yi" style="margin:0">카톡 상담</a><a class="btn ghost" href="tel:0627142605" style="margin:0">📞 전화하기</a></div></div>`);box.insertAdjacentHTML("beforeend",(window.MC?`<div style="grid-column:1/-1">${mcCard()}</div>`:"")+referHTML(name))}
+ else if(all.length){box.insertAdjacentHTML("beforeend",guideHTML()+stuBlock(window.CRS)+referHTML(name));bindGuide();ccCalc();}
  MINE={name,list};
 };
 let certTab="baking",certLastK="";
@@ -1631,7 +1638,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v146";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v147";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1647,7 +1654,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  msg.textContent="조회 중이에요...";btn.disabled=true;
  try{const r=await fetch(API+"?p="+v);const d=await r.json();
   if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"")}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 입시 정보를 모두 볼 수 있고, 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);return}
-  if(d.ok&&d.list&&d.list.length){msg.textContent="";window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";window.HK=d.hk||null;showMine(d.name||"수강생",d.list);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs");localStorage.setItem("gjs","1");if(was!=="1"){stat(true);tagPush();drawNotice()}}catch(_){}}
+  if(d.ok&&d.list&&d.list.length){msg.textContent="";window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";window.HK=d.hk||null;showMine(d.name||"수강생",d.list);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs"),nw=window.STU_ACTIVE===false?"0":"1";localStorage.setItem("gjs",nw);if(was!==nw){stat(true);tagPush();drawNotice()}}catch(_){}}
   else msg.textContent="이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
  }catch(_){msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
  btn.disabled=false;});

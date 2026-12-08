@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1810">
+<title>지원 결과 알리기 · 퍼스트 광주</title>
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#2a1810}
+.box{max-width:420px;margin:48px auto;padding:26px 22px;background:#fff;border-radius:20px;border:1.5px solid #e6d8c6;text-align:center}
+h1{font-size:20px;margin:0 0 10px;line-height:1.4}
+p{font-size:15px;color:#6b5e58;line-height:1.65;margin:0}
+.pill{display:inline-block;margin:6px 0 16px;padding:6px 14px;border-radius:99px;font-weight:900;font-size:16px;color:#fff}
+button{width:100%;border:0;border-radius:14px;padding:15px 0;font:inherit;font-size:16px;font-weight:900;color:#fff;cursor:pointer;margin-top:18px}
+button:disabled{opacity:.6}
+.foot{margin-top:22px;font-size:13px;color:#8a6a55}
+</style>
+</head>
+<body>
+<div class="box" id="box">
+<h1>지원 결과를 학원에 알릴까요?</h1>
+<div><span class="pill" id="pill"></span></div>
+<p>아래 버튼을 누르면 결과가 학원에 바로 전달되고, 지원한 수강생에게도 알림이 가요.</p>
+<button type="button" id="go"></button>
+<p id="err" style="color:#a32d2d;font-size:13px;margin-top:8px" aria-live="polite"></p>
+<p class="foot">퍼스트바리스타제과제빵학원 광주점 · 062-714-2605</p>
+</div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+const q=new URLSearchParams(location.search),t=q.get("t")||"",r=q.get("r")||"";
+const L={interview:["면접 요청","#c45a2a"],hire:["채용","#2f6b4a"],reject:["이번엔 어려워요","#7a6a5f"]}[r];
+const box=document.getElementById("box"),go=document.getElementById("go");
+const done=(h,s)=>{box.innerHTML=`<h1></h1><p></p><p class="foot">퍼스트바리스타제과제빵학원 광주점 · 062-714-2605</p>`;box.querySelector("h1").textContent=h;box.querySelector("p").textContent=s};
+if(!L||!/^[0-9a-f]{32}$/.test(t))done("링크를 확인해 주세요","메일에 있는 버튼을 다시 눌러 주세요.");
+else{const p=document.getElementById("pill");p.textContent=L[0];p.style.background=L[1];go.textContent="'"+L[0]+"'(으)로 알리기";go.style.background=L[1];
+ go.onclick=async()=>{go.disabled=true;go.textContent="전달하는 중...";
+  try{const d=await fetch(API+"?a=jbr&json=1&t="+encodeURIComponent(t)+"&r="+encodeURIComponent(r),{cache:"no-store"}).then(x=>x.json());done(d.t||"전달됐어요",d.s||"감사합니다.")}
+  catch(_){go.disabled=false;go.textContent="'"+L[0]+"'(으)로 알리기";document.getElementById("err").textContent="인터넷 연결을 확인하고 다시 눌러 주세요."}}}
+</script>
+</body>
+</html>

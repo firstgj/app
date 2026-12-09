@@ -64,7 +64,7 @@ async function load(){if(!TK){$("msg").textContent="학원 앱 수강생 탭에�
  if(!ALL.length)$("msg").textContent="불러오는 중…";
  try{const R=await Promise.all(["soon","all","todo","chk"].map(f=>post({a:"csl",f:f,s:""}).catch(()=>null)));
   if(R.some(j=>j&&j.auth===false)){$("msg").textContent="관리자 확인이 끝났어요. 학원 앱에서 관리자 모드로 다시 들어와 주세요.";return}
-  const M=new Map();R.forEach(j=>(j&&j.list||[]).forEach(it=>{if(!it||!it.trial)return;const td=String(it.trial.d||it.d||"").slice(0,10);if(!/\d{4}-\d{2}-\d{2}/.test(td))return;const k=String(it.tel||"").replace(/\D/g,"")+td;if(!M.has(k))M.set(k,Object.assign({},it,{td:td,slot:slotOf(it.trial.time||it.t),subjT:it.trial.subj||it.subj||""}))}));
+  const M=new Map();R.forEach(j=>(j&&j.list||[]).forEach(it=>{if(!it||!it.trial)return;const td=String(it.trial.d||it.d||"").slice(0,10);if(!/\d{4}-\d{2}-\d{2}/.test(td))return;const k=String(it.tel||"").replace(/\D/g,"")+td;if(!M.has(k))M.set(k,Object.assign({},it,{td:td,slot:slotOf(it.trial.time||it.t),subjT:String(it.trial.subj||it.subj||"").replace(/무료\s*체험/g,"").replace(/^[\s·,]+|[\s·,]+$/g,"").replace(/\s*·\s*·\s*/g," · ")}))}));
   ALL=[...M.values()];try{localStorage.setItem("gjtrl",JSON.stringify(ALL))}catch(_){}draw()}catch(_){if(!ALL.length)$("msg").textContent="불러오지 못했어요. 잠시 후 다시 열어 주세요."}}
 function rng(){const n=new Date(),t=ymd(n),tm=new Date(n);tm.setDate(n.getDate()+1);const w=new Date(n);w.setDate(n.getDate()+6);const p=new Date(n);p.setDate(n.getDate()-14);
  return V==="today"?[t,t]:V==="tmr"?[ymd(tm),ymd(tm)]:V==="week"?[t,ymd(w)]:[ymd(p),ymd(new Date(n.getTime()-864e5))]}

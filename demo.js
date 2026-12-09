@@ -11,6 +11,8 @@
   function rm(k) { try { oDel.call(LS0, k); } catch (e) {} }
   var st = null; try { st = JSON.parse(rd('gjdm') || 'null'); } catch (e) {}
   var tok = null; try { tok = new URLSearchParams(location.search).get('d'); } catch (e) {}
+  /* 체험 링크 번호는 영문·숫자 16자 이상이에요. 무료 체험 알림 주소의 날짜(d=12/12 등)를 체험 링크로 잘못 읽지 않게 해요 (2026-12-09) */
+  if (tok && !/^[0-9a-f]{16,40}$/.test(String(tok).trim())) tok = null;
   if (tok) {
     tok = String(tok).replace(/[^0-9a-f]/g, '').slice(0, 40);
     var used = []; try { used = JSON.parse(rd('gjdmx') || '[]'); } catch (e) {}

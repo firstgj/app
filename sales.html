@@ -37,6 +37,9 @@
 .tdl{margin-top:8px;border-top:1.5px dashed #5a4030;padding-top:8px;font-size:13.5px}.tdl div{display:flex;justify-content:space-between;padding:3px 0;color:#f6efe6}.tdl div span:last-child{font-weight:700}
 .tdn{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;background:#3d2a1e;border-radius:12px;padding:9px 12px}.tdn span{font-size:13.5px;color:#f6efe6}.tdn b{font-size:20px!important;color:#f9c53a!important}.tdr{color:#ffb39a!important}
 .tdc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tdc span{background:#3d2a1e;color:#f6efe6;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700}
+.k.rfk{cursor:pointer}.k.rfk .sp{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.k.rfk .sp span{font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 8px}.sp .a{background:#e9f6ec;color:#1d5c30}.sp .p{background:#fff1ec;color:#9a3a10}
+.rq{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0e6d8}.rq:last-child{border:0}.rq .l{min-width:0}.rq .l b{font-size:15.5px}.rq .l small{display:block;font-size:12.5px;color:#7a6555;margin-top:2px}.rq .r{text-align:right;white-space:nowrap}.rq .r b{display:block;font-size:16px;color:#b3361b}.rq .r em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px;margin-top:3px;background:#fff4dc;color:#5a3d00}.rq .r em.ov{background:#fff1ec;color:#9a3a10}.rq .r em.ok{background:#e9f6ec;color:#1d5c30}
+.rq button{margin-top:6px;border:0;background:#2a1810;color:#fff;border-radius:10px;padding:7px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.rqh{display:flex;justify-content:space-between;align-items:baseline}.rqh small{font-size:12.5px;color:#7a6555}
 </style>
 </head>
 <body>
@@ -68,6 +71,20 @@ function tdyCard(){const t=D.today;if(!t||SEL!==String(t.date||"").slice(0,7))re
  const w=n=>(Math.round(+n||0)).toLocaleString()+"원",d=new Date(t.date+"T00:00:00");
  const dl=(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+"일월화수목금토"[d.getDay()]+")";
  return`<div class="k tdy"><span class="tg">오늘</span><small>${dl} 금일 매출</small><b>${w(t.sale)}</b><div class="tdc"><span>등록 ${t.n||0}명</span><span>${t.rn?"환불 "+t.rn+"건":"환불 없음"}</span><span>어제 ${w(t.yday)}</span></div>${t.rn?`<div class="tdl"><div><span>환불 ${t.rn}건</span><span class="tdr">− ${w(t.refund)}</span></div></div><div class="tdn"><span>오늘 순매출 (환불 제외)</span><b>${w(t.sale-t.refund)}</b></div>`:""}<div class="tdl"><div><span>💳 카드</span><span>${w(t.card)}</span></div><div><span>💵 현금</span><span>${w(t.cash)}</span></div></div></div>`}
+/* 환불 처리 현황 (2026-12-09): 처리결과 '완료'면 완료, 아니면 처리 전 — 목록에서 '처리 완료'를 누르면 시트에 적어요 */
+let RFO=false;
+const won=n=>Math.round(+n||0).toLocaleString()+"원";
+function alertMsg(m){const n=document.getElementById("stn");if(n){n.textContent=m;n.style.color="#b3361b"}}
+function dleft(d){const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);if(!/^\d{4}-\d{2}-\d{2}/.test(d))return["날짜 미정",""];
+ const n=Math.round((new Date(d.slice(0,10))-new Date(t))/864e5);return n>0?[n+"일 남음",""]:n===0?["오늘",""]:[(-n)+"일 지남","ov"]}
+function rfRow(r,done){const dl=dleft(String(r.date||""));
+ return`<div class="rq"><div class="l"><b>${esc(r.name)}</b><small>${esc(r.course)}</small><small>${r.ra?"접수 "+esc(String(r.ra).slice(5))+" · ":""}${done?"처리 "+esc(String(r.date||"").slice(5)):"처리 예정 "+esc(String(r.date||"").slice(5)||"-")}</small></div>
+ <div class="r"><b>− ${won(r.amt)}</b>${done?`<em class="ok">처리 완료</em>`:`<em class="${dl[1]}">${dl[0]}</em><br><button data-rfd="${r.row}">처리 완료</button>`}</div></div>`}
+async function rfDone(row,b){b.disabled=true;
+ if(window.GJDEMO){D.refunds.forEach(r=>{if(r.row===row)r.st="완료"});draw();return}
+ try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"rfd",k:TK,row:row})}).then(r=>r.json());
+  if(j.ok){D.refunds.forEach(r=>{if(r.row===row){r.st="완료";if(j.date)r.date=j.date}});try{localStorage.setItem("gjsal",JSON.stringify(D))}catch(_){}draw()}else{alertMsg(j.msg||"처리하지 못했어요.");b.disabled=false}}
+ catch(e){alertMsg("인터넷 연결을 확인해 주세요.");b.disabled=false}}
 function draw(){
  const ms=Object.keys(D.months).sort();if(!ms.length){$("box").innerHTML="<p class='msg'>매출현황에 계산할 내용이 없어요.</p>";return}
  if(!D.months[SEL])SEL=ms[ms.length-1];
@@ -75,6 +92,7 @@ function draw(){
  const diff=p.net?Math.round((o.net-p.net)/Math.abs(p.net)*100):null;
  const gdiff=p.sale?Math.round((o.sale-p.sale)/p.sale*100):null;
  const rfs=D.refunds.filter(r=>r.m===SEL);
+ const rDone=rfs.filter(r=>r.st==="완료"),rTodo=rfs.filter(r=>r.st!=="완료"),rTodoAmt=rTodo.reduce((a,r)=>a+(+r.amt||0),0);
  const conv=o.inq?Math.round(o.nw/o.inq*100):null;
  const opts=ms.slice().reverse().map(m=>`<option value="${m}"${m===SEL?" selected":""}>${m.slice(0,4)}년 ${lab(m)}</option>`).join("");
  let ytd=0,ytdS=0,ytdR=0;ms.forEach(m=>{if(m.slice(0,4)===y&&m<=SEL){ytd+=mo(m).net;ytdS+=mo(m).sale;ytdR+=mo(m).refund}});
@@ -99,9 +117,12 @@ function draw(){
    </div></div>
   <div class="k"><small>등록 인원</small><b>${o.n}명</b><i>1인 평균 ${o.n?man(o.sale/o.n):"-"}</i></div>
   <div class="k"><small>문의 → 신규 등록</small><b>${conv==null?"-":conv+"%"}</b><i>문의 ${o.inq}명 중 ${o.nw}명</i></div>
-  <div class="k"><small>환불</small><b class="${o.rn?"dn":""}">${o.rn}건</b><i>${o.refund?"− "+man(o.refund):"없음"}</i></div>
+  <div class="k rfk" id="rfk"><small>환불 ${RFO?"▲":"▼"}</small><b class="${o.rn?"dn":""}">${o.rn}건</b><i>${o.refund?"− "+man(o.refund):"없음"}</i>${o.rn?`<div class="sp"><span class="a">처리 완료 ${rDone.length}</span><span class="p">처리 전 ${rTodo.length}</span></div>`:""}</div>
   <div class="k"><small>${y}년 누적 순매출</small><b>${man(ytd)}</b><i>매출 ${man(ytdS)} · 환불 ${man(ytdR)}</i></div>
  </div>
+${rfs.length&&RFO?`<div class="it" id="rfl"><div class="rqh"><h2>환불 처리 현황 (${lab(SEL)})</h2><small>${rTodo.length?"나갈 예정 "+won(rTodoAmt):"모두 처리 완료"}</small></div>
+  ${rTodo.map(r=>rfRow(r,false)).join("")}${rDone.map(r=>rfRow(r,true)).join("")}
+  <p class="note">'처리 완료'를 누르면 매출현황 환불처리결과에 '완료', 환불처리일이 비어 있으면 오늘 날짜가 들어가요.</p></div>`:""}
  <div class="it"><h2>월별 순매출 (최근 12개월)</h2><div class="bars">${last.map(x=>{const v=Math.max(0,mo(x).net);return`<div data-m="${x}" class="${x===SEL?"on":""}"><b>${D.months[x]?Math.round(mo(x).net/1e4).toLocaleString():""}</b><span style="height:${Math.round(v/mx*100)}%"></span><em>${lab(x)}</em></div>`}).join("")}</div><p class="note">막대 위 숫자는 만 원 단위예요. 막대를 누르면 그 달로 바뀌어요.</p></div>
  <div class="it"><h2>과정별 매출 (${lab(SEL)})</h2>${cats.length?cats.map(c=>`<div class="hb"><span>${esc(c[0])}</span><div class="tr"><i style="width:${Math.round(c[1]/cmx*100)}%"></i></div><b>${man(c[1])}</b></div>`).join(""):"<p class='note'>이 달 등록 매출이 없어요.</p>"}</div>
  <div class="it"><h2>어디서 와서 등록했나 (신규 ${o.nw}명)</h2>${chs.length?`<div class="chips">${chs.map(c=>`<span>${esc(c[0])} ${c[1]}명</span>`).join("")}</div>`:"<p class='note'>이 달 신규 등록이 없어요.</p>"}<p class="note">채널이 '추가·기존·차액'인 건은 재등록이라 빼고 셌어요.</p></div>
@@ -109,6 +130,8 @@ function draw(){
  <p class="note">계산 시각 ${esc(D.at||"")}</p>`;
  $("sel").onchange=e=>{SEL=e.target.value;draw()};
  $("net").onclick=()=>{OPEN=!OPEN;draw()};
+ const rk=$("rfk");if(rk)rk.onclick=()=>{RFO=!RFO;draw();if(RFO){const l=$("rfl");l&&l.scrollIntoView({behavior:"smooth",block:"start"})}};
+ document.querySelectorAll("[data-rfd]").forEach(b=>b.onclick=()=>rfDone(+b.dataset.rfd,b));
  $("rl").onclick=()=>{STALE=true;badge();load()};
  document.querySelectorAll(".bars [data-m]").forEach(b=>b.onclick=()=>{if(D.months[b.dataset.m]){SEL=b.dataset.m;draw()}});
 }

@@ -1385,7 +1385,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(!
    제목은 누른 카드 이름을 따라가고, 관리자에게만 전화 상담용 이미지 보내기 버튼이 보여요. */
 /* 교육과정 팝업은 관리자 화면에서만 보여요 (2026-12-09) */
 function gmAdm(){try{return typeof nAdm==="function"?nAdm():localStorage.getItem("gjadm")==="1"}catch(_){return false}}
-const GMC={"디저트(제과) 실무":"gm-share-dessert.jpg","구움과자 마스터 클래스":"gm-share-master.jpg","디저트류":"gm-share-hobby.jpg","제빵 실무":"bl-share-baking.jpg","블랑제 마스터 클래스":"bl-share-master.jpg","제빵류":"bl-share-hobby.jpg"};
+const GMC={"디저트(제과) 실무":"gm-share-dessert.jpg","구움과자 마스터 클래스":"gm-share-master.jpg","디저트류":"gm-share-hobby.jpg","제빵 실무":"bl-share-baking.jpg","블랑제 마스터 클래스":"bl-share-master.jpg","제빵류":"bl-share-hobby.jpg","제과제빵기능사 합격보장반":"cf-share-k.jpg","제과제빵기능사":"cf-share-k.jpg"};
+const CFK=[["c01","초코머핀"],["c02","버터스펀지케이크","별립법"],["c03","젤리롤케이크"],["c04","소프트롤케이크"],["c05","스펀지케이크","공립법"],["c06","마드레느"],["c07","쇼트브레드쿠키"],["c08","슈"],["c09","브라우니"],["c10","과일케이크"],["c11","파운드케이크"],["c12","다쿠와즈"],["c13","타르트"],["c14","흑미롤케이크","공립법"],["c15","시퐁케이크","시퐁법"],["c16","마데라 컵케이크"],["c17","버터쿠키"],["c18","치즈케이크"],["c19","호두파이"],["c20","초코롤케이크"]];
+const CFB=[["b01","빵도넛"],["b02","소시지빵"],["b03","식빵","비상스트레이트법"],["bl-danpat","단팥빵","비상스트레이트법"],["b05","그리시니"],["b06","밤식빵"],["bl-bagel","베이글"],["b08","스위트롤"],["b09","우유식빵"],["b10","단과자빵","트위스트형"],["b11","단과자빵","크림빵"],["b12","풀만식빵"],["bl-soboro","단과자빵","소보로빵"],["b14","쌀식빵"],["b15","호밀빵"],["b16","버터톱식빵"],["b17","옥수수식빵"],["b18","모카빵"],["b19","버터롤"],["b20","통밀빵"]];
 const BLI=[["오징어 먹물식빵","squidink","먹물 반죽과 식빵 틀 발효, 결이 살아 있는 속"],["소보루빵","soboro","바삭한 소보로 토핑과 부드러운 빵 반죽"],["단팥빵","danpat","팥 앙금 싸기와 고른 모양 만들기"],["소금빵","salt","버터 말아 성형하기, 바삭한 바닥과 촉촉한 속"],["마늘바게뜨","garlicbag","바게트 굽기와 마늘 버터 소스 만들기"],["육쪽마늘빵","yukjjok","크림치즈 필링과 마늘 소스로 완성"],["모카번","mocha","커피 향 쿠키 토핑을 올린 번 굽기"],["베이글","bagel","반죽 데치기로 쫄깃한 식감 만들기"]];
 const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만들기"],["휘낭시에","financier","태운 버터와 아몬드 가루로 내는 고소한 풍미"],["파운드케이크","pound","버터 크림법으로 결이 고운 속과 갈라진 윗면"],["다쿠아즈","dacquoise","머랭 거품 내기, 겉은 바삭 속은 쫀득하게"],["쿠키","cookie","버터 온도와 배합으로 바삭·촉촉 식감 조절"],["스콘","scone","차가운 버터로 결을 살려 옆이 벌어지게"],["마카롱","macaron","마카로나주와 꼬끄 말리기, 반듯한 피에 만들기"],["에그타르트","eggtart","타르트 반죽과 부드러운 커스터드 굽기"]];
 (function(){
@@ -1400,6 +1402,7 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
 #gmSh .gph{flex:none;width:76px;height:76px;border-radius:12px;overflow:hidden;background:#f4f1ec;border:1px solid #f0e8de}#gmSh .gph img{width:100%;height:100%;object-fit:cover;transform:scale(1.22);display:block}
 #gmSh .gn{display:inline-block;background:#fbeedd;color:#c45a2a;font-weight:900;font-size:11.5px;border-radius:7px;padding:2px 7px;margin-bottom:4px}#gmSh .git b{font-size:15px;color:#2a1d14}#gmSh .git small{display:block;font-size:12.5px;color:#8a7768;margin-top:2px;line-height:1.5}
 #gmSh .ggt{background:#fff;border-radius:14px;padding:12px 16px}#gmSh .ggt div{display:flex;gap:8px;font-size:13.5px;margin:6px 0;color:#2a1d14}#gmSh .ggt i{font-style:normal;color:#c45a2a;font-weight:900}
+#gmSh .ctb{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eadfd2;border-radius:14px;padding:5px;margin:18px 0 12px}#gmSh .ctb button{border:0;border-radius:10px;padding:12px 4px;font:inherit;font-size:15px;font-weight:800;background:transparent;color:#8a7768;cursor:pointer}#gmSh .ctb button.on{background:#2a1810;color:#f9c53a}#gmSh .ctb small{display:block;font-size:11px;font-weight:600;opacity:.8}#gmSh .cfs{display:none}#gmSh .cfs.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#gmSh .cfg{background:#fff;border-radius:12px;padding:6px 6px 9px;text-align:center}#gmSh .cfp{aspect-ratio:1;border-radius:9px;overflow:hidden;background:#f4f1ec}#gmSh .cfp img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);display:block}#gmSh .cfg b{display:block;font-size:13.5px;margin-top:6px;line-height:1.3;word-break:keep-all;color:#2a1d14}#gmSh .cfg small{display:block;font-size:11px;color:#8a7768}
 #gmSh .gnt{font-size:11.5px;color:#a08f80;text-align:center;margin:14px 0 4px}#gmSh .gsh{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:15px;background:#2a1810;color:#f9c53a;cursor:pointer}#gmSh .gsv{display:block;text-align:center;margin-top:8px;font-size:13px;color:#8a5a2a}`;
  const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
  const ad=()=>{try{return typeof nAdm==="function"?nAdm():localStorage.getItem("gjadm")==="1"}catch(_){return false}};
@@ -1407,13 +1410,23 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
  let pushed=false;
  function close(fromBack){const s=document.getElementById("gmSh");if(!s)return;s.classList.remove("on");setTimeout(()=>s.remove(),200);document.body.style.overflow="";if(!fromBack&&pushed&&history.state&&history.state.gms){pushed=false;history.back()}pushed=false}
  addEventListener("popstate",()=>{if(document.getElementById("gmSh"))close(true)});
- async function share(t,btn){const f=GMC[t];btn.disabled=true;const o=btn.textContent;btn.textContent="이미지 준비 중…";
+ async function share(t,btn){const f=btn.dataset.f||GMC[t];btn.disabled=true;const o=btn.textContent;btn.textContent="이미지 준비 중…";
   try{const bl=await fetch(f,{cache:"no-store"}).then(r=>r.blob());const file=new File([bl],t.replace(/[()\s]/g,"")+"_교육과정.jpg",{type:"image/jpeg"});
    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:t+" 교육과정"})}
    else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=file.name;document.body.appendChild(a);a.click();a.remove();if(typeof toast==="function")toast("이미지를 저장했어요. 문자나 카톡에서 보내 주세요.")}}
   catch(e){if(e&&e.name!=="AbortError"&&typeof toast==="function")toast("이미지를 보내지 못했어요. 아래 '이미지 저장'으로 저장해 주세요.")}
   btn.disabled=false;btn.textContent=o}
- window.gmOpen=function(t){if(document.getElementById("gmSh")||!gmAdm())return;const s=document.createElement("div");s.id="gmSh";const A=ad();const BL=/^bl-/.test(GMC[t]||"");const L=BL?BLI:GMI,P=BL?"bl-":"gm-",HB=BL?"im-baking.webp":"im-hobby.webp",W=BL?"빵":"구움과자";
+ window.gmOpen=function(t){if(document.getElementById("gmSh")||!gmAdm())return;const s=document.createElement("div");s.id="gmSh";const A=ad();if(/^cf-/.test(GMC[t]||"")){const cg=L=>L.map(x=>`<div class="cfg"><div class="cfp"><img src="${/^bl-/.test(x[0])?x[0]:"cf-"+x[0]}.webp" alt="${x[1]}" loading="lazy"></div><b>${x[1]}</b>${x[2]?`<small>${x[2]}</small>`:""}</div>`).join("");
+  s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
+  <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(im-baking.webp)"><span class="gtg">국가기술자격</span><h2>${xe(t)}</h2><p>실제 시험에 나오는 제과 20품목 · 제빵 20품목</p></div>
+  <div class="gw"><div class="ginf"><div><b>4개월</b>기간</div><div><b>주 3회</b>수업</div><div><b>3시간</b>1회</div><div><b>40품목</b>시험 품목</div></div>
+  <div class="ctb" role="tablist"><button type="button" class="on" data-cf="k" role="tab" aria-selected="true">제과기능사<small>20품목</small></button><button type="button" data-cf="b" role="tab" aria-selected="false">제빵기능사<small>20품목</small></button></div>
+  <div class="cfs on" data-cs="k">${cg(CFK)}</div><div class="cfs" data-cs="b">${cg(CFB)}</div>
+  <p class="gnt">수강료와 수업 일정은 상담 때 안내해 드려요</p>${A?`<button type="button" class="gsh" data-f="cf-share-k.jpg">📤 상담용 이미지 보내기 (제과기능사)</button><a class="gsv" href="cf-share-k.jpg" download="제과기능사_교육과정.jpg">이미지 저장</a>`:""}</div></div></div>`;
+  s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx")){close(false);return}const tb=e.target.closest("[data-cf]");if(tb){const k=tb.dataset.cf,nm=k==="k"?"제과기능사":"제빵기능사",f="cf-share-"+k+".jpg";s.querySelectorAll("[data-cf]").forEach(x=>{const o=x===tb;x.classList.toggle("on",o);x.setAttribute("aria-selected",o)});s.querySelectorAll("[data-cs]").forEach(x=>x.classList.toggle("on",x.dataset.cs===k));const g=s.querySelector(".gsh"),v=s.querySelector(".gsv");if(g){g.dataset.f=f;g.textContent="📤 상담용 이미지 보내기 ("+nm+")"}if(v){v.href=f;v.download=nm+"_교육과정.jpg"}return}const b=e.target.closest(".gsh");if(b)share(t,b)});
+  document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
+  try{history.pushState({gms:1},"",location.href);pushed=true}catch(_){}return}
+  const BL=/^bl-/.test(GMC[t]||"");const L=BL?BLI:GMI,P=BL?"bl-":"gm-",HB=BL?"im-baking.webp":"im-hobby.webp",W=BL?"빵":"구움과자";
   s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
   <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(${HB})"><span class="gtg">베이킹 디플로마</span><h2>${xe(t)}</h2><p>${BL?"베이커리 인기 빵 8가지를 반죽부터 굽기까지 완성해요":"카페 쇼케이스의 대표 구움과자 8가지를 내 손으로 완성해요"}</p></div>
   <div class="gw"><div class="ginf"><div><b>8회</b>수업</div><div><b>1개월</b>기간</div><div><b>주 2회</b>수업</div><div><b>3시간</b>1회</div></div>
@@ -1762,7 +1775,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v182";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v183";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

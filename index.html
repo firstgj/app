@@ -1383,6 +1383,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(!
 
 /* 구움과자 교육과정 팝업 (2026-12-09): 카페창업·취업 '디저트(제과) 실무', 입시 '구움과자 마스터 클래스', 취미 '디저트류' 카드를 누르면 열려요.
    제목은 누른 카드 이름을 따라가고, 관리자에게만 전화 상담용 이미지 보내기 버튼이 보여요. */
+/* 교육과정 팝업은 관리자 화면에서만 보여요 (2026-12-09) */
+function gmAdm(){try{return typeof nAdm==="function"?nAdm():localStorage.getItem("gjadm")==="1"}catch(_){return false}}
 const GMC={"디저트(제과) 실무":"gm-share-dessert.jpg","구움과자 마스터 클래스":"gm-share-master.jpg","디저트류":"gm-share-hobby.jpg"};
 const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만들기"],["휘낭시에","financier","태운 버터와 아몬드 가루로 내는 고소한 풍미"],["파운드케이크","pound","버터 크림법으로 결이 고운 속과 갈라진 윗면"],["다쿠아즈","dacquoise","머랭 거품 내기, 겉은 바삭 속은 쫀득하게"],["쿠키","cookie","버터 온도와 배합으로 바삭·촉촉 식감 조절"],["스콘","scone","차가운 버터로 결을 살려 옆이 벌어지게"],["마카롱","macaron","마카로나주와 꼬끄 말리기, 반듯한 피에 만들기"],["에그타르트","eggtart","타르트 반죽과 부드러운 커스터드 굽기"]];
 (function(){
@@ -1400,6 +1402,7 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
 #gmSh .gnt{font-size:11.5px;color:#a08f80;text-align:center;margin:14px 0 4px}#gmSh .gsh{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:15px;background:#2a1810;color:#f9c53a;cursor:pointer}#gmSh .gsv{display:block;text-align:center;margin-top:8px;font-size:13px;color:#8a5a2a}`;
  const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
  const ad=()=>{try{return typeof nAdm==="function"?nAdm():localStorage.getItem("gjadm")==="1"}catch(_){return false}};
+
  let pushed=false;
  function close(fromBack){const s=document.getElementById("gmSh");if(!s)return;s.classList.remove("on");setTimeout(()=>s.remove(),200);document.body.style.overflow="";if(!fromBack&&pushed&&history.state&&history.state.gms){pushed=false;history.back()}pushed=false}
  addEventListener("popstate",()=>{if(document.getElementById("gmSh"))close(true)});
@@ -1409,7 +1412,7 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
    else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=file.name;document.body.appendChild(a);a.click();a.remove();if(typeof toast==="function")toast("이미지를 저장했어요. 문자나 카톡에서 보내 주세요.")}}
   catch(e){if(e&&e.name!=="AbortError"&&typeof toast==="function")toast("이미지를 보내지 못했어요. 아래 '이미지 저장'으로 저장해 주세요.")}
   btn.disabled=false;btn.textContent=o}
- window.gmOpen=function(t){if(document.getElementById("gmSh"))return;const s=document.createElement("div");s.id="gmSh";const A=ad();
+ window.gmOpen=function(t){if(document.getElementById("gmSh")||!gmAdm())return;const s=document.createElement("div");s.id="gmSh";const A=ad();
   s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
   <div class="ghd"><span class="gtg">베이킹 디플로마</span><h2>${xe(t)}</h2><p>카페 쇼케이스의 대표 구움과자 8가지를 내 손으로 완성해요</p></div>
   <div class="gw"><div class="ginf"><div><b>8회</b>수업</div><div><b>1개월</b>기간</div><div><b>주 2회</b>수업</div><div><b>3시간</b>1회</div></div>
@@ -1426,7 +1429,7 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
 function courseCards(k){const c=CUR[k==="cert"?"cert_"+certTab:k];if(!c)return "";const a=ACC[k]||"#c45a2a";
  return `<div class="card curs" style="--acc:${a}"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9.5V15c3 2 7 2 10 0V9.5"/></svg></i>교육 과정 <span class="cn">${c.cnt||c.list.length}과목</span></h3>${feeTabs()}${FEE&&FEETAB==="fee"?feeHTML(k==="cert"?"cert_"+certTab:k)+"</div>":`
  <p class="cl">${c.lead}</p>
- <div class="cw${c.list.length===1?" one":""}">${c.list.map((x,i)=>`<div class="cc2${GMC[x[0]]?" gmc":""}"${GMC[x[0]]?` data-gm="${x[0]}" role="button" tabindex="0"`:""}><div class="cimg" style="background-image:url('${IMG[x[1]]||""}')${x[4]?`;background-size:${x[4].split(":")[0]};background-position:${x[4].split(":")[1]}`:""}"></div><div class="cbd"><b>${x[0]}</b><small>${x[2]}</small><span class="cb">${x[3]||CUR_B}</span>${GMC[x[0]]?`<span class="gmt">눌러서 교육과정 보기 ›</span>`:""}<div class="ct">${(x[5]||CUR_T).map(t=>`<em${(x[5]||CUR_T).length===1?' style="grid-column:1/-1"':""}>${t}</em>`).join("")}</div></div></div>`).join("")}</div>
+ <div class="cw${c.list.length===1?" one":""}">${c.list.map((x,i)=>{const gm=GMC[x[0]]&&gmAdm();return`<div class="cc2${gm?" gmc":""}"${gm?` data-gm="${x[0]}" role="button" tabindex="0"`:""}><div class="cimg" style="background-image:url('${IMG[x[1]]||""}')${x[4]?`;background-size:${x[4].split(":")[0]};background-position:${x[4].split(":")[1]}`:""}"></div><div class="cbd"><b>${x[0]}</b><small>${x[2]}</small><span class="cb">${x[3]||CUR_B}</span>${gm?`<span class="gmt">눌러서 교육과정 보기 ›</span>`:""}<div class="ct">${(x[5]||CUR_T).map(t=>`<em${(x[5]||CUR_T).length===1?' style="grid-column:1/-1"':""}>${t}</em>`).join("")}</div></div></div>`}).join("")}</div>
  <p class="ch">옆으로 넘겨 보세요 ›</p></div>`}`}
 /* 바리스타 취업 로드맵 (취업 페이지, 2026-12-09) */
 function baristaRoad(a){const S=[["바리스타 실무","카페 음료 메뉴 전체와 주문이 몰릴 때의 속도·응대"],["라떼아트·시그니처 음료","만든 음료 사진·영상으로 나만의 포트폴리오"],["보건증·이력서 준비","건강진단결과서 발급, 이력서·포트폴리오 정리"],["카페 취업","개인 카페 · 프랜차이즈 카페 · 베이커리 카페"]];
@@ -1758,7 +1761,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v180";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v181";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

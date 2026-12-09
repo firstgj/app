@@ -1443,7 +1443,7 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
 function courseCards(k){const c=CUR[k==="cert"?"cert_"+certTab:k];if(!c)return "";const a=ACC[k]||"#c45a2a";
  return `<div class="card curs" style="--acc:${a}"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9.5V15c3 2 7 2 10 0V9.5"/></svg></i>교육 과정 <span class="cn">${c.cnt||c.list.length}과목</span></h3>${feeTabs()}${FEE&&FEETAB==="fee"?feeHTML(k==="cert"?"cert_"+certTab:k)+"</div>":`
  <p class="cl">${c.lead}</p>
- <div class="cw${c.list.length===1?" one":""}">${c.list.map((x,i)=>{const gm=GMC[x[0]]&&gmAdm();return`<div class="cc2${gm?" gmc":""}"${gm?` data-gm="${x[0]}" role="button" tabindex="0"`:""}><div class="cimg" style="background-image:url('${IMG[x[1]]||""}')${x[4]?`;background-size:${x[4].split(":")[0]};background-position:${x[4].split(":")[1]}`:""}"></div><div class="cbd"><b>${x[0]}</b><small>${x[2]}</small><span class="cb">${x[3]||CUR_B}</span>${gm?`<span class="gmt">눌러서 교육과정 보기 ›</span>`:""}<div class="ct">${(x[5]||CUR_T).map(t=>`<em${(x[5]||CUR_T).length===1?' style="grid-column:1/-1"':""}>${t}</em>`).join("")}</div></div></div>`}).join("")}</div>
+ <div class="cw${c.list.length===1?" one":""}">${c.list.map((x,i)=>{const gm=GMC[x[0]]&&gmAdm();return`<div class="cc2${gm?" gmc":""}"${gm?` data-gm="${x[0]}" role="button" tabindex="0"`:""}><div class="cimg" style="background-image:url('${IMG[x[1]]||""}')${x[4]?`;background-size:${x[4].split(":")[0]};background-position:${x[4].split(":")[1]}`:""}"></div><div class="cbd"><b>${x[0]}</b><small>${x[2]}</small><span class="cb">${x[3]||CUR_B}</span><div class="ct">${(x[5]||CUR_T).map(t=>`<em${(x[5]||CUR_T).length===1?' style="grid-column:1/-1"':""}>${t}</em>`).join("")}</div></div></div>`}).join("")}</div>
  <p class="ch">옆으로 넘겨 보세요 ›</p></div>`}`}
 /* 바리스타 취업 로드맵 (취업 페이지, 2026-12-09) */
 function baristaRoad(a){const S=[["바리스타 실무","카페 음료 메뉴 전체와 주문이 몰릴 때의 속도·응대"],["라떼아트·시그니처 음료","만든 음료 사진·영상으로 나만의 포트폴리오"],["보건증·이력서 준비","건강진단결과서 발급, 이력서·포트폴리오 정리"],["카페 취업","개인 카페 · 프랜차이즈 카페 · 베이커리 카페"]];
@@ -1775,7 +1775,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v183";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v184";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

@@ -55,7 +55,44 @@
     pvq: { ok: true, list: [
       { r: 4, at: at(0, '11:40'), n: '최지우(가상)', tel: '010-0000-3333', v: '내신 준비', w: '학부모' }
     ] },
-    hkq: { ok: true, list: [] },
+    hkq: { ok: true, list: [
+      { r: 5, n: '정하늘(가상)', tel: '010-0000-6101', st: '휴학 확인 중', start: ymd(7), m: 1, back: ymd(38), tg: [{ course: '제과제빵기능사', room: '605호', day: '월화수', time: '10:00-13:00', start: ymd(-20), end: ymd(60) }] },
+      { r: 6, n: '오세린(가상)', tel: '010-0000-6102', st: '휴학 중', start: ymd(-10), back: ymd(20), dleft: 20, tg: [{ course: '바리스타 실무', room: '601호', day: '목금', time: '14:00-17:00', start: '', end: '' }] }
+    ] },
+    hkd: { ok: true, n: 1, need: 0 },
+    /* 빈 화면 채우기 (2026-12-09): 도착한 원서 숫자 · 상담 관리 · 강사 급여 · 구인·지원 관리 */
+    apl: { ok: true, list: [{ done: '' }, { done: '' }], wait: [] },
+    csl: function (q) {
+      var todo = [
+        { id: 'V-1', at: at(0, '09:12'), n: '한소희(가상)', tel: '010-0000-5101', st: '접수대기', d: '', t: '', src: '네이버', subj: '카페창업', app: [], memoF: '카페 창업 과정 수강료·기간 문의', memoAt: at(0, '09:12') },
+        { id: 'V-2', at: at(-1, '20:40'), n: '윤지호(가상)', tel: '010-0000-5102', st: '부재', d: '', t: '', src: '홈페이지', subj: '제과제빵기능사', app: [] },
+        { id: 'V-3', at: at(-2, '15:05'), n: '서민아(가상)', tel: '010-0000-5103', st: '재전화요망', d: '', t: '', src: '인스타그램', subj: '입시', app: [{ at: at(-1, '18:20'), st: '재전화요망', d: '', t: '', memo: '퇴근 후 저녁 7시 이후 통화 원함' }] }
+      ];
+      var soon = [
+        { id: 'V-4', at: at(-3, '11:30'), n: '김도윤(가상)', tel: '010-0000-5104', st: '상담예정', d: ymd(0), t: '15:00', src: '전화', subj: '취업', app: [] },
+        { id: 'V-5', at: at(-1, '13:10'), n: '박서연(가상)', tel: '010-0000-5105', st: '무료 체험', d: ymd(1), t: '14:00', src: '무료 체험', subj: '', app: [], trial: { room: '602호', time: '14:00-17:00', memo: '구움과자 체험' } },
+        { id: 'V-6', at: at(-5, '16:45'), n: '이준호(가상)', tel: '010-0000-5106', st: '등록예정', d: ymd(1), t: '11:00', src: '지인 소개', subj: '카페창업', app: [] }
+      ];
+      var chk = [
+        { id: 'V-7', at: at(-6, '10:00'), n: '최유나(가상)', tel: '010-0000-5107', st: '상담예정', d: ymd(-2), t: '14:00', src: '네이버', subj: '취미', app: [], grp: 1, why: '상담 ' + md(-2) + ' 지남 — 오셨는지 확인 후 결과 입력' },
+        { id: 'V-8', at: at(-8, '19:00'), n: '정민재(가상)', tel: '010-0000-5108', st: '상담완료', d: ymd(-5), t: '', src: '홈페이지', subj: '제과제빵기능사', app: [], grp: 4, why: '상담 5일 전 — 자동 문자 끝남, 한 번 더 연락' }
+      ];
+      var f = q.f || 'todo', s = String(q.s || '').trim(), all = todo.concat(soon, chk);
+      var list = s ? all.filter(function (x) { return x.n.indexOf(s) > -1 || x.tel.replace(/\D/g, '').slice(-4) === s; }) : f === 'soon' ? soon : f === 'chk' ? chk : f === 'all' ? all : todo;
+      return { ok: true, list: list };
+    },
+    payl: { ok: true, list: [
+      { name: '김수진(가상 강사)', type: '정규직', tel: '010-0000-7101', meal: 200000, fam: 1, pen: 124200, hlt: 97900, emp: 23400, ltc: 12680, total: 2800000 },
+      { name: '이현우(가상 강사)', type: '사업소득', tel: '010-0000-7102', meal: 0, fam: 1, total: 1350000 }
+    ] },
+    jbx: { ok: true, total: 264, jobs: [
+      { id: 'J-1', co: '○○베이커리(가상)', cat: '베이커리', type: '정규직', loc: '광주 서구', hours: '07:00-16:00 · 주5일', pay: '월 250만 원', need: 2, dl: ymd(14), mgr: '김점장', mtel: '010-0000-8101', mail: 'bakery@example.com', apps: 2, hires: 0, review: true, open: true, desc: '제빵 보조 · 기능사 자격증 우대' },
+      { id: 'J-2', co: '△△카페(가상)', cat: '카페', type: '아르바이트', loc: '광주 남구', hours: '주말 10:00-18:00', pay: '시급 11,000원', need: 1, dl: ymd(7), mgr: '박사장', mtel: '010-0000-8102', mail: 'cafe@example.com', apps: 1, hires: 0, review: false, open: true, desc: '바리스타 · 디저트 판매' }
+    ], apps: [
+      { id: 'A-1', name: '강하린(가상)', tel: '010-0000-9101', co: '○○베이커리(가상)', at: at(-1, '17:30'), crs: '취업 과정', cert: '제빵기능사', st: '원장 확인 대기', msg: '새벽 근무도 가능합니다.' },
+      { id: 'A-2', name: '조은별(가상)', tel: '010-0000-9102', co: '○○베이커리(가상)', at: at(-3, '12:10'), crs: '제빵 실무', cert: '', st: '업체 전달', sentAt: at(-2, '09:00'), msg: '' },
+      { id: 'A-3', name: '문가온(가상)', tel: '010-0000-9103', co: '△△카페(가상)', at: at(-4, '20:05'), crs: '바리스타 실무', cert: '바리스타 2급', st: '면접 요청', sentAt: at(-3, '10:00'), resAt: at(-1, '15:00'), msg: '주말 근무 원해요.' }
+    ] },
     exlist: { ok: true, list: [
       { r: 2, tel: '010-0000-4444', n: '정우진(가상)', sc: '○○고등학교', g: '2', ex: '2차 정기시험', date: ymd(8), mode: '점수까지', cheer: '', at: at(0, '13:02'),
         done: [ymd(-4), ymd(-3), ymd(-2), ymd(-1), ymd(0)], subs: { '국어': { last: 61, goal: 72 }, '수학': { last: 48, goal: 62 }, '영어': { last: 70, goal: 80 } } },
@@ -87,6 +124,7 @@
     if (q.a === 'extip') return reply({ ok: false });
     if (q.a === 'reg') return reply({ ok: true, row: 999 });
     if (q.a === 'dmk' || q.a === 'dml') return reply({ ok: false, msg: '체험 화면에서는 체험 링크를 만들 수 없어요.' });
+    if (typeof DATA[q.a] === 'function') return reply(DATA[q.a](q));
     if (DATA[q.a]) return reply(JSON.parse(JSON.stringify(DATA[q.a])));
     return reply({ ok: true });
   };
@@ -120,7 +158,7 @@
     var msg = why === 'other' ? ['이 링크는 다른 기기에서 이미 사용 중이에요', '체험 링크는 처음 연 기기 한 대에서만 쓸 수 있어요.']
       : why === 'none' ? ['사용할 수 없는 링크예요', '이미 사용이 끝나 삭제됐거나, 잘못된 링크예요.']
       : why === 'net' ? ['체험 링크를 확인하지 못했어요', '인터넷 연결을 확인한 뒤 링크를 다시 열어 주세요.']
-      : ['1시간 체험이 끝났어요', '체험해 주셔서 감사해요. 이 링크는 이제 삭제돼서 다시 열 수 없어요.'];
+      : ['체험 시간이 끝났어요', '체험해 주셔서 감사해요. 이 링크는 이제 삭제돼서 다시 열 수 없어요.'];
     function draw() {
       addCss();
       ['gjdmBar', 'gjdmWm', 'gjdmWait'].forEach(function (id) { var x = document.getElementById(id); if (x) x.remove(); });

@@ -1715,7 +1715,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v178";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v179";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2486,7 +2486,7 @@ document.addEventListener("click",e=>{const t=e.target;
  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
  const box=()=>{let d=document.getElementById("dmBox");if(d)return d;d=document.createElement("div");d.id="dmBox";d.className="dmbox";document.body.appendChild(d);return d};
  const T=()=>localStorage.getItem("gjat")||"";
- const msgOf=u=>"[퍼스트 광주 학원 앱 체험]\n\n안녕하세요. 학원 앱을 1시간 동안 직접 써 보실 수 있는 체험 링크를 보내 드려요.\n상담자·수강생·관리자 화면을 모두 볼 수 있어요.\n\n👉 "+u+"\n\n· 처음 연 휴대폰 한 대에서만, 처음 연 순간부터 1시간 동안 쓸 수 있어요.\n· 1시간이 지나면 링크가 자동으로 삭제돼요.\n· 모든 정보는 가상이라 마음껏 눌러 보셔도 돼요.\n\n퍼스트바리스타제과제빵학원 광주점 ☎ 062-714-2605";
+ const msgOf=(u,H)=>(H=H||"1시간","[퍼스트 광주 학원 앱 체험]\n\n안녕하세요. 학원 앱을 "+H+" 동안 직접 써 보실 수 있는 체험 링크를 보내 드려요.\n상담자·수강생·관리자 화면을 모두 볼 수 있어요.\n\n👉 "+u+"\n\n· 처음 연 휴대폰 한 대에서만, 처음 연 순간부터 "+H+" 동안 쓸 수 있어요.\n· "+H+"이 지나면 링크가 자동으로 삭제돼요.\n· 모든 정보는 가상이라 마음껏 눌러 보셔도 돼요.\n\n퍼스트바리스타제과제빵학원 광주점 ☎ 062-714-2605");
  async function list(){const el=document.getElementById("dmList");if(!el)return;el.textContent="불러오는 중…";
   try{const j=await fetch(window.XAPI,{method:"POST",body:JSON.stringify({a:"dml",k:T()})}).then(r=>r.json());
    if(!j.ok){el.textContent=j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":"불러오지 못했어요.");return}
@@ -2503,7 +2503,7 @@ document.addEventListener("click",e=>{const t=e.target;
   b.disabled=true;b.textContent="만드는 중…";
   try{const j=await fetch(window.XAPI,{method:"POST",body:JSON.stringify({a:"dmk",k:T(),m:n,s:(document.querySelector("[data-dmsite].on")||{}).dataset?document.querySelector("[data-dmsite].on").dataset.dmsite:""})}).then(r=>r.json());
    if(!j.ok){o.innerHTML=`<p class='dmerr'>${esc(j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":"만들지 못했어요."))}</p>`;return}
-   window.DMU=j.url;window.DMM=/academy\.html/.test(j.url)?"[학원 앱 체험]\n\n안녕하세요. 학원 앱을 1시간 동안 직접 둘러보실 수 있는 체험 링크를 보내 드려요.\n\n👉 "+j.url+"\n\n화면 맨 위의 [고객] [수강생] [상담] [관리자] 버튼을 눌러 입장별로 둘러보세요.\n· 처음 연 휴대폰 한 대에서만, 처음 연 순간부터 1시간 동안 열려요.\n· 1시간이 지나면 링크가 자동으로 삭제돼요.\n· 모든 정보는 가상이라 마음껏 눌러 보셔도 돼요.":/hakwonjang/.test(j.url)?"[학원 앱 체험]\n\n안녕하세요. 학원 앱을 1시간 동안 직접 둘러보실 수 있는 체험 링크를 보내 드려요.\n\n👉 "+j.url+"\n\n화면 맨 위의 [상담자] [수강생] [관리자] 버튼을 눌러 입장별로 둘러보세요.\n· 처음 연 휴대폰 한 대에서만, 처음 연 순간부터 1시간 동안 열려요.\n· 1시간이 지나면 링크가 자동으로 삭제돼요.\n· 모든 정보는 가상이라 마음껏 눌러 보셔도 돼요.":msgOf(j.url);
+   window.DMU=j.url;const H=(j.h||1)+"시간";window.DMM=/academy\.html/.test(j.url)?"[학원 앱 체험]\n\n안녕하세요. 학원 앱을 "+H+" 동안 직접 둘러보실 수 있는 체험 링크를 보내 드려요.\n\n👉 "+j.url+"\n\n화면 맨 위의 [고객] [수강생] [상담] [관리자] 버튼을 눌러 입장별로 둘러보세요.\n· 처음 연 휴대폰 한 대에서만, 처음 연 순간부터 "+H+" 동안 열려요.\n· "+H+"이 지나면 링크가 자동으로 삭제돼요.\n· 모든 정보는 가상이라 마음껏 눌러 보셔도 돼요.":/hakwonjang/.test(j.url)?"[학원 앱 체험]\n\n안녕하세요. 학원 앱을 "+H+" 동안 직접 둘러보실 수 있는 체험 링크를 보내 드려요.\n\n👉 "+j.url+"\n\n화면 맨 위의 [상담자] [수강생] [관리자] 버튼을 눌러 입장별로 둘러보세요.\n· 처음 연 휴대폰 한 대에서만, 처음 연 순간부터 "+H+" 동안 열려요.\n· "+H+"이 지나면 링크가 자동으로 삭제돼요.\n· 모든 정보는 가상이라 마음껏 눌러 보셔도 돼요.":msgOf(j.url,H);
    o.innerHTML=`<div class="dmlink"><small>받는 분: ${esc(j.m)}</small><code>${esc(j.url)}</code><div class="dmbt"><button type="button" data-dmcp="1">안내 글 복사</button><button type="button" data-dmsh="1">카톡·문자로 보내기</button></div></div>`;list()}
   catch(_){o.innerHTML="<p class='dmerr'>인터넷 연결을 확인해 주세요.</p>"}
   finally{b.disabled=false;b.textContent="체험 링크 만들기"}}

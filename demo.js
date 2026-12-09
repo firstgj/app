@@ -218,6 +218,18 @@
   });
   verify(!ok0);
   setInterval(tick, 15000);
+  /* '보는 중' 신호 (2026-12-09): 화면이 바뀌거나 3분마다 서버에 알려 '체험링크' 시트에 마지막으로 본 시각·본 화면을 남겨요 */
+  var PG = { 'sales.html': '매출 분석', 'inbox.html': '도착한 원서', 'consult.html': '상담 관리', 'pay.html': '강사 급여', 'jobs.html': '구인·지원', 'hk.html': '휴학·복학', 'card.html': '체험 확정 카드', 'card_visit.html': '상담 확정 카드', 'trial.html': '무료 체험 신청', 'visit.html': '방문 상담 신청', 'trial-guide.html': '체험 안내' };
+  var HS = { job: '취업', startup: '카페창업', ipsi: '입시', cert: '자격증', hobby: '취미', notice: '학원 소식', online: '온라인' };
+  function scrName() { var f = location.pathname.split('/').pop() || 'index.html'; if (PG[f]) return PG[f];
+    var r = { visit: '상담자', stu: '수강생', adm: '관리자' }[st.role] || '상담자', h = HS[(location.hash || '').slice(1)]; return r + (h ? '·' + h : ''); }
+  var lastS = '', lastT = 0;
+  function beat(force) { if (ended || document.hidden || !st.end || left() <= 0) return; var s = scrName(), n = Date.now();
+    if (!force && s === lastS && n - lastT < 170000) return; lastS = s; lastT = n;
+    try { oFetch('https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec?a=dmb&t=' + st.t + '&dv=' + st.dv + '&s=' + encodeURIComponent(s), { cache: 'no-store' }).catch(function () {}); } catch (e) {} }
+  setTimeout(function () { beat(true); }, 1500); setTimeout(function () { beat(false); }, 5000); setInterval(function () { beat(false); }, 60000);
+  window.addEventListener('hashchange', function () { setTimeout(function () { beat(false); }, 1500); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) beat(false); });
   setInterval(function () { verify(false); }, 5 * 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); verify(false); } });
 

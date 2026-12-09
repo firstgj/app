@@ -101,7 +101,7 @@ const WD="일월화수목금토";
 function smsHref(it){const tel=String(it.tel||"").replace(/[^\d]/g,"");if(F!=="soon"||!it.d)return"sms:"+tel;
  const d=new Date(String(it.trial&&it.trial.d||it.d).slice(0,10)+"T00:00:00");const tm=it.trial?String(it.trial.time||it.t||"").slice(0,5):String(it.t||"").slice(0,5);
  const kind=it.trial&&it.st==="무료 체험"?"무료 체험":it.st==="등록예정"?"등록 방문":"방문 상담";
- const body="[퍼스트바리스타제과제빵학원 광주점]\n"+it.n+"님, "+(d.getMonth()+1)+"월 "+d.getDate()+"일("+WD[d.getDay()]+")"+(tm?" "+tm:"")+" "+kind+" 일정이 취소되었어요.\n다시 날짜를 잡고 싶으시면 이 문자로 편하게 답장 주세요.\n☎ 062-714-2605\n학원 앱 https://firstgj.kr";
+ const body="[퍼스트바리스타제과제빵학원 광주점]\n\n"+it.n+"님,\n"+(d.getMonth()+1)+"월 "+d.getDate()+"일("+WD[d.getDay()]+")"+(tm?" "+tm:"")+"\n"+kind+" 일정이 취소되었어요.\n\n다시 날짜를 잡고 싶으시면\n이 문자로 편하게 답장 주세요.\n\n☎ 062-714-2605\n학원 앱 https://firstgj.kr";
  return"sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body)}
 /* 종료 = 등록완료 · 등록예정 · 재연락 · 취소 중 고르기 (2026-12-09) */
 async function saveSt(it,o){const q=Object.assign({a:"css",id:it.id,d:"",t:"",memo:""},o);if(it.noRec)Object.assign(q,{a:"csn",priv:0,n:it.n,tel:it.tel,subj:"무료 체험",src:"무료 체험"});return post(q)}

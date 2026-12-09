@@ -1121,10 +1121,11 @@ const CUR={
   ["디저트(제과) 실무","hobby","커피와 함께 팔리는 구움과자"],
   ["제빵 실무","baking","카페에서 직접 굽는 베이커리 메뉴"],
   ["카페 창업 과정","startup","혼자서 직접 생산 가능<br>메뉴 구성·원가 계산·매장 운영","일7시간 · 3개월","",["종일"]]]},
- job:{lead:"제과제빵 취업에 필요한 과목이 정해져 있어요. 3과목을 배우면 바로 현장에 설 수 있어요.",list:[
+ job:{lead:"제과제빵·카페 취업에 필요한 과목이 정해져 있어요. 원하는 분야에 맞춰 배우면 바로 현장에 설 수 있어요.",list:[
   ["디저트(제과) 실무","hobby","매장에서 실제 판매하는 디저트 품목"],
   ["제빵 실무","baking","반죽·발효·성형·굽기 전 과정"],
-  ["취업 과정 (숙련도 향상)","job","같은 품목을 시간 안에<br>일정한 품질로 만드는 연습","일3시간 · 4개월"]]},
+  ["취업 과정 (숙련도 향상)","job","같은 품목을 시간 안에<br>일정한 품질로 만드는 연습","일3시간 · 4개월"],
+  ["바리스타 실무","barista","카페 취업에 필요한<br>추출·음료 메뉴·응대","일3시간 · 2개월"]]},
  ipsi:{lead:"제과제빵 진학에 필요한 과목이 정해져 있어요. 9과목으로 자격증부터 면접까지 준비해요.",list:[
   ["제과제빵기능사 합격보장반","baking","제과·제빵 국가자격증 실기 대비","일3시간 · 4개월"],
   ["구움과자 마스터 클래스","hobby","휘낭시에·마들렌 등 구움과자 완성"],
@@ -1384,6 +1385,11 @@ function courseCards(k){const c=CUR[k==="cert"?"cert_"+certTab:k];if(!c)return "
  <p class="cl">${c.lead}</p>
  <div class="cw${c.list.length===1?" one":""}">${c.list.map((x,i)=>`<div class="cc2"><div class="cimg" style="background-image:url('${IMG[x[1]]||""}')${x[4]?`;background-size:${x[4].split(":")[0]};background-position:${x[4].split(":")[1]}`:""}"></div><div class="cbd"><b>${x[0]}</b><small>${x[2]}</small><span class="cb">${x[3]||CUR_B}</span><div class="ct">${(x[5]||CUR_T).map(t=>`<em${(x[5]||CUR_T).length===1?' style="grid-column:1/-1"':""}>${t}</em>`).join("")}</div></div></div>`).join("")}</div>
  <p class="ch">옆으로 넘겨 보세요 ›</p></div>`}`}
+/* 바리스타 취업 로드맵 (취업 페이지, 2026-12-09) */
+function baristaRoad(a){const S=[["바리스타 실무","카페 음료 메뉴 전체와 주문이 몰릴 때의 속도·응대"],["라떼아트·시그니처 음료","만든 음료 사진·영상으로 나만의 포트폴리오"],["보건증·이력서 준비","건강진단결과서 발급, 이력서·포트폴리오 정리"],["카페 취업","개인 카페 · 프랜차이즈 카페 · 베이커리 카페"]];
+ return`<div class="card"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></i>바리스타 취업 로드맵</h3>
+ <ol class="steps">${S.map((x,i)=>`<li><i>${i+1}</i><span><b>${x[0]}</b><br><small style="color:var(--sub);font-size:13.5px">${x[1]}</small></span></li>`).join("")}</ol>
+ <ul class="dots"><li>디저트·제빵까지 할 줄 알면 베이커리 카페에서 더 환영받아요</li><li>바리스타 실무는 2개월, 주 2회 수업이에요</li></ul></div>`}
 function body(k,d,lock){
  const f=d.field,a=ACC[k];
  return `<div class="wrap" style="--acc:${a}">
@@ -1394,6 +1400,7 @@ function body(k,d,lock){
  <div class="card"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg></i>${d.course}</h3>
   <ol class="tl">${d.learn.map((x,i)=>`<li data-n="${i+1}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol>
   <div class="info"><div><small>추천 대상</small><span>${d.who}</span></div><div><small>수료 후</small><span>${d.result}</span></div><div><small>수강료</small><span>상담 시 안내</span></div></div></div>
+ ${k==="job"?baristaRoad(a):""}
  <div class="card"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></i>${f.t}</h3>
   ${f.steps?`<ol class="steps">${f.steps.map((x,i)=>`<li><i>${i+1}</i><span>${x}</span></li>`).join("")}</ol>`:""}
   ${f.chips?`<div class="chips">${f.chips.map(x=>`<span>${x}</span>`).join("")}</div>`:""}
@@ -1708,7 +1715,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v176";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v177";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

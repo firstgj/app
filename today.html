@@ -25,6 +25,7 @@ ul{margin:0;padding:0;list-style:none}li{display:flex;justify-content:space-betw
 .note{background:#fff4dc;border-radius:20px;padding:16px 18px;margin-top:12px;font-size:15.5px;line-height:1.65}.note b{color:#5a3d00}
 .msg{text-align:center;color:#7a6555;padding:40px 0}.ft{text-align:center;color:#9a8575;font-size:12px;margin-top:14px;line-height:1.6}
 @keyframes sp{to{transform:rotate(360deg)}}.spin{display:inline-block;width:12px;height:12px;border:2px solid #d9c49a;border-top-color:#5a3d00;border-radius:50%;vertical-align:-1px;margin-right:5px;animation:sp .8s linear infinite}
+.tdy .nt{display:flex;justify-content:space-between;align-items:baseline;background:#3d2a1e;border-radius:12px;padding:10px 12px;margin:8px 0 2px}.tdy .nt span{color:#f6efe6;font-size:14px}.tdy .nt b{color:#f9c53a;font-size:22px;font-weight:900}.tdy .rf{color:#ffb39a!important}
 .tdy{background:#2a1810;border-color:#2a1810;color:#fff}.tdy h2{color:#f9c53a}.tdy .amt{font-size:34px;font-weight:900;line-height:1.2}.tdy .ch{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.tdy .ch span{background:#3d2a1e;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}.tdy .row{border-color:#4a3526}.tdy .row span{color:#e6d8c6}.tdy .row b{color:#fff;font-size:19px}
 </style>
 </head>
@@ -55,7 +56,8 @@ function draw(j){var d=j.day,c=j.cur,p=j.prev,T=j.today,mx=Math.max.apply(null,j
  var tr=j.next.upTrial.reduce(function(a,x){return a+x.n},0);
  $("box").innerHTML=
  (function(){var yd=j.daily.length>1?j.daily[j.daily.length-2].s:0,sl=d.regAmt||0;return '<div class="sec tdy"><h2>💳 오늘 매출</h2><div class="amt">'+won(sl)+'</div>'+
- '<div class="ch"><span>등록 '+d.reg+'명</span><span>'+(d.rfN?"환불 "+d.rfN+"건 − "+won(d.rfAmt):"환불 없음")+'</span><span>어제 '+won(yd)+'</span></div>'+
+ '<div class="ch"><span>등록 '+d.reg+'명</span><span>'+(d.rfN?"환불 "+d.rfN+"건":"환불 없음")+'</span><span>어제 '+won(yd)+'</span></div>'+
+ (d.rfN?'<div class="row"><span>환불</span><b class="rf">− '+won(d.rfAmt)+'</b></div><div class="nt"><span>오늘 순매출 (환불 제외)</span><b>'+won(sl-d.rfAmt)+'</b></div>':'')+
  (d.card!=null?'<div class="row"><span>💳 카드</span><b>'+won(d.card)+'</b></div><div class="row"><span>💵 현금</span><b>'+won(d.cash)+'</b></div>':'')+'</div>'})()+
  '<div class="sec"><h2>📋 오늘 하루</h2><div class="g4">'+
  '<div class="k"><small>새 문의</small><b>'+d.inq+'</b><i>어제 '+d.inqY+'명</i></div>'+

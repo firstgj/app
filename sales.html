@@ -33,6 +33,9 @@
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#f3ead9;color:#5a3d00;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two div{background:#fbf6ef;border-radius:12px;padding:10px;font-size:13px}.two b{display:block;font-size:17px;font-weight:900;margin-top:2px}
 .msg{text-align:center;color:#7a6555;padding:30px 0}@keyframes sp{to{transform:rotate(360deg)}}.spin{width:12px;height:12px;border:2px solid #d9c49a;border-top-color:#5a3d00;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px;animation:sp .8s linear infinite}.stb{align-items:center;background:#fff4dc;color:#5a3d00;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:700;margin:-4px 0 10px}.note{font-size:12px;color:#9a8575;margin-top:6px;line-height:1.6}
+.k.tdy{grid-column:1/-1;background:#2a1810;border-color:#2a1810;color:#fff}.k.tdy small{color:#e6d8c6}.k.tdy b{font-size:28px;color:#fff}.k.tdy .tg{float:right;background:#f3b43c;color:#2a1810;font-size:12px;font-weight:900;border-radius:99px;padding:3px 10px}
+.tdl{margin-top:8px;border-top:1.5px dashed #5a4030;padding-top:8px;font-size:13.5px}.tdl div{display:flex;justify-content:space-between;padding:3px 0;color:#f6efe6}.tdl div span:last-child{font-weight:700}
+.tdc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tdc span{background:#3d2a1e;color:#f6efe6;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700}
 </style>
 </head>
 <body>
@@ -56,8 +59,14 @@ let D=null,SEL=nowYM(),OPEN=false;
 const E={sale:0,card:0,cash:0,n:0,nw:0,refund:0,rn:0,net:0,cats:{},ch:{},inq:0};
 const mo=m=>Object.assign({},E,(D&&D.months[m])||{});
 
-function fakeData(){const M={},c=nowYM();let m=c;const R=[];for(let i=0;i<12;i++){const s=(1800+Math.round(Math.sin(i*1.7)*500+i*37%300))*1e4,rf=i%3?0:280000;M[m]={sale:s,card:Math.round(s*.7),cash:Math.round(s*.3),n:9+i%4,nw:8+i%3,refund:rf,rn:rf?1:0,net:s-rf,cats:{"입시":s*.4,"카페창업":s*.3,"자격증":s*.2,"실무·취미":s*.1},ch:{"온라인":4,"전화":3,"SNS":2},inq:20+i%5};if(rf)R.push({m,name:"김가상",course:"바리스타 실무",reg:prevYM(m)+"-20",date:m+"-05",amt:rf});m=prevYM(m)}return{ok:true,months:M,refunds:R,at:"체험용 가상 숫자"}}
+function fakeData(){const M={},c=nowYM();let m=c;const R=[];for(let i=0;i<12;i++){const s=(1800+Math.round(Math.sin(i*1.7)*500+i*37%300))*1e4,rf=i%3?0:280000;M[m]={sale:s,card:Math.round(s*.7),cash:Math.round(s*.3),n:9+i%4,nw:8+i%3,refund:rf,rn:rf?1:0,net:s-rf,cats:{"입시":s*.4,"카페창업":s*.3,"자격증":s*.2,"실무·취미":s*.1},ch:{"온라인":4,"전화":3,"SNS":2},inq:20+i%5};if(rf)R.push({m,name:"김가상",course:"바리스타 실무",reg:prevYM(m)+"-20",date:m+"-05",amt:rf});m=prevYM(m)}const dn=new Date(),td=dn.getFullYear()+"-"+String(dn.getMonth()+1).padStart(2,"0")+"-"+String(dn.getDate()).padStart(2,"0");return{ok:true,months:M,refunds:R,today:{date:td,sale:1484000,card:784000,cash:700000,n:2,refund:0,rn:0,yday:1800000},at:"체험용 가상 숫자"}}
 
+
+/* 금일 매출 (2026-12-09): 오늘 등록일 기준 합계 · 카드 · 현금, 오늘 환불, 어제 매출 */
+function tdyCard(){const t=D.today;if(!t||SEL!==String(t.date||"").slice(0,7))return"";
+ const w=n=>(Math.round(+n||0)).toLocaleString()+"원",d=new Date(t.date+"T00:00:00");
+ const dl=(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+"일월화수목금토"[d.getDay()]+")";
+ return`<div class="k tdy"><span class="tg">오늘</span><small>${dl} 금일 매출</small><b>${w(t.sale)}</b><div class="tdc"><span>등록 ${t.n||0}명</span><span>${t.rn?"환불 "+t.rn+"건 − "+w(t.refund):"환불 없음"}</span><span>어제 ${w(t.yday)}</span></div><div class="tdl"><div><span>💳 카드</span><span>${w(t.card)}</span></div><div><span>💵 현금</span><span>${w(t.cash)}</span></div></div></div>`}
 function draw(){
  const ms=Object.keys(D.months).sort();if(!ms.length){$("box").innerHTML="<p class='msg'>매출현황에 계산할 내용이 없어요.</p>";return}
  if(!D.months[SEL])SEL=ms[ms.length-1];
@@ -77,7 +86,7 @@ function draw(){
  <div class="top"><select id="sel">${opts}</select><button class="rf" id="rl">새로고침</button></div>
  <div class="stb" id="stl" style="display:${STALE?"inline-flex":"none"}"><span class="spin"></span>최신 숫자 확인 중 · ${esc(String(D.at||"").slice(5))} 기준</div><p class="note" id="stn" style="margin:-4px 0 8px"></p>
  <div class="grid">
-  <div class="k net" id="net"><span class="arw">${OPEN?"접기 ▲":"자세히 ▼"}</span><small>${lab(SEL)} 순매출</small><b>${man(o.net)}</b><i class="${diff==null?"":diff>=0?"up":"dn"}">${diff==null?"지난달 자료 없음":"순매출 · 지난달("+man(p.net)+")보다 "+(diff>=0?"▲":"▼")+Math.abs(diff)+"%"}</i>
+  ${tdyCard()}<div class="k net" id="net"><span class="arw">${OPEN?"접기 ▲":"자세히 ▼"}</span><small>${lab(SEL)} 순매출</small><b>${man(o.net)}</b><i class="${diff==null?"":diff>=0?"up":"dn"}">${diff==null?"지난달 자료 없음":"순매출 · 지난달("+man(p.net)+")보다 "+(diff>=0?"▲":"▼")+Math.abs(diff)+"%"}</i>
    <div class="gr"><span>환불 전 월매출 <b>${man(o.sale)}</b></span><span class="${gdiff==null?"":gdiff>=0?"up":"dn"}">${gdiff==null?"지난달 자료 없음":"지난달("+man(p.sale)+")보다 "+(gdiff>=0?"▲":"▼")+Math.abs(gdiff)+"%"}</span></div>
    <div class="bd${OPEN?" on":""}">
     <div class="r"><span>월매출 (등록 ${o.n}건)</span><span>${man(o.sale)}</span></div>

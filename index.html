@@ -524,6 +524,9 @@ body.adm-on .tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pass .lnk{background:none;color:var(--sub);text-decoration:underline;font-weight:600;font-size:12.5px;padding:0;min-height:30px;margin-top:2px}
 .adm{background:#2a1810;color:#fff;border-radius:16px;padding:16px}.adm b{font-size:17px}.adm p{margin:6px 0 12px;font-size:13.5px;opacity:.85;line-height:1.5}
 .admk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@keyframes gjsh{0%,100%{opacity:.45}50%{opacity:1}}@keyframes gjsp{to{transform:rotate(360deg)}}@keyframes gjbar{from{width:4%}to{width:92%}}
+.skl{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px}.skl i{display:block;height:12px;border-radius:6px;background:#eadfce;margin:6px 0;animation:gjsh 1.2s infinite}.skm{text-align:center;color:#9a8575;font-size:13px;margin:4px 0 0}
+.gjspin{width:15px;height:15px;border:2.5px solid rgba(0,0,0,.18);border-top-color:currentColor;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:7px;animation:gjsp .8s linear infinite}.ldbar{height:5px;background:#f0e6d8;border-radius:3px;margin-top:8px;overflow:hidden}.ldbar i{display:block;height:5px;background:#f3b43c;animation:gjbar 5s ease-out forwards}
 .admH{margin:4px 0 8px;color:#f9c53a;font-weight:800;font-size:14px}.admTodo a.td{flex-direction:column;gap:2px;padding:8px 6px;font-size:13.5px;opacity:.6}.admTodo a.td.on{background:#f9c53a;color:#2a1810;opacity:1}.admTodo a.td span{font-size:17px;font-weight:900}.admTodo a.td span:empty{display:none}
 .admG{background:#fff;border:1.5px solid #e6d8c6;border-radius:16px;padding:14px;margin-top:-2px}.admH2{font-weight:900;font-size:14.5px;margin:12px 0 8px;color:#2a1810}.admH2:first-child{margin-top:0}.admk.g a{font-size:13.5px;padding:6px 8px;text-align:center;line-height:1.35}
 .admV{margin-top:12px}.admV summary{font-weight:900;font-size:14.5px;cursor:pointer;list-style:none;padding:4px 0}.admV summary::after{content:" 펼치기 ▼";float:right;font-weight:500;font-size:12.5px;color:#7a6555}.admV[open] summary::after{content:" 접기 ▲"}.admV summary::-webkit-details-marker{display:none}.admV .admk a{background:#f6efe6;color:#2a1810}.admV .admk{margin-top:8px}
@@ -778,7 +781,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
   </div>
   <div class="wrap">
     <div class="card push"><div style="flex:1;min-width:0"><h3 style="margin:0">새 소식 알림 받기</h3><p id="pushMsg">공지가 올라오면 휴대폰으로 바로 알려 드려요.</p></div><button class="btn" id="pushBtn" type="button">알림 받기</button></div>
-    <div id="ntcList"><p class="empty">소식을 불러오는 중이에요...</p></div>
+    <div id="ntcList"><div class="skl"><i style="width:82%"></i><i style="width:58%"></i></div><div class="skl"><i style="width:74%"></i><i style="width:46%"></i></div><div class="skl"><i style="width:66%"></i><i style="width:52%"></i></div><p class="skm">최신 소식을 불러오는 중이에요</p></div>
   </div>
 </section>
 
@@ -1368,7 +1371,7 @@ document.addEventListener("click",e=>{const t=e.target;
 function feeTabs(){return FEE?`<div class="ftab${FEETAB==="fee"?" r":""}"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료 <small>상담용</small></button></div>`:""}
 function feeRedraw(){const c=document.querySelector(".card.curs");if(!c)return;const k=(location.hash||"#home").slice(1),h=courseCards(k);if(h)c.outerHTML=h}
 function admExpired(){const t=LS("gjat");if(!t)return true;const at=Number(LS("gjatT")||0);if(!at||Date.now()-at>864e5){admClear();return true}return false}
-function admClear(){try{localStorage.removeItem("gjat");localStorage.removeItem("gjatT");localStorage.removeItem("gjfee")}catch(_){}FEE=null;FEETAB="cur";document.body.classList.remove("adm-on")}
+function admClear(){try{localStorage.removeItem("gjat");localStorage.removeItem("gjatT");localStorage.removeItem("gjfee");localStorage.removeItem("gjsal")}catch(_){}FEE=null;FEETAB="cur";document.body.classList.remove("adm-on")}
 function admOut(){const t=LS("gjat");if(t)try{fetch(API,{method:"POST",body:JSON.stringify({a:"admout",k:t})})}catch(_){}admClear();try{document.getElementById("code").value=""}catch(_){}setTimeout(()=>{location.href=location.pathname+"#home";location.reload()},300)}
 function feeLoad(){if(admExpired()){feeRedraw();return}document.body.classList.add("adm-on");const t=LS("gjat");if(!FEE){try{const c=JSON.parse(localStorage.getItem("gjfee")||"null");if(c&&c.length){FEE=c;feeRedraw()}}catch(_){}}fetch(API,{method:"POST",body:JSON.stringify({a:"fee",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.list){const ch=JSON.stringify(j.list)!==JSON.stringify(FEE);FEE=j.list;try{localStorage.setItem("gjfee",JSON.stringify(j.list))}catch(_){}if(ch)feeRedraw()}else if(j&&j.auth===false){admClear();feeRedraw()}}).catch(()=>{})}
 setInterval(()=>{if(FEE&&admExpired())feeRedraw()},60000);
@@ -1705,7 +1708,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v173";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v174";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1722,15 +1725,16 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  let mc=null;try{mc=JSON.parse(localStorage.getItem("gjmc")||"null")}catch(_){}
  const fast=!!(mc&&mc.p===v&&mc.d&&mc.d.ok&&mc.d.list&&mc.d.list.length&&Date.now()-(mc.t||0)<30*864e5);
  const mineSet=(d)=>{window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";window.HK=d.hk||null;showMine(d.name||"수강생",d.list)};
- if(fast){msg.textContent="";mineSet(mc.d)}else{msg.textContent="조회 중이에요...";btn.disabled=true}
+ const bt0=btn.textContent,ldOff=()=>{btn.disabled=false;btn.textContent=bt0;const b=document.getElementById("ldbar");if(b)b.remove()};
+ if(fast){msg.textContent="";mineSet(mc.d)}else{msg.textContent="수업 정보를 찾고 있어요. 처음 한 번은 3~5초 걸려요.";btn.disabled=true;btn.innerHTML='<span class="gjspin"></span>찾는 중…';const b=document.createElement("div");b.id="ldbar";b.className="ldbar";b.innerHTML="<i></i>";msg.after(b)}
  try{const r=await fetch(API+"?p="+v);const d=await r.json();
-  if(fast&&d.ok&&d.list&&d.list.length&&JSON.stringify(d)===JSON.stringify(mc.d)){try{localStorage.setItem("gjmc",JSON.stringify({p:v,d,t:Date.now()}))}catch(_){}btn.disabled=false;return}
+  if(fast&&d.ok&&d.list&&d.list.length&&JSON.stringify(d)===JSON.stringify(mc.d)){try{localStorage.setItem("gjmc",JSON.stringify({p:v,d,t:Date.now()}))}catch(_){}ldOff();return}
   if(d.ok&&d.list&&d.list.length){try{localStorage.setItem("gjmc",JSON.stringify({p:v,d,t:Date.now()}))}catch(_){}}else{try{localStorage.removeItem("gjmc")}catch(_){}if(fast)showMine("",[])}
-  if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"")}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 입시 정보를 모두 볼 수 있고, 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);return}
+  if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"")}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 입시 정보를 모두 볼 수 있고, 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);ldOff();return}
   if(d.ok&&d.list&&d.list.length){msg.textContent="";mineSet(d);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs"),nw=window.STU_ACTIVE===false?"0":"1";localStorage.setItem("gjs",nw);if(was!==nw){stat(true);tagPush();drawNotice()}}catch(_){}}
   else msg.textContent="이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
  }catch(_){if(!fast)msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
- btn.disabled=false;});
+ ldOff();});
 /* 번호 칸은 접속할 때마다 빈칸 (2026-12-08) · 숫자패드 엔터/이동으로 바로 확인 + 숫자패드 내리기 */
 try{const ci=document.getElementById("code");ci.value="";addEventListener("pageshow",()=>{ci.value=""});ci.addEventListener("keydown",e=>{if(e.key==="Enter"||e.keyCode===13){e.preventDefault();ci.blur();const f=document.getElementById("codeForm");f.requestSubmit?f.requestSubmit():f.querySelector("button[type=submit]").click()}})}catch(_){}
 function hv(v){let h=0;for(const c of v)h=(h*131+c.charCodeAt(0))>>>0;return h}

@@ -32,7 +32,7 @@
 .hb{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13.5px}.hb>span{width:66px;flex:none}.hb .tr{flex:1;background:#f6efe6;border-radius:6px;height:12px}.hb .tr i{display:block;height:12px;border-radius:6px;background:#f3b43c}.hb b{width:62px;text-align:right;font-weight:700;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#f3ead9;color:#5a3d00;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two div{background:#fbf6ef;border-radius:12px;padding:10px;font-size:13px}.two b{display:block;font-size:17px;font-weight:900;margin-top:2px}
-.msg{text-align:center;color:#7a6555;padding:30px 0}.note{font-size:12px;color:#9a8575;margin-top:6px;line-height:1.6}
+.msg{text-align:center;color:#7a6555;padding:30px 0}@keyframes sp{to{transform:rotate(360deg)}}.spin{width:12px;height:12px;border:2px solid #d9c49a;border-top-color:#5a3d00;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px;animation:sp .8s linear infinite}.stb{align-items:center;background:#fff4dc;color:#5a3d00;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:700;margin:-4px 0 10px}.note{font-size:12px;color:#9a8575;margin-top:6px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -75,6 +75,7 @@ function draw(){
  const pay=o.card+o.cash,cp=pay?Math.round(o.card/pay*100):0;
  $("box").innerHTML=`
  <div class="top"><select id="sel">${opts}</select><button class="rf" id="rl">새로고침</button></div>
+ <div class="stb" id="stl" style="display:${STALE?"inline-flex":"none"}"><span class="spin"></span>최신 숫자 확인 중 · ${esc(String(D.at||"").slice(5))} 기준</div><p class="note" id="stn" style="margin:-4px 0 8px"></p>
  <div class="grid">
   <div class="k net" id="net"><span class="arw">${OPEN?"접기 ▲":"자세히 ▼"}</span><small>${lab(SEL)} 순매출</small><b>${man(o.net)}</b><i class="${diff==null?"":diff>=0?"up":"dn"}">${diff==null?"지난달 자료 없음":"순매출 · 지난달("+man(p.net)+")보다 "+(diff>=0?"▲":"▼")+Math.abs(diff)+"%"}</i>
    <div class="gr"><span>환불 전 월매출 <b>${man(o.sale)}</b></span><span class="${gdiff==null?"":gdiff>=0?"up":"dn"}">${gdiff==null?"지난달 자료 없음":"지난달("+man(p.sale)+")보다 "+(gdiff>=0?"▲":"▼")+Math.abs(gdiff)+"%"}</span></div>
@@ -98,15 +99,22 @@ function draw(){
  <p class="note">계산 시각 ${esc(D.at||"")}</p>`;
  $("sel").onchange=e=>{SEL=e.target.value;draw()};
  $("net").onclick=()=>{OPEN=!OPEN;draw()};
- $("rl").onclick=load;
+ $("rl").onclick=()=>{STALE=true;badge();load()};
  document.querySelectorAll(".bars [data-m]").forEach(b=>b.onclick=()=>{if(D.months[b.dataset.m]){SEL=b.dataset.m;draw()}});
 }
+/* 지난번 숫자를 먼저 보여 주고 최신 숫자로 바꿔요 (2026-12-09) — 저장값은 관리자 기기에만, 관리자 나가기 하면 지워져요 */
+let STALE=false;
+function badge(){const b=$("stl");if(b)b.style.display=STALE?"inline-flex":"none"}
 async function load(){
  if(window.GJDEMO){D=fakeData();draw();return}
  if(!TK){$("box").innerHTML="<p class='msg'>관리자 화면에서 관리자 번호를 먼저 넣어 주세요.</p>";return}
- $("box").innerHTML="<p class='msg'>불러오는 중…</p>";
- try{const j=await post({a:"sal"});if(!j.ok){$("box").innerHTML=`<p class='msg'>${j.auth===false?"관리자 확인이 풀렸어요. 관리자 화면에서 번호를 다시 넣어 주세요.":"불러오지 못했어요."}</p>`;return}D=j;draw()}
- catch(_){$("box").innerHTML="<p class='msg'>인터넷 연결을 확인해 주세요.</p>"}
+ let c=null;try{c=JSON.parse(localStorage.getItem("gjsal")||"null")}catch(_){}
+ if(c&&c.months){D=c;STALE=true;draw()}else $("box").innerHTML="<p class='msg'><span class='spin'></span>매출을 계산하고 있어요. 3~5초 걸려요.</p>";
+ try{const j=await post({a:"sal"});
+  if(!j.ok){if(j.auth===false){try{localStorage.removeItem("gjsal")}catch(_){}}STALE=false;$("box").innerHTML=`<p class='msg'>${j.auth===false?"관리자 확인이 풀렸어요. 관리자 화면에서 번호를 다시 넣어 주세요.":"불러오지 못했어요."}</p>`;return}
+  try{localStorage.setItem("gjsal",JSON.stringify(j))}catch(_){}
+  STALE=false;D=j;draw()}
+ catch(_){if(D){STALE=false;badge();const n=$("stn");if(n)n.textContent="인터넷 연결이 없어 지난번 숫자를 보여 드려요."}else $("box").innerHTML="<p class='msg'>인터넷 연결을 확인해 주세요.</p>"}
 }
 load();
 </script>

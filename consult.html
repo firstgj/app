@@ -114,19 +114,21 @@ function endSheet(i){const it=L[i];if(!it)return;const d=document.createElement(
  <button class="o c" data-k="end">⛔ 취소<small>지금처럼 회색으로 종료 · 재연락 문자도 멈춰요</small></button>
  <button class="x" data-k="x">닫기</button></div>`;
  document.body.appendChild(d);
- const fin=(msg)=>{d.remove();toast(msg);load(undefined,1)};
  d.onclick=async e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
   if(k==="x"){d.remove();return}
   if(k==="plan"){d.querySelector(".dt").classList.toggle("on");return}
   if(k==="end"){if(it.noRec){toast("먼저 기록하기로 한 번 저장하면 취소(종료)할 수 있어요");return}
    const why=prompt(it.n+" 님을 종료할까요?\n재연락 문자가 멈추고 목록에서 빠져요.\n\n종료 이유 (선택, 비워도 돼요):","");if(why===null)return;
-   b.disabled=true;try{const j=await post({a:"cse",id:it.id,why:why});if(j&&j.ok){d.remove();toast("종료했어요 · 재연락 문자도 멈췄어요");const x=L.indexOf(it);if(F==="all"||$("q").value.trim()){it.ended=j.ended||"종료";draw()}else if(x>-1){L.splice(x,1);draw();cSet(F,L)}}else{toast((j&&j.msg)||"종료하지 못했어요");b.disabled=false}}catch(_){toast("종료하지 못했어요");b.disabled=false}return}
+   bgSave(()=>post({a:"cse",id:it.id,why:why}),"종료했어요 · 재연락 문자도 멈췄어요","종료하지 못했어요",x=>{x.ended="종료"});return}
   let o=null,msg="";
   if(k==="done"){o={st:"등록완료",memo:"정리: 등록완료"};msg="등록완료로 기록했어요"}
   if(k==="re"){o={st:"재전화요망",memo:"정리: 재연락"};msg="재연락 문자 대상으로 돌렸어요"}
   if(k==="planok"){const dv=d.querySelector(".dt input").value,tv=d.querySelector(".dt select").value;if(!dv){toast("등록 날짜를 골라 주세요");return}o={st:"등록예정",d:dv,t:tv,memo:"정리: 등록예정"};msg="등록예정으로 옮겼어요 · 그날 다시 보여요"}
-  if(!o)return;b.disabled=true;
-  try{const j=await saveSt(it,o);if(j&&j.ok)fin(msg);else{toast((j&&j.msg)||"저장하지 못했어요");b.disabled=false}}catch(_){toast("저장하지 못했어요");b.disabled=false}};
+  if(!o)return;bgSave(()=>saveSt(it,o),msg,"저장하지 못했어요",x=>{x.st=o.st;if(o.d){x.d=o.d;x.t=o.t}})};
+ /* 빠른 정리 (2026-12-10): 서버 저장을 기다리지 않고 화면에서 먼저 정리한 뒤, 저장은 뒤에서 해요. 실패하면 원래대로 되돌려요 */
+ function bgSave(run,ok,ng,patch){d.remove();const F0=F,keep=F==="all"||$("q").value.trim(),L0=L.slice(),bak=Object.assign({},it),x=L.indexOf(it);
+  if(keep)patch(it);else if(x>-1)L.splice(x,1);draw();toast("저장하는 중이에요 · 계속 쓰셔도 돼요");
+  run().then(j=>{if(j&&j.ok){toast(ok);cClear();cSet(F,L);setTimeout(()=>{if(!isBusy())load(undefined,1)},1500)}else throw j}).catch(j=>{Object.assign(it,bak);if(F===F0){L=L0;draw()}else cClear();toast((j&&j.msg)||ng)})}
 }
 /* 상황별 문자 (2026-12-10, 지점 통합 앱과 같은 방식): 문자 버튼을 누르면 지금 상태에 맞는 문자를 골라 보여 줘요 */
 const SMK=[["first","첫 문의 안내"],["absent","부재중"],["recall","재연락"],["confirm","상담 일정 확인"],["trial","무료 체험 안내"],["after","상담 후 등록 안내"],["miss","뵙지 못한 분"],["cancel","일정 변경·취소"]];

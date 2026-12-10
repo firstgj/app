@@ -241,6 +241,14 @@ function autoTick(){const busy=document.querySelector("form.ed.on")||$("nb").cla
  if(busy||document.hidden){setTimeout(autoTick,6e4);return}
  Promise.resolve(load(undefined,1)).finally(()=>setTimeout(autoTick,nextDelay()))}
 setTimeout(autoTick,nextDelay());
+/* 실시간 반영 (2026-12-10): 15초마다 서버의 '바뀜 표시'만 확인하고, FMS나 앱에서 바뀌었으면 바로 새로 불러와요 */
+let CSV="";
+async function stampTick(){let wait=15e3;
+ try{if(TK&&!document.hidden){const j=await post({a:"csv"});const v=(j&&j.v)||"";
+  if(v&&CSV&&v!==CSV){if(isBusy()||$("q").value.trim())wait=5e3;else{CSV=v;await load(undefined,1);setTimeout(prefetch,500)}}
+  else if(v)CSV=v}}catch(_){}
+ setTimeout(stampTick,wait)}
+setTimeout(stampTick,3e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Date.now()-LAST>(isDay()?30:60)*6e4&&!document.querySelector("form.ed.on")&&!$("nb").classList.contains("on")&&!$("q").value.trim())load(undefined,1)});
 /* 새로고침해도 보던 탭·위치 그대로 (2026-12-09) */
 (function(){let f="";try{f=(location.hash||"").slice(1)||sessionStorage.getItem("gjcs_tab")||""}catch(_){}

@@ -21,6 +21,7 @@
 .nt{background:#fbf6ef;border-radius:10px;padding:7px 10px;font-size:12.5px;color:#7a6555;margin-top:8px;line-height:1.55}
 .bt{display:flex;gap:8px;margin-top:10px}.bt a,.bt button{flex:1;text-align:center;border:1.5px solid #e6d8c6;background:#fff;border-radius:12px;padding:10px;font:inherit;font-size:14px;font-weight:700;color:#2a1810;text-decoration:none;cursor:pointer}
 .bt .y{background:#f3b43c;border-color:#f3b43c}.bt .g{color:#7a6555;font-weight:500}
+.bt{gap:6px}.bt a,.bt button{white-space:nowrap;padding:10px 4px;font-size:13.5px;min-width:0}.bt button.g{font-size:12.5px;flex:1.8;white-space:normal;line-height:1.25;word-break:keep-all}.bt button.x{flex:0 0 52px}
 .msg{text-align:center;color:#7a6555;padding:30px 0}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a1810;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9;max-width:90%}
 .bt .x{flex:0 0 74px;color:#b3361b;border-color:#f2cdbf;background:#fff8f5}.tg.cx{background:#f1ece6;color:#7a6555}.it.cxd{opacity:.8}
 .sh{position:fixed;inset:0;background:rgba(42,24,16,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}.sh>div{background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 26px;width:100%;max-width:560px}.sh h3{margin:0 0 6px;font-size:19px}.sh p{margin:0 0 10px;font-size:14px;color:#7a6555;line-height:1.6}.sh ul{margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.75}.sh .bt button{padding:13px}.sh .r{background:#b3361b;border-color:#b3361b;color:#fff}
@@ -60,7 +61,11 @@ function card(p,i){
  <div class="ln">${wish?"희망 "+esc(wish):""}${p.ch?(wish?" · ":"")+"알게 된 경로 "+esc(p.ch):""}${p.guard?"<br>보호자 "+esc(p.guard):""}</div>
  ${p.note?`<div class="nt">매출현황 메모: ${esc(p.note)}</div>`:""}
  ${p.done?`<div class="nt">${esc(p.done)}${p.rcpt?" · 영수증 "+esc(p.rcpt):""}</div>`:""}${p.cx?`<div class="nt">${esc(p.cx)} · 매출현황 등록결과 '취소' · 매출에서 빠짐</div>`:""}
- <div class="bt">${tel?`<a href="tel:${tel}">📞 전화</a>`:""}${p.cx?`<button class="g" data-uncx="${i}">취소 되돌리기</button>`:p.done?`<button class="g" data-undo="${i}">처리 전으로 되돌리기</button>`:`<button class="y" data-ok="${i}">${p.pay==="카드"?"결제 완료 표시":"입금 확인 표시"}</button>`}${p.cx?"":`<button class="x" data-cx="${i}">취소</button>`}</div></div>`}
+ <div class="bt">${tel?`<a href="tel:${tel}">📞 전화</a>`:""}${tel&&p.done&&!p.cx?`<a href="${regSms(p,tel)}">💬 문자</a>`:""}${p.cx?`<button class="g" data-uncx="${i}">취소 되돌리기</button>`:p.done?`<button class="g" data-undo="${i}">처리 전으로 되돌리기</button>`:`<button class="y" data-ok="${i}">${p.pay==="카드"?"결제 완료 표시":"입금 확인 표시"}</button>`}${p.cx?"":`<button class="x" data-cx="${i}">취소</button>`}</div></div>`}
+/* 등록 완료 안내 문자 (2026-12-10): 완료한 원서에서 바로 보내요 */
+function regSms(p,tel){const c=String(p.course||"").split(/[,\n]/)[0].trim(),sj=c?(/과정$/.test(c)?c:c+" 과정"):"과정";
+ const body="안녕하세요, "+String(p.name||"").trim()+"님.\n퍼스트바리스타제과제빵학원 광주점입니다.\n\n"+sj+" 등록해 주셔서 감사합니다.\n첫 수업에서 반갑게 뵙겠습니다.\n\n학원 앱에서 휴대폰 번호를 넣으시면\n내 수업 일정·자리 확인, 결석 알리기,\n휴학 신청까지 모두 하실 수 있어요.\n\n▶ 내 수업 확인하기\nhttps://firstgj.kr/#student\n\n☎ 062-714-2605";
+ return"sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body)}
 function draw(){
  const todo=L.filter(p=>!p.done&&!p.cx),done=L.filter(p=>p.done&&!p.cx),cxl=L.filter(p=>p.cx);
  $("tabs").innerHTML=[["todo","처리 전 "+todo.length],["wait","링크 보냄·미제출 "+W.length],["done","완료 "+done.length],["cx","취소 "+cxl.length]].map(t=>`<button data-t="${t[0]}" class="${TAB===t[0]?"on":""}">${t[1]}</button>`).join("");

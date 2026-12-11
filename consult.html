@@ -213,6 +213,8 @@ document.addEventListener("click",e=>{
  if(t.parentElement&&t.parentElement.classList.contains("chips")){[...t.parentElement.children].forEach(b=>b.classList.toggle("on",b===t));return}
 });
 $("qb").onclick=()=>{const s=$("q").value.trim();if(s)load(s)};
+/* 휴대폰 연락처의 "학원 앱 상담 기록" 링크(?q=전화번호 뒤 4자리)로 들어오면 바로 그 사람을 찾아요 (2026-12-11) */
+try{const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0.replace(/[^0-9가-힣a-zA-Z]/g,"").slice(0,20);setTimeout(()=>$("qb").click(),600)}}catch(_){}
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("qb").click()}});
 document.addEventListener("submit",async e=>{
  e.preventDefault();const f=e.target,fd=new FormData(f),b=f.querySelector("[type=submit]");

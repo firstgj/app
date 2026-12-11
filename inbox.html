@@ -67,10 +67,10 @@ function card(p,i){
 function regSms(p,tel){const c=String(p.course||"").split(/[,\n]/)[0].trim(),sj=c?(/과정$/.test(c)?c:c+" 과정"):"과정";
  const body="안녕하세요, "+String(p.name||"").trim()+"님.\n퍼스트바리스타제과제빵학원 광주점입니다.\n\n"+sj+" 등록해 주셔서 감사합니다.\n첫 수업에서 반갑게 뵙겠습니다.\n\n학원 앱에서 휴대폰 번호를 넣으시면\n내 수업 일정·자리 확인, 결석 알리기,\n휴학 신청까지 모두 하실 수 있어요.\n\n▶ 내 수업 확인하기\nhttps://firstgj.kr/#student\n\n☎ 062-714-2605";
  return"sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body)}
-/* 강사별 등록 현황 (2026-12-11): 입금(결제) 확인을 누른 원서만, 확인한 날 기준으로 세요. 원서 링크·원장님 작성은 '원장님 직접' */
+/* 강사별 등록 현황 (2026-12-11): 강사가 받은 원서 중 입금(결제) 확인을 누른 것만, 확인한 날 기준으로 세요. 원장님이 직접 받은 원서는 빠져요. 원서 링크·원장님 작성은 '원장님 직접' */
 let STP="d";
 function stDraw(){const ymd=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),ym=ymd.slice(0,7),pm=(()=>{const d=new Date(ym+"-01T00:00:00Z");d.setUTCMonth(d.getUTCMonth()-1);return d.toISOString().slice(0,7)})();
- const ok=L.filter(p=>!p.cx&&/^확인\s*\d{4}-\d{2}-\d{2}/.test(String(p.done||""))).map(p=>({p,cd:String(p.done).match(/\d{4}-\d{2}-\d{2}/)[0],who:p.stf||"원장님 직접",amt:Number(String(p.amt||"").replace(/[^\d]/g,""))||0}));
+ const ok=L.filter(p=>!p.cx&&String(p.stf||"").trim()&&/^확인\s*\d{4}-\d{2}-\d{2}/.test(String(p.done||""))).map(p=>({p,cd:String(p.done).match(/\d{4}-\d{2}-\d{2}/)[0],who:p.stf||"원장님 직접",amt:Number(String(p.amt||"").replace(/[^\d]/g,""))||0}));
  const inP=x=>STP==="d"?x.cd===ymd:STP==="m"?x.cd.slice(0,7)===ym:x.cd.slice(0,7)===pm,mon=STP==="p"?pm:ym;
  const sel=ok.filter(inP),mo=ok.filter(x=>x.cd.slice(0,7)===mon),td=ok.filter(x=>x.cd===ymd),sum=a=>a.reduce((t,x)=>t+x.amt,0);
  const who=[...new Set(ok.filter(x=>x.cd.slice(0,7)===ym||x.cd.slice(0,7)===pm).map(x=>x.who))].sort((a,b)=>(a==="원장님 직접")-(b==="원장님 직접")||a.localeCompare(b));
@@ -78,7 +78,7 @@ function stDraw(){const ymd=new Date(Date.now()+9*3600e3).toISOString().slice(0,
  $("list").innerHTML=`<div class="stp">${[["d","오늘"],["m","이번 달"],["p","지난달"]].map(t=>`<button data-stp="${t[0]}" class="${STP===t[0]?"on":""}">${t[1]}</button>`).join("")}</div>
  <div class="stm"><div><small>오늘 등록</small><b>${td.length}건</b><small>${won(sum(td))||"0원"}</small></div><div><small>${ml} 누적</small><b>${mo.length}건</b><small>${won(sum(mo))||"0원"}</small></div></div>
  <div class="it"><table class="stt"><tr><th>강사</th><th>오늘</th><th>${ml} 누적</th><th>누적 금액</th></tr>${who.length?who.map(w=>{const a=mo.filter(x=>x.who===w),b=td.filter(x=>x.who===w);return`<tr><td>${esc(w)}</td><td>${b.length}건</td><td>${a.length}건</td><td>${won(sum(a))||"0원"}</td></tr>`}).join(""):`<tr><td colspan="4" style="text-align:center;color:#8a7768">아직 확인된 등록이 없어요</td></tr>`}</table></div>
- <div class="it"><b>${STP==="d"?"오늘":STP==="m"?"이번 달":"지난달"} 확인된 원서 ${sel.length}건</b>${sel.length?sel.sort((a,b)=>String(b.p.at).localeCompare(String(a.p.at))).map(x=>`<div class="str"><span>${esc(md(x.p.at))} 접수 · ${esc(x.who)}<br><b>${esc(x.p.name)}</b> · ${esc(x.p.course)}</span><em>${esc(won(x.amt))}</em></div>`).join(""):`<p class="msg" style="margin:8px 0 0">없어요.</p>`}<p class="nt" style="margin-top:8px">입금(결제) 확인을 누른 원서만, 확인한 날 기준으로 세요. 시간은 원서 접수 시각이에요.</p></div>`;
+ <div class="it"><b>${STP==="d"?"오늘":STP==="m"?"이번 달":"지난달"} 확인된 원서 ${sel.length}건</b>${sel.length?sel.sort((a,b)=>String(b.p.at).localeCompare(String(a.p.at))).map(x=>`<div class="str"><span>${esc(md(x.p.at))} 접수 · ${esc(x.who)}<br><b>${esc(x.p.name)}</b> · ${esc(x.p.course)}</span><em>${esc(won(x.amt))}</em></div>`).join(""):`<p class="msg" style="margin:8px 0 0">없어요.</p>`}<p class="nt" style="margin-top:8px">강사가 받은 원서 중 입금(결제) 확인을 누른 것만, 확인한 날 기준으로 세요. 원장님이 직접 받은 원서는 빠져요. 시간은 원서 접수 시각이에요.</p></div>`;
  document.querySelectorAll("[data-stp]").forEach(b=>b.onclick=()=>{STP=b.dataset.stp;stDraw()})}
 function draw(){
  const todo=L.filter(p=>!p.done&&!p.cx),done=L.filter(p=>p.done&&!p.cx),cxl=L.filter(p=>p.cx);

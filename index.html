@@ -1168,7 +1168,7 @@ function feeHTML(key){
  ${eb?`<div style="background:#2a1810;color:#fff;border-radius:12px;padding:12px;margin-top:6px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:13px">${esc(eb.n)}</span><b style="font-size:20px;color:#f9c53a;white-space:nowrap">${eleft?feeWon(eb.w):"선착순 마감"}</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#e6d8c6"><span>${esc(eb.d||"카페창업 과정 당일 등록 시에만")}</span>${eleft?`<span style="background:#c45a2a;color:#fff;border-radius:99px;padding:2px 10px;font-weight:700;white-space:nowrap">남은 자리 ${eleft}명</span>`:""}</div></div>`:""}
  <a href="https://hakwonjang.github.io/cafe/app.html" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;border:1.5px solid #2a1810;border-radius:12px;padding:10px;font-size:14px;font-weight:700;color:#2a1810;text-decoration:none">예쁜카페 체험판 보기 ›</a></div>`:"";
  return `<div class="fee">${tiers}${appBox}${courses}${nt.map(r=>`<p class="nt">${esc(r.n)}</p>`).join("")}${feeOut()}</div>`}
-function feeOut(){if(stfOn())return `<p class="nt" style="text-align:center;margin-top:12px">👩‍🏫 ${esc(stfNm())} 선생님 강사 모드 · 강사 권한 50% 할인으로 등록할 수 있어요</p>`;return `<button type="button" onclick="admOut()" style="display:block;margin:14px auto 0;border:1.5px solid var(--line);background:transparent;color:var(--sub);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">관리자 나가기</button>`}
+function feeOut(){if(stfOn())return `<p class="nt" style="text-align:center;margin-top:12px">👩‍🏫 ${esc(stfNm())} 선생님 강사 모드 · 강사 권한 50% 할인으로 등록할 수 있어요</p><button type="button" onclick="admOut()" style="display:block;margin:10px auto 0;border:1.5px solid var(--line);background:transparent;color:var(--sub);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">강사 모드 나가기</button>`;return `<button type="button" onclick="admOut()" style="display:block;margin:14px auto 0;border:1.5px solid var(--line);background:transparent;color:var(--sub);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">관리자 나가기</button>`}
 function feeO(r){const o=feeNum(r.o),w=feeNum(r.w);return o>w?o:w}
 function feePr(r){const o=feeNum(r.o),w=feeNum(r.w);if(!r.w)return `<strong><small style="font-weight:500">상담 시 안내</small></strong>`;if(o>w)return `<span class="fpr"><del>${feeWon(r.o)}</del><em>${Math.round((o-w)/o*100)}% 할인</em><strong>${feeWon(r.w)}</strong></span>`;return `<strong>${feeWon(r.w)}</strong>`}
 /* 입학원서 → 매출현황 (2026-12-05) */
@@ -1374,7 +1374,7 @@ function feeTabs(){return FEE?`<div class="ftab${FEETAB==="fee"?" r":""}"><butto
 function feeRedraw(){const c=document.querySelector(".card.curs");if(!c)return;const k=(location.hash||"#home").slice(1),h=courseCards(k);if(h)c.outerHTML=h}
 function admExpired(){const t=LS("gjat");if(!t)return true;const at=Number(LS("gjatT")||0);if(!at||Date.now()-at>864e5){admClear();return true}return false}
 function admClear(){try{["gjguest","gjgn","gjgexp"].forEach(k=>localStorage.removeItem(k));localStorage.removeItem("gjat");localStorage.removeItem("gjatT");localStorage.removeItem("gjfee");localStorage.removeItem("gjsal")}catch(_){}FEE=null;FEETAB="cur";document.body.classList.remove("adm-on")}
-function admOut(){const t=LS("gjat");if(t)try{fetch(API,{method:"POST",body:JSON.stringify({a:"admout",k:t})})}catch(_){}admClear();try{document.getElementById("code").value=""}catch(_){}setTimeout(()=>{location.href=location.pathname+"#home";location.reload()},300)}
+function admOut(){try{["gjstaff","gjstaffp","gjstaffnm","gjfees"].forEach(k=>localStorage.removeItem(k))}catch(_){}const t=LS("gjat");if(t)try{fetch(API,{method:"POST",body:JSON.stringify({a:"admout",k:t})})}catch(_){}admClear();try{document.getElementById("code").value=""}catch(_){}setTimeout(()=>{location.href=location.pathname+"#home";location.reload()},300)}
 /* 강사 상담 등록 (2026-12-11): 강사 번호로 확인한 기기는 수강료를 보고 강사용 입학원서(원수강료 50%)를 받을 수 있어요 */
 try{setTimeout(()=>{if(stfOn())feeLoad()},400)}catch(_){}
 function stfOn(){try{return LS("gjstaff")==="1"&&!!LS("gjstaffp")&&admExpired()}catch(_){return false}}
@@ -1795,7 +1795,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v199";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v200";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

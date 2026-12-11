@@ -181,7 +181,7 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 <div class="bar"><div class="in"><a class="call" href="tel:0627142605" aria-label="전화">📞</a><button class="call" onclick="shareTrial()" aria-label="친구에게 보내기" style="font-family:inherit;cursor:pointer">💌</button><a class="btn" href="https://app.firstgj.kr/?from=trial">📱 학원 앱 바로가기</a></div></div>
 <script>
 const M=[[["휘낭시에","im-p7e7be71a.webp"],["마들렌","im-pac9d74df.webp"],["파운드케이크","im-p329b4f88.webp"],["에그타르트","im-p9dc74e01.webp"],["마카롱","im-p5c5f2b5d.webp"],["스콘 · 쿠키","im-pcaea6fb6.webp"]],[["식빵","im-p4f1d26dd.webp"],["베이글","im-p0565626d.webp"],["소금빵","im-p2c0f43df.webp"],["바게트","im-p6a9bacea.webp"],["육쪽마늘빵","im-p957b57cf.webp"],["소보로빵","im-pe81bc6fe.webp"]]];
-function tab(i,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('mn').innerHTML=M[i].map(([n,s])=>`<div class="it">${(s.endsWith('.jpg')||s.startsWith('data:'))?`<img src="${s}" alt="${n}">`:`<div class="ph">${s}</div>`}<span>${n}</span></div>`).join('')}
+function tab(i,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('mn').innerHTML=M[i].map(([n,s])=>`<div class="it">${(/\.(jpe?g|png|webp)$/i.test(s)||s.startsWith('data:'))?`<img src="${s}" alt="${n}">`:`<div class="ph">${s}</div>`}<span>${n}</span></div>`).join('')}
 tab(0,document.querySelector('.tabs button'));
 document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===e.target))}));
 

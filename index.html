@@ -266,7 +266,7 @@ body.adm-on .tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rgx .opt3,.rgx .opt2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rgx .opt2{grid-template-columns:1fr 1fr}
 .rgx .opt3 button,.rgx .opt2 button{border:1.5px solid var(--line);border-radius:12px;padding:8px 4px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;font-size:14px;font-weight:900;line-height:1.3;background:var(--card);color:var(--ink);cursor:pointer}
 .rgx .opt2 button{min-height:46px}
-.rgx .opt3 button small{display:block;font-weight:700;font-size:11.5px;color:var(--sub)}
+.rgx .opt3 button small{display:block;font-weight:700;font-size:11.5px;color:var(--sub)}.opt2 button small{display:block;font-weight:700;font-size:11.5px;color:var(--sub)}.opt2 button.on small{color:inherit;opacity:.85}
 .rgx .opt3 button.on,.rgx .opt2 button.on{background:#2a1810;color:#f9c53a;border-color:#2a1810}.rgx .opt3 button.on small{color:#f9c53a}
 .rgx .addr{display:grid;grid-template-columns:1fr 104px;gap:8px}.rgx .unit{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
 .rgx .unit button{border:0;border-radius:9px;font:inherit;font-size:15px;font-weight:900;color:var(--sub);background:transparent;cursor:pointer}.rgx .unit button.on{background:#2a1810;color:#f9c53a}
@@ -702,6 +702,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .trialcta{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 14px;border-radius:14px;background:#f9c53a;color:#2a1810;box-shadow:0 6px 14px -8px rgba(196,90,42,.5);text-decoration:none}.trialcta .ti{font-size:18px;line-height:1}.trialcta .tt{flex:1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.trialcta b{font-size:15px;font-weight:800}.trialcta small{font-size:12px;color:#5a3a1a}.trialcta .ta{font-size:18px;font-weight:700}
 .stuask{position:relative;height:0;z-index:6}.stuask .bell{position:absolute;top:0;left:0;right:0;margin:0;box-shadow:0 10px 22px -10px rgba(0,0,0,.35);animation:saIn .35s ease-out}.stuask button{z-index:7}@keyframes saIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.stuask[hidden]{display:none}.stuask .bell{border-color:#2f6f5e;background:#eef6f3}.stuask .bell .ic{color:#2f6f5e;background:#dcece6}.stuask .bell b{color:#2f6f5e}.stuask button{position:absolute;top:6px;right:8px;background:none;border:0;color:#6b8a80;font-size:14px;padding:4px;cursor:pointer}
 .cfa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cfa div{background:#fff8e6;border-radius:12px;padding:10px 12px}.cfa b{display:block;font-size:15px}.cfa small{font-size:13px;color:#6b5e58}#cafeOv{position:fixed;inset:0;z-index:9999;background:#2a1810;display:flex;flex-direction:column}#cafeOv[hidden]{display:none}#cafeOv .cfh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));color:#fff}#cafeOv .cfh button{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700}#cafeOv iframe{flex:1;width:100%;border:0;background:#fff8f3}
+.rgx .csh{font-size:12.5px;font-weight:800;color:var(--sub);margin:0;padding:10px 12px 6px;background:#faf5ee}.rgx .csh:first-child{margin-top:4px}
 .stmy{position:fixed;inset:0;z-index:9999;background:rgba(20,12,8,.5);display:flex;align-items:flex-end;justify-content:center}.stmb{background:#f6f1ea;width:100%;max-width:480px;max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}.stmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.stmh b{font-size:18px}.stmx{border:0;background:#e9e0d4;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}.stms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.stms div{background:#fff;border-radius:14px;padding:12px;text-align:center}.stms b{display:block;font-size:22px;margin:2px 0}.stms small{color:#8a7768;font-size:12.5px}.stmi{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px}.stmi>div{display:flex;justify-content:space-between;align-items:center;gap:8px}.stmi b{font-size:15.5px}.stmi small{display:block;color:#8a7768;font-size:12.5px;margin:4px 0 2px;line-height:1.5}.stmi em{font-style:normal;font-weight:800;font-size:15px}.stmt{font-size:11.5px;font-weight:700;border-radius:8px;padding:2px 8px;white-space:nowrap}.stmt.ok{background:#e3f4e8;color:#1d5c30}.stmt.wt{background:#fff4dc;color:#7a5200}.stmt.cx{background:#f6e1e1;color:#a32d2d}.stmn{color:#8a7768;text-align:center;margin:10px 0}
 </style>
 </head>
@@ -1181,17 +1182,18 @@ function rgHas(k){return (FEE||[]).some(r=>r.p===FEE_P[k]&&(r.k==="패키지"||r
 function rgStart(){if(!FEE){toast("수강료를 불러오는 중이에요. 잠시 후 다시 눌러 주세요.");feeLoad();return}const k=(location.hash||"#home").slice(1),key=k==="cert"?"cert_"+certTab:k;
  if(FEE_P[key]&&rgHas(key)){rgOpen(key);return}
  RG={step:0};document.getElementById("regBx").innerHTML=`<h4>📝 입학원서</h4><p>어떤 과정으로 등록하나요?</p><div class="pk2">${RG_P.filter(([k])=>rgHas(k)).map(([k,l])=>`<button type="button" data-rgk="${k}">${l}<span>›</span></button>`).join("")||'<p class="err">수강료 탭에 금액이 들어간 과정이 없어요.</p>'}</div>${fiSec()}<button type="button" class="bb g" data-rg="close">취소</button>`;document.getElementById("regSheet").classList.add("on")}
-function rgItems(){const p=FEE_P[rgKey()];return (FEE||[]).filter(r=>r.p===p&&(r.k==="패키지"||r.k==="과정")&&feeNum(r.w))}
+/* 등록 과정 고르기: 강사만 전체 과정 (지금 보던 목적 먼저, 같은 이름은 한 번만) · 원장님은 기존 그대로 (2026-12-11) */
+function rgItems(){const p=FEE_P[rgKey()];if(!stfOn())return (FEE||[]).filter(r=>r.p===p&&(r.k==="패키지"||r.k==="과정")&&feeNum(r.w));const A=(FEE||[]).filter(r=>(r.k==="패키지"||r.k==="과정")&&feeNum(r.w)),seen=new Set(),out=[];A.filter(r=>r.p===p).concat(A.filter(r=>r.p!==p)).forEach(r=>{const n=String(r.n||"").trim();if(!n||seen.has(n))return;seen.add(n);out.push(r)});return out}
 function rgYmd(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10)}
 function rgNum(v){return Number(String(v||"").replace(/[^\d.]/g,""))||0}
 function rgWon(n){return Math.round(n).toLocaleString()+"원"}
-function rgCalc(){const it=rgItems().filter((r,i)=>RG.sel.includes(i));const base0=it.reduce((a,r)=>a+feeNum(r.w),0),orig=it.reduce((a,r)=>a+Math.max(feeNum(r.o),feeNum(r.w)),0),ST=stfOn(),base=ST?Math.round(orig*.5):base0;if(ST)RG.today="none";
+function rgCalc(){const it=rgItems().filter((r,i)=>RG.sel.includes(i));const base0=it.reduce((a,r)=>a+feeNum(r.w),0),orig=it.reduce((a,r)=>a+Math.max(feeNum(r.o),feeNum(r.w)),0),ST=stfOn(),SR=RG.sk==="first"?.5:.2,base=ST?Math.round(orig*(1-SR)):base0;if(ST)RG.today="none";
  const rt=RG.today==="card"?.1:RG.today==="bank"?.2:0,afT=Math.round(base*(1-rt));const xv=rgNum(RG.extra),xd=RG.unit==="pct"?Math.round(afT*Math.min(xv,100)/100):Math.min(xv,afT);
- const fin=Math.max(0,afT-xd);const f=[ST?"원수강료 "+rgWon(orig)+" × 50%":rgWon(base)];if(rt)f.push((rt*100)+"%("+rgWon(base*rt)+")");if(xd)f.push(RG.unit==="pct"?xv+"%("+rgWon(xd)+")":rgWon(xd));
+ const fin=Math.max(0,afT-xd);const f=[ST?"원수강료 "+rgWon(orig)+" × "+(RG.sk==="first"?50:80)+"%":rgWon(base)];if(rt)f.push((rt*100)+"%("+rgWon(base*rt)+")");if(xd)f.push(RG.unit==="pct"?xv+"%("+rgWon(xd)+")":rgWon(xd));
  return {it,base,orig,rt,xd,xv,fin,f:f.join(" − ")}}
 function rgOpen(key){RG={key:key};const items=rgItems(),k=key,pk=(FEE||[]).filter(r=>r.p===FEE_P[k]&&r.k==="패키지"&&r.w);let pre=-1;
  const selP=pk[FEESEL[k]||0];if(selP)pre=items.indexOf(selP);if(pre<0&&items.length)pre=0;
- RG={key:key,step:1,sel:pre>=0?[pre]:[],open:false,name:"",birth:"",tel:"",guard:"",today:"none",pay:"card",extra:"",unit:"won",days:[],times:[],ch:"",date:rgYmd(),agree:false,res:null};rgDraw();document.getElementById("regSheet").classList.add("on")}
+ RG={key:key,step:1,sel:pre>=0?[pre]:[],open:false,name:"",birth:"",tel:"",guard:"",today:"none",sk:"add",pay:"card",extra:"",unit:"won",days:[],times:[],ch:"",date:rgYmd(),agree:false,res:null};rgDraw();document.getElementById("regSheet").classList.add("on")}
 function rgClose(){document.getElementById("regSheet").classList.remove("on");RG=null}
 function rgSave(){if(!RG||RG.step!==1)return;const g=id=>{const e=document.getElementById(id);return e?e.value:""};RG.name=g("rgName");RG.birth=g("rgBirth");RG.tel=g("rgTel");RG.guard=g("rgGuard");RG.extra=g("rgExtra")}
 function rgDraw(){const b=document.getElementById("regBx"),c=rgCalc(),items=rgItems(),stp=`<div class="stp"><b${RG.step===1?' class="on"':""}>① 기본 정보</b><b${RG.step===2?' class="on"':""}>② 수업 정보</b><b${RG.step===3?' class="on"':""}>③ 완료</b></div>`;
@@ -1201,10 +1203,10 @@ function rgDraw(){const b=document.getElementById("regBx"),c=rgCalc(),items=rgIt
 <label class="lb" for="rgTel">연락처</label><input class="in" id="rgTel" value="${esc(RG.tel)}" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
 <label class="lb" for="rgGuard">보호자 연락처 <small style="font-weight:500;color:var(--sub)">(학생일 때)</small></label><input class="in" id="rgGuard" value="${esc(RG.guard)}" inputmode="tel" autocomplete="off">
 <label class="lb">등록 과정</label><button type="button" class="dd" data-rg="tog"><b>${cname?esc(cname):"과정을 골라 주세요"}</b><span>${RG.open?"접기 ⌃":"바꾸기 ⌄"}</span></button>
-${RG.open?`<div class="cs">${items.map((r,i)=>`<button type="button" data-rgi="${i}"${RG.sel.includes(i)?' class="on"':""}><i>${RG.sel.includes(i)?"✓":""}</i><span>${esc(r.n)}${r.k==="패키지"?'<small>패키지</small>':r.d?`<small>${esc(r.d)}</small>`:""}</span><em>${feeWon(r.w)}</em></button>`).join("")}</div>`:""}
-<label class="lb">등록 금액</label><div class="pv">${stfOn()?`<p><span>원수강료</span><b>${rgWon(c.orig)}</b></p><p><span>강사 권한 50%</span><b>${rgWon(c.base)}</b></p>`:`${c.orig>c.base?`<p><span>원수강료</span><del>${rgWon(c.orig)}</del></p>`:""}<p><span>할인 수강료</span><b>${rgWon(c.base)}</b></p>`}</div>
+${RG.open?`<div class="cs">${items.map((r,i)=>`${stfOn()&&(!i||items[i-1].p!==r.p)?`<div class="csh">${esc(r.p||"")}</div>`:""}<button type="button" data-rgi="${i}"${RG.sel.includes(i)?' class="on"':""}><i>${RG.sel.includes(i)?"✓":""}</i><span>${esc(r.n)}${r.k==="패키지"?'<small>패키지</small>':r.d?`<small>${esc(r.d)}</small>`:""}</span><em>${feeWon(r.w)}</em></button>`).join("")}</div>`:""}
+<label class="lb">등록 금액</label><div class="pv">${stfOn()?`<p><span>원수강료</span><b>${rgWon(c.orig)}</b></p><p><span>강사 권한 ${RG.sk==="first"?50:20}%</span><b>${rgWon(c.base)}</b></p>`:`${c.orig>c.base?`<p><span>원수강료</span><del>${rgWon(c.orig)}</del></p>`:""}<p><span>할인 수강료</span><b>${rgWon(c.base)}</b></p>`}</div>
 <label class="lb">결제 방법</label><div class="opt2"><button type="button" data-rgp="card"${RG.pay==="card"?' class="on"':""}>카드</button><button type="button" data-rgp="bank"${RG.pay==="bank"?' class="on"':""}>이체</button></div>
-${stfOn()?`<label class="lb">강사 혜택 적용</label><div class="selbox" style="background:#fff4dc;border-color:#e7c46a"><b>✓ 강사 권한 50% 할인 (원수강료 기준)</b><small>담당 강사 · ${esc(stfNm())} 선생님 (자동)</small></div>`:`<label class="lb">당일 등록 적용</label><div class="opt3"><button type="button" data-rgt="none"${RG.today==="none"?' class="on"':""}>적용 안 함</button><button type="button" data-rgt="card"${RG.today==="card"?' class="on"':""}>카드<small>10% 추가 할인</small></button><button type="button" data-rgt="bank"${RG.today==="bank"?' class="on"':""}>이체<small>20% 추가 할인</small></button></div>`}
+${stfOn()?`<label class="lb">강사 혜택 적용</label><div class="opt2"><button type="button" data-rgs="first"${RG.sk==="first"?' class="on"':""}>첫 등록<small>강사 권한 50%</small></button><button type="button" data-rgs="add"${RG.sk!=="first"?' class="on"':""}>수강 중 추가 등록<small>강사 권한 20%</small></button></div><div class="selbox" style="background:#fff4dc;border-color:#e7c46a;margin-top:8px"><b>✓ 강사 권한 ${RG.sk==="first"?50:20}% 할인 (원수강료 기준)</b><small>담당 강사 · ${esc(stfNm())} 선생님 (자동)</small></div>`:`<label class="lb">당일 등록 적용</label><div class="opt3"><button type="button" data-rgt="none"${RG.today==="none"?' class="on"':""}>적용 안 함</button><button type="button" data-rgt="card"${RG.today==="card"?' class="on"':""}>카드<small>10% 추가 할인</small></button><button type="button" data-rgt="bank"${RG.today==="bank"?' class="on"':""}>이체<small>20% 추가 할인</small></button></div>`}
 <label class="lb" for="rgExtra">추가 등록 적용${stfOn()?' <small style="font-weight:500;color:var(--sub)">(강사 추가 할인)</small>':""}</label><div class="addr"><input class="in" id="rgExtra" value="${esc(RG.extra)}" inputmode="numeric" placeholder="0" autocomplete="off"><div class="unit"><button type="button" data-rgu="pct"${RG.unit==="pct"?' class="on"':""}>%</button><button type="button" data-rgu="won"${RG.unit==="won"?' class="on"':""}>원</button></div></div>
 <div class="fin"><b>최종 수강료<small id="rgF">${esc(c.f)}</small></b><strong id="rgFin">${feeWon(c.fin)}</strong></div>
 <p class="err" id="rgErr"></p><button type="button" class="bb" data-rg="next">다음 (지금 여기서 작성)</button>${stfOn()?"":`<button type="button" class="bb kk" data-rg="link">📨 상담자에게 원서 링크 보내기</button>`}<button type="button" class="bb g" data-rg="close">취소</button>`;
@@ -1310,7 +1312,7 @@ function rgRcpt(){const c=rgCalc(),W=1080,P=72,F='"Noto Sans KR",system-ui,sans-
  let y=320;const LX=P,VX=P+220,VW=W-P-VX;
  const row=(k,v)=>{fo(500,30);x.fillStyle="#8a7a6c";x.fillText(k,LX,y);fo(700,34);x.fillStyle="#1d1410";const ls=wrap(v,VW);ls.forEach((l,i)=>x.fillText(l,VX,y+i*50));y+=Math.max(1,ls.length)*50+26;x.fillStyle="#efe6da";x.fillRect(P,y-44,W-2*P,2);y+=22};
  row("이름",RG.name.trim());row("연락처",tel);row("등록일",RG.date);row("등록 과정",c.it.map(r=>r.n).join(", "));if(subs.length)row("포함 과목",subs.join(" · "));row("희망 수업",wish);
- y+=6;const lines=[];if(c.orig>c.base)lines.push(["원수강료",rgWon(c.orig),"del"]);lines.push([stfOn()?"강사 권한 50% 할인":"할인 수강료",rgWon(c.base)]);if(c.rt)lines.push(["당일 등록 할인 ("+(RG.today==="card"?"카드":"이체")+" "+(c.rt*100)+"%)","−"+rgWon(c.base*c.rt)]);if(c.xd)lines.push(["추가 할인"+(RG.unit==="pct"?" ("+c.xv+"%)":""),"−"+rgWon(c.xd)]);
+ y+=6;const lines=[];if(c.orig>c.base)lines.push(["원수강료",rgWon(c.orig),"del"]);lines.push([stfOn()?"강사 권한 "+(RG.sk==="first"?50:20)+"% 할인"+(RG.sk==="first"?"":" (추가 등록)"):"할인 수강료",rgWon(c.base)]);if(c.rt)lines.push(["당일 등록 할인 ("+(RG.today==="card"?"카드":"이체")+" "+(c.rt*100)+"%)","−"+rgWon(c.base*c.rt)]);if(c.xd)lines.push(["추가 할인"+(RG.unit==="pct"?" ("+c.xv+"%)":""),"−"+rgWon(c.xd)]);
  const bh=40+lines.length*58+150;rr(P,y,W-2*P,bh,28,"#faf5ee");let by=y+70;
  lines.forEach(([k,v,d])=>{fo(500,31);x.fillStyle="#6b5d52";x.textAlign="left";x.fillText(k,P+40,by);fo(d?500:700,32);x.fillStyle=d?"#a0948a":"#1d1410";x.textAlign="right";x.fillText(v,W-P-40,by);if(d){const tw=x.measureText(v).width;x.fillStyle="#a0948a";x.fillRect(W-P-40-tw,by-11,tw,3)}by+=58});
  x.fillStyle="#e6d8c6";x.fillRect(P+40,by-26,W-2*P-80,2);by+=46;x.textAlign="left";fo(900,36);x.fillStyle="#2a1810";x.fillText("결제 금액",P+40,by);x.textAlign="right";fo(900,58);x.fillStyle="#b3741a";x.fillText(rgWon(c.fin),W-P-40,by+6);
@@ -1340,7 +1342,7 @@ async function rgSubmit(btn){const c=rgCalc(),tel=RG.tel.replace(/\D/g,"");const
  btn.disabled=true;btn.textContent="입력하는 중…";
  const disc=[RG.today==="card"?"당일 카드 10%":RG.today==="bank"?"당일 이체 20%":"",c.xd?("추가 "+(RG.unit==="pct"?c.xv+"%":"−"+c.xd.toLocaleString()+"원")):"",c.orig>c.base?"원수강료 "+c.orig.toLocaleString():""].filter(String).join(" · ");
  const body={a:"reg",k:t,name:RG.name.trim(),birth:RG.birth,tel,guard:RG.guard,course:c.it.map(r=>r.n).join(", "),orig:c.orig,base:c.base,today:RG.today==="card"?"카드 10%":RG.today==="bank"?"이체 20%":"",extra:c.xd?(RG.unit==="pct"?c.xv+"%":c.xd+"원"):"",amt:c.fin,pay:RG.pay,days:RG.days.join("·"),times:RG.times.join("·"),wish:(RG.days.join("·")||"")+(RG.times.length?"/"+RG.times.join("·"):""),ch:RG.ch,date:RG.date,agree:1,disc};
- if(ST){body.a="streg";body.sp=LS("gjstaffp");body.xv=c.xv;body.unit=RG.unit;delete body.k}
+ if(ST){body.a="streg";body.sp=LS("gjstaffp");body.xv=c.xv;body.unit=RG.unit;body.sk=RG.sk==="first"?"first":"add";delete body.k}
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify(body)}).then(r=>r.json());
   if(j.ok){RG.res=j;RG.step=3;rgDraw()}else{btn.disabled=false;btn.textContent="등록 완료";rgErr(j.auth===false?(ST?"강사 확인이 풀렸어요. 수강생 탭에서 강사 번호를 다시 넣어 주세요.":"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요."):(j.msg||"입력하지 못했어요. 잠시 후 다시 눌러 주세요."))}}
  catch(_){btn.disabled=false;btn.textContent="등록 완료";rgErr("인터넷 연결을 확인하고 다시 눌러 주세요.")}}
@@ -1349,11 +1351,12 @@ document.addEventListener("click",e=>{const t=e.target;
  if(!RG||!t.closest("#regSheet"))return;
  if(t.id==="regSheet"){if(RG.step&&RG.step!==3&&!confirm("작성 중인 입학원서를 닫을까요?"))return;rgClose();return}
  const kk=t.closest("[data-rgk]");if(kk){rgOpen(kk.dataset.rgk);return}
- const x=t.closest("[data-rg],[data-rgi],[data-rgp],[data-rgt],[data-rgu],[data-rgd],[data-rgh],[data-rgc]");if(!x)return;rgSave();
+ const x=t.closest("[data-rg],[data-rgi],[data-rgp],[data-rgt],[data-rgu],[data-rgs],[data-rgd],[data-rgh],[data-rgc]");if(!x)return;rgSave();
  if(x.dataset.rgi!=null){const i=+x.dataset.rgi;RG.sel=RG.sel.includes(i)?RG.sel.filter(v=>v!==i):RG.sel.concat(i).sort((a,b)=>a-b)}
  else if(x.dataset.rgp){RG.pay=x.dataset.rgp;if(RG.today!=="none")RG.today=RG.pay}
  else if(x.dataset.rgt){RG.today=x.dataset.rgt;if(RG.today!=="none")RG.pay=RG.today}
  else if(x.dataset.rgu)RG.unit=x.dataset.rgu;
+ else if(x.dataset.rgs)RG.sk=x.dataset.rgs==="first"?"first":"add";
  else if(x.dataset.rgd){const d=x.dataset.rgd;RG.days=RG.days.includes(d)?RG.days.filter(v=>v!==d):RG.days.concat(d)}
  else if(x.dataset.rgh){const d=x.dataset.rgh;RG.times=RG.times.includes(d)?RG.times.filter(v=>v!==d):RG.times.concat(d)}
  else if(x.dataset.rgc)RG.ch=RG.ch===x.dataset.rgc?"":x.dataset.rgc;
@@ -1808,7 +1811,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v203";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v206";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

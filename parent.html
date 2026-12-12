@@ -46,7 +46,7 @@ body{margin:0;background:#f7f3ee;font-family:'Noto Sans KR',sans-serif;color:#2a
 <div class="ls" id="todo"></div>
 <div class="ttl"><span>최근 확인한 결석 (7일)</span></div>
 <div class="ls" id="log"></div>
-<p class="note">학생이나 학부모님이 결석을 알리면 원장님 휴대폰에도 알림이 가요.<br>알림은 08시~22시에만 가요.</p>
+<p class="note">긴급 전달·결석·반 이동·대기·시험 기간 쉬기·무료 과목 신청이 오면 원장님 휴대폰에도 알림이 가요.<br>확정을 누르면 수강등록 시트가 바로 바뀌고 학생·학부모님께 알림이 가요.<br>알림은 08시~22시에만 가요.</p>
 </div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
@@ -57,19 +57,20 @@ const md=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})/);if(!m)return
 const post=o=>fetch(API,{method:"POST",body:JSON.stringify(Object.assign({k:TK},o))}).then(r=>r.json());
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function absRow(a,act){return `<div class="q"><div class="t"><span><i class="k${a.who==="학부모"?" p":""}">${a.who==="학부모"?"학부모 결석":"결석"}</i>${esc(a.n)}</span><small>${esc(a.at)}</small></div><div class="m">${md(a.date)} · ${esc(a.course||a.room)} · ${esc(a.day)} ${esc(String(a.time).slice(0,5))}${a.why?" · "+esc(a.why):""}</div>${act?`<div class="ac"><button data-r="${a.r}" data-n="${esc(a.n)}">확인</button></div>`:`<div class="m done">확인 완료</div>`}</div>`}
+function rqRow(x){const em=x.t==="긴급 전달";return `<div class="q"><div class="t"><span><i class="k${em?" p":""}">${esc(x.t)}</i>${esc(x.n)}${x.who==="학부모"?" <small>(학부모)</small>":""}</span><small>${esc(x.at)}</small></div><div class="m">${esc(x.txt)}${x.st==="자리 알림"?" · <b style=\"color:#2f7a3a\">자리 남</b>":""}</div><div class="ac"><button data-q="${x.r}" data-n="${esc(x.n)}" data-x="ok">${em?"확인했어요":"확정"}</button>${em?"":`<button data-q="${x.r}" data-n="${esc(x.n)}" data-x="no" style="background:#f1e9dd;color:#5f4a3a">반려</button>`}</div></div>`}
 function hkRow(h){return `<div class="q"><div class="t"><span><i class="k">휴학</i>${esc(h.n)}</span><small>${esc(String(h.at).slice(5,16).replace("-","/"))}</small></div><div class="m">${esc(h.st)} · ${esc((h.tg[0]||{}).course||"")}${h.start?" · "+md(h.start)+"부터":""}</div><div class="ac"><a href="hk.html">휴학 화면에서 처리</a></div></div>`}
 async function load(){
  if(!TK){$("msg").textContent="관리자 확인이 필요해요. 학원 앱에서 관리자 모드로 들어와 주세요.";return}
  let j;try{j=await post({a:"prq"})}catch(_){$("msg").textContent="불러오지 못했어요. 인터넷 연결을 확인해 주세요.";return}
  if(!j||!j.ok){$("msg").textContent=j&&j.auth===false?"관리자 확인이 끝났어요. 학원 앱에서 다시 관리자 모드로 들어와 주세요.":"불러오지 못했어요.";return}
  $("msg").textContent="";
- const wait=j.abs.filter(a=>!a.ok),done=j.abs.filter(a=>a.ok),hk=j.hk||[],today=ymd(new Date());
- $("sTodo").textContent=wait.length+hk.length;$("sToday").textContent=j.abs.filter(a=>a.date===today).length;$("sHk").textContent=hk.length;
- const n=wait.length+hk.length;$("tN").hidden=!n;$("tN").textContent=n;
- $("todo").innerHTML=n?wait.map(a=>absRow(a,1)).join("")+hk.map(hkRow).join(""):`<div class="em">지금 확인할 일이 없어요.</div>`;
+ const wait=j.abs.filter(a=>!a.ok),done=j.abs.filter(a=>a.ok),hk=j.hk||[],rq=j.rq||[],today=ymd(new Date());rq.sort((a,b)=>(b.t==="긴급 전달")-(a.t==="긴급 전달"));
+ $("sTodo").textContent=wait.length+hk.length+rq.length;$("sToday").textContent=j.abs.filter(a=>a.date===today).length;$("sHk").textContent=hk.length;
+ const n=wait.length+hk.length+rq.length;$("tN").hidden=!n;$("tN").textContent=n;
+ $("todo").innerHTML=n?rq.filter(x=>x.t==="긴급 전달").map(rqRow).join("")+wait.map(a=>absRow(a,1)).join("")+rq.filter(x=>x.t!=="긴급 전달").map(rqRow).join("")+hk.map(hkRow).join(""):`<div class="em">지금 확인할 일이 없어요.</div>`;
  $("log").innerHTML=done.length?done.map(a=>absRow(a,0)).join(""):`<div class="em">최근 7일 동안 확인한 결석이 없어요.</div>`;
 }
-document.addEventListener("click",async e=>{const b=e.target.closest("button[data-r]");if(!b)return;b.disabled=true;b.textContent="확인 중…";
+document.addEventListener("click",async e=>{const q=e.target.closest("button[data-q]");if(q){if(q.dataset.x==="no"&&!confirm("이 신청을 반려할까요? 학생에게 안내 알림이 가요."))return;q.disabled=true;q.textContent="처리 중…";try{const j=await post({a:"rqdo",r:q.dataset.q,n:q.dataset.n,x:q.dataset.x});if(j&&j.ok)await load();else{alert(j&&j.msg||"처리하지 못했어요.");q.disabled=false;q.textContent="다시 시도"}}catch(_){q.disabled=false;q.textContent="다시 시도"}return}const b=e.target.closest("button[data-r]");if(!b)return;b.disabled=true;b.textContent="확인 중…";
  try{const j=await post({a:"prok",r:b.dataset.r,n:b.dataset.n});if(j&&j.ok){await load()}else{b.disabled=false;b.textContent="다시 시도"}}catch(_){b.disabled=false;b.textContent="다시 시도"}});
 load();
 </script>

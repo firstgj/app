@@ -1812,7 +1812,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v208";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v209";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2729,7 +2729,130 @@ ${isIpsi?`<button type="button" class="pr" data-par="ipsi">입시 정보<span>�
  });
 })();
 /* 원장님 화면: 학부모 요청 건수 */
-function prCount(){let t="";try{t=localStorage.getItem("gjat")||""}catch(_){}const el=document.getElementById("prn");if(!t||!el)return;fetch(PAR_API,{method:"POST",body:JSON.stringify({a:"prq",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok){const n=(j.abs||[]).filter(x=>!x.ok).length+(j.hk||[]).length;el.textContent=n?n+"건":""}}).catch(()=>{})}
+function prCount(){let t="";try{t=localStorage.getItem("gjat")||""}catch(_){}const el=document.getElementById("prn");if(!t||!el)return;fetch(PAR_API,{method:"POST",body:JSON.stringify({a:"prq",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok){const n=(j.abs||[]).filter(x=>!x.ok).length+(j.hk||[]).length+(j.rq||[]).length;el.textContent=n?n+"건":""}}).catch(()=>{})}
+</script>
+<script>
+/* ===== 2단계 (2026-12-12): 반 이동 · 대기 · 시험 기간 쉬기 · 개강 일정 · 무료 과목 · 긴급 전달 · 수강 증명서 · 보호자 알림 ===== */
+(function(){
+ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const API=PAR_API,ph=()=>(document.getElementById("code")||{}).value?document.getElementById("code").value.replace(/\D/g,""):"";
+ const who=()=>parOn()?"부모":"학생";
+ const nN=s=>String(s||"").replace(/\s|\(|\)|과정/g,"");
+ const same=(a,b)=>{a=nN(a);b=nN(b);return !!a&&!!b&&(a===b||a.indexOf(b)>=0||b.indexOf(a)>=0)};
+ const md=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})/);if(!m)return esc(s||"");const t=new Date(+m[1],m[2]-1,+m[3]);return (+m[2])+"/"+(+m[3])+"("+"일월화수목금토"[t.getDay()]+")"};
+ const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const st=document.createElement("style");st.textContent=`.rqb{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #e6d8c6;background:#fff;color:#5a3d00;border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.rqs{position:fixed;inset:0;z-index:72;background:rgba(20,10,5,.55);display:flex;align-items:flex-end;justify-content:center}.rqs>div{background:#fff;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 26px;color:#2a1810}
+.rqs h4{margin:0 0 6px;font-size:18px}.rqs p{font-size:13.5px;line-height:1.6;color:#5f4a3a;margin:6px 0}.rqs label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}.rqs input,.rqs textarea,.rqs select{width:100%;box-sizing:border-box;border:1.5px solid #e6d8c6;border-radius:12px;padding:11px;font:inherit;font-size:15px}
+.rqs .op{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:1.5px solid #eadfcf;border-radius:14px;padding:12px;margin:8px 0;background:#fff;font:inherit;cursor:pointer}.rqs .op.on{border-color:#2a1810;background:#fff8e6}.rqs .op b{font-size:14.5px}.rqs .op small{display:block;color:#7a6555;font-size:12.5px}.rqs .op i{font-style:normal;font-size:12.5px;font-weight:800;white-space:nowrap}.rqs .op i.ok{color:#2f7a3a}.rqs .op i.x{color:#c45a2a}
+.rqs .go{width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font:inherit;font-size:15.5px;font-weight:900;background:#2a1810;color:#fff;cursor:pointer}.rqs .go:disabled{opacity:.5}.rqs .no{width:100%;margin-top:8px;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:700;background:#f1e9dd;color:#5f4a3a;cursor:pointer}
+.rqc{grid-column:1/-1;background:#fff;border:1px solid #eadfcf;border-radius:18px;padding:14px 16px;margin:10px 0}.rqc h5{margin:0 0 8px;font-size:15.5px}.rqc .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-top:1px dashed #eadfcf}.rqc .row:first-of-type{border-top:0}.rqc .row span{color:#7a6555}.rqc .row b{text-align:right}
+.rqc .fbar{height:8px;background:#f1e7d8;border-radius:5px;margin:8px 0 4px;overflow:hidden}.rqc .fbar i{display:block;height:100%;background:#f9c53a}.rqc .fgo{width:100%;margin-top:10px;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:900;background:#f9c53a;color:#2a1810;cursor:pointer}.rqc small.m{display:block;color:#7a6555;font-size:12.5px;line-height:1.5}
+.rqc .pill{font-size:11.5px;font-weight:800;border-radius:8px;padding:1px 7px;background:#fff1c9;color:#7a4a00}.rqc .pill.ok{background:#e3f3e6;color:#1d5c30}.rqc .pill.no{background:#f6e3dc;color:#8a3a1a}
+.parp .pbt.two{grid-template-columns:1fr 1fr}.parp .pbt button.w{background:#fff;border:1px solid #eadfcf}.parp .pbt button.w small{color:#7a6555}`;
+ document.head.appendChild(st);
+ function sheet(html){const d=document.createElement("div");d.className="rqs";d.innerHTML=`<div>${html}</div>`;d.addEventListener("click",e=>{if(e.target===d||e.target.classList.contains("no"))d.remove()});document.body.appendChild(d);return d}
+ async function send(q,btn,ok){const p=ph();if(p.length!==11){toast("번호를 다시 확인해 주세요.");return false}
+  if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="보내는 중…"}
+  try{const u=API+"?a=rq&p="+p+"&who="+encodeURIComponent(who())+Object.keys(q).map(k=>"&"+k+"="+encodeURIComponent(q[k])).join("");
+   const j=await fetch(u).then(r=>r.json());if(j&&j.ok){toast(ok);load();return true}toast(j&&j.msg||"보내지 못했어요. 잠시 후 다시 시도해 주세요.")}catch(_){toast("인터넷 연결을 확인해 주세요.")}
+  if(btn){btn.disabled=false;btn.textContent=btn.dataset.t}return false}
+ let OPEN=null,MINE2=null,LASTL=null;
+ async function open(){if(OPEN)return OPEN;try{const j=await fetch(API+"?a=open").then(r=>r.json());if(j&&j.ok)OPEN=j}catch(_){}return OPEN}
+ async function load(){const p=ph();if(p.length!==11)return;try{const j=await fetch(API+"?a=rqmine&p="+p).then(r=>r.json());if(j&&j.ok){MINE2=j;draw()}}catch(_){}}
+ /* 수업 카드마다 반 이동 · 시험 기간 쉬기 버튼 */
+ function deco(){const box=document.getElementById("mine");if(!box)return;
+  box.querySelectorAll(".cls").forEach(c=>{if(c.classList.contains("paused")||c.querySelector(".rqb"))return;const a=c.querySelector(".abs");if(!a||a.style.display==="none")return;
+   const k=c.dataset.hkk||"",cr=(c.querySelector(".crs")||{}).textContent||"",tp=c.querySelectorAll(".rows b");
+   const from=[(c.querySelector(".tp b")||{}).textContent||"",tp[0]?tp[0].textContent:"",tp[1]?tp[1].textContent.slice(0,5):""].join(" ");
+   a.insertAdjacentHTML("afterend",`<div><button type="button" class="rqb" data-rq="mv" data-k="${esc(k)}" data-cr="${esc(cr)}" data-from="${esc(from)}">↔️ 반 이동 · 대기</button><button type="button" class="rqb" data-rq="exam" data-k="${esc(k)}" data-from="${esc(cr||from)}">📝 시험 기간 쉬기</button></div>`)})}
+ async function mv(b){const d=sheet(`<h4>반 이동 · 대기 신청</h4><p>불러오는 중…</p>`),o=await open(),box=d.firstChild;
+  if(!o){box.innerHTML=`<h4>반 이동 · 대기 신청</h4><p>반 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p><button class="no">닫기</button>`;return}
+  const cur=b.dataset.from.split(" "),L=o.list.filter(x=>same(x.course,b.dataset.cr)&&!(x.room===cur[0]&&x.day===cur[1]&&String(x.time).slice(0,5)===cur[2]));
+  box.innerHTML=`<h4>반 이동 · 대기 신청</h4><p><b>${esc(b.dataset.cr)}</b> 수업을 옮길 반을 골라 주세요. 자리가 없는 반은 대기 신청이 되고, 자리가 나면 알려 드려요.</p>${L.length?L.map((x,i)=>`<button type="button" class="op" data-i="${i}"><div><b>${esc(x.day)} ${esc(String(x.time).slice(0,11))}</b><small>${esc(x.room)} · ${md(x.start)} ~ ${md(x.end)}</small></div><i class="${x.left?"ok":"x"}">${x.left?"남은 자리 "+x.left:"마감 · 대기"}</i></button>`).join(""):`<p>지금 옮길 수 있는 같은 과정 반이 없어요. 원장님께 문의해 주세요.</p>`}<p style="font-size:12.5px">원장님이 확인하면 시간표가 바뀌고 알림이 가요.</p><button class="go" disabled>반을 골라 주세요</button><button class="no">닫기</button>`;
+  let pick=-1;const go=box.querySelector(".go");
+  box.addEventListener("click",async e=>{const op=e.target.closest(".op");if(op){pick=+op.dataset.i;box.querySelectorAll(".op").forEach(z=>z.classList.toggle("on",z===op));go.disabled=false;go.textContent=L[pick].left?"이 반으로 옮기기 신청":"이 반 대기 신청";return}
+   if(e.target===go&&pick>=0){const x=L[pick];if(await send({t:x.left?"mv":"wait",k:b.dataset.k,from:b.dataset.from,room:x.room,day:x.day,time:x.time,start:x.start},go,x.left?"반 이동 신청을 보냈어요. 원장님이 확인하면 알려 드릴게요.":"대기 신청을 보냈어요. 자리가 나면 알려 드릴게요."))d.remove()}})}
+ function exam(b){const t=new Date();t.setDate(t.getDate()+1);const s=ymd(t);
+  const d=sheet(`<h4>시험 기간 쉬기</h4><p><b>${esc(b.dataset.from)}</b> 수업을 시험 기간 동안 쉬어요. 쉰 날만큼 수강 종료일이 늦춰져요. (최대 4주)</p><label>쉬기 시작하는 날</label><input type="date" class="s" value="${s}" min="${s}"><label>마지막으로 쉬는 날</label><input type="date" class="e" value="${s}" min="${s}"><p style="font-size:12.5px">4주보다 길게 쉬어야 하면 휴학 신청을 해 주세요.</p><button class="go">쉬기 신청하기</button><button class="no">취소</button>`),box=d.firstChild;
+  box.querySelector(".go").onclick=async e=>{const a=box.querySelector(".s").value,z=box.querySelector(".e").value;if(!a||!z||z<a){toast("날짜를 다시 골라 주세요.");return}
+   if(await send({t:"exam",k:b.dataset.k,from:b.dataset.from,start:a,end:z},e.target,"시험 기간 쉬기를 신청했어요. 원장님이 확인하면 알려 드릴게요."))d.remove()}}
+ /* 무료 과목 (창업·취업·입시: 끝낸 과목 4·8·12·15·18·24개에 1과목씩) */
+ const FREE={"입시":["제과제빵기능사","구움과자 마스터 클래스","타르트 마스터 클래스","마카롱 마스터 클래스","블랑제 마스터 클래스","케이크 마스터 클래스","바리스타 2급","대회반","면접 및 진로 코칭"],"창업":["바리스타 실무","디저트(제과) 실무","제빵 실무","카페 창업 과정"],"취업":["디저트(제과) 실무","제빵 실무","취업 과정(숙련도 향상)","바리스타 실무"]};
+ function purpose(){const t=(LASTL||[]).map(c=>c.course||"").join(" ");if(/마스터|기능사|대회|면접|2급|입시/.test(t))return "입시";if(/창업/.test(t))return "창업";if(/취업/.test(t))return "취업";return ""}
+ function freeOpts(){const p=purpose();if(p)return {p,l:FREE[p]};const a=[];FREE["창업"].concat(FREE["취업"]).forEach(x=>{if(a.indexOf(x)<0)a.push(x)});return {p:"창업·취업",l:a}}
+ function free(){const f=(MINE2||{}).free||{},o=freeOpts();
+  const d=sheet(`<h4>무료 과목 신청</h4><p>지금 받을 수 있는 무료 과목 <b>${f.left}과목</b> · ${esc(o.p)} 과정 안에서 골라요.</p>${o.l.map((x,i)=>`<button type="button" class="op" data-i="${i}"><div><b>${esc(x)}</b></div></button>`).join("")}<p style="font-size:12.5px">고르면 원장님께 알림이 가요. 원장님이 반을 정해 알려 드려요. 무료 과목은 수강 중에만 쓸 수 있어요.</p><button class="go" disabled>과목을 골라 주세요</button><button class="no">닫기</button>`),box=d.firstChild;
+  let pick=-1;const go=box.querySelector(".go");
+  box.addEventListener("click",async e=>{const op=e.target.closest(".op");if(op){pick=+op.dataset.i;box.querySelectorAll(".op").forEach(z=>z.classList.toggle("on",z===op));go.disabled=false;go.textContent=o.l[pick]+" 신청하기";return}
+   if(e.target===go&&pick>=0){if(await send({t:"free",course:o.l[pick]},go,"무료 과목 신청을 보냈어요. 원장님이 확인하면 알려 드릴게요."))d.remove()}})}
+ function freeCard(){const f=(MINE2||{}).free;if(!f)return "";const ALL=[4,8,12,15,18,24];
+  if(!f.done&&!f.earned)return "";const nx=f.next,pc=nx?Math.round(f.done/nx*100):100;
+  return `<div class="rqc" id="rqFree"><h5>🎁 장기 수강 무료 과목</h5><small class="m">끝낸 과목 1개를 1개월로 쳐요. 4·8·12·15·18·24개월이 될 때마다 같은 목적 과목 1과목을 무료로 들을 수 있어요. (수강 중에만)</small>
+<div class="row"><span>끝낸 과목</span><b>${f.done}개 (${f.done}개월)</b></div><div class="row"><span>받은 무료 과목</span><b>${f.earned} / 6과목${f.used?` · 사용 ${f.used}`:""}</b></div>
+${nx?`<div class="fbar"><i style="width:${pc}%"></i></div><small class="m">다음 무료 과목까지 ${nx-f.done}과목 남았어요. (${nx}개월)</small>`:`<small class="m">무료 과목 6과목을 모두 받았어요.</small>`}
+${f.left>0&&f.live?`<button type="button" class="fgo" data-rq="free">무료 과목 ${f.left}과목 신청하기</button>`:(f.left>0?`<small class="m">수강 중일 때 신청할 수 있어요.</small>`:"")}</div>`}
+ function mineCard(){const L=((MINE2||{}).list||[]).filter(x=>x.st==="확인 전"||x.st==="자리 알림"||Date.now()-new Date(String(x.at).replace(" ","T")).getTime()<7*864e5).slice(0,6);if(!L.length)return "";
+  return `<div class="rqc" id="rqMine"><h5>📮 보낸 신청</h5>${L.map(x=>`<div class="row"><span>${esc(x.t)}<br><small>${esc(String(x.txt).slice(0,40))}</small></span><b><i class="pill${x.st==="확정"?" ok":x.st==="반려"?" no":""}" style="font-style:normal">${x.st==="확인 전"?"원장님 확인 중":esc(x.st)}</i></b></div>`).join("")}</div>`}
+ function openCard(){if(!OPEN)return "";const t=ymd(new Date()),L=OPEN.list.filter(x=>x.start>t).slice(0,8);if(!L.length)return "";
+  return `<div class="rqc" id="rqOpen"><h5>📢 개강 일정</h5>${L.map(x=>`<div class="row"><span>${esc(x.course)}<br><small>${esc(x.room)} · ${esc(x.day)} ${esc(String(x.time).slice(0,11))}</small></span><b>${md(x.start)}<br><small style="color:${x.left?"#2f7a3a":"#c45a2a"}">${x.left?"남은 자리 "+x.left:"마감"}</small></b></div>`).join("")}<small class="m">원하는 반이 있으면 원장님께 문의해 주세요.</small></div>`}
+ function draw(){const box=document.getElementById("mine");if(!box||!LASTL||!LASTL.length)return;
+  ["rqFree","rqMine","rqOpen"].forEach(id=>{const e=document.getElementById(id);if(e)e.remove()});
+  const anchor=box.querySelector(".donehd");const h=mineCard()+freeCard();
+  if(h){if(anchor)anchor.insertAdjacentHTML("beforebegin",h);else box.insertAdjacentHTML("beforeend",h)}
+  const oc=openCard();if(oc)box.insertAdjacentHTML("beforeend",oc);deco()}
+ /* 학부모 화면에 긴급 전달 · 증명서 · 보호자 알림 더하기 */
+ function parExtra(){const pp=document.querySelector(".parp");if(!pp||pp.dataset.s2)return;pp.dataset.s2="1";
+  const bt=pp.querySelector(".pbt");if(bt){bt.classList.add("two");bt.insertAdjacentHTML("afterbegin",`<button type="button" data-rq="emg">🚨 긴급 전달<small>수업 중에도 바로 전해요</small></button>`);const ab=bt.querySelector('[data-par="abs"]');if(ab){ab.classList.add("w");ab.innerHTML="결석 알리기<small>날짜와 사유만</small>"}}
+  const ls=pp.querySelectorAll(".pls");if(ls[0])ls[0].insertAdjacentHTML("beforeend",`<button type="button" class="pr" data-go="rqOpen">개강 일정<span>남은 자리</span></button><button type="button" class="pr" data-go="mv">반 이동 · 대기 신청<span>자리 있는 반</span></button>`);
+  if(ls[1])ls[1].insertAdjacentHTML("afterbegin",`<button type="button" class="pr" data-rq="cert">수강 증명서 · 수료증<span>바로 발급</span></button><button type="button" class="pr" data-rq="guard">보호자 알림<span>이 휴대폰에서 받기</span></button>`)}
+ function emg(){const d=sheet(`<h4>🚨 긴급 전달</h4><p>수업 중에는 아이가 휴대폰을 못 봐요. 여기에 적으면 원장님께 바로 알림이 가고, 원장님이 아이에게 전해 드려요.</p><textarea rows="3" maxlength="200" placeholder="예) 오늘 엄마가 못 데리러 가. 버스 타고 와."></textarea><button class="go">원장님께 보내기</button><button class="no">취소</button>`),box=d.firstChild;
+  box.querySelector(".go").onclick=async e=>{const m=box.querySelector("textarea").value.trim();if(!m){toast("전할 말을 적어 주세요.");return}if(await send({t:"emg",msg:m},e.target,"보냈어요. 원장님이 확인하면 알려 드릴게요."))d.remove()}}
+ function guard(){const on=typeof Notification!=="undefined"&&Notification.permission==="granted";
+  const d=sheet(`<h4>🔔 보호자 알림</h4><p>엄마, 아빠, 할머니처럼 여러 분이 함께 받을 수 있어요. 받으실 분의 휴대폰에서 학원 앱을 열고, 이 화면처럼 <b>'학부모님이세요?'</b>를 체크한 뒤 아이 휴대폰 번호로 들어오면 돼요.</p><p>받는 알림: 결석 확인, 휴강, 개강, 휴학·반 이동·시험 기간 결과, 수강 종료 2주 전 안내 (08~22시)</p><p>이 휴대폰 알림: <b>${on?"켜져 있어요":"꺼져 있어요"}</b></p>${on?"":`<button class="go" data-on="1">이 휴대폰에서 알림 받기</button>`}<button class="no">닫기</button>`),box=d.firstChild;
+  const g=box.querySelector("[data-on]");if(g)g.onclick=async()=>{try{if(window.OneSignalDeferred){OneSignalDeferred.push(async O=>{try{await O.Notifications.requestPermission()}catch(_){}})}else if(typeof Notification!=="undefined"){await Notification.requestPermission()}}catch(_){}try{if(typeof tagPush==="function")tagPush()}catch(_){}d.remove();toast("알림 설정을 마치면 이 휴대폰에서도 받아요.")}}
+ /* 수강 증명서 · 수료증 (이미지로 저장) */
+ function cert(){const L=LASTL||[],t=new Date();t.setHours(0,0,0,0);const nm=(document.querySelector(".parp .pn")||{}).textContent||"";
+  const items=L.map((c,i)=>({i,c,done:c.st==="종료"||(c.end&&new Date(c.end+"T00:00:00")<t)}));
+  const d=sheet(`<h4>📄 수강 증명서 · 수료증</h4><p>학교나 대학, 회사에 낼 서류를 바로 만들어요. 과목을 고르면 이미지로 저장할 수 있어요.</p>${items.map(x=>`<button type="button" class="op" data-i="${x.i}" data-k="${x.done?"done":"cur"}"><div><b>${esc(x.c.course||x.c.room)}</b><small>${esc(x.c.start)} ~ ${esc(x.c.end)}</small></div><i class="ok">${x.done?"수료증":"수강 증명서"}</i></button>`).join("")}<img class="cimg" style="width:100%;margin-top:10px;border-radius:10px;display:none" alt="증명서"><button class="go" style="display:none">이미지 저장</button><button class="no">닫기</button>`),box=d.firstChild;
+  box.addEventListener("click",e=>{const op=e.target.closest(".op");if(!op)return;box.querySelectorAll(".op").forEach(z=>z.classList.toggle("on",z===op));const x=items[+op.dataset.i];const url=draw2(nm.replace(/\s*학생$/,""),x.c,x.done);const im=box.querySelector(".cimg");im.src=url;im.style.display="block";const g=box.querySelector(".go");g.style.display="block";g.onclick=()=>{const a=document.createElement("a");a.href=url;a.download=(x.done?"수료증_":"수강증명서_")+(x.c.course||"")+".png";document.body.appendChild(a);a.click();a.remove()}})}
+ function draw2(name,c,done){const W=1240,H=1754,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  x.fillStyle="#fffdf8";x.fillRect(0,0,W,H);x.strokeStyle="#2a1810";x.lineWidth=6;x.strokeRect(60,60,W-120,H-120);x.lineWidth=2;x.strokeRect(78,78,W-156,H-156);
+  const F=(s,w)=>`${w||500} ${s}px 'Noto Sans KR',sans-serif`;x.fillStyle="#2a1810";x.textAlign="center";
+  x.font=F(84,900);x.fillText(done?"수 료 증":"수 강 증 명 서",W/2,300);
+  const al=(window.ABS||[]).filter(a=>a.room===c.room&&a.day===c.day&&a.time===c.time).length;
+  const rows=[["성명",name],["과정",c.course||c.room],["수강 기간",c.start+" ~ "+c.end],["수업",[c.room,c.day,String(c.time||"")].join(" ")],["결석",al+"회"]];
+  x.textAlign="left";let y=480;rows.forEach(r=>{x.font=F(40,700);x.fillStyle="#7a6555";x.fillText(r[0],200,y);x.font=F(44,700);x.fillStyle="#2a1810";x.fillText(r[1],470,y);y+=96});
+  x.textAlign="center";x.font=F(42,500);x.fillStyle="#2a1810";
+  const msg=done?["위 사람은 본 학원에서 위 과정을","성실히 마쳤기에 이 증서를 드립니다."]:["위 사람은 본 학원에서 위 과정을","수강하고 있음을 증명합니다."];
+  x.fillText(msg[0],W/2,1030);x.fillText(msg[1],W/2,1095);
+  const t=new Date();x.font=F(40,500);x.fillText(t.getFullYear()+"년 "+(t.getMonth()+1)+"월 "+t.getDate()+"일",W/2,1240);
+  x.font=F(52,900);x.fillText("퍼스트바리스타제과제빵학원 광주점",W/2,1380);x.font=F(40,700);x.fillText("대표  김 윤 희   (직인)",W/2,1460);
+  x.font=F(26,500);x.fillStyle="#7a6555";x.fillText("학원등록번호 제6986호 · 사업자등록번호 514-94-19410",W/2,1570);x.fillText("광주광역시 서구 상무중앙로 43 BYC빌딩 6층 · 062-714-2605",W/2,1612);
+  return cv.toDataURL("image/png")}
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-rq],[data-go]");if(!b)return;
+  if(b.dataset.go){if(b.dataset.go==="mv"){const m=document.querySelector('[data-rq="mv"]');if(m){m.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>m.click(),400)}else toast("지금 옮길 수 있는 수업이 없어요.")}else{const el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});else toast("지금 보여 드릴 개강 일정이 없어요.")}return}
+  const k=b.dataset.rq;if(k==="mv")mv(b);else if(k==="exam")exam(b);else if(k==="free")free();else if(k==="emg")emg();else if(k==="guard")guard();else if(k==="cert")cert()});
+ const _sm=window.showMine;window.showMine=function(n,l){_sm(n,l);LASTL=l;try{draw();parExtra()}catch(_){}if(l&&l.length){load();open().then(()=>{try{draw()}catch(_){}})}};
+ const pm=document.getElementById("parMode");if(pm)pm.addEventListener("change",()=>setTimeout(()=>{try{parExtra()}catch(_){}},50));
+})();
+</script>
+<script>
+/* 강사 화면: 학부모 긴급 전달 (2026-12-12) — 강사 모드일 때 1분마다 확인해서 크게 띄워요 */
+(function(){
+ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const L=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}};
+ const on=()=>{try{return typeof stfOn==="function"&&stfOn()}catch(_){return false}};
+ const st=document.createElement("style");st.textContent=`.emgb{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));width:calc(100% - 20px);max-width:500px;z-index:99999;background:#c45a2a;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}.emgb b{display:block;font-size:17px}.emgb p{margin:6px 0 10px;font-size:16px;line-height:1.5;background:rgba(255,255,255,.15);border-radius:10px;padding:8px 10px}.emgb button{width:100%;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:900;font-size:15px;background:#fff;color:#c45a2a;cursor:pointer}.emgb small{opacity:.85}`;document.head.appendChild(st);
+ let busy=false;
+ async function poll(){if(busy||!on()||document.hidden)return;const p=L("gjstaffp").replace(/\D/g,"");if(p.length!==11)return;busy=true;
+  try{const j=await fetch(PAR_API+"?a=emgq&p="+p).then(r=>r.json());const old=document.getElementById("emgb");
+   if(j&&j.ok&&j.list&&j.list.length){const x=j.list[0];if(old&&old.dataset.r===String(x.r)){busy=false;return}if(old)old.remove();
+    const d=document.createElement("div");d.className="emgb";d.id="emgb";d.dataset.r=x.r;d.innerHTML=`<b>🚨 긴급 전달 · ${esc(x.n)} 학생</b><small>${esc(x.who)} · ${esc(x.at)}${j.list.length>1?" · 더 있어요 "+(j.list.length-1)+"건":""}</small><p>${esc(x.txt)}</p><button type="button">학생에게 전했어요</button>`;
+    d.querySelector("button").onclick=async e=>{e.target.disabled=true;e.target.textContent="보내는 중…";try{const k=await fetch(PAR_API+"?a=emgok&p="+p+"&r="+x.r+"&n="+encodeURIComponent(x.n)).then(r=>r.json());if(k&&k.ok){d.remove();busy=false;poll();return}}catch(_){}e.target.disabled=false;e.target.textContent="다시 눌러 주세요"};
+    document.body.appendChild(d)}else if(old)old.remove()}catch(_){}busy=false}
+ setInterval(poll,60000);document.addEventListener("visibilitychange",poll);setTimeout(poll,3000);
+})();
 </script>
 </body>
 </html>

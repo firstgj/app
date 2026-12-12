@@ -1812,7 +1812,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v209";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v210";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2852,6 +2852,29 @@ ${f.left>0&&f.live?`<button type="button" class="fgo" data-rq="free">무료 과�
     d.querySelector("button").onclick=async e=>{e.target.disabled=true;e.target.textContent="보내는 중…";try{const k=await fetch(PAR_API+"?a=emgok&p="+p+"&r="+x.r+"&n="+encodeURIComponent(x.n)).then(r=>r.json());if(k&&k.ok){d.remove();busy=false;poll();return}}catch(_){}e.target.disabled=false;e.target.textContent="다시 눌러 주세요"};
     document.body.appendChild(d)}else if(old)old.remove()}catch(_){}busy=false}
  setInterval(poll,60000);document.addEventListener("visibilitychange",poll);setTimeout(poll,3000);
+})();
+</script>
+<script>
+/* ===== 등원·하원 (2026-12-12): 입구 정보무늬(?at=)를 찍으면 기록하고 학부모님께 알림 ===== */
+(function(){
+ const L=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}};
+ /* 학부모 휴대폰 표시: 등원·하원 알림은 이 표시가 있는 휴대폰에만 가요 */
+ function parTag(){try{if(!window.OneSignalDeferred)return;OneSignalDeferred.push(async O=>{try{if(parOn())await O.User.addTag("par","1");else await O.User.removeTag("par")}catch(_){}})}catch(_){}}
+ const pm=document.getElementById("parMode");if(pm)pm.addEventListener("change",parTag);setTimeout(parTag,4000);
+ const u=new URL(location.href),tk=u.searchParams.get("at");if(!tk)return;
+ try{u.searchParams.delete("at");history.replaceState(null,"",u.pathname+u.search+u.hash)}catch(_){}
+ const st=document.createElement("style");st.textContent=`.attx{position:fixed;inset:0;z-index:99998;background:#2a1810;color:#fff8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}.attx .ic{font-size:72px}.attx b{font-size:28px;margin:14px 0 6px}.attx p{font-size:16px;opacity:.85;margin:4px 0;line-height:1.6}.attx input{margin-top:14px;width:100%;max-width:320px;border:0;border-radius:14px;padding:14px;font:inherit;font-size:18px;text-align:center}.attx button{margin-top:14px;width:100%;max-width:320px;border:0;border-radius:14px;padding:14px;font:inherit;font-size:16px;font-weight:900;background:#f9c53a;color:#2a1810;cursor:pointer}`;document.head.appendChild(st);
+ const box=document.createElement("div");box.className="attx";document.body.appendChild(box);
+ const close=()=>box.remove();
+ async function go(p){box.innerHTML=`<div class="ic">⏳</div><b>확인하고 있어요…</b>`;
+  try{const j=await fetch(PAR_API+"?a=att&p="+p+"&tk="+encodeURIComponent(tk)).then(r=>r.json());
+   if(j&&j.ok){const isIn=j.kind==="등원";box.innerHTML=`<div class="ic">${isIn?"🚪":"🏠"}</div><b>${isIn?"등원했어요":"하원했어요"}</b><p>${j.name?j.name+" · ":""}${j.at}${j.again?" (방금 찍었어요)":""}</p><p>${isIn?"오늘도 맛있게 배워 가요!":"오늘도 수고했어요. 조심히 들어가요!"}</p><button type="button">확인</button>`;box.querySelector("button").onclick=close;setTimeout(close,6000)}
+   else{box.innerHTML=`<div class="ic">⚠️</div><b>기록하지 못했어요</b><p>${(j&&j.msg)||"잠시 후 다시 찍어 주세요."}</p><button type="button">닫기</button>`;box.querySelector("button").onclick=close}}
+  catch(_){box.innerHTML=`<div class="ic">📶</div><b>인터넷 연결을 확인해 주세요</b><p>연결된 뒤 정보무늬를 다시 찍어 주세요.</p><button type="button">닫기</button>`;box.querySelector("button").onclick=close}}
+ const p=L("gjp").replace(/\D/g,"");
+ if(p.length===11&&L("gjstaff")!=="1")go(p);
+ else{box.innerHTML=`<div class="ic">🚪</div><b>등원·하원 확인</b><p>처음 한 번만 수강생 휴대폰 번호를 넣어 주세요.<br>다음부터는 찍기만 하면 돼요.</p><input inputmode="numeric" maxlength="13" placeholder="010-0000-0000"><button type="button">확인</button>`;
+  box.querySelector("button").onclick=()=>{const v=box.querySelector("input").value.replace(/\D/g,"");if(v.length!==11){toast("휴대폰 번호 11자리를 넣어 주세요.");return}try{localStorage.setItem("gjp",v)}catch(_){}go(v)}}
 })();
 </script>
 </body>

@@ -42,11 +42,13 @@ body{margin:0;background:#f7f3ee;font-family:'Noto Sans KR',sans-serif;color:#2a
 <h1>👨‍👩‍👧 학부모 요청</h1>
 <div class="st"><div><b class="w" id="sTodo">-</b><small>확인할 일</small></div><div><b id="sToday">-</b><small>오늘 결석</small></div><div><b id="sHk">-</b><small>휴학 신청</small></div></div>
 <div id="msg">불러오는 중…</div>
+<div class="ttl"><span>오늘 등원</span></div>
+<div class="ls" id="att"></div>
 <div class="ttl"><span>확인할 일</span><i id="tN" hidden></i></div>
 <div class="ls" id="todo"></div>
 <div class="ttl"><span>최근 확인한 결석 (7일)</span></div>
 <div class="ls" id="log"></div>
-<p class="note">긴급 전달·결석·반 이동·대기·시험 기간 쉬기·무료 과목 신청이 오면 원장님 휴대폰에도 알림이 가요.<br>확정을 누르면 수강등록 시트가 바로 바뀌고 학생·학부모님께 알림이 가요.<br>알림은 08시~22시에만 가요.</p>
+<p class="note">긴급 전달·결석·반 이동·대기·시험 기간 쉬기·무료 과목 신청이 오면 원장님 휴대폰에도 알림이 가요.<br>확정을 누르면 수강등록 시트가 바로 바뀌고 학생·학부모님께 알림이 가요.<br>수업 시작 20분이 지나도 등원 기록과 결석 알림이 없으면 미도착 알림이 가요.<br>알림은 08시~22시에만 가요.</p>
 </div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
@@ -68,7 +70,7 @@ async function load(){
  $("sTodo").textContent=wait.length+hk.length+rq.length;$("sToday").textContent=j.abs.filter(a=>a.date===today).length;$("sHk").textContent=hk.length;
  const n=wait.length+hk.length+rq.length;$("tN").hidden=!n;$("tN").textContent=n;
  $("todo").innerHTML=n?rq.filter(x=>x.t==="긴급 전달").map(rqRow).join("")+wait.map(a=>absRow(a,1)).join("")+rq.filter(x=>x.t!=="긴급 전달").map(rqRow).join("")+hk.map(hkRow).join(""):`<div class="em">지금 확인할 일이 없어요.</div>`;
- $("log").innerHTML=done.length?done.map(a=>absRow(a,0)).join(""):`<div class="em">최근 7일 동안 확인한 결석이 없어요.</div>`;
+ const at=j.att;$("att").innerHTML=at?`<div class="q"><div class="t"><span>오늘 수업 ${at.total}명 중 <b style="color:#2f7a3a">${at.inn}명 도착</b></span></div>${at.miss&&at.miss.length?`<div class="m" style="color:#c45a2a;font-weight:700">미도착 ${at.miss.length}명 · ${at.miss.map(esc).join(", ")}</div>`:`<div class="m">지금 미도착 학생이 없어요.</div>`}</div>`:`<div class="em">출결 정보를 불러오지 못했어요.</div>`;$("log").innerHTML=done.length?done.map(a=>absRow(a,0)).join(""):`<div class="em">최근 7일 동안 확인한 결석이 없어요.</div>`;
 }
 document.addEventListener("click",async e=>{const q=e.target.closest("button[data-q]");if(q){if(q.dataset.x==="no"&&!confirm("이 신청을 반려할까요? 학생에게 안내 알림이 가요."))return;q.disabled=true;q.textContent="처리 중…";try{const j=await post({a:"rqdo",r:q.dataset.q,n:q.dataset.n,x:q.dataset.x});if(j&&j.ok)await load();else{alert(j&&j.msg||"처리하지 못했어요.");q.disabled=false;q.textContent="다시 시도"}}catch(_){q.disabled=false;q.textContent="다시 시도"}return}const b=e.target.closest("button[data-r]");if(!b)return;b.disabled=true;b.textContent="확인 중…";
  try{const j=await post({a:"prok",r:b.dataset.r,n:b.dataset.n});if(j&&j.ok){await load()}else{b.disabled=false;b.textContent="다시 시도"}}catch(_){b.disabled=false;b.textContent="다시 시도"}});

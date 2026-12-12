@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="demo.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a1810">
+<title>퍼스트바리스타제과제빵학원 광주점 · 3분 안내</title>
+<meta name="description" content="상담 받기 전에 3분만 보세요. 퍼스트 광주가 어떻게 가르치는지 먼저 보여 드려요. 상담 예약하면 무료 체험 쿠폰을 드려요.">
+<meta property="og:title" content="퍼스트바리스타제과제빵학원 광주점 · 상담 전 안내">
+<meta property="og:description" content="상담 받기 전에 3분만 보세요. 퍼스트 광주가 어떻게 가르치는지 먼저 보여 드려요. 상담 예약하면 무료 체험 쿠폰을 드려요.">
+<meta property="og:image" content="https://app.firstgj.kr/visit-og.jpg">
+<meta property="og:url" content="https://app.firstgj.kr/place.html">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#2a1810;--cream:#f6efe6;--butter:#f9c53a;--rust:#c45a2a;--mute:#7a6555;--line:#e9dccb}
+html{scroll-behavior:smooth}
+body{margin:0;word-break:keep-all;background:var(--cream);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.6;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.w{max-width:520px;margin:0 auto;padding:0 20px}
+img{display:block;max-width:100%}
+/* 상단 */
+.hero{position:relative;color:#fff;background:#2a1810 url(im-p83149c92.webp) center/cover;padding:26px 0 30px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,16,.45),rgba(42,24,16,.92))}
+.hero .w{position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{display:block;font-weight:500;color:#f3d39a;font-size:12px;line-height:1.2}
+.tag{display:inline-block;margin-top:34px;background:var(--butter);color:var(--ink);font-weight:900;font-size:13px;padding:6px 12px;border-radius:20px}
+.hero h1{font-size:27px;line-height:1.3;margin:12px 0 10px;font-weight:900;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--butter)}
+.hero p{margin:0;font-size:15px;opacity:.9}
+.when{margin-top:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.when b{color:#f3d39a;font-weight:500}
+/* 공통 */
+section{padding:38px 0}
+.kick{font-size:12.5px;font-weight:900;color:var(--rust);letter-spacing:1px}
+h2{font-size:23px;line-height:1.35;margin:6px 0 8px;font-weight:900;letter-spacing:-.4px}
+.lead{margin:0 0 18px;color:var(--mute);font-size:14.5px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(42,24,16,.06)}
+/* 혜택 */
+.gift{display:grid;gap:10px}
+.gift .card{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.gift i{font-style:normal;width:44px;height:44px;border-radius:12px;background:#fff4d6;display:grid;place-items:center;font-size:22px}
+.gift b{display:block;font-size:16px}
+.gift span{font-size:13.5px;color:var(--mute)}
+.gift .only{display:inline-block;margin-left:6px;font-size:11px;font-weight:900;background:var(--rust);color:#fff;padding:1px 7px;border-radius:10px;vertical-align:2px}
+/* 숫자 */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums .card{text-align:center;padding:18px 10px}
+.nums strong{display:block;font-size:30px;font-weight:900;color:var(--rust);line-height:1.1}
+.nums span{font-size:13px;color:var(--mute)}
+/* 재료 */
+.mat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mat .card{padding:0;overflow:hidden}
+.mat img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.mat div{padding:10px 12px 12px}
+.mat b{display:block;font-size:14.5px}
+.mat span{font-size:12.5px;color:var(--mute)}
+.quote{margin-top:12px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-size:14.5px}
+.quote b{color:var(--butter)}
+/* 목적별 */
+.paths{display:grid;gap:10px}
+.path{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.path b{font-size:16px}
+.path small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.5}
+.path em{font-style:normal;font-size:12px;font-weight:700;background:#f3ebe0;padding:3px 9px;border-radius:12px;white-space:nowrap}
+/* 다른 점 */
+.diff{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.diff li{background:#fff;border-radius:14px;padding:13px 14px 13px 44px;position:relative;font-size:14px}
+.diff li::before{content:"✓";position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--butter);font-weight:900;display:grid;place-items:center;font-size:13px}
+.diff b{display:block;font-size:15px}
+.diff li.sp em{display:inline-block;font-style:normal;font-size:11px;font-weight:900;background:var(--butter);color:var(--ink);padding:1px 8px;border-radius:10px;margin-bottom:4px}
+.diff span{color:var(--mute);font-size:13px}
+/* 긴장감 */
+.now{background:var(--ink);color:#fff}
+.now .kick{color:var(--butter)}
+.now .lead{color:#d9c8b6}
+.dday{background:linear-gradient(135deg,#c45a2a,#8f3a17);border-radius:18px;padding:18px;text-align:center}
+.dday small{display:block;font-size:13px;opacity:.9}
+.dday strong{display:block;font-size:46px;font-weight:900;line-height:1.1;margin:4px 0}
+.dday span{font-size:13px;opacity:.9}
+.clock{display:grid;gap:8px;margin-top:12px}
+.clock div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;font-size:14px}
+.clock b{color:var(--butter)}
+/* 준비 */
+.prep{counter-reset:p;display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.prep li{counter-increment:p;background:#fff;border-radius:14px;padding:13px 14px 13px 50px;position:relative;font-size:14px}
+.prep li::before{content:counter(p);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center;font-size:13px}
+.prep b{display:block;font-size:15px}
+.prep span{color:var(--mute);font-size:13px}
+.change{margin-top:14px;border:2px dashed var(--rust);border-radius:14px;padding:14px;font-size:14px;background:#fff8f2}
+.change b{color:var(--rust)}
+/* 오시는 길 */
+.map .card p{margin:0 0 10px;font-size:15px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:12px;background:var(--butter);color:var(--ink);font-weight:900;font-size:15px;text-decoration:none}
+.btn.g{background:#fff;border:1.5px solid var(--line)}
+.hcta{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:20px;min-height:54px;border-radius:14px;background:var(--butter);color:var(--ink);font-weight:900;font-size:16px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hcta b{color:var(--rust)}
+.hsub{text-align:center;margin-top:8px;font-size:13px;color:#f3d39a}
+.cta{background:var(--ink);color:#fff;border-radius:20px;padding:22px 18px;text-align:center}
+.cta h2{color:#fff}
+.cta p{margin:0 0 14px;color:#e8d8c4;font-size:14px}
+.cta small{display:block;margin-top:8px;color:#d9c8b6;font-size:12.5px}
+footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
+/* 하단 고정 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;border-radius:12px;text-decoration:none;font-weight:900;font-size:14px;color:#fff;background:rgba(255,255,255,.1)}
+.bar a.y{background:var(--butter);color:var(--ink)}
+@media(min-width:560px){.bar{left:50%;right:auto;transform:translateX(-50%);width:520px;border-radius:16px 16px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="w">
+ <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAALv0lEQVR4Xu3dfXAU9R3H8b3NJZdc7iHJhQAJ8kwBYaA+U7TyJJanKmCpqFWqRUcsFjtIqzJ0nBaZqrQqf/nU2ujUKtCajmDwEVNEpagoFYTKk8E8k8sll1wul3vo3MSel7vdy+5+9+G3uc9r/Mt4l739vf3t/vZ2wdKzfyYHoBSv9IUAcQgISBAQkCAgIEFAQIKAgAQBAQkCAhIEBCQICEgQEJAgICBBQECCgIAEAQEJAgISBAQkCAhIEBCQICAgQUBAgoCABAEBCQICEgQEJAgISBAQkCAgIEFAQIKAgAQBAQkCAhIEBCQICEgQEJAgICBBQEBiJb2aAXNWnWBgK0j2Vo4nvd5QFnP9Mb+DIBcpTJSUOQLKkm7SsV8S0wFlbTcmKonFgNBNBqzNSWwFhHQkYicjVgJCOgqwkJHxASEdImMzMjIgpKMiozIy7Eo06lGXUfvTgBnIqI+aJXSeivSegVCP1nTew7oGpPNny1p67medDmF6fiRI0OFwpscMhHqMosOe1zwgHT4DZKD1/tc2IK23HqTQdBQ0DEjT7QZZtBsLrQLSbotBGY1GRJOANNpWINJiXNQPSIutBLWoPjoqB6T69oHq1B0jlQOCbKNmQOqmDdpRcaRUC0jFbQIdqDVe6gSk1taAnlQZNXUCgqylQkCqhAyGoI8dNSD6FoCxiCNIDQiyHCkgYrzACMo4kgICUB4QJVtgjeLRVB4QAMcpDUhxsMAsZWOKGQhIlASkLFVgn4KRVRIQQAICAhLZASmY5cBE5I6v7IAAkiEgIJEXkNz5DcxI1iib/q86YNaoirxLptovmFxQMTTX7cxxFPDtnRGvL9LYGv7488CBw4HGc73Mbrx0mgeUb+Ornx4rfYPSHT/dc+eDZ5P/fYb3XL3p7MnanpQ3kbgNsRgX7IkGgtF2f7S2IXSmLvTv/wSOnQrGYvI2/+Kp9hsWF194fkHKyzxFVk+RdcJo2/cvKuQ47r9neiqrvO8f6kr5zx5cO2zWJQ55vzKj5b843dYeUfENk8kISNbMZkYWC1eQzxfk854ibux5eRzH/XRZSasv/Mqb7Tvf8PWEBu7Ins+vval04ZUuKR//O6NtD90z/Njpnieebzl2KijlJbqZs+qExD9bSN45UBbyFFlXr/C8uHX09EmpM0oKZyG/bWOFxHoSJo2xbdtYsWiWpOYYhIAkKXHnbN1QPvtS0SOL1Wp5eH35uJE2SW/XX67VsuG2sqsvdyp4reEQkFRWq+W+24eWl+UKvuD6hUWTx+VLfa80J2t7ag52Kn65gRCQDLY8y723lqW/wOXIufmaEhlv1J+/K7ppW6OUcywGyTiJVl2zN9zbO/CZaYs3rPqvTnhjv7+tI75CsXCcvYB3O3OGlVonjBI9El1wfkF5WW59c78V+KxLHLY8i+BGflUXeqna98XJoLc94izkhw/JvXhqwdzLnGWeb/Z8LMY99FRjQ8u3b+htj9Q1Ca/wHfb4Fqb/onA41tQqupeiUe32n+SAtFiCPfBYQ/qSW2fb9/jSt2HEsNyfXecRO+OZc6njr7vakrdzxnS74GY3tPSu3fx1Z+CbAfR3Reqbez8+EvjTTu/CK12rf1TicuRUVnkPfBZIfvm2F1rEdsLSq9zrbh6S/tMz9aHbN/W70kEncSFm5AzErK8bezc/2eSw8xdPFShjwujU+WlYqfCJ0b6PuhL1JAtHYq/ubX//UNeS2a7n/+lldj9IgXMgYZFIbM97fsGfeYpS/69zO4V3o9ORafe2+sKVVV65VylZg4BEiR1ei12pZyGC0wzHxc+NpoxXvjQzBQQkqtgtcLrKcfFTmZTXpJxTJ9jz+T/8uuLWZSWFBYN2Pw/aD0Y3cbTw5NF4LnW9c+hot9ivs+VZbllasv2x0Xf/ZMioivjXI4MMAhJW5rHesLhI8GeNSUvuPtX7Ojo6M31baS/gl893/2XLyCceqJg3w2m1Cq/5zcjIVdjmdcNCGa8DnWuLrH+4Tv/detl0+5rrS10O4UPYoS9S55vOQPS5V7yCC+wU0yYWTJtYcLe/tHpfx449Pq9mX5LrxsiAxFa/CXm5mt8xs2SWq7U9fkiycBangx/qsY6pyDtvuOixprYhdPDzfpdt+ry6t+MHV7gmjZH0XZjbmbNyUfHSee7t1b6Xq32BoJZX+jRmZEAsWHqVW9Zm7Hy9XXDhHYnE7n24bssvh0+bOMCX9gn5Nv6WpSWLZ7vufaT+TF1I1mawA+dAMtQc7Nz1brvYC7q6oxserX/7A+GrR2I8RdbH768Yr+hrfBYgIKmOfBnc8lRT5ut+od7Y5iebfv7brw8fF12XpXM7c7b+qtxuzqU+AhpYJBL72+629Y/UZT7lTzh6MrhuS926LXU1BzsjkYG/Lea4eEPXzRde9DEu28+BpNiwtT7DlR4xh493Hz7eXVZivWaee8ksl+C36MlWLCj6+5u+QLfJTqiNDEjwBngGXXGhQ0FAfZq94Wd3tD5f5Z0/07liQdGoctH1nbOQnzjGpvgXGUXqIUziLdams3rT2TmrTvT9s+vdDsHtv3aua6T4wl6KUG9sd03HbRtrH/1zc7BHdI6pELnd0RASR1xqQNmgssoreJaTk2O5c6WHvgeiUe61mo6NjzeIvVXFUOHbQliGgL51ri1c9ZbwKv173y28aIrwXWPJrp3rzrcNsEs/OdrdLHL3oMMufO2bZQionxd3t4ldF77rxlI+495aubj4nlVDnnxwxNgRA3xpmidy/2urT8ObdzWCgPpp90e2V/sE9/XYEXmLxJ8YnDG98I4V8cPcqPK8Z343cv2tZaXFwguUqy93Fgnd18xx3NkGzb+6UZ2RqzA27djjW3aVW3DVfdtyzzsfdqZPUaPK8zatGWr5/1fsPM8tme1adKXrk6OBmoOdp+tCLa1hmy3+RdvcGY75M4Wf/wqHYx9+lvqYM/tkBLS3crwWt9azJhCMvri7bc3K0vQNK3bn3PTD4md2tCb/yFnIP3TP8PTryDwff0he8K5qQTUfdXYxcxFI4hJM+R/zO7hVvdV+rk34dGTFgqLkmwh4nvvNXcPoq6eeUOzp7f26NAucAwkI9cYqq4Qflsi1Wu748bdLemuOpUUkNVmeeKFFbGnGOHkBSZ/ZzK56n1/s6b45lzmmTPjmbtdQb+yRZ5t//0wT5bnSp15urf6X8DVMQ8gaZXkBZY9IJPbcP0Sf2Fp7Y2nilJnjuNff86/eVPv2B365z4D6/JH7/9jw0mv9HlM0FwQk6p0D/lNnhe/zmjQ2f96MfoupvmcRb7nvq901HVLOhX3+SGWVd9V9tWZceSWz9OyfKTf5bFiLUfA8N3lc/qVT7ZPH5Ze4c4rdVpeD7w7GOjojrb7wkRPBT7/o/vRYt8SbQ3Qm6/jFSX82HqSLRuN3nx35kq0/dEwjOIQBiZKA5M5yYBYKRlZJQAAJCgNSkCowTtmYKgwIoI/ygJQFC2xSPJrKAwIgzUAcpzxbYIri6YcaEAD1EEaJF1hAHEFqQDiQmRqxHhzCgEqFGQiTkEnRpx81ZyBVtgZ0o9Z4qTMD9VFrm0BrKo6UmgFBFlI5IBXTBo2oO0YqB4QDGePUrUfNk+hkqm8lqEKLcVF/BsIJNZu0qEerGQgNsUajerQNCOdDjNCuHs0DQkOG07QePQJCQwbSup743zGi4MlUxfBIq250SKePVqswQbp9qiyn537WNSAcznSgZz16H8KS4XCmOp3TMeAQlsyQTzuIGbU/dT2JFoSpiMiodPoYH1AfZKSAsemwFRAykoWFdFgMCBkNiJ102A0oAce1BNa6SWDlHCizrC2J2W5MFlC2zUnsd2PWgNINgsnJRLmkM8chDJil93dhMMggICBBQECCgIAEAQEJAgISBAQkCAhIEBCQICAgQUBAgoCABAEBCQICEgQEJAgISBAQkCAgIEFAQIKAgAQBAQkCAhIEBCQICEgQEJAgICBBQECCgIAEAQEJAgISBAQkCAhIEBCQICAgQUBAgoCA5H/1a7aBv7CWjwAAAABJRU5ErkJggg==" alt=""><span>퍼스트바리스타제과제빵학원<small>광주점</small></span></div>
+ <span class="tag">상담 전에 3분만</span>
+ <h1>상담 받기 전에<br><em>3분만 먼저 보세요</em></h1>
+ <p>퍼스트 광주가 어떻게 가르치는지 여기서 먼저 확인해 보세요.</p>
+ <a class="hcta" href="https://url.kr/9nlh29">📅 상담 예약하고 <b>무료 체험 쿠폰</b> 받기 ›</a>
+ <div class="hsub">구움과자 · 제빵 · 바리스타 중 1과목 · 1인 1회</div>
+</div></header>
+
+<section><div class="w">
+ <div class="kick">상담 오시면 받아 가는 것</div>
+ <h2>상담 한 번으로<br>방향이 정해져요</h2>
+ <p class="lead">오셔서 듣기만 하는 상담이 아니에요. 돌아가실 때 가득 쥐고 가실 것들이에요.</p>
+ <div class="gift">
+  <div class="card"><i>🧭</i><div><b>1:1 목적 진단</b><span>창업·취업·입시·자격증·취미 중 지금 나에게 맞는 길과 기간을 정리해 드려요.</span></div></div>
+  <div class="card"><i>☕</i><div><b>창업 준비 점검</b><span>예산에 맞는 창업 비용, 상권·메뉴 구성, 장비·원두 거래처까지 원장님이 직접 짚어 드려요. 퍼스트에서 출발한 카페 82곳의 경험으로요.</span></div></div>
+  <div class="card"><i>🗺️</i><div><b>나만의 로드맵<span class="only">방문 상담 전용</span></b><span>입시생은 학년별 입시 로드맵, 취업·자격증 준비생은 목표 시점까지 단계별 계획. 온라인으로는 드리지 않아요.</span></div></div>
+  <div class="card"><i>🧁</i><div><b>무료 체험 수업 1회</b><span>상담 예약하면 쿠폰을 드려요. 구움과자·제빵·바리스타 중 하나를 직접 만들어 보세요. 1인 1회.</span></div></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="kick">숫자로 보는 퍼스트 광주</div>
+ <h2>말보다 결과로<br>보여 드려요</h2>
+ <div class="nums">
+  <div class="card"><strong>82곳</strong><span>퍼스트에서 출발한<br>카페 매장</span></div>
+  <div class="card"><strong>100명+</strong><span>광주점<br>대학 합격</span></div>
+  <div class="card"><strong>80%+</strong><span>제과제빵기능사<br>합격률</span></div>
+  <div class="card"><strong>매일</strong><span>09~22시 운영<br>오전·오후·저녁반</span></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="kick">재료부터 다릅니다</div>
+ <h2>현장에서 쓰는 재료로<br>배워야 현장 맛이 나요</h2>
+ <div class="mat">
+  <div class="card"><img src="im-p5ed257bf.webp" alt="고메버터"><div><b>엘르앤비르 고메버터</b><span>풍미가 다른 프랑스 버터</span></div></div>
+  <div class="card"><img src="im-pe83fac2e.webp" alt="프랑스 밀가루"><div><b>프랑스 밀가루</b><span>빵 결과 식감이 달라져요</span></div></div>
+ </div>
+ <div class="quote">연습용 재료로 익힌 맛은 <b>매장에서도, 시험장에서도, 집 오븐에서도 달라져요.</b> 퍼스트는 처음부터 현장에서 쓰는 재료로 가르쳐서, 창업·취업·입시·자격증·취미 어디서든 배운 그대로의 맛이 나요.</div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="kick">목적별로 이렇게 배워요</div>
+ <h2>목적이 다르면<br>배우는 길도 달라요</h2>
+ <div class="paths">
+  <div class="card path"><b>☕ 카페창업</b><em>주2회 · 6개월</em><small>바리스타·디저트·제빵·창업 교육까지 한 번에. 장비·원두 거래처도 원장님이 직접 연결해 드려요.</small></div>
+  <div class="card path"><b>👩‍🍳 취업</b><em>주2회 · 6개월</em><small>현장에서 바로 일할 수 있는 실무 중심. 취업 연결까지 함께해요.</small></div>
+  <div class="card path"><b>🎓 입시</b><em>주2회 · 12개월+</em><small>구움과자·타르트·마카롱·블랑제·케이크 마스터, 기능사, 바리스타까지 자격증 8개와 대회 준비.</small></div>
+  <div class="card path"><b>📜 자격증</b><em>1~4개월</em><small>바리스타 자격증(1~2개월), 제과·제빵기능사(주3회·4개월, 각 20품목).</small></div>
+  <div class="card path"><b>🍪 취미</b><em>주2회 · 1개월</em><small>부담 없이 시작해서 내 손으로 완성하는 즐거움.</small></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="kick">다른 곳과 비교해 보세요</div>
+ <h2>등록하고 나서가<br>진짜 시작이에요</h2>
+ <ul class="diff">
+  <li><b>원장님이 직접 상담하고 끝까지 챙겨요</b><span>상담한 사람과 관리하는 사람이 같아요. 말이 바뀌지 않아요.</span></li>
+  <li><b>내 시간에 맞춰 듣는 반</b><span>오전·오후·저녁, 월화·목금·토일 중에서 골라요.</span></li>
+  <li class="sp"><em>학원 업계 유일</em><b>수강생만 쓰는 우리 학원 전용 앱</b><span>다른 학원에서는 받아 볼 수 없는 광주점만의 앱. 내 수업 일정, 결석 알림, 새 소식까지 폰 하나로 챙겨요.</span></li>
+  <li class="sp"><em>학원 업계 유일</em><b>수강생을 위해 직접 만든 제과제빵 입시맵</b><span>전국 제과제빵 학과와 입시 일정, 내 준비 상황을 한눈에. 창업 준비 도구와 기능사 필기 문제까지, 등록하면 바로 열려요.</span></li>
+ </ul>
+</div></section>
+
+<section class="now"><div class="w">
+ <div class="kick">지금 시작해야 하는 이유</div>
+ <h2>미루는 동안에도<br>시간은 줄고 있어요</h2>
+ <p class="lead">배우는 데는 정해진 시간이 걸려요. 목표일에서 거꾸로 세어 보면 생각보다 빠듯해요.</p>
+ <div class="dday"><small>2028학년도 수시 원서접수까지</small><strong id="dd">D-</strong><span>자격증·실기 준비는 원서접수 전에 끝나 있어야 해요</span></div>
+ <div class="clock">
+  <div><b>입시</b> · 과정만 12개월 이상. 고2라면 지금 시작해야 원서접수 전에 자격증을 갖출 수 있어요.</div>
+  <div><b>카페창업</b> · 교육 6개월에 매장 준비까지. 오픈하고 싶은 달에서 거꾸로 세면 지금이 시작할 때예요.</div>
+  <div><b>자격증</b> · 기능사 과정 4개월. 필기 합격 후 2년 안에 실기까지 끝내야 해요.</div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="kick">상담 전에 준비하면 좋아요</div>
+ <h2>이 3가지만 생각해 보고 오세요</h2>
+ <ol class="prep">
+  <li><b>무엇을 위해 배우고 싶은지</b><span>창업, 취업, 대학, 자격증, 취미 — 아직 몰라도 괜찮아요. 같이 정해요.</span></li>
+  <li><b>가능한 요일과 시간</b><span>오전·오후·저녁 중 언제가 편한지.</span></li>
+  <li><b>언제까지 이루고 싶은지</b><span>오픈 시기, 입시 학년, 시험 목표 시점.</span></li>
+ </ol>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="cta">
+  <div class="kick" style="color:var(--butter)">지금 예약하면</div>
+  <h2>상담 예약하고<br>무료 체험 쿠폰 받아 가세요</h2>
+  <p>1:1 목적 진단 + 나만의 로드맵 + 무료 체험 수업 1회</p>
+  <a class="btn" href="https://url.kr/9nlh29">📅 네이버로 상담 예약하기</a>
+  <small>예약 화면에서 무료 체험 쿠폰을 바로 받을 수 있어요</small>
+ </div>
+</div></section>
+
+<section class="map" style="padding-top:0"><div class="w">
+ <div class="kick">오시는 길</div>
+ <h2>상무지구 BYC빌딩 6층</h2>
+ <div class="card">
+  <p>광주 서구 상무중앙로 43 BYC빌딩 6층<br><span style="color:var(--mute);font-size:13.5px">매일 09:00~22:00 · 062-714-2605</span></p>
+  <div class="btns"><a class="btn" href="https://map.naver.com/p/entry/place/1185452955" target="_blank" rel="noopener">🗺️ 네이버 지도</a><a class="btn g" href="tel:062-714-2605">📞 전화하기</a></div>
+ </div>
+</div></section>
+
+<footer>퍼스트바리스타제과제빵학원 광주점<br>우리는 정확한 방향을 제시하고 성공을 돕습니다</footer>
+
+<nav class="bar">
+ <a href="https://url.kr/9nlh29">📅 상담 예약 · 체험 쿠폰</a>
+ <a class="y" href="https://app.firstgj.kr/?from=nplace">📱 학원 앱 보기</a>
+</nav>
+
+<script>
+(function(){
+ const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+ const target=new Date(2027,8,20),today=new Date();today.setHours(0,0,0,0);
+ $('dd').textContent='D-'+Math.max(0,Math.round((target-today)/864e5));
+ try{if(localStorage.getItem('gjadm')!=='1'){const dk=new Date().toLocaleDateString('sv'),u=localStorage.getItem('vshd')!==dk?1:0;if(u)localStorage.setItem('vshd',dk);
+  const f='nplace';
+  addEventListener('load',()=>{try{fetch('https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec?a=hit&app=visit&u='+u+'&f='+f)}catch(_){}})}}catch(_){}
+})();
+</script>
+</body>
+</html>

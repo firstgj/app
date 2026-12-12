@@ -97,9 +97,9 @@ function draw(){const c=$('cv').getContext('2d');if(!P.icon)return;
  // 당일 등록 혜택
  {const by=956,bh=200;c.save();c.shadowColor='rgba(196,90,42,.35)';c.shadowBlur=28;c.shadowOffsetY=10;const bg=c.createLinearGradient(50,by,1030,by+bh);bg.addColorStop(0,'#d9622c');bg.addColorStop(1,'#8f3214');c.fillStyle=bg;rr(c,50,by,980,bh,32);c.fill();c.restore();
   c.save();rr(c,50,by,980,bh,32);c.clip();c.globalAlpha=.12;c.fillStyle='#fff';c.beginPath();c.arc(990,by+20,130,0,Math.PI*2);c.fill();c.restore();
-  c.font=F(900,26);const pt='★ 체험 당일 한정 혜택',pw2=c.measureText(pt).width+40;c.fillStyle='#f9c53a';rr(c,90,by+28,pw2,46,23);c.fill();c.fillStyle='#2a1810';c.fillText(pt,110,by+60);
-  c.font=F(900,54);let x=90;[['당일 등록하면 수강료 ','#fff'],['최대 50%','#f9c53a'],[' 할인','#fff']].forEach(([t,col])=>{c.fillStyle=col;c.fillText(t,x,by+134);x+=c.measureText(t).width});
-  c.fillStyle='rgba(255,255,255,.88)';c.font=F(500,27);c.fillText('체험 끝나고 그 자리에서 등록하실 때만 드리는 혜택이에요',90,by+178)}
+  c.font=F(900,26);const pt='★ 부담 없이 오세요',pw2=c.measureText(pt).width+40;c.fillStyle='#f9c53a';rr(c,90,by+28,pw2,46,23);c.fill();c.fillStyle='#2a1810';c.fillText(pt,110,by+60);
+  c.font=F(900,54);let x=90;[['등록 권유 ','#fff'],['없는','#f9c53a'],[' 무료 체험','#fff']].forEach(([t,col])=>{c.fillStyle=col;c.fillText(t,x,by+134);x+=c.measureText(t).width});
+  c.fillStyle='rgba(255,255,255,.88)';c.font=F(500,27);c.fillText('재료비는 받지 않고, 만든 제품은 모두 가져가실 수 있어요',90,by+178)}
  // 안내
  c.fillStyle='#6e5a4b';c.font=F(400,27);['· 재료와 도구는 모두 준비돼 있어요. 편한 복장으로 오세요.','· 일정 변경이 필요하면 미리 연락 주세요.','· 무료 체험은 1인 1회만 가능해요.'].forEach((s,i)=>c.fillText(s,50,1206+i*43));
  // 하단
@@ -111,7 +111,7 @@ const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);
 function mkSms(){const name=$('n').value.trim()||'고객',on=document.querySelector('#sub .on'),sub=on?on.dataset.v:'',iso=$('d').value,tv=$('t').value;let date='날짜 확인 중',time='';
  if(iso){const d=new Date(iso+'T00:00:00');date=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'}
  const m=String(tv).match(/(\d{1,2}):\d{2}\s*~\s*(\d{1,2}):\d{2}/);if(m){const a=+m[1],b=+m[2];time=(a<12?'오전 ':'오후 ')+((a%12)||12)+'시~'+((b%12)||12)+'시'}
- $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 무료 체험 예약이 확정됐어요.\n\n📅 '+date+(time?' '+time:'')+'\n'+(sub==='바리스타'?'☕ ':'🧁 ')+(sub||'무료')+' 체험\n📍 광주 서구 상무중앙로 43 BYC빌딩 6층\n\n🎁 체험 당일 한정 혜택\n체험 끝나고 그 자리에서 등록하시면\n수강료 최대 50% 할인해 드려요!\n\n재료와 도구는 모두 준비돼 있어요.\n편한 복장으로 오시면 돼요.\n\n체험 전에 3분만 봐 주세요.\n👉 https://url.kr/3m8o71\n\n시간이 안 맞으면 취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 062-714-2605\nhttps://firstgj.kr';
+ $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 무료 체험 예약이 확정됐어요.\n\n📅 '+date+(time?' '+time:'')+'\n'+(sub==='바리스타'?'☕ ':'🧁 ')+(sub||'무료')+' 체험\n📍 광주 서구 상무중앙로 43 BYC빌딩 6층\n\n편하게 오셔서 수업만 즐기다 가세요.\n수업 후 등록을 권하지 않아요.\n재료비는 받지 않고,\n만든 제품은 모두 가져가실 수 있어요.\n재료와 도구는 모두 준비돼 있으니\n편한 복장으로 오시면 돼요.\n\n체험 전에 3분만 봐 주세요.\n👉 https://url.kr/3m8o71\n\n시간이 안 맞으면 취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 062-714-2605\nhttps://firstgj.kr';
  $('sms2').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 무료 체험을 신청해 주셔서 감사해요.\n\n신청하신 일정\n📅 '+date+(time?' '+time:'')+'\n'+(sub==='바리스타'?'☕ ':'🧁 ')+(sub||'무료')+' 체험\n\n아쉽게도 이 일정에는 체험 수업이 진행되지 않아요.\n다른 날짜나 시간대를 골라 답장 주시면\n바로 체험을 확정해 드릴게요.\n\n👉 무료 체험 다시 예약하기\nhttps://url.kr/omunoq\n\n☎ 062-714-2605\nhttps://firstgj.kr'}
 $('sms2Go').onclick=()=>{const it=TQ.find(x=>x.r===CUR),tel=it?String(it.tel).replace(/\D/g,''):'';location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms2').value)};
 $('copy2').onclick=async()=>{const m=$('msg');try{await navigator.clipboard.writeText($('sms2').value);m.textContent='재안내 문구를 복사했어요. 카톡 대화창에 붙여넣어 주세요.'}catch(_){$('sms2').select();document.execCommand('copy');m.textContent='재안내 문구를 복사했어요.'}};

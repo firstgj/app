@@ -186,9 +186,10 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
  <div class="kick">체험 전에 알아 두세요</div>
  <h2>이것만 알고 오시면 돼요</h2>
  <ol class="prep">
-  <li><b>재료와 도구는 모두 준비돼 있어요</b><span>편한 복장으로 오시면 돼요.</span></li>
+  <li><b>재료와 도구는 모두 준비돼 있어요</b><span>재료비는 받지 않아요. 편한 복장으로 오시면 되고, 만든 제품은 모두 가져가실 수 있어요.</span></li>
+  <li><b>수업 후 등록을 권하지 않아요</b><span>수업이 마음에 드시면 직접 결정하시면 돼요.</span></li>
   <li><b>무료 체험은 1인 1회예요</b><span>이번 기회에 궁금한 건 수업 중에 마음껏 물어보세요.</span></li>
-  <li><b>가능한 요일과 시간을 생각해 오세요</b><span>체험 후 이어서 배우실 시간표까지 바로 안내해 드려요.</span></li>
+  <li><b>가능한 요일과 시간을 생각해 오세요</b><span>원하시면 체험 후 이어서 배울 수 있는 시간표를 안내해 드려요.</span></li>
  </ol>
  <div class="change"><b>시간이 안 맞게 됐나요?</b> 취소하지 말고 전화나 카톡 한 번 주세요. 편한 날짜와 시간으로 바꿔 드려요.</div>
 </div></section>
@@ -227,7 +228,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
   const f=/KAKAOTALK/i.test(navigator.userAgent)?'kakao':'sms';
   addEventListener('load',()=>{try{fetch('https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec?a=hit&app=tguide&u='+u+'&f='+f)}catch(_){}})}}catch(_){}
 })();
-function shareTrial(){const url='https://url.kr/vj4ag1',text='퍼스트바리스타제과제빵학원 광주점 무료 체험 같이 가 볼래? 구움과자·제빵을 직접 만들어 볼 수 있고, 1인 1회 무료래.',m=document.getElementById('sm');
+function shareTrial(){const url='https://url.kr/vj4ag1',text='퍼스트바리스타제과제빵학원 광주점 무료 체험 같이 가 볼래? 구움과자·제빵·바리스타 중 하나를 직접 만들어 볼 수 있고, 1인 1회 무료래.',m=document.getElementById('sm');
  if(navigator.share){navigator.share({title:'퍼스트 광주점 무료 체험',text:text,url:url}).catch(()=>{});return}
  const t=text+' '+url;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{m.textContent='링크를 복사했어요. 카톡이나 문자에 붙여 넣어 보내 주세요.';m.style.color='#2f6b4f'}).catch(()=>{prompt('아래 내용을 복사해서 보내 주세요',t)})}
 </script>

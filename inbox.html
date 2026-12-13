@@ -93,13 +93,13 @@ function draw(){
  document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>mark(+b.dataset.undo,false,b));
  document.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>askCx(+b.dataset.cx));
  document.querySelectorAll("[data-uncx]").forEach(b=>b.onclick=()=>doCx(+b.dataset.uncx,false,b));
- document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>rcAsk(+b.dataset.rc,b));
+ document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>rcAsk(+b.dataset.rc,b));if(document.querySelector("[data-rc]")){feeMap();rcImgPre()}
 }
 /* ===== 영수증 보내기 (2026-12-13 · 교육청 영수증 증빙): 완료한 원서마다 영수증 이미지를 만들어 보내고, 보낸 기록은 '영수증발행' 탭에 자동 저장 ===== */
 const SEAL=window.RC_SEAL||new Image();if(!SEAL.src)SEAL.src="seal.png";
 const numv=x=>Number(String(x||"").replace(/[^\d]/g,""))||0;
 function rcSpec_(n,d){d=String(d||"").trim();const mo=(d.match(/(\d+)\s*개월/)||[])[1],hr=(d.match(/일\s*(\d+)\s*시간/)||[])[1];if(!mo||!hr)return d;return "주 "+(/제과제빵기능사/.test(n)?3:2)+"회 · 1일 "+hr+"시간 · "+mo+"개월"}
-let FEEM=null;async function feeMap(){if(FEEM)return FEEM;FEEM={};try{const j=await post({a:"fee"});(j.list||[]).forEach(r=>{if(!FEEM[r.n])FEEM[r.n]={d:r.d,a:Math.max(numv(r.o),numv(r.w))}})}catch(_){}return FEEM}
+let FEEM=null,FEEP=null;function feeMap(){if(FEEM)return Promise.resolve(FEEM);if(!FEEP)FEEP=post({a:"fee"}).then(j=>{const m={};(j.list||[]).forEach(r=>{if(!m[r.n])m[r.n]={d:r.d,a:Math.max(numv(r.o),numv(r.w))}});FEEM=m;return m}).catch(()=>{FEEP=null;return {}});return FEEP}
 function rcInfo(p){const ymd=String(p.ymd||"").match(/\d{4}-\d{2}-\d{2}/)?String(p.ymd).match(/\d{4}-\d{2}-\d{2}/)[0]:String(p.at||"").slice(0,10);
  const fin=numv(p.amt),sum=Math.max(numv(p.orig),numv(p.base),fin),tel=String(p.tel||"").replace(/\D/g,"");
  const no="No. "+ymd.replace(/-/g,"")+"-"+(p.srow?String(p.srow).padStart(3,"0"):tel.slice(-4));
@@ -133,19 +133,21 @@ function rcAsk(i,b){const p=L[i];if(!p)return;const tel=String(p.tel||"").replac
  d.innerHTML=`<div><h3>🧾 영수증 보내기</h3><p><b>${esc(p.name)}</b> · ${esc(won(p.amt))}</p><div class="rcw">${tel?`<button class="y" data-w="me">📱 본인 연락처로 문자<small>${fm(tel)}</small></button>`:""}${gd?`<button class="y" data-w="gd">👨‍👩‍👧 학부모 연락처로 문자<small>${fm(gd)}</small></button>`:""}<button class="g" data-w="img">🖼 이미지로 보내기<small>카톡 등에 첨부</small></button><button class="g" data-n>닫기</button></div></div>`;
  d.onclick=e=>{if(e.target===d||e.target.closest("[data-n]"))d.remove()};
  d.querySelectorAll("[data-w]").forEach(x=>x.onclick=()=>{d.remove();const w=x.dataset.w;if(w==="img")rcSend(i,b);else rcSms(i,w==="gd",b)});document.body.appendChild(d)}
-async function rcSms(i,toGuard,b){const p=L[i];if(!p)return;const R0=rcInfo(p);if(!R0.fin){toast("결제 금액이 없어 영수증을 만들 수 없어요.");return}
+function rcSms(i,toGuard,b){const p=L[i];if(!p)return;const R0=rcInfo(p);
  const to=String(toGuard?p.guard:p.tel||"").replace(/\D/g,"");if(to.length<10){toast("연락처가 올바르지 않아요.");return}
- await feeMap();const FM=FEEM||{},lines=R0.cs.map(n=>({n,d:FM[n]?rcSpec(n,FM[n].d):"",a:FM[n]?FM[n].a:0}));
- const how=toGuard?"문자(학부모)":"문자(본인)",D={name:p.name,fin:R0.fin,pay:R0.pay};
- if(window.GJDEMO){p.rs="발송 (체험 화면이라 저장 안 됨)";draw();location.href=rcSmsHref(to,rcSmsBody(D,toGuard,"https://firstgj.kr/receipt.html?t=0000000000000000"));return}
- b.disabled=true;toast("영수증 주소를 만드는 중이에요…");
- try{const j=await post({a:"rcptlog",no:R0.no,name:p.name,tel:p.tel,course:p.course,sum:R0.sum,dc:R0.dc,fin:R0.fin,pay:R0.pay,ymd:R0.ymd,srow:p.srow,arow:p.row,how,lines});
-  if(j.ok&&j.t){p.rs=j.at;draw();location.href=rcSmsHref(to,rcSmsBody(D,toGuard,"https://firstgj.kr/receipt.html?t="+j.t))}
-  else{b.disabled=false;toast(j.auth===false?"관리자 확인이 풀렸어요. 다시 들어와 주세요.":"영수증 주소를 만들지 못했어요. 다시 눌러 주세요.")}}
- catch(_){b.disabled=false;toast("인터넷 연결을 확인해 주세요.")}}
+ const how=toGuard?"문자(학부모)":"문자(본인)";
+ location.href=rcSmsHref(to,rcSmsBody({name:p.name},toGuard,""));
+ if(window.GJDEMO){p.rs="발송 (체험 화면이라 저장 안 됨)";draw();return}
+ /* 시트 기록은 문자 창을 연 뒤 뒤에서 저장 */
+ feeMap().then(FM=>{const lines=R0.cs.map(n=>({n,d:FM[n]?rcSpec(n,FM[n].d):"",a:FM[n]?FM[n].a:0}));
+  return post({a:"rcptlog",no:R0.no,name:p.name,tel:p.tel,course:p.course,sum:R0.sum,dc:R0.dc,fin:R0.fin,pay:R0.pay,ymd:R0.ymd,srow:p.srow,arow:p.row,how,lines})})
+ .then(j=>{if(j.ok){p.rs=j.at;draw()}else toast(j.auth===false?"관리자 확인이 풀렸어요. 발송 기록이 저장되지 않았어요.":"발송 기록을 저장하지 못했어요.")})
+ .catch(()=>toast("인터넷 연결을 확인해 주세요. 발송 기록이 저장되지 않았어요."))}
+/* 영수증 이미지 미리 만들어 두기 — 누르면 바로 공유 창이 뜨도록 */
+const RCIMG={};function rcImgPre(){if(rcImgPre.t)return;rcImgPre.t=setTimeout(async()=>{rcImgPre.t=0;await feeMap();if(!SEAL.complete)await new Promise(r=>{SEAL.onload=SEAL.onerror=r});
+ L.forEach(p=>{if(p.done&&!p.cx){const k=p.row+"|"+p.amt;if(!RCIMG[k])rcDraw(p).toBlob(bl=>{if(bl)RCIMG[k]=bl},"image/png")}})},300)}
 async function rcSend(i,b){const p=L[i];if(!p)return;const R0=rcInfo(p);if(!R0.fin){toast("결제 금액이 없어 영수증을 만들 수 없어요.");return}
- if(!SEAL.complete)await new Promise(r=>{SEAL.onload=SEAL.onerror=r});await feeMap();
- const bl=await new Promise(r=>rcDraw(p).toBlob(r,"image/png"));if(!bl){toast("영수증을 만들지 못했어요.");return}
+ let bl=RCIMG[p.row+"|"+p.amt];if(!bl){if(!SEAL.complete)await new Promise(r=>{SEAL.onload=SEAL.onerror=r});await feeMap();bl=await new Promise(r=>rcDraw(p).toBlob(r,"image/png"))}if(!bl){toast("영수증을 만들지 못했어요.");return}
  const f=new File([bl],"영수증_"+String(p.name||"").trim()+"_"+R0.ymd+".png",{type:"image/png"});let how="";
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"영수증"});how="공유(카톡·문자)"}catch(e){if(e&&e.name==="AbortError")return;toast("보내지 못했어요. 다시 눌러 주세요.");return}}
  else{const u=URL.createObjectURL(f),l=document.createElement("a");l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);how="이미지 저장";toast("영수증 이미지를 저장했어요. 카톡에 첨부해 보내 주세요.")}

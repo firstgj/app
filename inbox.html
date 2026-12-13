@@ -61,8 +61,8 @@ function card(p,i){
  <div class="amt">${esc(won(p.amt))} <small>${esc(p.pay)}${disc?" · "+esc(disc):""}</small></div>
  <div class="ln">${wish?"희망 "+esc(wish):""}${p.ch?(wish?" · ":"")+"알게 된 경로 "+esc(p.ch):""}${p.guard?"<br>보호자 "+esc(p.guard):""}</div>
  ${p.note?`<div class="nt">매출현황 메모: ${esc(p.note)}</div>`:""}
- ${p.done?`<div class="nt">${esc(p.done)}${p.rcpt?" · 영수증 "+esc(p.rcpt):""}</div>`:""}${p.cx?`<div class="nt">${esc(p.cx)} · 매출현황 등록결과 '취소' · 매출에서 빠짐</div>`:""}
- <div class="bt">${tel?`<a href="tel:${tel}">📞 전화</a>`:""}${tel&&p.done&&!p.cx?`<a href="${regSms(p,tel)}">💬 문자</a>`:""}${p.cx?`<button class="g" data-uncx="${i}">취소 되돌리기</button>`:p.done?`<button class="g" data-undo="${i}">되돌리기</button>`:`<button class="y" data-ok="${i}">${p.pay==="카드"?"결제 완료 표시":"입금 확인 표시"}</button>`}${p.cx?"":`<button class="x" data-cx="${i}">취소</button>`}</div></div>`}
+ ${p.done?`<div class="nt">${esc(p.done)}${p.rcpt?" · 확인서 "+esc(p.rcpt):""}${p.rs?"<br>🧾 영수증 "+esc(p.rs):""}</div>`:""}${p.cx?`<div class="nt">${esc(p.cx)} · 매출현황 등록결과 '취소' · 매출에서 빠짐</div>`:""}
+ <div class="bt">${tel?`<a href="tel:${tel}">📞 전화</a>`:""}${tel&&p.done&&!p.cx?`<a href="${regSms(p,tel)}">💬 문자</a>`:""}${p.cx?`<button class="g" data-uncx="${i}">취소 되돌리기</button>`:p.done?`<button class="g" data-undo="${i}">되돌리기</button>`:`<button class="y" data-ok="${i}">${p.pay==="카드"?"결제 완료 표시":"입금 확인 표시"}</button>`}${p.cx?"":`<button class="x" data-cx="${i}">취소</button>`}</div>${p.done&&!p.cx?`<div class="bt"><button class="${p.rs?"g":"y"}" data-rc="${i}">${p.rs?"🧾 영수증 다시 보내기":"🧾 영수증 보내기"}</button></div>`:""}</div>`}
 /* 등록 완료 안내 문자 (2026-12-10): 완료한 원서에서 바로 보내요 */
 function regSms(p,tel){const c=String(p.course||"").split(/[,\n]/)[0].trim(),sj=c?(/과정$/.test(c)?c:c+" 과정"):"과정";
  const body="안녕하세요, "+String(p.name||"").trim()+"님.\n퍼스트바리스타제과제빵학원 광주점입니다.\n\n"+sj+" 등록해 주셔서 감사합니다.\n첫 수업에서 반갑게 뵙겠습니다.\n\n홈페이지에서 휴대폰 번호를 넣으시면\n내 수업 일정·자리 확인, 결석 알리기,\n휴학 신청까지 모두 하실 수 있어요.\n\n▶ 내 수업 확인하기\nhttps://firstgj.kr/#student\n\n☎ 062-714-2605";
@@ -92,7 +92,50 @@ function draw(){
  document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>mark(+b.dataset.undo,false,b));
  document.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>askCx(+b.dataset.cx));
  document.querySelectorAll("[data-uncx]").forEach(b=>b.onclick=()=>doCx(+b.dataset.uncx,false,b));
+ document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>rcSend(+b.dataset.rc,b));
 }
+/* ===== 영수증 보내기 (2026-12-13 · 교육청 영수증 증빙): 완료한 원서마다 영수증 이미지를 만들어 보내고, 보낸 기록은 '영수증발행' 탭에 자동 저장 ===== */
+const SEAL=new Image();SEAL.src="seal.png";
+const numv=x=>Number(String(x||"").replace(/[^\d]/g,""))||0;
+function rcSpec(n,d){d=String(d||"").trim();const mo=(d.match(/(\d+)\s*개월/)||[])[1],hr=(d.match(/일\s*(\d+)\s*시간/)||[])[1];if(!mo||!hr)return d;return "주 "+(/제과제빵기능사/.test(n)?3:2)+"회 · 1일 "+hr+"시간 · "+mo+"개월"}
+let FEEM=null;async function feeMap(){if(FEEM)return FEEM;FEEM={};try{const j=await post({a:"fee"});(j.list||[]).forEach(r=>{if(!FEEM[r.n])FEEM[r.n]={d:r.d,a:Math.max(numv(r.o),numv(r.w))}})}catch(_){}return FEEM}
+function rcInfo(p){const ymd=String(p.ymd||"").match(/\d{4}-\d{2}-\d{2}/)?String(p.ymd).match(/\d{4}-\d{2}-\d{2}/)[0]:String(p.at||"").slice(0,10);
+ const fin=numv(p.amt),sum=Math.max(numv(p.orig),numv(p.base),fin),tel=String(p.tel||"").replace(/\D/g,"");
+ const no="No. "+ymd.replace(/-/g,"")+"-"+(p.srow?String(p.srow).padStart(3,"0"):tel.slice(-4));
+ const cs=String(p.course||"").split(/\s*[,\n]\s*/).filter(Boolean);
+ return{ymd,fin,sum,dc:Math.max(0,sum-fin),tel,no,cs,pay:/카드/.test(p.pay||"")?"카드":(p.pay?"계좌 이체":"")}}
+function rcDraw(p){const R0=rcInfo(p),W=1080,P=72,F='"Noto Sans KR",system-ui,sans-serif',cv=document.createElement("canvas");cv.width=W;cv.height=3600;const x=cv.getContext("2d");
+ const fo=(w,z)=>{x.font=w+" "+z+"px "+F},R=(X,Y,w,h,r,col)=>{x.fillStyle=col;x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);x.fill()},fit=(t,mw)=>{t=String(t);while(t.length>1&&x.measureText(t).width>mw)t=t.slice(0,-1);return t};
+ const ys=R0.ymd.split("-"),dt=ys.length===3?ys[0]+". "+(+ys[1])+". "+(+ys[2])+".":"",telF=R0.tel.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3"),wn=n=>Math.round(n).toLocaleString()+"원";
+ x.fillStyle="#fff";x.fillRect(0,0,W,3600);x.fillStyle="#2a1810";x.fillRect(0,0,W,250);x.textBaseline="alphabetic";
+ fo(700,30);x.fillStyle="#f9c53a";x.fillText("퍼스트바리스타제과제빵학원 광주점",P,96);fo(900,66);x.fillStyle="#fff";x.fillText("영 수 증",P,190);
+ x.textAlign="right";fo(400,26);x.fillStyle="#e9dfd3";x.fillText(R0.no,W-P,150);x.fillText("발행일 "+dt,W-P,192);x.textAlign="left";
+ let y=320;const kv=(k,v)=>{fo(500,30);x.fillStyle="#8a7a6c";x.fillText(k,P,y);fo(700,34);x.fillStyle="#1d1410";x.fillText(v,P+200,y);y+=34;x.fillStyle="#efe6da";x.fillRect(P,y,W-2*P,2);y+=60};
+ kv("받는 분",String(p.name||"").trim()+" 님");kv("연락처",telF);
+ fo(800,30);x.fillStyle="#c45a2a";x.fillText("수강 내역",P,y);y+=24;R(P,y,W-2*P,62,0,"#faf5ee");fo(500,28);x.fillStyle="#6b5d52";x.fillText("과정",P+18,y+41);if(true){x.textAlign="right";x.fillText("금액",W-P-18,y+41);x.textAlign="left"}y+=62;
+ const FM=FEEM||{},amts=R0.cs.map(n=>FM[n]?FM[n].a:0),showA=R0.cs.length===1||(amts.every(Boolean)&&amts.reduce((a,b)=>a+b,0)===R0.sum);
+ R0.cs.forEach((n,k)=>{const d=FM[n]?rcSpec(n,FM[n].d):"";fo(700,32);x.fillStyle="#1d1410";x.fillText(fit(n,W-2*P-300),P+18,y+50);if(showA){x.textAlign="right";fo(500,32);x.fillText(wn(R0.cs.length===1?R0.sum:amts[k]),W-P-18,y+50);x.textAlign="left"}let h=78;if(d){fo(400,25);x.fillStyle="#8a7a6c";x.fillText(fit(d,W-2*P-300),P+18,y+88);h=112}y+=h;x.fillStyle="#efe6da";x.fillRect(P,y,W-2*P,2)});
+ y+=34;const bh=R0.dc?250:190;R(P,y,W-2*P,bh,30,"#faf5ee");let by=y+62;fo(500,31);x.fillStyle="#3a2e26";x.fillText("수강료 합계",P+40,by);x.textAlign="right";x.fillText(wn(R0.sum),W-P-40,by);x.textAlign="left";
+ if(R0.dc){by+=58;x.fillStyle="#c45a2a";x.fillText("할인",P+40,by);x.textAlign="right";x.fillText("−"+wn(R0.dc),W-P-40,by);x.textAlign="left"}
+ by+=34;x.fillStyle="#e6d8c6";x.fillRect(P+40,by,W-2*P-80,2);by+=72;fo(900,36);x.fillStyle="#2a1810";x.fillText("결제 금액",P+40,by);x.textAlign="right";fo(900,60);x.fillStyle="#b3741a";x.fillText(wn(R0.fin),W-P-40,by+6);x.textAlign="left";
+ y+=bh+52;fo(400,28);x.fillStyle="#6b5d52";x.fillText("결제 수단: "+(R0.pay||"-"),P+8,y);x.textAlign="right";x.fillText("결제일: "+dt,W-P-8,y);x.textAlign="left";
+ y+=96;x.textAlign="center";fo(800,36);x.fillStyle="#1d1410";x.fillText("위 금액을 정히 영수합니다.",W/2,y);x.textAlign="left";
+ y+=56;x.fillStyle="#2a1810";x.fillRect(P,y,W-2*P,5);y+=70;const sy=y;
+ fo(800,33);x.fillStyle="#2a1810";x.fillText("퍼스트바리스타제과제빵학원 광주점",P,y);y+=50;fo(400,27);x.fillStyle="#3a2e26";
+ ["대표 김윤희 · 사업자등록번호 514-94-19410","학원등록번호 제6986호","광주시 서구 상무중앙로 43 BYC빌딩 6층 · 062-714-2605"].forEach(l=>{x.fillText(l,P,y);y+=46});
+ if(SEAL.complete&&SEAL.naturalWidth){x.save();x.translate(W-P-95,sy+60);x.rotate(-8*Math.PI/180);x.globalAlpha=.92;x.drawImage(SEAL,-95,-95,190,190);x.restore()}
+ y+=40;x.fillStyle="#2a1810";x.fillRect(0,y,W,90);x.textAlign="center";fo(400,26);x.fillStyle="#e9dfd3";x.fillText("홈페이지 https://firstgj.kr",W/2,y+56);x.textAlign="left";y+=90;
+ const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(cv,0,0);return o}
+async function rcSend(i,b){const p=L[i];if(!p)return;const R0=rcInfo(p);if(!R0.fin){toast("결제 금액이 없어 영수증을 만들 수 없어요.");return}
+ if(!SEAL.complete)await new Promise(r=>{SEAL.onload=SEAL.onerror=r});await feeMap();
+ const bl=await new Promise(r=>rcDraw(p).toBlob(r,"image/png"));if(!bl){toast("영수증을 만들지 못했어요.");return}
+ const f=new File([bl],"영수증_"+String(p.name||"").trim()+"_"+R0.ymd+".png",{type:"image/png"});let how="";
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"영수증"});how="공유(카톡·문자)"}catch(e){if(e&&e.name==="AbortError")return;toast("보내지 못했어요. 다시 눌러 주세요.");return}}
+ else{const u=URL.createObjectURL(f),l=document.createElement("a");l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);how="이미지 저장";toast("영수증 이미지를 저장했어요. 카톡에 첨부해 보내 주세요.")}
+ if(window.GJDEMO){p.rs="발송 (체험 화면이라 저장 안 됨)";draw();return}
+ b.disabled=true;try{const j=await post({a:"rcptlog",no:R0.no,name:p.name,tel:p.tel,course:p.course,sum:R0.sum,dc:R0.dc,fin:R0.fin,pay:R0.pay,ymd:R0.ymd,srow:p.srow,arow:p.row,how});
+  if(j.ok){p.rs=j.at;draw();toast("영수증 발송 기록을 시트에 저장했어요.")}else{b.disabled=false;toast(j.auth===false?"관리자 확인이 풀렸어요. 다시 들어와 주세요.":"발송 기록을 저장하지 못했어요. 다시 눌러 주세요.")}}
+ catch(_){b.disabled=false;toast("인터넷 연결을 확인해 주세요. 발송 기록이 저장되지 않았어요.")}}
 /* 원서 취소 (2026-12-09): 확인 창 → 매출현황 등록결과 '취소' · 수강등록 과목 줄 '취소' */
 function askCx(i){const p=L[i];if(!p)return;const d=document.createElement("div");d.className="sh";
  d.innerHTML=`<div><h3>원서를 취소할까요?</h3><p><b>${esc(p.name)}</b> · ${esc(p.course)} · ${esc(won(p.amt))}</p><ul><li>도착한 입학원서에서 <b>취소</b> 칸으로 옮겨요</li><li>매출현황 이 줄의 등록결과를 <b>취소</b>로 바꿔 매출에서 빠져요 (줄은 지우지 않아요)</li><li>수강등록에 생긴 과목 줄은 상태를 <b>취소</b>로 바꿔요</li><li>잘못 눌렀으면 취소 칸에서 되돌릴 수 있어요</li></ul><div class="bt"><button data-n>닫기</button><button class="r" data-y>원서 취소하기</button></div></div>`;

@@ -1324,6 +1324,7 @@ function rgRcpt(){const c=rgCalc(),W=1080,P=72,F='"Noto Sans KR",system-ui,sans-
  const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(cv,0,0);return o}
 /* ===== 등록 영수증 (2026-12-13): 입학원서 정보로 영수증 이미지를 만들어 바로 보내기 · 직인 seal.png ===== */
 const RG_SEAL=new Image();RG_SEAL.src="seal.png";
+function rcSpec(n,d){d=String(d||"").trim();const mo=(d.match(/(\d+)\s*개월/)||[])[1],hr=(d.match(/일\s*(\d+)\s*시간/)||[])[1];if(!mo||!hr)return d;return "주 "+(/제과제빵기능사/.test(n)?3:2)+"회 · 1일 "+hr+"시간 · "+mo+"개월"}
 function rgReceipt(){const c=rgCalc(),W=1080,P=72,F='"Noto Sans KR",system-ui,sans-serif',cv=document.createElement("canvas");cv.width=W;cv.height=3600;const x=cv.getContext("2d");
  const fo=(w,z)=>{x.font=w+" "+z+"px "+F},R=(X,Y,w,h,r,col)=>{x.fillStyle=col;x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);x.fill()};
  const fit=(t,mw)=>{t=String(t);while(t.length>1&&x.measureText(t).width>mw)t=t.slice(0,-1);return t};
@@ -1335,7 +1336,7 @@ function rgReceipt(){const c=rgCalc(),W=1080,P=72,F='"Noto Sans KR",system-ui,sa
  let y=320;const kv=(k,v)=>{fo(500,30);x.fillStyle="#8a7a6c";x.fillText(k,P,y);fo(700,34);x.fillStyle="#1d1410";x.fillText(v,P+200,y);y+=34;x.fillStyle="#efe6da";x.fillRect(P,y,W-2*P,2);y+=60};
  kv("받는 분",String(RG.name||"").trim()+" 님");kv("연락처",telF);
  fo(800,30);x.fillStyle="#c45a2a";x.fillText("수강 내역",P,y);y+=24;R(P,y,W-2*P,62,0,"#faf5ee");fo(500,28);x.fillStyle="#6b5d52";x.fillText("과정",P+18,y+41);x.textAlign="right";x.fillText("금액",W-P-18,y+41);x.textAlign="left";y+=62;
- let sum=0;c.it.forEach(r=>{const amt=Math.max(feeNum(r.o),feeNum(r.w));sum+=amt;const d=String(r.d||"").trim();fo(700,32);x.fillStyle="#1d1410";x.fillText(fit(r.n,W-2*P-300),P+18,y+50);
+ let sum=0;c.it.forEach(r=>{const amt=Math.max(feeNum(r.o),feeNum(r.w));sum+=amt;const d=rcSpec(r.n,r.d);fo(700,32);x.fillStyle="#1d1410";x.fillText(fit(r.n,W-2*P-300),P+18,y+50);
   x.textAlign="right";fo(500,32);x.fillText(rgWon(amt),W-P-18,y+50);x.textAlign="left";let h=78;if(d){fo(400,25);x.fillStyle="#8a7a6c";x.fillText(fit(d,W-2*P-300),P+18,y+88);h=112}y+=h;x.fillStyle="#efe6da";x.fillRect(P,y,W-2*P,2)});
  if(!sum)sum=c.orig||c.base||c.fin;const dc=Math.max(0,sum-c.fin);y+=34;
  const bh=dc?250:190;R(P,y,W-2*P,bh,30,"#faf5ee");let by=y+62;fo(500,31);x.fillStyle="#3a2e26";x.fillText("수강료 합계",P+40,by);x.textAlign="right";x.fillText(rgWon(sum),W-P-40,by);x.textAlign="left";
@@ -1350,8 +1351,11 @@ function rgReceipt(){const c=rgCalc(),W=1080,P=72,F='"Noto Sans KR",system-ui,sa
  y+=40;x.fillStyle="#2a1810";x.fillRect(0,y,W,90);x.textAlign="center";fo(400,26);x.fillStyle="#e9dfd3";x.fillText("홈페이지 https://firstgj.kr",W/2,y+56);x.textAlign="left";y+=90;
  const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(cv,0,0);return o}
 async function rgRcptSend(btn){const send=async bl=>{const f=new File([bl],"영수증_"+String(RG.name||"").trim()+"_"+RG.date+".png",{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"영수증"});btn.textContent="✓ 영수증 보냄 · 다시 보내기"}catch(e){if(!(e&&e.name==="AbortError"))rgErr("보내지 못했어요. 다시 눌러 주세요.")}}
-  else{const u=URL.createObjectURL(f),l=document.createElement("a");l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);rgErr("이 기기에서는 바로 보내기가 안 돼서 영수증 이미지를 저장했어요. 카톡에 첨부해 주세요.")}};
+  let how="";if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"영수증"});how="공유(카톡·문자)";btn.textContent="✓ 영수증 보냄 · 다시 보내기"}catch(e){if(!(e&&e.name==="AbortError"))rgErr("보내지 못했어요. 다시 눌러 주세요.");return}}
+  else{const u=URL.createObjectURL(f),l=document.createElement("a");l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);how="이미지 저장";rgErr("이 기기에서는 바로 보내기가 안 돼서 영수증 이미지를 저장했어요. 카톡에 첨부해 주세요.")}
+  /* 영수증 발행 기록 → '영수증발행' 탭 (교육청 증빙 · 2026-12-13) */
+  try{const c=rgCalc(),sum=c.it.reduce((a,r)=>a+Math.max(feeNum(r.o),feeNum(r.w)),0)||c.orig||c.fin,srow=RG.res&&RG.res.row||"",tel=String(RG.tel||"").replace(/\D/g,"");
+   fetch(API,{method:"POST",body:JSON.stringify({a:"rcptlog",k:LS("gjat"),no:"No. "+String(RG.date||"").replace(/-/g,"")+"-"+(srow?String(srow).padStart(3,"0"):tel.slice(-4)),name:RG.name,tel:RG.tel,course:c.it.map(r=>r.n).join(", "),sum:sum,dc:Math.max(0,sum-c.fin),fin:c.fin,pay:RG.pay==="card"?"카드":"계좌 이체",ymd:RG.date,srow:srow,how:how})}).catch(()=>{})}catch(_){}}; 
  const go=()=>rgReceipt().toBlob(bl=>bl?send(bl):rgErr("영수증을 만들지 못했어요. 다시 눌러 주세요."),"image/png");
  if(RG_SEAL.complete)go();else{RG_SEAL.onload=go;RG_SEAL.onerror=go}}
 function rgRcptFile(){return RG.blob?new File([RG.blob],"등록확인서_"+RG.name.trim()+"_"+RG.date+".png",{type:"image/png"}):null}

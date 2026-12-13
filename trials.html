@@ -34,7 +34,7 @@ h1{font-size:21px;margin:2px 0 2px}.sub{font-size:13px;color:#7a6555;margin:0 0 
 </style>
 </head>
 <body><div class="wrap">
-<a class="back" href="./#student">‹ 학원 앱으로</a>
+<a class="back" href="./#student">‹ 홈으로</a>
 <h1>🧁 무료 체험 관리</h1><p class="sub" id="sub">무료 체험하는 분만 모았어요</p>
 <div class="sum"><div><b id="nT">-</b>오늘 체험</div><div><b id="nL">-</b>수업 중</div><div><b id="nR">-</b>오늘 등록</div></div>
 <div class="tabs" id="tabs"><button data-v="today" class="on">오늘</button><button data-v="tmr">내일</button><button data-v="week">이번 주</button><button data-v="past">지난 체험</button></div>
@@ -59,11 +59,11 @@ const sentK=it=>"gjtrs:"+String(it.tel||"").replace(/\D/g,"")+":"+it.td;
 const isSent=it=>{try{return localStorage.getItem(sentK(it))==="1"}catch(_){return false}};
 const regd=it=>/등록완료/.test(it.st||"");
 let ALL=[],V="today";
-async function load(){if(!TK){$("msg").textContent="학원 앱 수강생 탭에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
+async function load(){if(!TK){$("msg").textContent="홈 수강생 탭에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
  try{const c=JSON.parse(localStorage.getItem("gjtrl")||"null");if(c){ALL=c;draw()}}catch(_){}
  if(!ALL.length)$("msg").textContent="불러오는 중…";
  try{const R=await Promise.all(["soon","all","todo","chk"].map(f=>post({a:"csl",f:f,s:""}).catch(()=>null)));
-  if(R.some(j=>j&&j.auth===false)){$("msg").textContent="관리자 확인이 끝났어요. 학원 앱에서 관리자 모드로 다시 들어와 주세요.";return}
+  if(R.some(j=>j&&j.auth===false)){$("msg").textContent="관리자 확인이 끝났어요. 홈에서 관리자 모드로 다시 들어와 주세요.";return}
   const M=new Map();R.forEach(j=>(j&&j.list||[]).forEach(it=>{if(!it||!it.trial)return;const td=String(it.trial.d||it.d||"").slice(0,10);if(!/\d{4}-\d{2}-\d{2}/.test(td))return;const k=String(it.tel||"").replace(/\D/g,"")+td;if(!M.has(k))M.set(k,Object.assign({},it,{td:td,slot:slotOf(it.trial.time||it.t),subjT:String(it.trial.subj||it.subj||"").replace(/무료\s*체험/g,"").replace(/^[\s·,]+|[\s·,]+$/g,"").replace(/\s*·\s*·\s*/g," · ")}))}));
   ALL=[...M.values()];try{localStorage.setItem("gjtrl",JSON.stringify(ALL))}catch(_){}draw()}catch(_){if(!ALL.length)$("msg").textContent="불러오지 못했어요. 잠시 후 다시 열어 주세요."}}
 function rng(){const n=new Date(),t=ymd(n),tm=new Date(n);tm.setDate(n.getDate()+1);const w=new Date(n);w.setDate(n.getDate()+6);const p=new Date(n);p.setDate(n.getDate()-14);

@@ -130,7 +130,7 @@ function pick(it,scroll){CUR=it.r;$('n').value=it.n;$('d').value=md2iso(it.d);co
  const bs=[...document.querySelectorAll('#sub button')];bs.forEach(b=>b.classList.toggle('on',(it.s||'').indexOf(b.dataset.v)>=0));if(!bs.some(b=>b.classList.contains('on')))bs[0].classList.add('on');
  draw();drawTQ();$('done').style.display='block';$('msg').textContent='';if(scroll)$('cv').scrollIntoView({behavior:'smooth'})}
 function drawTQ(){const b=$('tq');
- if(!TK){b.innerHTML='<p class="em">학원 앱 관리자 모드로 한 번 들어가면 여기에 확정 대기 목록이 보여요.</p>';return}
+ if(!TK){b.innerHTML='<p class="em">홈 관리자 모드로 한 번 들어가면 여기에 확정 대기 목록이 보여요.</p>';return}
  b.innerHTML='<h2>확정 대기 '+TQ.length+'명</h2>'+(TQ.length?TQ.map((it,i)=>`<div class="it${it.r===CUR?' on':''}" data-i="${i}"><div style="flex:1;min-width:0"><b>${esc(it.n)}</b><small>${esc([it.s,it.t,it.d].filter(Boolean).join(' · '))} · ${esc(it.tel)}</small><small>신청 ${esc(String(it.at).slice(5))}${it.f?' · '+esc(it.f):''}</small></div><a href="tel:${esc(it.tel)}" aria-label="전화">📞</a><a href="sms:${esc(it.tel)}" aria-label="문자">💬</a></div>`).join(''):'<p class="em">보낼 카드가 없어요. 모두 처리했어요.</p>');
  b.querySelectorAll('.it').forEach(el=>el.onclick=e=>{if(e.target.closest('a'))return;pick(TQ[+el.dataset.i],true)})}
 async function loadTQ(){if(!TK){drawTQ();return}

@@ -63,7 +63,7 @@ textarea{min-height:70px;resize:vertical}
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="./#student">‹ 학원 앱으로</a>
+<a class="back" href="./#student">‹ 홈으로</a>
 <h1>💼 구인·지원 관리</h1>
 <p class="sub">구인 의뢰를 받으면 여기서 의뢰서를 올려요. 취업 과정 수강생에게 공고가 보이고, 지원이 들어오면 확인 후 업체에 전달해요. 업체가 메일의 결과 버튼을 누르면 결과가 자동으로 기록돼요.</p>
 <div class="stat"><div><small>누적 취업</small><b id="sTot">-</b></div><div><small>모집 중 공고</small><b id="sOpen">-</b></div><div><small>확인할 지원</small><b id="sWait">-</b></div></div>
@@ -123,10 +123,10 @@ function draw(){const L=F==="apps"?D.apps:D.jobs;
  $("msg").textContent=L.length?L.length+"건":(F==="apps"?"아직 들어온 지원이 없어요":"아직 올린 공고가 없어요. 오른쪽 위 ＋ 구인의뢰서를 눌러 주세요.");
  $("sTot").textContent=(D.total||264)+"명";$("sOpen").textContent=D.jobs.filter(j=>j.open).length+"건";$("sWait").textContent=D.apps.filter(a=>CAN_SEND(a.st)).length+"건"}
 async function load(quiet){
- if(!TK){$("msg").textContent="학원 앱 수강생 탭에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
+ if(!TK){$("msg").textContent="홈 수강생 탭에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
  try{const c=JSON.parse(localStorage.getItem("gjjobadm")||"null");if(c&&!quiet){D=c;draw();$("msg").textContent+=" · 새로 확인 중..."}}catch(_){}
  try{const j=await post({a:"jbx"});
-  if(j.auth===false){$("msg").textContent="관리자 확인이 끝났어요. 학원 앱에서 관리자 모드로 다시 들어와 주세요.";$("list").innerHTML="";try{localStorage.removeItem("gjjobadm")}catch(_){}return}
+  if(j.auth===false){$("msg").textContent="관리자 확인이 끝났어요. 홈에서 관리자 모드로 다시 들어와 주세요.";$("list").innerHTML="";try{localStorage.removeItem("gjjobadm")}catch(_){}return}
   if(!j.ok){$("msg").textContent=j.msg||"불러오지 못했어요.";return}
   D=j;try{localStorage.setItem("gjjobadm",JSON.stringify(j))}catch(_){}if(!document.querySelector("#nb.on"))draw()}catch(_){$("msg").textContent="불러오지 못했어요. 잠시 후 다시 열어 주세요."}}
 document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;

@@ -37,7 +37,7 @@ body{margin:0;background:#f7f3ee;font-family:'Noto Sans KR',sans-serif;color:#2a
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="./#student">‹ 학원 앱으로</a>
+<a class="back" href="./#student">‹ 홈으로</a>
 <div class="hi">원장님 관리 화면</div>
 <h1>👨‍👩‍👧 학부모 요청</h1>
 <div class="st"><div><b class="w" id="sTodo">-</b><small>확인할 일</small></div><div><b id="sToday">-</b><small>오늘 결석</small></div><div><b id="sHk">-</b><small>휴학 신청</small></div></div>
@@ -62,9 +62,9 @@ function absRow(a,act){return `<div class="q"><div class="t"><span><i class="k${
 function rqRow(x){const em=x.t==="긴급 전달";return `<div class="q"><div class="t"><span><i class="k${em?" p":""}">${esc(x.t)}</i>${esc(x.n)}${x.who==="학부모"?" <small>(학부모)</small>":""}</span><small>${esc(x.at)}</small></div><div class="m">${esc(x.txt)}${x.st==="자리 알림"?" · <b style=\"color:#2f7a3a\">자리 남</b>":""}</div><div class="ac"><button data-q="${x.r}" data-n="${esc(x.n)}" data-x="ok">${em?"확인했어요":"확정"}</button>${em?"":`<button data-q="${x.r}" data-n="${esc(x.n)}" data-x="no" style="background:#f1e9dd;color:#5f4a3a">반려</button>`}</div></div>`}
 function hkRow(h){return `<div class="q"><div class="t"><span><i class="k">휴학</i>${esc(h.n)}</span><small>${esc(String(h.at).slice(5,16).replace("-","/"))}</small></div><div class="m">${esc(h.st)} · ${esc((h.tg[0]||{}).course||"")}${h.start?" · "+md(h.start)+"부터":""}</div><div class="ac"><a href="hk.html">휴학 화면에서 처리</a></div></div>`}
 async function load(){
- if(!TK){$("msg").textContent="관리자 확인이 필요해요. 학원 앱에서 관리자 모드로 들어와 주세요.";return}
+ if(!TK){$("msg").textContent="관리자 확인이 필요해요. 홈에서 관리자 모드로 들어와 주세요.";return}
  let j;try{j=await post({a:"prq"})}catch(_){$("msg").textContent="불러오지 못했어요. 인터넷 연결을 확인해 주세요.";return}
- if(!j||!j.ok){$("msg").textContent=j&&j.auth===false?"관리자 확인이 끝났어요. 학원 앱에서 다시 관리자 모드로 들어와 주세요.":"불러오지 못했어요.";return}
+ if(!j||!j.ok){$("msg").textContent=j&&j.auth===false?"관리자 확인이 끝났어요. 홈에서 다시 관리자 모드로 들어와 주세요.":"불러오지 못했어요.";return}
  $("msg").textContent="";
  const wait=j.abs.filter(a=>!a.ok),done=j.abs.filter(a=>a.ok),hk=j.hk||[],rq=j.rq||[],today=ymd(new Date());rq.sort((a,b)=>(b.t==="긴급 전달")-(a.t==="긴급 전달"));
  $("sTodo").textContent=wait.length+hk.length+rq.length;$("sToday").textContent=j.abs.filter(a=>a.date===today).length;$("sHk").textContent=hk.length;

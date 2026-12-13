@@ -37,7 +37,7 @@ h2{font-size:15px;margin:18px 0 8px}
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="./#student">‹ 학원 앱으로</a>
+<a class="back" href="./#student">‹ 홈으로</a>
 <h1>⏸ 휴학·복학 처리</h1>
 <p class="sub">학생이 앱에서 보낸 신청이에요. 확인을 누르면 수강등록 탭의 상태와 일정이 바뀌고, 학생에게 알림이 가요.</p>
 <div id="msg">불러오는 중…</div>
@@ -69,8 +69,8 @@ function draw(){
  $("list").innerHTML=`<h2>처리할 신청 ${a.length}건</h2>${a.length?a.map(x=>card(x,L.indexOf(x))).join(""):`<p class="em">지금 처리할 신청이 없어요.</p>`}<h2>휴학 중인 학생 ${b.length}명</h2>${b.length?b.map(x=>card(x,L.indexOf(x))).join(""):`<p class="em">휴학 중인 학생이 없어요.</p>`}`;
 }
 async function load(){
- if(!TK){$("msg").textContent="학원 앱 수강생 화면에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
- try{const j=await post({a:"hkq"});if(j.auth===false){$("msg").textContent="관리자 확인이 끝났어요. 학원 앱에서 관리자 모드로 다시 들어와 주세요.";return}
+ if(!TK){$("msg").textContent="홈 수강생 화면에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
+ try{const j=await post({a:"hkq"});if(j.auth===false){$("msg").textContent="관리자 확인이 끝났어요. 홈에서 관리자 모드로 다시 들어와 주세요.";return}
   L=j.list||[];$("msg").textContent="";draw()}catch(_){$("msg").textContent="불러오지 못했어요. 잠시 후 다시 열어 주세요."}
 }
 document.addEventListener("click",async e=>{

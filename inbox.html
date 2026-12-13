@@ -25,7 +25,7 @@
 .bt{gap:6px}.bt a,.bt button{white-space:nowrap;padding:10px 4px;font-size:13.5px;min-width:0}.bt button.g{font-size:13.5px}.bt button.x{flex:0 0 52px}
 .msg{text-align:center;color:#7a6555;padding:30px 0}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a1810;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9;max-width:90%}
 .bt .x{flex:0 0 74px;color:#b3361b;border-color:#f2cdbf;background:#fff8f5}.tg.cx{background:#f1ece6;color:#7a6555}.it.cxd{opacity:.8}
-.sh{position:fixed;inset:0;background:rgba(42,24,16,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}.sh>div{background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 26px;width:100%;max-width:560px}.sh h3{margin:0 0 6px;font-size:19px}.sh p{margin:0 0 10px;font-size:14px;color:#7a6555;line-height:1.6}.sh ul{margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.75}.sh .bt button{padding:13px}.sh .rcw{display:grid;gap:9px}.sh .rcw button{display:block;width:100%;padding:14px;border-radius:14px;font:inherit;font-weight:800;font-size:16px;text-align:left;border:1.5px solid #e6d8c6;background:#fff;color:#2a1810}.sh .rcw button.y{background:#f9c53a;border-color:#f9c53a}.sh .rcw small{display:block;font-weight:500;font-size:13px;color:#7a6555;margin-top:2px}.sh .r{background:#b3361b;border-color:#b3361b;color:#fff}
+.sh{position:fixed;inset:0;background:rgba(42,24,16,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}.sh>div{background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 26px;width:100%;max-width:560px}.sh h3{margin:0 0 6px;font-size:19px}.sh p{margin:0 0 10px;font-size:14px;color:#7a6555;line-height:1.6}.sh ul{margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.75}.sh .bt button{padding:13px}.apv{display:block;width:100%;margin:10px 0 2px;padding:11px;border-radius:12px;border:1.5px dashed #d9c7b2;background:#fffaf3;color:#5a4433;font:inherit;font-weight:800;font-size:15px}.sh .apw{max-height:92vh;overflow:auto}.sh .apw img{width:100%;display:block;border-radius:12px;border:1px solid #eee2d4;margin:4px 0 10px}.sh .rcw{display:grid;gap:9px}.sh .rcw button{display:block;width:100%;padding:14px;border-radius:14px;font:inherit;font-weight:800;font-size:16px;text-align:left;border:1.5px solid #e6d8c6;background:#fff;color:#2a1810}.sh .rcw button.y{background:#f9c53a;border-color:#f9c53a}.sh .rcw small{display:block;font-weight:500;font-size:13px;color:#7a6555;margin-top:2px}.sh .r{background:#b3361b;border-color:#b3361b;color:#fff}
 .tg.stf{background:#fff4dc;color:#7a5200;border:1px solid #e7c46a;font-size:11.5px;padding:1px 7px;border-radius:8px;margin-left:4px}.stp{display:flex;gap:6px;margin:0 0 10px}.stp button{flex:1;border:1.5px solid #e6dccf;background:#fff;border-radius:20px;padding:8px;font:inherit;font-size:14px;color:#2a1810}.stp .on{background:#2a1810;color:#fff;border-color:#2a1810}.stm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.stm div{background:#fff;border-radius:14px;padding:12px;text-align:center}.stm b{display:block;font-size:22px;margin:2px 0}.stm small{color:#8a7768;font-size:12.5px}.stt{width:100%;border-collapse:collapse;font-size:13.5px}.stt th,.stt td{padding:7px 4px;text-align:right;border-bottom:1px solid #f0e8de}.stt th{color:#8a7768;font-weight:500;font-size:12.5px}.stt th:first-child,.stt td:first-child{text-align:left}.str{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #eee3d6;font-size:13.5px}.str em{font-style:normal;font-weight:700;white-space:nowrap}
 </style>
 </head>
@@ -62,6 +62,7 @@ function card(p,i){
  <div class="amt">${esc(won(p.amt))} <small>${esc(p.pay)}${disc?" · "+esc(disc):""}</small></div>
  <div class="ln">${wish?"희망 "+esc(wish):""}${p.ch?(wish?" · ":"")+"알게 된 경로 "+esc(p.ch):""}${p.guard?"<br>보호자 "+esc(p.guard):""}</div>
  ${p.note?`<div class="nt">매출현황 메모: ${esc(p.note)}</div>`:""}
+ <button class="apv" data-ap="${i}">📄 원서 보기</button>
  ${p.done?`<div class="nt">${esc(p.done)}${p.rcpt?" · 확인서 "+esc(p.rcpt):""}${p.rs?"<br>🧾 영수증 "+esc(p.rs):""}</div>`:""}${p.cx?`<div class="nt">${esc(p.cx)} · 매출현황 등록결과 '취소' · 매출에서 빠짐</div>`:""}
  <div class="bt">${tel?`<a href="tel:${tel}">📞 전화</a>`:""}${tel&&p.done&&!p.cx?`<a href="${regSms(p,tel)}">💬 문자</a>`:""}${p.cx?`<button class="g" data-uncx="${i}">취소 되돌리기</button>`:p.done?`<button class="g" data-undo="${i}">되돌리기</button>`:`<button class="y" data-ok="${i}">${p.pay==="카드"?"결제 완료 표시":"입금 확인 표시"}</button>`}${p.cx?"":`<button class="x" data-cx="${i}">취소</button>`}</div>${p.done&&!p.cx?`<div class="bt"><button class="${p.rs?"g":"y"}" data-rc="${i}">${p.rs?"🧾 영수증 다시 보내기":"🧾 영수증 보내기"}</button></div>`:""}</div>`}
 /* 등록 완료 안내 문자 (2026-12-10): 완료한 원서에서 바로 보내요 */
@@ -93,7 +94,7 @@ function draw(){
  document.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>mark(+b.dataset.undo,false,b));
  document.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>askCx(+b.dataset.cx));
  document.querySelectorAll("[data-uncx]").forEach(b=>b.onclick=()=>doCx(+b.dataset.uncx,false,b));
- document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>rcAsk(+b.dataset.rc,b));if(document.querySelector("[data-rc]")){feeMap();rcImgPre()}
+ document.querySelectorAll("[data-ap]").forEach(b=>b.onclick=()=>apView(+b.dataset.ap));document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>rcAsk(+b.dataset.rc,b));if(document.querySelector("[data-rc]")){feeMap();rcImgPre()}
 }
 /* ===== 영수증 보내기 (2026-12-13 · 교육청 영수증 증빙): 완료한 원서마다 영수증 이미지를 만들어 보내고, 보낸 기록은 '영수증발행' 탭에 자동 저장 ===== */
 const SEAL=window.RC_SEAL||new Image();if(!SEAL.src)SEAL.src="seal.png";
@@ -154,6 +155,32 @@ async function rcSend(i,b){const p=L[i];if(!p)return;const R0=rcInfo(p);if(!R0.f
  b.disabled=true;try{const j=await post({a:"rcptlog",no:R0.no,name:p.name,tel:p.tel,course:p.course,sum:R0.sum,dc:R0.dc,fin:R0.fin,pay:R0.pay,ymd:R0.ymd,srow:p.srow,arow:p.row,how});
   if(j.ok){p.rs=j.at;draw();toast("영수증 발송 기록을 시트에 저장했어요.")}else{b.disabled=false;toast(j.auth===false?"관리자 확인이 풀렸어요. 다시 들어와 주세요.":"발송 기록을 저장하지 못했어요. 다시 눌러 주세요.")}}
  catch(_){b.disabled=false;toast("인터넷 연결을 확인해 주세요. 발송 기록이 저장되지 않았어요.")}}
+/* 원서 보기 (2026-12-13): 제출한 입학원서를 원서 모양 그대로 다시 보기 · 이미지 다운로드 */
+function apDraw(p){const W=1080,P=72,F='"Noto Sans KR",system-ui,sans-serif',cv=document.createElement("canvas");cv.width=W;cv.height=4200;const x=cv.getContext("2d");
+ const fo=(w,z)=>{x.font=w+" "+z+"px "+F},fit=(t,mw)=>{t=String(t);while(t.length>1&&x.measureText(t).width>mw)t=t.slice(0,-1);return t};
+ const tf=t=>{const d=String(t||"").replace(/\D/g,"");return d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3")||String(t||"")};
+ const wn=v=>{const n=numv(v);return n?n.toLocaleString()+"원":""};
+ x.fillStyle="#fff";x.fillRect(0,0,W,4200);x.fillStyle="#2a1810";x.fillRect(0,0,W,250);x.textBaseline="alphabetic";
+ fo(700,30);x.fillStyle="#f9c53a";x.fillText("퍼스트바리스타제과제빵학원 광주점",P,96);fo(900,66);x.fillStyle="#fff";x.fillText("입 학 원 서",P,190);
+ x.textAlign="right";fo(400,26);x.fillStyle="#e9dfd3";x.fillText("접수 "+String(p.at||""),W-P,192);x.textAlign="left";
+ let y=300;
+ const sec=t=>{y+=16;fo(800,30);x.fillStyle="#c45a2a";x.fillText(t,P,y);y+=20;x.fillStyle="#2a1810";x.fillRect(P,y,W-2*P,3);y+=58};
+ const kv=(k,v,strong)=>{v=String(v==null?"":v).trim()||"-";fo(500,29);x.fillStyle="#8a7a6c";x.fillText(k,P+6,y);fo(strong?800:600,strong?36:32);x.fillStyle=strong?"#b3741a":"#1d1410";
+  const mw=W-2*P-260;let rest=v,first=true;while(rest){let t=rest;while(t.length>1&&x.measureText(t).width>mw)t=t.slice(0,-1);x.fillText(t,P+250,y);rest=rest.slice(t.length);if(rest){y+=46}first=false}
+  y+=30;x.fillStyle="#efe6da";x.fillRect(P,y,W-2*P,2);y+=54};
+ sec("학생 정보");kv("이름",String(p.name||"").trim());kv("생년월일",p.birth);kv("연락처",tf(p.tel));kv("보호자 연락처",p.guard?tf(p.guard):"");
+ sec("등록 내용");kv("등록 과정",p.course);kv("등록일",p.ymd);kv("원수강료",wn(p.orig));kv("할인 수강료",wn(p.base));kv("당일 등록",p.today);kv("추가 적용",p.extra);kv("최종 수강료",wn(p.amt),true);kv("결제 방법",p.pay);
+ sec("수업 희망");kv("희망 요일",p.days);kv("희망 시간대",p.times);
+ sec("기타");kv("알게 된 경로",p.ch);kv("담당 강사",p.stf);kv("개인정보 동의",p.agree?("동의함"+(/^\d/.test(String(p.agree))?"":"")):"");
+ y+=20;x.textAlign="center";fo(600,30);x.fillStyle="#1d1410";x.fillText("위와 같이 입학을 신청합니다.",W/2,y);y+=56;fo(800,34);x.fillText("신청인  "+String(p.name||"").trim(),W/2,y);x.textAlign="left";
+ y+=70;x.fillStyle="#2a1810";x.fillRect(0,y,W,90);x.textAlign="center";fo(400,26);x.fillStyle="#e9dfd3";x.fillText("홈페이지 https://firstgj.kr · 062-714-2605",W/2,y+56);x.textAlign="left";y+=90;
+ const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(cv,0,0);return o}
+function apView(i){const p=L[i];if(!p)return;const cv=apDraw(p),u=cv.toDataURL("image/png"),fn="입학원서_"+String(p.name||"").trim()+"_"+String(p.ymd||p.at||"").slice(0,10)+".png";
+ const d=document.createElement("div");d.className="sh";
+ d.innerHTML=`<div class="apw"><h3>📄 ${esc(p.name)} 입학원서</h3><img alt="입학원서" src="${u}"><div class="rcw"><button class="y" data-dl>⬇️ 원서 이미지 다운로드</button><button class="g" data-n>닫기</button></div></div>`;
+ d.onclick=e=>{if(e.target===d||e.target.closest("[data-n]"))d.remove()};
+ d.querySelector("[data-dl]").onclick=()=>{const l=document.createElement("a");l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();toast("원서 이미지를 다운로드했어요.")};
+ document.body.appendChild(d)}
 /* 원서 취소 (2026-12-09): 확인 창 → 매출현황 등록결과 '취소' · 수강등록 과목 줄 '취소' */
 function askCx(i){const p=L[i];if(!p)return;const d=document.createElement("div");d.className="sh";
  d.innerHTML=`<div><h3>원서를 취소할까요?</h3><p><b>${esc(p.name)}</b> · ${esc(p.course)} · ${esc(won(p.amt))}</p><ul><li>도착한 입학원서에서 <b>취소</b> 칸으로 옮겨요</li><li>매출현황 이 줄의 등록결과를 <b>취소</b>로 바꿔 매출에서 빠져요 (줄은 지우지 않아요)</li><li>수강등록에 생긴 과목 줄은 상태를 <b>취소</b>로 바꿔요</li><li>잘못 눌렀으면 취소 칸에서 되돌릴 수 있어요</li></ul><div class="bt"><button data-n>닫기</button><button class="r" data-y>원서 취소하기</button></div></div>`;

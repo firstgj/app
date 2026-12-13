@@ -1911,7 +1911,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v234";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v235";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1928,7 +1928,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  /* 학부모 확인 (2026-12-14): 학부모 체크 + 학부모 번호 → 서버가 아이를 찾아 줘요. 아이 번호로는 학부모로 못 들어와요 */
  const pmk=document.getElementById("parMode");
  if(pmk&&pmk.checked){const pc=window.PARC;window.PARC=null;
-  try{msg.textContent="학부모님 번호를 확인하고 있어요…";const pr=await fetch(API+"?p="+v+"&par=1"+(pc!=null?"&c="+pc:"")).then(r=>r.json());
+  try{msg.textContent="학부모님 번호를 확인하고 있어요…";const pr=await fetch(API+"?p="+v+"&par=1"+(pc!=null?"&c="+pc:"")+devQ()).then(r=>r.json());
    if(pr.kids&&pr.kids.length){msg.innerHTML="자녀를 골라 주세요.<span class=\"kidbs\">"+pr.kids.map((k,i)=>'<button type="button" class="kidb" data-c="'+i+'">'+String(k.n||"").replace(/[&<>"]/g,"")+'</button>').join("")+"</span>";
     msg.querySelectorAll(".kidb").forEach(b=>b.onclick=()=>{window.PARC=b.dataset.c;const f=document.getElementById("codeForm");f.requestSubmit?f.requestSubmit():btn.click()});return}
    if(!pr.parKid){msg.textContent=pr.parNo==="stu"?"학생 번호예요. 학부모님 휴대폰 번호를 넣어 주세요.":"학부모 번호로 등록돼 있지 않아요. 원장님께 학부모 번호 등록을 요청해 주세요.";return}

@@ -38,6 +38,7 @@ textarea{width:100%;padding:11px;border-radius:12px;border:1.5px solid #e6d8c6;f
 <body>
 <div class="wrap">
 <h1>상담 예약 확정 카드</h1>
+<div class="tq" id="tq"></div>
 <div class="f">
  <div class="two"><div><label for="n">이름</label><input id="n" placeholder="홍길동"></div><div><label for="p">연락처 (문자 보낼 때)</label><input id="p" inputmode="tel" placeholder="01012345678"></div></div>
  <label>관심 분야</label><div class="chips" id="sub"><button data-v="카페창업">카페창업</button><button data-v="취업">취업</button><button data-v="입시">입시</button><button data-v="자격증">자격증</button><button data-v="취미">취미</button><button data-v="" class="on">미정</button></div>
@@ -53,6 +54,7 @@ textarea{width:100%;padding:11px;border-radius:12px;border:1.5px solid #e6d8c6;f
 <button class="btn" id="smsGo">💬 문자로 안내 보내기</button>
 <button class="btn g" id="copy">📋 안내 문구 복사 (카톡에 붙여넣기)</button>
 <a class="btn g" id="pv" target="_blank" rel="noopener">👀 안내 페이지 미리 보기</a>
+<button class="btn g" id="done">✅ 발송 완료로 표시</button>
 <p id="msg"></p>
 </div>
 <script>
@@ -129,7 +131,8 @@ $('copy').onclick=async()=>{const m=$('msg');try{await navigator.clipboard.write
 mkSms();
 const pp=new URLSearchParams(location.search).get('p');if(pp)$('p').value=pp.replace(/\D/g,'');
 (async()=>{try{await Promise.all([document.fonts.load(F(900,40)),document.fonts.load(F(700,40)),document.fonts.load(F(500,30)),document.fonts.load(F(400,27))])}catch(_){}
- const [icon,hb,hp]=await Promise.all([L(IMG.icon),L(IMG.hb),L(IMG.hp)]);P={icon,hb,hp};draw()})();
+ const [icon,hb,hp]=await Promise.all([L(IMG.icon),L(IMG.hb),L(IMG.hp)]);P={icon,hb,hp};draw();loadTQ()})();
+$('done').onclick=_done;
 </script>
 </body>
 </html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="demo.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a1810">
+<title>퍼스트바리스타제과제빵학원 광주점 · 방문 예약</title>
+<meta name="description" content="원장님이 1:1로 목적에 맞는 과정과 계획을 안내해 드려요. 방문 예약">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="퍼스트바리스타제과제빵학원 광주점 · 방문 예약">
+<meta property="og:description" content="원장님이 1:1로 목적에 맞는 과정과 계획을 안내해 드려요. 방문 예약">
+<meta property="og:url" content="https://app.firstgj.kr/book.html">
+<meta property="og:image" content="https://app.firstgj.kr/trial-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--br:#2a1810;--br2:#3a2008;--y:#f9c53a;--cr:#f6efe6;--ac:#c45a2a;--mu:#7a6555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cr);font-family:'Noto Sans KR',sans-serif;color:var(--br);-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding-bottom:90px}
+header.top{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--br);color:#fff}
+header.top img{width:34px;height:34px;border-radius:9px}
+header.top b{font-size:15px;line-height:1.25}
+header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
+.hero{position:relative;height:420px;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,16,.15) 0%,rgba(42,24,16,.55) 45%,rgba(42,24,16,.95) 100%)}
+.hero .in{position:absolute;left:0;right:0;bottom:0;padding:24px 20px;z-index:1}
+.tag{display:inline-block;background:var(--y);color:var(--br);font-weight:900;font-size:12px;padding:5px 12px;border-radius:20px}
+.hero h1{font-size:30px;line-height:1.3;margin:12px 0 8px;font-weight:900;letter-spacing:-.5px}
+.hero p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#f3e5d0}
+.btn{display:block;text-align:center;background:var(--y);color:var(--br);font-weight:900;font-size:16px;padding:15px;border-radius:14px;text-decoration:none;border:0;width:100%;font-family:inherit;cursor:pointer}
+.btn.ghost{background:#fff;border:1.5px solid #e6d8c6;color:var(--br)}
+.sec{padding:30px 18px 6px}
+.sec .k{font-size:12px;font-weight:900;color:var(--ac);letter-spacing:.5px}
+.sec h2{font-size:22px;line-height:1.35;margin:6px 0 6px;font-weight:900;letter-spacing:-.4px}
+.sec .lead{font-size:14px;color:var(--mu);line-height:1.65;margin:0 0 16px}
+.mat{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 10px rgba(42,24,16,.06)}
+.mat img{width:100%;height:190px;object-fit:cover;display:block}
+.mat .ph{height:150px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#efe3d2,#e3d0b6);color:#9c8166;font-size:13px;font-weight:700}
+.mat .tx{padding:14px 16px 16px}
+.mat b{font-size:16.5px}
+.mat .vs{display:flex;gap:8px;margin-top:10px}
+.mat .vs div{flex:1;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45}
+.mat .vs .us{background:#fff6dd;border:1px solid #f3d39a}
+.mat .vs .them{background:#f4f1ee;color:#8a7a6c}
+.mat .vs small{display:block;font-weight:900;font-size:11px;margin-bottom:2px}
+.mat p{margin:6px 0 0;font-size:13.5px;color:var(--mu);line-height:1.6}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:11px;border-radius:12px;border:1.5px solid #e6d8c6;background:#fff;font-family:inherit;font-weight:700;font-size:14.5px;color:var(--br)}
+.tabs button.on{background:var(--br);border-color:var(--br);color:#fff}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu .it{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(42,24,16,.06)}
+.menu .it img,.menu .it .ph{width:100%;height:118px;object-fit:cover;display:block}
+.menu .it .ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#efe3d2,#e3d0b6);font-size:30px}
+.menu .it span{display:block;padding:9px 11px 11px;font-weight:700;font-size:14px}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(42,24,16,.06)}
+.pt em{font-style:normal;font-size:24px;font-weight:900;color:var(--ac);display:block}
+.pt b{font-size:14px;display:block;margin:2px 0 3px}
+.pt span{font-size:12.5px;color:var(--mu);line-height:1.5}
+.photo{border-radius:18px;overflow:hidden;margin-bottom:12px}
+.photo img{width:100%;display:block}
+.care{background:#fff;border-radius:18px;padding:6px 16px;box-shadow:0 2px 10px rgba(42,24,16,.06)}
+.care div{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f0e6da}
+.care div:last-child{border:0}
+.care i{flex:none;width:34px;height:34px;border-radius:10px;background:#fff1cc;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px}
+.care b{font-size:14.5px;display:block}
+.care span{font-size:13px;color:var(--mu);line-height:1.5}
+.proof{background:var(--br);color:#fff;border-radius:18px;padding:20px;display:flex;gap:10px;text-align:center}
+.proof div{flex:1}
+.proof em{font-style:normal;font-size:28px;font-weight:900;color:var(--y);display:block}
+.proof span{font-size:12.5px;color:#f3d39a}
+.form{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(42,24,16,.06)}
+.form label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.form label:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{padding:9px 13px;border-radius:20px;border:1.5px solid #e6d8c6;background:#fff;font-family:inherit;font-size:13.5px;font-weight:500;color:var(--br)}
+.chips button.on{background:var(--y);border-color:var(--y);font-weight:900}
+.form input{width:100%;padding:13px;border-radius:12px;border:1.5px solid #e6d8c6;font-family:inherit;font-size:15px;background:#fffdf9}
+.agree{display:flex!important;gap:8px;align-items:flex-start;font-weight:400!important;font-size:12px!important;color:var(--mu);line-height:1.5}
+.agree input{width:auto;margin-top:2px}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go a{position:relative;padding-right:30px!important;display:block;background:#fff;border-radius:14px;padding:15px 14px;text-decoration:none;color:var(--br);box-shadow:0 2px 8px rgba(42,24,16,.06);border-left:4px solid var(--c)}
+.go b{font-size:15.5px;display:block}
+.go span{font-size:12px;color:var(--mu)}
+.go a:after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-55%);font-size:24px;font-weight:700;color:var(--c)}
+.foot{text-align:center;font-size:12px;color:var(--mu);padding:26px 18px 10px;line-height:1.7}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(246,239,230,.96);backdrop-filter:blur(8px);border-top:1px solid #eadccb}
+.bar .in{max-width:480px;margin:0 auto;display:flex;gap:8px}
+.bar .btn{flex:1;padding:13px;font-size:15px}
+.bar .call{flex:none;width:52px;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;text-decoration:none;font-size:20px}
+.prm{background:#fff;border-radius:18px;padding:16px 16px 6px;margin:0 0 14px;box-shadow:0 2px 10px rgba(42,24,16,.06)}
+.prm .why{font-size:14px;line-height:1.65;margin:0 0 12px;padding-bottom:12px;border-bottom:1px dashed #e9dccb}
+.prm .why b{color:var(--ac)}
+.prm ul{list-style:none;margin:0;padding:0}
+.prm li{position:relative;padding:0 0 12px 32px;font-size:14.5px;font-weight:700;line-height:1.5}
+.prm li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#f9c53a;display:grid;place-items:center;font-size:12px;font-weight:900}
+.prm li small{display:block;font-weight:500;font-size:13.5px;color:var(--mu);margin-top:3px}
+.prm li small b{color:var(--ac)}
+.hp{margin:10px 0 0;font-size:13px;opacity:.9}
+.care .only{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:900;background:var(--ac);color:#fff;padding:2px 7px;border-radius:10px;vertical-align:2px}
+.map{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(42,24,16,.06);font-size:14px;line-height:1.6}.map .bt{display:flex;gap:8px;margin-top:12px}.map .bt a{flex:1;padding:12px;font-size:14.5px}
+.tg{margin:10px 0 8px}.tg[hidden]{display:none}.tg small{display:block;font-size:12px;color:var(--mu);margin:2px 0 5px}.chips.tm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.chips.tm button{padding:9px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><img src="icon-192.png" alt=""><div><b>퍼스트바리스타제과제빵학원</b><small>광주점 · 방문 예약</small></div></header>
+
+<section class="sec" id="apply"><div class="k">방문 예약</div><h2>편한 날짜를 골라 주세요</h2>
+<p class="lead">남겨 주시면 원장님이 확인하고 방문 시간을 확정해 문자로 알려 드려요.</p>
+ <div class="form">
+  <label>관심 분야</label><div class="chips" data-g="fld"><button class="on">바리스타</button><button>제과제빵</button><button>둘 다 궁금해요</button></div>
+  <label>배우는 목적</label><div class="chips" data-g="pur"><button>카페창업</button><button>취업</button><button>입시</button><button>자격증</button><button>취미</button><button class="on">상담 후 정할게요</button></div>
+  <label for="fd">희망 날짜</label><input id="fd" type="date">
+  <label>희망 시간</label><div class="chips" data-g="per"><button data-p="am">오전</button><button class="on" data-p="pm">오후</button><button data-p="ev">저녁</button></div><div class="tg" data-p="am" hidden><div class="chips tm" data-g="tm"><button>10:00</button><button>10:30</button><button>11:00</button><button>11:30</button></div></div><div class="tg" data-p="pm"><div class="chips tm" data-g="tm"><button>12:00</button><button>12:30</button><button>13:00</button><button>13:30</button><button>14:00</button><button>14:30</button><button>15:00</button><button>15:30</button><button>16:00</button><button>16:30</button><button>17:00</button><button>17:30</button></div></div><div class="tg" data-p="ev" hidden><div class="chips tm" data-g="tm"><button>18:00</button><button>18:30</button><button>19:00</button><button>19:30</button><button>20:00</button><button>20:30</button><button>21:00</button></div></div>
+  <label for="fn">이름</label><input id="fn" placeholder="홍길동">
+  <label for="fp">휴대폰 번호</label><input id="fp" inputmode="numeric" placeholder="01012345678">
+  <label class="agree"><input type="checkbox" id="fa">[필수] 개인정보 수집·이용 동의 — 상담 안내 연락에만 사용하고, 안내가 끝나면 삭제합니다.</label>
+  <button class="btn" id="fb" style="margin-top:14px" onclick="apply()">방문 예약하기</button><p id="fm" aria-live="polite" style="margin:10px 0 0;font-size:13.5px;font-weight:700;text-align:center;color:var(--ac)"></p>
+ </div>
+</section>
+
+
+
+<div class="foot">퍼스트바리스타제과제빵학원 광주점<br>광주 서구 상무중앙로 43 BYC빌딩 6층 · 062-714-2605<br>© 2026 퍼스트바리스타제과제빵학원 광주점</div>
+</div>
+<div class="bar"><div class="in"><a class="call" href="tel:0627142605" aria-label="전화">📞</a><a class="call" href="https://open.kakao.com/o/s1q7R1Yi" target="_blank" rel="noopener" aria-label="카톡 상담">💬</a><a class="btn" href="https://app.firstgj.kr/#home">📱 학원 홈</a></div></div>
+<script>
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('.chips[data-g="'+g.dataset.g+'"] button').forEach(x=>x.classList.toggle('on',x===e.target));
+ if(g.dataset.g==='per'){const k=e.target.dataset.p;document.querySelectorAll('.tg').forEach(t=>t.hidden=t.dataset.p!==k);document.querySelectorAll('.chips.tm button').forEach(x=>x.classList.remove('on'))}}));
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+(function(){const d=new Date();const f=document.getElementById('fd');f.min=d.toLocaleDateString('sv')})();
+function pick(g){const b=document.querySelector('.chips[data-g="'+g+'"] button.on');return b?b.textContent.trim():''}
+function src(){let f='';try{f=sessionStorage.getItem('bfrom')||''}catch(_){}if(f)return f;
+ try{const u=new URL(location.href);f=(u.searchParams.get('from')||'').replace(/[^0-9A-Za-z_-]/g,'').slice(0,20);if(u.searchParams.has('from')){u.searchParams.delete('from');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(_){}
+ if(!f){const ua=navigator.userAgent;let h='',r=document.referrer||'';try{h=r?new URL(r).hostname:''}catch(_){}
+  f=/KAKAOTALK/i.test(ua)?'kakao':/Barcelona/i.test(ua)?'threads':/Instagram/i.test(ua)?'insta':/FBAN|FBAV/.test(ua)?'facebook':/musical_ly|BytedanceWebview|TikTok/i.test(ua)?'tiktok':/NAVER\(/i.test(ua)||/naver/.test(h)?'naver':/karrot|daangn|towneers/i.test(ua+h)?'danggeun':/youtube/.test(h)?'youtube':/instagram/.test(h)?'insta':/threads/.test(h)?'threads':/facebook/.test(h)?'facebook':/kakao|daum/.test(h)?'kakao':/google/.test(h)?'google':/github\.io/.test(h)?'gjapp':h?h.slice(0,20):'direct'}
+ try{sessionStorage.setItem('bfrom',f)}catch(_){}return f}
+const FROM=src();
+(function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;let id=localStorage.getItem("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("gjd",id)}
+ const k=new Date().toLocaleDateString("sv")+"|"+new Date().getHours();if(localStorage.getItem("bkst")===k)return;localStorage.setItem("bkst",k);
+ addEventListener("load",()=>{try{fetch(API+"?a=stat&app=book&d="+id+"&i=0&s=0&n=0&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
+(function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;const d=new Date().toLocaleDateString("sv"),u=localStorage.getItem("bkhd")!==d?1:0;if(u)localStorage.setItem("bkhd",d);addEventListener("load",()=>{try{fetch(API+"?a=hit&app=book&u="+u+"&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
+let SENT=false;
+function apply(){const m=document.getElementById('fm'),n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.replace(/\D/g,''),d=document.getElementById('fd').value;
+ if(SENT){m.textContent='이미 신청됐어요. 곧 연락드릴게요.';return}
+ if(!n){m.textContent='이름을 입력해 주세요.';return}
+ if(!/^01\d{9}$/.test(p)){m.textContent='휴대폰 번호 11자리를 입력해 주세요.';return}
+ if(!pick('tm')){m.textContent='희망 시간을 골라 주세요.';return}
+ if(!document.getElementById('fa').checked){m.textContent='개인정보 수집·이용에 동의해 주세요.';return}
+ const dd=d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):'날짜 미정';
+ const b=document.getElementById('fb');b.disabled=true;b.textContent='신청 중...';
+ fetch(API+'?a=lead&k=visit&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(pick('fld')+' · '+pick('pur'))+'&t='+encodeURIComponent(pick('tm'))+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;SENT=true;b.textContent='신청 완료';m.style.color='#2f6b4f';m.textContent='신청 완료됐어요. 원장님이 확인하고 방문 시간을 문자로 확정해 드릴게요.'}).catch(()=>{b.disabled=false;b.textContent='방문 예약하기';m.textContent='잠시 후 다시 시도해 주세요. 급하시면 062-714-2605로 전화 주세요.'})}
+</script>
+</body>
+</html>

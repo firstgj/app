@@ -1030,10 +1030,13 @@ function ccCalc(){const g=id=>{const e=document.getElementById(id);return e?Math
 function gdev(){let d="";try{d=localStorage.getItem("fg-dev")||""}catch(e){}if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));try{localStorage.setItem("fg-dev",d)}catch(e){}}return d}
 function mcCard(){const c=window.MC;if(!c)return"";const a=XA.ipsi,q="?c="+encodeURIComponent(c)+"&d="+encodeURIComponent(gdev());
  return `<div class="card" style="--acc:${a}">${xh(a,"map","입시맵 · 진로맵 내 코드")}<div style="display:flex;align-items:center;gap:10px;margin:2px 0 12px"><b style="font-size:24px;letter-spacing:3px;font-family:ui-monospace,Menlo,monospace">${c}</b><button type="button" class="btn ghost" style="width:auto;padding:6px 12px;margin:0 0 0 auto;font-size:13px" onclick="mcCopy(this)">복사</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn" href="https://firstgj.github.io/ipsimap/${q}" style="margin:0">입시맵 열기 ›</a><a class="btn ghost" href="https://firstgj.github.io/jinromap/${q}" style="margin:0">진로맵 열기 ›</a></div><p class="note">버튼을 누르면 코드가 자동으로 입력돼요. 코드는 이 휴대폰 1대에서만 쓸 수 있으니 다른 사람에게 알려 주지 마세요.</p></div>`}
+/* 입시 과정 수강생 입시맵 자동 로그인 (2026-12-14): 홈 어디서든 입시맵·진로맵 링크를 누르면 내 코드가 붙어서 바로 열려요 */
+document.addEventListener("click",e=>{const a=e.target&&e.target.closest?e.target.closest('a[href^="https://firstgj.github.io/ipsimap"],a[href^="https://firstgj.github.io/jinromap"]'):null;if(!a||/[?&]c=/.test(a.getAttribute("href")||""))return;let c="";try{c=(window.IPSI&&window.MC&&localStorage.getItem("gjpar")!=="1")?window.MC:(localStorage.getItem("gjmcode")||"")}catch(_){}if(!c)return;e.preventDefault();const u=new URL(a.href);u.searchParams.set("c",c);u.searchParams.set("d",gdev());if(a.target==="_blank")window.open(u.toString(),"_blank");else location.href=u.toString()},true);
 function mcCopy(b){const c=window.MC||"";const ok=()=>{b.textContent="복사됨";setTimeout(()=>b.textContent="복사",1500)};try{navigator.clipboard.writeText(c).then(ok,ok)}catch(e){ok()}}
 function stuBlock(crs){const s=(crs||[]).concat(window.REG||[]).join(" ");let h="";XM="";
  h+=(typeof exEntry==="function"?exEntry():"");
- if(/입시/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 입시</p><div id="stu-ipsi" style="grid-column:1/-1">${mcCard()}${ipsiCards()}</div>`;
+ const ipsiOn=/입시/.test(s);window.IPSI=ipsiOn;try{if(ipsiOn&&window.MC&&localStorage.getItem("gjpar")!=="1")localStorage.setItem("gjmcode",window.MC);else localStorage.removeItem("gjmcode")}catch(_){}
+ if(ipsiOn)h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 입시</p><div id="stu-ipsi" style="grid-column:1/-1">${mcCard()}${ipsiCards()}</div>`;
  if(/창업/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 창업 준비</p><div id="stu-startup" style="grid-column:1/-1">${startupCards()}</div>`;
  if(/취업/.test(s))h+=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 취업</p><div id="stu-job" style="grid-column:1/-1">${jobStuHTML()}</div>`;
  return h}
@@ -1815,9 +1818,11 @@ function hkDecorate(box){
  Object.keys(C).forEach(k=>{const s=C[k];if(s&&s.st&&!shown[s.row||k]&&hi){shown[s.row||k]=1;hi.insertAdjacentHTML("afterend",hkPanel(s,k))}});
 }
 function hkP(){return document.getElementById("code").value.replace(/\D/g,"")}
+/* 수강생 기기 1대 (2026-12-14): 기기 번호를 같이 보내요. 학부모 기기는 학부모 번호, 관리자 기기는 관리자 열쇠를 같이 보내 제한에서 빠져요 */
+function devQ(){let q="";try{let id=localStorage.getItem("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("gjd",id)}q="&dv="+encodeURIComponent(id);if(localStorage.getItem("gjpar")==="1"&&localStorage.getItem("gjparp"))q+="&pg="+localStorage.getItem("gjparp");const k=localStorage.getItem("gjat");if(k)q+="&k="+encodeURIComponent(k)}catch(_){}return q}
 function hkOpenS(html){document.getElementById("hkBx").innerHTML=html;document.getElementById("hkSheet").classList.add("on")}
 function hkClose(){document.getElementById("hkSheet").classList.remove("on")}
-async function hkReload(){try{const d=await fetch(API+"?p="+hkP()).then(r=>r.json());if(d.ok&&d.list&&d.list.length){window.HK=d.hk||null;window.ABS=d.abs||[];showMine(d.name||MINE.name,d.list)}}catch(_){}}
+async function hkReload(){try{const d=await fetch(API+"?p="+hkP()+devQ()).then(r=>r.json());if(d.ok&&d.list&&d.list.length){window.HK=d.hk||null;window.ABS=d.abs||[];showMine(d.name||MINE.name,d.list)}}catch(_){}}
 async function hkSend(q,okMsg,btn){if(btn){btn.disabled=true;btn.textContent="보내는 중…"}
  try{const j=await fetch(API+"?p="+hkP()+"&"+q).then(r=>r.json());hkClose();if(j.ok){toast(okMsg);await hkReload()}else toast(j.msg||"신청하지 못했어요. 잠시 후 다시 시도해 주세요.")}
  catch(_){hkClose();toast("잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요.")}}
@@ -1906,7 +1911,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v233";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v234";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1936,11 +1941,12 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  const mineSet=(d)=>{window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";window.HK=d.hk||null;showMine(d.name||"수강생",d.list)};
  const bt0=btn.textContent,ldOff=()=>{btn.disabled=false;btn.textContent=bt0;const b=document.getElementById("ldbar");if(b)b.remove()};
  if(fast){msg.textContent="";mineSet(mc.d)}else{msg.textContent="수업 정보를 찾고 있어요. 처음 한 번은 3~5초 걸려요.";btn.disabled=true;btn.innerHTML='<span class="gjspin"></span>찾는 중…';const b=document.createElement("div");b.id="ldbar";b.className="ldbar";b.innerHTML="<i></i>";msg.after(b)}
- try{const r=await fetch(API+"?p="+v);const d=await r.json();
+ try{const r=await fetch(API+"?p="+v+devQ());const d=await r.json();
   if(fast&&d.ok&&d.list&&d.list.length&&JSON.stringify(d)===JSON.stringify(mc.d)){try{localStorage.setItem("gjmc",JSON.stringify({p:v,d,t:Date.now()}))}catch(_){}ldOff();return}
   if(d.ok&&d.list&&d.list.length){try{localStorage.setItem("gjmc",JSON.stringify({p:v,d,t:Date.now()}))}catch(_){}}else{try{localStorage.removeItem("gjmc")}catch(_){}if(fast)showMine("",[])}
   if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"");localStorage.setItem("gjstaffp",v)}catch(_){}try{feeLoad()}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 입시 정보를 모두 볼 수 있고, 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);ldOff();return}
   if(d.ok&&d.list&&d.list.length){msg.textContent="";mineSet(d);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs"),nw=window.STU_ACTIVE===false?"0":"1";localStorage.setItem("gjs",nw);if(was!==nw){stat(true);tagPush();drawNotice()}}catch(_){}}
+  else if(d.dev)msg.textContent="이 번호는 다른 기기에서 이미 쓰고 있어요. 기기를 바꾸셨으면 원장님께 기기 변경을 요청해 주세요.";
   else msg.textContent=d.gd?"학부모님 번호예요. 위의 '학부모님이세요?'에 체크하고 다시 확인해 주세요.":"이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
  }catch(_){if(!fast)msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
  ldOff();});

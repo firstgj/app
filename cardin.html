@@ -15,7 +15,7 @@
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 .rf{border:1.5px solid #e6d8c6;background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;color:#7a6555;cursor:pointer}
 .big{background:#2a1810;color:#fff;border-radius:18px;padding:16px}.big p{margin:0;font-size:13px;opacity:.8}.big b{display:block;font-size:28px;font-weight:900;margin:2px 0;color:#f9c53a}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.row div{background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:10px 12px;font-size:12.5px;color:#7a6555}.row.r3{grid-template-columns:1fr 1fr 1fr;gap:6px}.row.r3 div{padding:10px 9px;font-size:11.5px}.row.r3 b{font-size:15px}.row b{display:block;font-size:17px;color:#2a1810;font-weight:900}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.row div{background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:10px 12px;font-size:12.5px;color:#7a6555}.row.r1{grid-template-columns:1fr}.row.r3{grid-template-columns:1fr 1fr 1fr;gap:6px}.row.r3 div{padding:10px 9px;font-size:11.5px}.row.r3 b{font-size:15px}.row b{display:block;font-size:17px;color:#2a1810;font-weight:900}
 .tab{display:flex;gap:6px;margin:14px 0 0}.tab button{flex:1;border:1.5px solid #e6d8c6;background:#fff;border-radius:99px;padding:9px 4px;font:inherit;font-weight:800;font-size:13.5px;color:#2a1810;cursor:pointer}.tab button.on{background:#2a1810;color:#fff;border-color:#2a1810}
 h3{font-size:15px;margin:18px 2px 8px}
 .d{background:#fff;border:1.5px solid #e6d8c6;border-radius:16px;padding:12px 14px;margin-bottom:8px}
@@ -62,11 +62,11 @@ function draw(){
   return `<div class="d"><div class="t"><b>${md(p)}${tg}</b><span>${won(s)}원</span></div><ul>${rs.sort((a,b)=>a.d<b.d?-1:1).map(r=>`<li><span>${sd(r.d)} 결제 · ${esc(r.n)}${r.co?" · "+esc(r.co):""}</span><span>${won(r.a)}</span></li>`).join("")}</ul></div>`};
  const up=Object.keys(G).filter(p=>p>=T).sort(),dn=Object.keys(G).filter(p=>p<T).sort().reverse();
  $("box").innerHTML=`<div class="big"><p>앞으로 들어올 카드 금액</p><b>${won(futSum)}원</b><p>${nx?"다음 입금 "+md(nx):"들어올 금액이 없어요"}</p></div>
- <div class="row"><div>${mm}월 총 결제 금액<b>${won(paid)}원</b></div><div>${mm}월 결제 중 입금 예정<b>${won(wait)}원</b></div></div>
+ <div class="row r1"><div>${mm}월 총 결제 금액<b>${won(paid)}원</b></div></div>
  <div class="tab">${[-1,0,1].map(k=>{const y=addM(SEL,k);return `<button type="button" data-m="${y}" class="${k===0?"on":""}">${Number(y.slice(5))}월</button>`}).join("")}</div>
  <h3>📅 들어올 예정</h3>${up.length?up.map(p=>card(p,G[p])).join(""):'<p class="emp">이 달에 들어올 금액이 없어요.</p>'}
  <h3>✅ 들어온 날</h3>${dn.length?dn.map(p=>card(p,G[p])).join(""):'<p class="emp">이 달에 들어온 금액이 아직 없어요.</p>'}
- <p class="n">구글 시트 매출현황의 카드 금액을 자동으로 모아 보여 줘요. 결제일 다음 영업일부터 세어 2번째 영업일에 들어오는 것으로 계산해요. 토·일요일과 공휴일은 건너뛰어요. 위 두 칸은 그달에 결제한 금액 기준이고, 아래 날짜별 목록은 그달에 통장에 들어오는 날 기준이라 지난달 말 결제분도 함께 보여요.</p>`;
+ <p class="n">구글 시트 매출현황의 카드 금액을 자동으로 모아 보여 줘요. 결제일 다음 영업일부터 세어 2번째 영업일에 들어오는 것으로 계산해요. 토·일요일과 공휴일은 건너뛰어요. 총 결제 금액은 그달에 결제한 금액 기준이고, 아래 날짜별 목록은 그달에 통장에 들어오는 날 기준이라 지난달 말 결제분도 함께 보여요.</p>`;
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{SEL=b.dataset.m;draw()});
 }
 async function load(){

@@ -112,6 +112,7 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 .ok .sm{background:#fff;border-radius:18px;padding:6px 18px;text-align:left;box-shadow:0 2px 10px rgba(42,24,16,.06);margin-bottom:16px}
 .ok .sm div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #f0e6da;font-size:15px}.ok .sm div:last-child{border:0}.ok .sm small{flex:none;width:40px;color:var(--mu);font-size:13.5px;padding-top:1px}.ok .sm b{font-weight:900}
 .ok .bt{display:flex;flex-direction:column;gap:8px}.ok .er{color:var(--ac);font-size:13.5px;font-weight:700;margin-top:12px}
+.chips.tm button.x{background:#f1ece6;border-color:#e9e1d6;color:#b3a594;font-size:12.5px;line-height:1.2;padding:5px 0;pointer-events:none}.chips.tm button{min-height:50px}.chips.tm button.x s{color:#b3a594}.chips.tm button.x small{display:block;font-size:10.5px;font-weight:700;color:var(--ac)}
 </style>
 </head>
 <body>
@@ -148,7 +149,7 @@ document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{if
  if(g.dataset.g==='per'){const k=e.target.dataset.p;document.querySelectorAll('.tg').forEach(t=>t.hidden=t.dataset.p!==k);document.querySelectorAll('.chips.tm button').forEach(x=>x.classList.remove('on'))}}));
 const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
 (function(){const d=new Date();const f=document.getElementById('fd');f.min=d.toLocaleDateString('sv')})();
-function pick(g){const b=document.querySelector('.chips[data-g="'+g+'"] button.on');return b?b.textContent.trim():''}
+function pick(g){const b=document.querySelector('.chips[data-g="'+g+'"] button.on');return b?(b.dataset.t||b.textContent.trim()):''}
 function src(){let f='';try{f=sessionStorage.getItem('bfrom')||''}catch(_){}if(f)return f;
  try{const u=new URL(location.href);f=(u.searchParams.get('from')||'').replace(/[^0-9A-Za-z_-]/g,'').slice(0,20);if(u.searchParams.has('from')){u.searchParams.delete('from');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(_){}
  if(!f){const ua=navigator.userAgent;let h='',r=document.referrer||'';try{h=r?new URL(r).hostname:''}catch(_){}
@@ -160,6 +161,15 @@ const FROM=src();
  addEventListener("load",()=>{try{fetch(API+"?a=stat&app=book&d="+id+"&i=0&s=0&n=0&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
 (function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;const d=new Date().toLocaleDateString("sv"),u=localStorage.getItem("bkhd")!==d?1:0;if(u)localStorage.setItem("bkhd",d);addEventListener("load",()=>{try{fetch(API+"?a=hit&app=book&u="+u+"&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
 
+
+/* 예약 마감 시간 표시 (2026-12-13) */
+let VS={};
+function markSlots(){const d=document.getElementById('fd').value,key=d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):'',full=VS[key]||[];
+ const now=new Date(),today=now.toLocaleDateString('sv')===d,cur=now.getHours()*60+now.getMinutes();
+ document.querySelectorAll('.chips.tm button').forEach(b=>{const t=b.dataset.t||(b.dataset.t=b.textContent.trim());const [h,m]=t.split(':').map(Number);
+  const x=full.includes(t)||(today&&h*60+m<=cur);b.classList.toggle('x',x);b.disabled=x;b.innerHTML=x?'<s>'+t+'</s><small>예약 마감</small>':t;if(x)b.classList.remove('on')})}
+document.getElementById('fd').addEventListener('change',markSlots);
+fetch(API+'?a=vslots').then(r=>r.json()).then(j=>{VS=j.slots||{};markSlots()}).catch(()=>{});
 let SENT=false;
 function apply(){const m=document.getElementById('fm'),n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.replace(/\D/g,''),d=document.getElementById('fd').value;
  if(SENT)return;

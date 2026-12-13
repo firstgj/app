@@ -78,6 +78,10 @@ async function load(){
  catch(_){if(!L.length)$("box").innerHTML="<p class='msg'>인터넷 연결을 확인해 주세요.</p>"}
 }
 $("rf").onclick=load;load();
+// 실시간 반영 (2026-12-13): 화면을 보고 있는 동안 1분마다, 다른 화면에 갔다 돌아오면 바로 시트 최신 금액으로 다시 불러와요
+setInterval(()=>{if(document.visibilityState==="visible")load()},6e4);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")load()});
+window.addEventListener("pageshow",e=>{if(e.persisted)load()});
 </script>
 </body>
 </html>

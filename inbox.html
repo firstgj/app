@@ -130,7 +130,7 @@ function rcDraw(p){const R0=rcInfo(p),W=1080,P=72,F='"Noto Sans KR",system-ui,sa
 /* 영수증 보내는 방법 고르기 (2026-12-13): 본인 연락처 문자 · 학부모 연락처 문자 · 이미지 */
 function rcAsk(i,b){const p=L[i];if(!p)return;const tel=String(p.tel||"").replace(/\D/g,""),gd=String(p.guard||"").replace(/\D/g,""),fm=t=>t.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3");
  const d=document.createElement("div");d.className="sh";
- d.innerHTML=`<div><h3>🧾 영수증 보내기</h3><p><b>${esc(p.name)}</b> · ${esc(won(p.amt))}<br>문자로 보내면 영수증 보기 주소가 함께 가요.</p><div class="rcw">${tel?`<button class="y" data-w="me">📱 본인 연락처로 문자<small>${fm(tel)}</small></button>`:""}${gd?`<button class="y" data-w="gd">👨‍👩‍👧 학부모 연락처로 문자<small>${fm(gd)}</small></button>`:""}<button class="g" data-w="img">🖼 이미지로 보내기<small>카톡 등에 첨부</small></button><button class="g" data-n>닫기</button></div></div>`;
+ d.innerHTML=`<div><h3>🧾 영수증 보내기</h3><p><b>${esc(p.name)}</b> · ${esc(won(p.amt))}</p><div class="rcw">${tel?`<button class="y" data-w="me">📱 본인 연락처로 문자<small>${fm(tel)}</small></button>`:""}${gd?`<button class="y" data-w="gd">👨‍👩‍👧 학부모 연락처로 문자<small>${fm(gd)}</small></button>`:""}<button class="g" data-w="img">🖼 이미지로 보내기<small>카톡 등에 첨부</small></button><button class="g" data-n>닫기</button></div></div>`;
  d.onclick=e=>{if(e.target===d||e.target.closest("[data-n]"))d.remove()};
  d.querySelectorAll("[data-w]").forEach(x=>x.onclick=()=>{d.remove();const w=x.dataset.w;if(w==="img")rcSend(i,b);else rcSms(i,w==="gd",b)});document.body.appendChild(d)}
 async function rcSms(i,toGuard,b){const p=L[i];if(!p)return;const R0=rcInfo(p);if(!R0.fin){toast("결제 금액이 없어 영수증을 만들 수 없어요.");return}

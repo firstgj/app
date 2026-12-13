@@ -28,6 +28,6 @@ window.rcDrawData=function(D){const W=1080,P=72,F='"Noto Sans KR",system-ui,sans
  const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(cv,0,0);return o};
 /* 영수증 문자 내용 */
 window.rcSmsBody=function(D,toGuard,url){const nm=String(D.name||"").trim();
- return "[퍼스트바리스타제과제빵학원 광주점]\n\n"+(toGuard?nm+" 학생의\n수강 등록 영수증을 보내 드려요.":nm+"님,\n수강 등록 영수증을 보내 드려요.")+"\n\n등록해 주셔서 감사합니다.\n\n☎ 062-714-2605\nhttps://firstgj.kr"};
+ return "[퍼스트바리스타제과제빵학원 광주점]\n\n"+(toGuard?nm+" 학생의\n수강 등록 영수증을 보내 드려요.":nm+"님,\n수강 등록 영수증을 보내 드려요.")+"\n\n등록해 주셔서 감사합니다.\n\n☎ 062-714-2605\nhttps://firstgj.kr\n\n환불 규정\nhttps://firstgj.kr/refund.html"};
 window.rcSmsHref=function(tel,body){return "sms:"+String(tel||"").replace(/\D/g,"")+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body)};
 })();

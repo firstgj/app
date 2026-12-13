@@ -1364,7 +1364,7 @@ const tel=String(RG.tel||"").replace(/\D/g,""),gd=String(RG.guard||"").replace(/
 function rgRcptSms(btn,toGuard){const c=rgCalc(),to=String(toGuard?RG.guard:RG.tel||"").replace(/\D/g,"");if(to.length<10){rgErr("연락처가 올바르지 않아요.");return}
  const lines=c.it.map(r=>({n:r.n,d:rcSpec(r.n,r.d),a:Math.max(feeNum(r.o),feeNum(r.w))})),sum=lines.reduce((a,l)=>a+l.a,0)||c.orig||c.fin,srow=RG.res&&RG.res.row||"",tel=String(RG.tel||"").replace(/\D/g,"");
  const pay=RG.pay==="card"?"카드":"계좌 이체",how=toGuard?"문자(학부모)":"문자(본인)",nm=String(RG.name||"").trim();
- const body="[퍼스트바리스타제과제빵학원 광주점]\n\n"+(toGuard?nm+" 학생의\n수강 등록 영수증을 보내 드려요.":nm+"님,\n수강 등록 영수증을 보내 드려요.")+"\n\n등록해 주셔서 감사합니다.\n\n☎ 062-714-2605\nhttps://firstgj.kr";
+ const body="[퍼스트바리스타제과제빵학원 광주점]\n\n"+(toGuard?nm+" 학생의\n수강 등록 영수증을 보내 드려요.":nm+"님,\n수강 등록 영수증을 보내 드려요.")+"\n\n등록해 주셔서 감사합니다.\n\n☎ 062-714-2605\nhttps://firstgj.kr\n\n환불 규정\nhttps://firstgj.kr/refund.html";
  location.href="sms:"+to+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body);btn.textContent="✓ 영수증 보냄 · 다시 보내기";
  /* 시트 기록은 문자 창을 연 뒤 뒤에서 저장 */
  fetch(API,{method:"POST",keepalive:true,body:JSON.stringify({a:"rcptlog",k:LS("gjat"),no:"No. "+String(RG.date||"").replace(/-/g,"")+"-"+(srow?String(srow).padStart(3,"0"):tel.slice(-4)),name:RG.name,tel:RG.tel,course:c.it.map(r=>r.n).join(", "),sum:sum,dc:Math.max(0,sum-c.fin),fin:c.fin,pay:pay,ymd:RG.date,srow:srow,how:how,lines:lines})}).then(r=>r.json()).then(j=>{if(!j.ok)rgErr("발송 기록을 저장하지 못했어요.")}).catch(()=>rgErr("인터넷 연결을 확인해 주세요. 발송 기록이 저장되지 않았어요."))}
@@ -1866,7 +1866,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v220";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v225";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2729,8 +2729,8 @@ const PAR_API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8R
 .parp .ptl{font-size:13px;font-weight:700;color:#8a7565;margin:14px 4px 8px}.parp .pls{background:#fff;border:1px solid #eadfcf;border-radius:16px;overflow:hidden}
 .parp .pr{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 16px;font:inherit;font-size:15px;color:#2a1810;border:0;border-top:1px solid #f1e9dd;background:#fff;text-align:left;cursor:pointer}.parp .pr:first-child{border-top:0}.parp .pr span{font-size:13px;color:#8a7565}.parp .pr span:after{content:"  ›";color:#c9b8a5}
 .rfx{position:fixed;inset:0;z-index:70;background:rgba(20,10,5,.55);display:flex;align-items:flex-end;justify-content:center}.rfx>div{background:#fff;width:100%;max-width:520px;max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 26px;color:#2a1810}
-.rfx h4{margin:0 0 6px;font-size:18px}.rfx p{font-size:13.5px;line-height:1.6;color:#5f4a3a;margin:6px 0}.rfx table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}.rfx td{border-top:1px solid #eee3d6;padding:8px 4px;vertical-align:top}.rfx td:first-child{color:#7a6555;width:46%}
-.rfx .rfb{display:flex;gap:8px;margin-top:14px}.rfx .rfb a,.rfx .rfb button{flex:1;text-align:center;border-radius:12px;padding:12px;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}.rfx .rfb a{background:#f9c53a;color:#2a1810}.rfx .rfb button{background:#f1e9dd;color:#5f4a3a}`;
+.rfx h4{margin:0 0 6px;font-size:18px}.rfx p{font-size:13.5px;line-height:1.6;color:#5f4a3a;margin:6px 0}.rfx table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}.rfx table{table-layout:fixed}.rfx td{border-top:1px solid #eee3d6;padding:8px 4px;vertical-align:top;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.rfx td:first-child{color:#7a6555;width:46%}
+.rfx .rfo{background:#faf5ee;border-radius:12px;padding:10px 12px;color:#3a2e26}.rfx .rfo b{color:#2a1810}.rfx .rfb{display:flex;gap:8px;margin-top:14px}.rfx .rfb a,.rfx .rfb button{flex:1;text-align:center;border-radius:12px;padding:12px;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}.rfx .rfb a{background:#f9c53a;color:#2a1810}.rfx .rfb button{background:#f1e9dd;color:#5f4a3a}`;
  document.head.appendChild(st);
  const ck=document.getElementById("parMode");if(ck){ck.checked=parOn();ck.addEventListener("change",()=>{try{localStorage.setItem("gjpar",ck.checked?"1":"0")}catch(_){}if(LAST)panel(LAST[0],LAST[1])})}
  const md=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?(+m[2])+"월 "+(+m[3])+"일":""};
@@ -2761,14 +2761,13 @@ ${isIpsi?`<button type="button" class="pr" data-par="ipsi">입시 정보<span>�
   box.insertAdjacentHTML("afterbegin",h);
  }
  const _sm=window.showMine;window.showMine=function(n,l){_sm(n,l);LAST=[n,l];try{panel(n,l)}catch(_){}};
- function refund(){const d=document.createElement("div");d.className="rfx";d.innerHTML=`<div><h4>환불 규정 안내</h4><p>학원법 시행령에 정해진 교습비 반환 기준(교육청 기준)이에요.</p>
-<table><tr><td>학원 사정으로 수업을 할 수 없게 된 경우</td><td>낸 교습비를 날짜 수로 나눠 남은 만큼 돌려받아요.</td></tr>
-<tr><td>수업 시작 전에 그만두는 경우</td><td>낸 교습비 전액을 돌려받아요.</td></tr>
-<tr><td>교습 기간 1개월 이내 · 전체 수업 시간의 3분의 1이 지나기 전</td><td>낸 교습비의 3분의 2를 돌려받아요.</td></tr>
-<tr><td>3분의 1이 지난 뒤 ~ 2분의 1이 지나기 전</td><td>낸 교습비의 2분의 1을 돌려받아요.</td></tr>
+ function refund(){const d=document.createElement("div");d.className="rfx";d.innerHTML=`<div><h4>환불 규정 안내</h4><p>「학원의 설립·운영 및 과외교습에 관한 법률 시행령」 제18조제3항 [별표 4] 교습비등 반환기준(교육청 기준)이에요.</p>
+<table><tr><td>수업 시작 전에 그만두는 경우</td><td>납부한 수강료 전액을 돌려받아요.</td></tr>
+<tr><td>전체 수업 시간의 3분의 1이 지나기 전</td><td>납부한 수강료의 3분의 2를 돌려받아요.</td></tr>
+<tr><td>3분의 1이 지난 뒤 ~ 2분의 1이 지나기 전</td><td>납부한 수강료의 2분의 1을 돌려받아요.</td></tr>
 <tr><td>2분의 1이 지난 뒤</td><td>돌려받지 않아요.</td></tr>
-<tr><td>교습 기간이 1개월을 넘는 경우</td><td>그만둔 달은 위 기준으로 계산하고, 아직 시작하지 않은 달은 전액 돌려받아요.</td></tr>
 <tr><td>돌려받는 시기</td><td>사유가 생긴 날부터 5일 안에 돌려받아요.</td></tr></table>
+<p class="rfo"><b>학원 운영 관계상 환불 처리 일정</b><br>1일~15일 취소 접수 시: 그달 말일<br>16일~말일 취소 접수 시: 다음 달 15일</p>
 <p>실제 금액은 등록한 과정과 들은 시간에 따라 달라요. 궁금하신 점은 원장님께 편하게 물어봐 주세요.</p>
 <div class="rfb"><a href="tel:062-714-2605">원장님께 전화</a><button type="button">닫기</button></div></div>`;
   d.addEventListener("click",e=>{if(e.target===d||e.target.tagName==="BUTTON")d.remove()});document.body.appendChild(d)}

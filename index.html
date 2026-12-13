@@ -1553,7 +1553,7 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
   if(!A)gmLock(s,t);document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
   try{history.pushState({gms:1},"",location.href);pushed=true}catch(_){}};
  /* 외부인: 회차 1~3까지만 또렷하게, 4회부터는 흐리게 + 상담·체험 안내 (2026-12-13) */
- function gmLock(s,t){if(/^(cp|cc)-/.test(GMC[t]||""))return;
+ function gmLock(s,t){if(/^(cp|cc|cf)-/.test(GMC[t]||""))return; /* 제과제빵기능사 시험 품목은 전부 공개 (2026-12-13) */
   const groups=new Map();s.querySelectorAll(".gw .git, .gw .cfg").forEach(el=>{const k=el.classList.contains("cfg")?el.parentElement:s;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(el)});
   const cf=/^cf-/.test(GMC[t]||"");let done=false;
   groups.forEach(L=>{L.forEach((el,i)=>{if(i>=3){el.classList.add("glk");el.setAttribute("aria-hidden","true")}});
@@ -1563,7 +1563,7 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
  document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".cc2.gmc");if(!c||e.target.closest("button,a"))return;gmOpen(c.dataset.gm)});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("gmSh"))close(false);const c=e.target.closest&&e.target.closest(".cc2.gmc");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gmOpen(c.dataset.gm)}});
 })();
-function courseCards(k){const c=CUR[k==="cert"?"cert_"+certTab:k];if(!c)return "";const a=ACC[k]||"#c45a2a";
+function courseCards(k){const c=k==="cert"?{cnt:2,lead:"바리스타 2급 자격증과 제과제빵기능사, 자격증 과정 2가지예요. 카드를 누르면 교육과정을 볼 수 있어요.",list:CUR.cert_barista.list.concat(CUR.cert_baking.list)}:CUR[k];if(!c)return ""; /* 자격증: 교육 과정에 바리스타·제과제빵기능사 함께 (2026-12-13) */const a=ACC[k]||"#c45a2a";
  return `<div class="card curs" style="--acc:${a}"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9.5V15c3 2 7 2 10 0V9.5"/></svg></i>교육 과정 <span class="cn">${c.cnt||c.list.length}과목</span></h3>${feeTabs()}${FEE&&FEETAB==="fee"?feeHTML(k==="cert"?"cert_"+certTab:k)+"</div>":`
  <p class="cl">${c.lead}</p>
  <div class="cw${c.list.length===1?" one":""}">${c.list.map((x,i)=>{const gm=!!GMC[x[0]];return`<div class="cc2${gm?" gmc":""}"${gm?` data-gm="${x[0]}" role="button" tabindex="0"`:""}><div class="cimg" style="background-image:url('${IMG[x[1]]||""}')${x[4]?`;background-size:${x[4].split(":")[0]};background-position:${x[4].split(":")[1]}`:""}"></div><div class="cbd"><b>${x[0]}</b><small>${x[2]}</small><span class="cb">${x[3]||CUR_B}</span><div class="ct">${(x[5]||CUR_T).map(t=>`<em${(x[5]||CUR_T).length===1?' style="grid-column:1/-1"':""}>${t}</em>`).join("")}</div></div></div>`}).join("")}</div>
@@ -1900,7 +1900,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v229";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v230";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

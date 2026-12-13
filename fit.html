@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a1810">
+<title>보습학원 시간 맞추기</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a1810}
+button,input,select{font:inherit;color:inherit}
+.w{max-width:560px;margin:0 auto;padding:16px 16px 90px}
+.back{display:inline-block;margin-bottom:8px;color:#7a6555;text-decoration:none;font-size:14px}
+h1{font-size:21px;margin:4px 0}.sub{font-size:13px;color:#7a6555;margin:0 0 12px;line-height:1.6}
+.c{background:#fff;border:1.5px solid #e6d8c6;border-radius:16px;padding:14px;margin-bottom:12px}.c h2{font-size:15px;margin:0 0 10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:64px;border:1.5px solid #e6d8c6;background:#fff;border-radius:99px;padding:8px 4px;font-weight:800;font-size:13px;cursor:pointer}.seg button.on{background:#2a1810;color:#fff;border-color:#2a1810}
+.lbl{font-size:12.5px;color:#7a6555;margin:12px 0 6px;font-weight:700}
+select{width:100%;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;background:#fbf6ef;font-weight:700}
+.it{background:#fbf6ef;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.it .t{display:flex;gap:6px;align-items:center}.it input[type=text]{flex:1;min-width:0;border:1.5px solid #e6d8c6;border-radius:10px;padding:8px 10px;background:#fff;font-weight:700}
+.it .x{border:0;background:none;color:#b0563b;font-weight:900;font-size:18px;padding:4px 6px;cursor:pointer}
+.dy{display:flex;gap:4px;margin:8px 0}.dy button{flex:1;border:1.5px solid #e6d8c6;background:#fff;border-radius:9px;padding:7px 0;font-weight:800;font-size:13px;cursor:pointer}.dy button.on{background:#c45a2a;border-color:#c45a2a;color:#fff}
+.tm{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700}.tm select{padding:8px;flex:1}
+.add{display:block;width:100%;text-align:center;border:1.5px dashed #d9c6ad;background:none;border-radius:12px;padding:10px;font-weight:800;color:#7a6555;font-size:13.5px;cursor:pointer}
+.rec{background:#2a1810;color:#fff;border-radius:16px;padding:14px;margin-bottom:12px}.rec>small{color:#f9c53a;font-weight:800;font-size:12.5px}
+.rec em{font-style:normal;font-size:11.5px;font-weight:800;background:#f9c53a;color:#2a1810;border-radius:99px;padding:2px 8px;display:inline-block;margin-top:10px}
+.op{display:block;width:100%;text-align:left;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;margin-top:8px;color:#fff;cursor:pointer}
+.op b{display:block;font-size:16px}.op span{font-size:12.5px;opacity:.8}.op.on{border-color:#f9c53a;background:rgba(249,197,58,.16)}
+.r2 em{background:#fff}.none{font-size:13px;opacity:.8;margin:8px 0 0}
+table{width:100%;border-collapse:separate;border-spacing:5px}th{font-size:12.5px;color:#7a6555;font-weight:800}
+td{border-radius:12px;padding:6px 3px;text-align:center;font-size:12px;font-weight:800;line-height:1.3;height:54px}
+td small{display:block;font-weight:600;font-size:11px}td.h{background:transparent;font-size:14px;width:40px}
+.ok{background:#e6f5ea;color:#1d5c30;border:1.5px solid #9fd5ae}.no{background:#f1ece5;color:#a8998a}.full{background:#fde8e4;color:#b0563b}.nil{background:#faf7f3;color:#cbbfb2}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#7a6555;margin-top:4px}.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.note{font-size:12px;color:#7a6555;margin:8px 2px 0;line-height:1.6}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(246,239,230,.96);border-top:1px solid #e6d8c6;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar div{max-width:560px;margin:0 auto;display:flex;gap:8px}.bar button{flex:1;border:0;border-radius:12px;padding:13px;font-weight:900;font-size:14.5px;background:#f9c53a;cursor:pointer}.bar button.s{background:#fff;border:1.5px solid #e6d8c6}
+.bar button:disabled{opacity:.45}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}.sh[hidden]{display:none}
+.sh form{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:560px;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sh h3{margin:0 0 6px;font-size:17px}.sh p{margin:0 0 12px;font-size:13px;color:#7a6555;line-height:1.6}
+.sh input{width:100%;border:1.5px solid #e6d8c6;border-radius:12px;padding:12px;margin-bottom:8px;font-weight:700}
+.sh .row{display:flex;gap:8px}.sh .row button{flex:1;border:0;border-radius:12px;padding:13px;font-weight:900;background:#f9c53a;cursor:pointer}.sh .row button.s{background:#f1ece5}
+.msg{text-align:center;color:#7a6555;font-size:14px;padding:20px 0}
+</style>
+</head>
+<body>
+<div class="w">
+<a class="back" id="back" href="./#home">‹ 처음으로</a>
+<h1>🗓️ 보습학원 시간 맞추기</h1>
+<p class="sub">다니는 보습학원 시간을 넣으면 우리 학원에서 다닐 수 있는 반을 찾아 드려요.</p>
+
+<div class="c"><h2>1. 언제 기준으로 볼까요?</h2>
+<div class="seg" id="term"><button type="button" data-v="t">학기 중</button><button type="button" data-v="v">방학</button></div>
+<div id="schoolBox"><div class="lbl">평일 학교 끝나는 시간</div><select id="school"></select></div>
+<div class="lbl">이동 시간 (보습학원·학교와 우리 학원 사이)</div>
+<div class="seg" id="buf"><button type="button" data-v="0">없음</button><button type="button" data-v="30">30분</button><button type="button" data-v="60">1시간</button></div>
+<div class="lbl">배우고 싶은 과목</div><div class="seg" id="grp"></div>
+<div class="lbl">일주일에 몇 번 다닐까요?</div>
+<div class="seg" id="need"><button type="button" data-v="2">주 2회</button><button type="button" data-v="3">주 3회</button></div>
+</div>
+
+<div class="c"><h2>2. 보습학원 시간</h2><div id="bos"></div><button type="button" class="add" id="addB">+ 보습학원 시간 더하기</button></div>
+
+<div class="rec" id="rec"><p class="msg" style="color:#fff">반 정보를 불러오는 중…</p></div>
+
+<div class="c"><h2>3. 요일별로 다닐 수 있는 시간</h2><div id="grid"></div>
+<div class="lg"><span style="--c:#9fd5ae">가능</span><span style="--c:#d9cfc3">학교·보습과 겹침</span><span style="--c:#f3b3a5">마감</span></div>
+<p class="note">위 추천 칸에서 일정을 눌러 고른 뒤 상담을 신청하면 원장님이 시간표를 확인하고 연락드려요. 자리는 '다음 반' 기준이에요.</p></div>
+</div>
+
+<div class="bar"><div><button type="button" class="s" id="copy">결과 복사</button><button type="button" id="apply" disabled>일정을 골라 주세요</button></div></div>
+
+<div class="sh" id="sh" hidden><form id="fm">
+<h3>이 일정으로 상담 신청</h3><p id="shTxt"></p>
+<input id="nm" placeholder="이름" maxlength="20" autocomplete="name" required>
+<input id="ph" placeholder="휴대폰 번호" inputmode="numeric" maxlength="13" autocomplete="tel" required>
+<div class="row"><button type="button" class="s" id="shX">닫기</button><button type="submit" id="shGo">신청하기</button></div>
+</form></div>
+
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+var $=function(i){return document.getElementById(i)};
+var DAYS=["월","화","수","목","금","토","일"],SL=[["오전",600,780,"10~13"],["오후",840,1020,"14~17"],["저녁",1140,1320,"19~22"]];
+var ADM=false;try{ADM=/[?&]adm=1/.test(location.search)&&!!localStorage.getItem("gjat")}catch(_){}
+if(ADM){$("back").href="./#student";$("back").textContent="‹ 관리자 화면";$("apply").style.display="none"}
+var GR=[["바리스타",/바리스타/],["제과",/구움과자|마카롱|타르트|케이크|제과(?!기능사)/],["제빵",/제빵(?!기능사)|블랑제/],["자격증",/기능사/],["창업·취업",/창업|취업/]];
+function grpOf(c){if(/기능사/.test(c))return"자격증";if(/창업|취업/.test(c))return"창업·취업";for(var i=0;i<GR.length;i++)if(GR[i][1].test(c))return GR[i][0];return""}
+var S={term:"t",school:"16:30",buf:"30",grp:"제과",need:"2",bos:[{n:"",d:[],s:"18:00",e:"20:00"}]};
+try{var sv=JSON.parse(localStorage.getItem("gjfit")||"null");if(sv&&sv.bos)S=Object.assign(S,sv)}catch(_){}
+function save(){try{localStorage.setItem("gjfit",JSON.stringify(S))}catch(_){}}
+var L=[],PICK=null;
+var mn=function(t){var p=String(t).split(":");return (+p[0])*60+(+p[1]||0)};
+var hm=function(m){var h=Math.floor(m/60),x=m%60;return (h<12?"오전 ":"오후 ")+(h>12?h-12:h)+"시"+(x?" "+x+"분":"")};
+var esc=function(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+// 선택지
+(function(){var o="";for(var m=14*60;m<=19*60;m+=30){var v=Math.floor(m/60)+":"+(m%60?"30":"00");o+='<option value="'+v+'">'+hm(m)+'</option>'}$("school").innerHTML=o})();
+function tOpts(v){var o="";for(var m=7*60;m<=23*60;m+=10){var x=("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2);o+='<option value="'+x+'"'+(x===v?" selected":"")+'>'+x+'</option>'}return o}
+function segs(){[["term","term"],["buf","buf"],["need","need"],["grp","grp"]].forEach(function(a){var el=$(a[0]);[].forEach.call(el.children,function(b){b.classList.toggle("on",b.dataset.v===S[a[1]])})});
+ $("schoolBox").style.display=S.term==="t"?"":"none";$("school").value=S.school}
+function drawBos(){$("bos").innerHTML=S.bos.map(function(b,i){return '<div class="it" data-i="'+i+'"><div class="t"><input type="text" data-k="n" placeholder="과목 (예: 수학)" maxlength="10" value="'+esc(b.n)+'"><button type="button" class="x" data-del="'+i+'" aria-label="지우기">✕</button></div>'+
+ '<div class="dy">'+DAYS.map(function(d){return '<button type="button" data-day="'+d+'" class="'+(b.d.indexOf(d)>-1?"on":"")+'">'+d+'</button>'}).join("")+'</div>'+
+ '<div class="tm"><select data-k="s">'+tOpts(b.s)+'</select>~<select data-k="e">'+tOpts(b.e)+'</select></div></div>'}).join("")}
+$("bos").addEventListener("click",function(e){var t=e.target,it=t.closest(".it");if(!it)return;var b=S.bos[+it.dataset.i];
+ if(t.dataset.del!=null){S.bos.splice(+t.dataset.del,1);drawBos();run();return}
+ if(t.dataset.day){var k=b.d.indexOf(t.dataset.day);if(k>-1)b.d.splice(k,1);else b.d.push(t.dataset.day);t.classList.toggle("on");run()}});
+$("bos").addEventListener("input",function(e){var t=e.target,it=t.closest(".it");if(!it||!t.dataset.k)return;S.bos[+it.dataset.i][t.dataset.k]=t.value;run()});
+$("addB").onclick=function(){S.bos.push({n:"",d:[],s:"18:00",e:"20:00"});drawBos();run()};
+["term","buf","need","grp"].forEach(function(id){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S[id]=b.dataset.v;segs();run()})});
+$("school").onchange=function(){S.school=this.value;run()};
+// 계산
+function cellsFor(){var buf=+S.buf,se=mn(S.school),G={},OK={};
+ var cls=L.filter(function(o){return grpOf(o.c)===S.grp});
+ DAYS.forEach(function(d){G[d]=SL.map(function(){return{st:"nil",o:null}})});
+ cls.forEach(function(o){var a=mn(o.a),b=mn(o.b);o.days=o.d.split("").filter(function(x){return DAYS.indexOf(x)>-1});
+  o.days.forEach(function(d){SL.forEach(function(sl,si){if(!(a<sl[2]&&b>sl[1]))return;
+   var st="ok",why="";
+   if(S.term==="t"&&DAYS.indexOf(d)<5&&a<se+buf){st="no";why="학교"}
+   if(st==="ok")S.bos.forEach(function(x){if(st!=="ok"||x.d.indexOf(d)<0)return;var s=mn(x.s),e2=mn(x.e);if(e2<=s)return;if(a<e2+buf&&b>s-buf){st="no";why="겹침|"+(x.n||"보습")}});
+   if(st==="ok"&&o.left<=0)st="full";
+   if(st==="ok"){OK[d]=OK[d]||[];if(OK[d].indexOf(o)<0)OK[d].push(o)}
+   var cur=G[d][si],rank={ok:3,full:2,no:1,nil:0};
+   if(rank[st]>rank[cur.st]||(st===cur.st&&st==="ok"&&o.left>cur.o.left))G[d][si]={st:st,o:o,why:why}})})});
+ return{G:G,cls:cls,OK:OK}}
+function label(o){return o.a.replace(/^0/,"")+"~"+o.b.replace(/^0/,"")}
+function slotName(o){var a=mn(o.a),b=mn(o.b);return SL.filter(function(s){return a<s[2]&&b>s[1]}).map(function(s){return s[0]}).join("·")}
+var REC={first:[],second:[]};
+function run(){save();if(!L.length)return;var R=cellsFor(),G=R.G,N=+S.need;
+ var showDays=DAYS.filter(function(d){return G[d].some(function(c){return c.st!=="nil"})});
+ $("grid").innerHTML=showDays.length?'<table><tr><th></th>'+SL.map(function(s){return '<th>'+s[0]+'<br>'+s[3]+'</th>'}).join("")+'</tr>'+showDays.map(function(d){return '<tr><td class="h">'+d+'</td>'+G[d].map(function(c){
+  if(c.st==="nil")return '<td class="nil">반 없음</td>';
+  if(c.st==="no"){var w=c.why.split("|");return '<td class="no">'+(w[0]==="학교"?"학교":"겹침")+(w[1]?'<small>'+esc(w[1])+'</small>':'')+'</td>'}
+  if(c.st==="full")return '<td class="full">마감<small>'+esc(c.o.c)+'</small></td>';
+  return '<td class="ok">가능<small>남은 '+c.o.left+'자리</small><small>'+esc(c.o.c)+'</small></td>'}).join("")+'</tr>'}).join("")+'</table>':'<p class="msg">이 과목은 지금 열린 반이 없어요.</p>';
+ // 하루 단위 가능한 선택지 (요일 → 반 목록)
+ var opt={};DAYS.forEach(function(d){if(R.OK[d]&&R.OK[d].length)opt[d]=R.OK[d].slice().sort(function(x,y){return mn(x.a)-mn(y.a)})});
+ // 1순위: 한 반의 요일을 모두 다닐 수 있음 (붙은 요일)
+ var first=R.cls.filter(function(o){return o.days.length===N&&o.left>0&&o.days.every(function(d){return (opt[d]||[]).indexOf(o)>-1})}).sort(function(x,y){return y.left-x.left});
+ var pairSets={};R.cls.forEach(function(o){if(o.days.length===N)pairSets[o.days.join("")]=1});
+ // 차순위: 따로 떨어진 요일 조합 전부
+ var ds=DAYS.filter(function(d){return opt[d]}),second=[];
+ (function comb(st,acc){if(acc.length===N){if(!pairSets[acc.join("")])second.push(acc.slice());return}for(var i=st;i<ds.length;i++){acc.push(ds[i]);comb(i+1,acc);acc.pop()}})(0,[]);
+ REC={first:first,second:second,opt:opt};
+ var h='<small>✨ 이렇게 다니면 돼요 (주 '+N+'회)</small><div><em>1순위 · 붙은 요일</em></div>';
+ h+=first.length?first.map(function(o,i){var k="f"+i;return '<button type="button" class="op'+(PICK===k?" on":"")+'" data-pick="'+k+'"><b>'+o.days.join("·")+' '+slotName(o)+' '+label(o)+'</b><span>'+esc(o.c)+' · '+esc(o.st)+(/^\d/.test(o.st)?" 시작":"")+' · 남은 '+o.left+'자리</span></button>'}).join(""):'<p class="none">같은 반으로 붙은 요일에 다닐 수 있는 시간이 없어요.</p>';
+ h+='<div class="r2"><em>다음으로 가능 · 따로 떨어진 요일</em></div>';
+ h+=second.length?second.map(function(c,i){var k="s"+i;return '<button type="button" class="op'+(PICK===k?" on":"")+'" data-pick="'+k+'"><b>'+c.join(" + ")+'</b><span>'+c.map(function(d){return d+" "+opt[d].map(function(o){return slotName(o)+"("+o.c+")"}).join("·")}).join(" / ")+'</span></button>'}).join(""):'<p class="none">따로 떨어진 요일로 다닐 수 있는 조합이 없어요.</p>';
+ $("rec").innerHTML=h;if(PICK&&!pickTxt())PICK=null;$("apply").disabled=!PICK;$("apply").textContent=PICK?"이 일정으로 상담 신청":"일정을 골라 주세요"}
+$("rec").addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;PICK=PICK===b.dataset.pick?null:b.dataset.pick;run()});
+function pickTxt(){if(!PICK)return"";var i=+PICK.slice(1);
+ if(PICK[0]==="f"){var o=REC.first[i];return o?o.days.join("·")+" "+slotName(o)+" "+label(o)+" "+o.c+" ("+o.st+")":""}
+ var c=REC.second[i];return c?c.map(function(d){return d+" "+REC.opt[d].map(function(o){return slotName(o)+"("+o.c+")"}).join("·")}).join(" + "):""}
+function bosTxt(){return S.bos.filter(function(b){return b.d.length}).map(function(b){return (b.n||"보습")+" "+b.d.join("")+" "+b.s+"-"+b.e}).join(", ")}
+function condTxt(){return (S.term==="t"?"학기 중·학교 "+S.school+" 끝":"방학")+(+S.buf?"·이동 "+S.buf+"분":"")}
+$("copy").onclick=function(){var N=+S.need,t="[보습학원 시간 맞추기] "+S.grp+" · 주 "+N+"회\n기준: "+condTxt()+"\n보습: "+(bosTxt()||"없음")+"\n\n1순위 (붙은 요일)\n"+(REC.first.length?REC.first.map(function(o){return "- "+o.days.join("·")+" "+slotName(o)+" "+label(o)+" "+o.c+" · 남은 "+o.left+"자리"}).join("\n"):"- 없음")+
+ "\n\n다음으로 가능 (따로 떨어진 요일)\n"+(REC.second.length?REC.second.map(function(c){return "- "+c.map(function(d){return d+" "+REC.opt[d].map(function(o){return slotName(o)+"("+o.c+")"}).join("·")}).join(" + ")}).join("\n"):"- 없음");
+ var done=function(){$("copy").textContent="복사했어요";setTimeout(function(){$("copy").textContent="결과 복사"},1500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt("아래 내용을 복사하세요",t)});else prompt("아래 내용을 복사하세요",t)};
+$("apply").onclick=function(){if(!PICK)return;$("shTxt").textContent=S.grp+" · "+pickTxt();$("sh").hidden=false};
+$("shX").onclick=function(){$("sh").hidden=true};
+$("fm").onsubmit=function(e){e.preventDefault();var n=$("nm").value.trim(),p=$("ph").value.replace(/\D/g,"");
+ if(!n||!/^01\d{8,9}$/.test(p)){alert("이름과 휴대폰 번호를 확인해 주세요.");return}
+ $("shGo").disabled=true;$("shGo").textContent="보내는 중…";
+ var u=API+"?a=lead&k=fit&n="+encodeURIComponent(n)+"&p="+p+"&s="+encodeURIComponent(S.grp+" 주"+S.need+"회")+"&t="+encodeURIComponent(pickTxt())+"&d="+encodeURIComponent("보습 "+(bosTxt()||"없음")+" / "+condTxt())+"&f=fit";
+ fetch(u).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;$("fm").innerHTML='<h3>신청했어요 🙌</h3><p>원장님이 시간표를 확인하고 연락드릴게요.<br>문의 ☎ 062-714-2605</p><div class="row"><button type="button" class="s" onclick="document.getElementById(\'sh\').hidden=true">닫기</button></div>'})
+ .catch(function(){$("shGo").disabled=false;$("shGo").textContent="신청하기";alert("보내지 못했어요. 잠시 뒤 다시 눌러 주세요.")})};
+function grpBtns(){var have={};L.forEach(function(o){var g=grpOf(o.c);if(g)have[g]=1});var gs=GR.map(function(g){return g[0]}).filter(function(g){return have[g]});
+ if(gs.indexOf(S.grp)<0)S.grp=gs[0]||"제과";$("grp").innerHTML=gs.map(function(g){return '<button type="button" data-v="'+g+'">'+g+'</button>'}).join("");segs()}
+segs();drawBos();
+try{var c=JSON.parse(localStorage.getItem("gjfitc")||"null");if(c&&c.list){L=c.list;grpBtns();run()}}catch(_){}
+fetch(API+"?a=fit",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;L=j.list||[];try{localStorage.setItem("gjfitc",JSON.stringify(j))}catch(_){}grpBtns();run()})
+ .catch(function(){if(!L.length)$("rec").innerHTML='<p class="msg" style="color:#fff">반 정보를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'});
+})();
+</script>
+</body>
+</html>

@@ -59,6 +59,10 @@ function draw(j){var d=j.day,c=j.cur,p=j.prev,T=j.today,mx=Math.max.apply(null,j
  '<div class="ch"><span>등록 '+d.reg+'명</span><span>'+(d.rfN?"환불 "+d.rfN+"건":"환불 없음")+'</span><span>어제 '+won(yd)+'</span></div>'+
  (d.rfN?'<div class="row"><span>환불</span><b class="rf">− '+won(d.rfAmt)+'</b></div><div class="nt"><span>오늘 순매출 (환불 제외)</span><b>'+won(sl-d.rfAmt)+'</b></div>':'')+
  (d.card!=null?'<div class="row"><span>💳 카드</span><b>'+won(d.card)+'</b></div><div class="row"><span>💵 현금</span><b>'+won(d.cash)+'</b></div>':'')+'</div>'})()+
+ (function(){var q=j.cin;if(!q)return "";var u=q.up.filter(function(x){return x.d>=T});return '<div class="sec"><h2>🏦 카드 입금 예정</h2>'+
+ (u.length?u.map(function(x){return '<div class="row"><span>'+(x.d===T?'오늘':md(x.d))+'('+wd(x.d)+') · '+x.n+'건</span><b>'+won(x.a)+'</b></div>'}).join(""):'<div class="row"><span>입금 예정 없음</span><b>-</b></div>')+'</div>'})()+
+
+
  '<div class="sec"><h2>📋 오늘 하루</h2><div class="g4">'+
  '<div class="k"><small>새 문의</small><b>'+d.inq+'</b><i>어제 '+d.inqY+'명</i></div>'+
  '<div class="k"><small>상담</small><b>'+d.cs.all+'</b><i>완료'+d.cs.done+'·예정'+d.cs.plan+'</i></div>'+

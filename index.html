@@ -1090,6 +1090,13 @@ hobby:{name:"취미",line:"집에서 직접 만들어 보기",
   extra:["취미로 시작해 자격증·창업으로 이어가는 분도 많아요","처음엔 오븐 하나와 기본 도구만으로 충분해요"]}}
 };
 const CERT={
+all:{title:"바리스타·제과제빵기능사,<br>자격증까지 한 번에",
+ lead:"바리스타 2급부터 제과·제빵기능사 40품목까지, 시험에 나오는 그대로 연습합니다.",
+ course:"자격증 과정",facts:[["과정","2가지"],["바리스타 2급","3주"],["제과제빵기능사","4개월"]],
+ learn:[["바리스타 2급","추출·핸드드립·카푸치노 6회, 배운 자리에서 2급 시험"],["제과 20품목","기능사 실기 시험 출제 품목 전체"],["제빵 20품목","기능사 실기 시험 출제 품목 전체"],["시간 관리","시험 시간 안에 완성하는 순서 연습"]],
+ who:"바리스타·제과제빵 자격증을 따고 싶은 분",result:"바리스타 2급 · 제과·제빵기능사 자격증 취득",
+ point:"광주점 제과제빵기능사 합격률 80% 이상. 실제 시험처럼 시간을 재며 반복 연습합니다.",
+ field:{t:"자격증 시험 안내",extra:["제과·제빵기능사: 국가기술자격 — 한국산업인력공단(큐넷)에서 시행해요","필기: 객관식 60문항·60분, 60점 이상 합격 (컴퓨터 시험)","실기: 출제 품목 중 하나를 시험장에서 직접 만들어요, 60점 이상 합격","필기에 합격하면 2년 동안 필기 없이 실기에 응시할 수 있어요","제과기능사와 제빵기능사는 따로 응시해요","바리스타 자격증: 민간자격이에요 — 학원에서 배운 자리 그대로 응시해요"],exam:true}},
 barista:{title:"바리스타 자격증, 배운 자리에서 응시",
  lead:"2급부터 1급까지 단계별로 배우고, 학원 자체 시험으로 연습하던 그 자리에서 응시합니다.",
  course:"바리스타 자격증 과정",facts:[["기간","1~2개월"],["수업","주 2회"],["반","월화·목금"]],
@@ -1888,9 +1895,8 @@ function render(){
   if(!m.dataset.lk){m.dataset.lk="1";m.addEventListener("click",myLock,true);m.addEventListener("change",e=>{if(m.classList.contains("ro"))e.stopPropagation()},true)}}
  else if(k==="notice"){document.getElementById("v-notice").classList.add("on");seeNotice()}
  else if(C[k]){
-  if(k==="cert"){const d=CERT[certTab];
-   const tabs=`<div class="tabs" role="tablist"><button role="tab" data-t="barista" aria-selected="${certTab==="barista"}">바리스타</button><button role="tab" data-t="baking" aria-selected="${certTab==="baking"}">제과제빵기능사</button></div>`;
-   det.innerHTML=head("cert","자격증",d,tabs)+body("cert",d,false);
+  if(k==="cert"){const d=CERT.all; /* 위쪽 바리스타·제과제빵기능사 탭 없이 한 화면으로 (2026-12-13) */
+   det.innerHTML=head("cert","자격증",d,"")+body("cert",d,false);
    for(const b of det.querySelectorAll("[data-t]"))b.onclick=()=>{certTab=b.dataset.t;render()};
   }else det.innerHTML=head(k,C[k].name,C[k])+body(k,C[k],C[k].locked);
   det.classList.add("on");

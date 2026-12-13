@@ -704,7 +704,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .cfa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cfa div{background:#fff8e6;border-radius:12px;padding:10px 12px}.cfa b{display:block;font-size:15px}.cfa small{font-size:13px;color:#6b5e58}#cafeOv{position:fixed;inset:0;z-index:9999;background:#2a1810;display:flex;flex-direction:column}#cafeOv[hidden]{display:none}#cafeOv .cfh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));color:#fff}#cafeOv .cfh button{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700}#cafeOv iframe{flex:1;width:100%;border:0;background:#fff8f3}
 .rgx .csh{font-size:12.5px;font-weight:800;color:var(--sub);margin:0;padding:10px 12px 6px;background:#faf5ee}.rgx .csh:first-child{margin-top:4px}
 .stmy{position:fixed;inset:0;z-index:9999;background:rgba(20,12,8,.5);display:flex;align-items:flex-end;justify-content:center}.stmb{background:#f6f1ea;width:100%;max-width:480px;max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}.stmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.stmh b{font-size:18px}.stmx{border:0;background:#e9e0d4;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}.stms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.stms div{background:#fff;border-radius:14px;padding:12px;text-align:center}.stms b{display:block;font-size:22px;margin:2px 0}.stms small{color:#8a7768;font-size:12.5px}.stmi{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px}.stmi>div{display:flex;justify-content:space-between;align-items:center;gap:8px}.stmi b{font-size:15.5px}.stmi small{display:block;color:#8a7768;font-size:12.5px;margin:4px 0 2px;line-height:1.5}.stmi em{font-style:normal;font-weight:800;font-size:15px}.stmt{font-size:11.5px;font-weight:700;border-radius:8px;padding:2px 8px;white-space:nowrap}.stmt.ok{background:#e3f4e8;color:#1d5c30}.stmt.wt{background:#fff4dc;color:#7a5200}.stmt.cx{background:#f6e1e1;color:#a32d2d}.stmn{color:#8a7768;text-align:center;margin:10px 0}
-</style>
+.kidbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.kidb{border:1.5px solid #e6d8c6;background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}</style>
 </head>
 <body>
 <div class="app">
@@ -759,7 +759,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
     <form class="code" id="codeForm">
       <label for="code">휴대폰 번호 11자리</label>
       <input id="code" inputmode="numeric" enterkeyhint="go" autocomplete="off" name="gj-code-nofill" maxlength="13">
-      <label class="parck"><input type="checkbox" id="parMode"> 학부모님이세요? 아이 휴대폰 번호로 들어와요</label>
+      <label class="parck"><input type="checkbox" id="parMode"> 학부모님이세요? 체크하고 학부모님 휴대폰 번호를 넣어 주세요</label>
       <button class="btn" type="submit">확인하기</button>
       <p class="msg" id="codeMsg">번호로 조회가 안 되면 원장님 카톡이나 전화로 문의해 주세요.</p>
     </form>
@@ -1906,7 +1906,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v232";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v233";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -1915,11 +1915,21 @@ try{if(location.protocol==="https:"){const APPV="gjapp-v232";let need=false;
 const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
 document.getElementById("codeForm").addEventListener("submit",async e=>{e.preventDefault();
  const msg=document.getElementById("codeMsg"),btn=e.target.querySelector("button");
- const v=document.getElementById("code").value.replace(/\D/g,"");try{document.getElementById("code").blur()}catch(_){}
+ let v=document.getElementById("code").value.replace(/\D/g,"");try{document.getElementById("code").blur()}catch(_){}
  if(hv(v)===3597489321){msg.textContent="";document.getElementById("code").value="";admLogin(v);showAdmin();return}
   if(/^099\d{8}$/.test(v)){gstLogin(v,msg);return}
  showMine("",[]);
  if(v.length!==11){msg.textContent="휴대폰 번호 11자리를 입력해 주세요.";return}
+ /* 학부모 확인 (2026-12-14): 학부모 체크 + 학부모 번호 → 서버가 아이를 찾아 줘요. 아이 번호로는 학부모로 못 들어와요 */
+ const pmk=document.getElementById("parMode");
+ if(pmk&&pmk.checked){const pc=window.PARC;window.PARC=null;
+  try{msg.textContent="학부모님 번호를 확인하고 있어요…";const pr=await fetch(API+"?p="+v+"&par=1"+(pc!=null?"&c="+pc:"")).then(r=>r.json());
+   if(pr.kids&&pr.kids.length){msg.innerHTML="자녀를 골라 주세요.<span class=\"kidbs\">"+pr.kids.map((k,i)=>'<button type="button" class="kidb" data-c="'+i+'">'+String(k.n||"").replace(/[&<>"]/g,"")+'</button>').join("")+"</span>";
+    msg.querySelectorAll(".kidb").forEach(b=>b.onclick=()=>{window.PARC=b.dataset.c;const f=document.getElementById("codeForm");f.requestSubmit?f.requestSubmit():btn.click()});return}
+   if(!pr.parKid){msg.textContent=pr.parNo==="stu"?"학생 번호예요. 학부모님 휴대폰 번호를 넣어 주세요.":"학부모 번호로 등록돼 있지 않아요. 원장님께 학부모 번호 등록을 요청해 주세요.";return}
+   try{localStorage.setItem("gjpar","1");localStorage.setItem("gjparp",v)}catch(_){}v=pr.parKid;msg.textContent=""}
+  catch(_){msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요.";return}}
+ else{try{localStorage.setItem("gjpar","0");localStorage.removeItem("gjparp")}catch(_){}}
  /* 같은 기기에서 다시 조회하면 저장해 둔 내 수업을 바로 보여 주고, 최신 내용은 뒤에서 받아 바꿔요 (2026-12-09 속도 개선) */
  let mc=null;try{mc=JSON.parse(localStorage.getItem("gjmc")||"null")}catch(_){}
  const fast=!!(mc&&mc.p===v&&mc.d&&mc.d.ok&&mc.d.list&&mc.d.list.length&&Date.now()-(mc.t||0)<30*864e5);
@@ -1931,7 +1941,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
   if(d.ok&&d.list&&d.list.length){try{localStorage.setItem("gjmc",JSON.stringify({p:v,d,t:Date.now()}))}catch(_){}}else{try{localStorage.removeItem("gjmc")}catch(_){}if(fast)showMine("",[])}
   if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"");localStorage.setItem("gjstaffp",v)}catch(_){}try{feeLoad()}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 입시 정보를 모두 볼 수 있고, 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);ldOff();return}
   if(d.ok&&d.list&&d.list.length){msg.textContent="";mineSet(d);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs"),nw=window.STU_ACTIVE===false?"0":"1";localStorage.setItem("gjs",nw);if(was!==nw){stat(true);tagPush();drawNotice()}}catch(_){}}
-  else msg.textContent="이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
+  else msg.textContent=d.gd?"학부모님 번호예요. 위의 '학부모님이세요?'에 체크하고 다시 확인해 주세요.":"이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
  }catch(_){if(!fast)msg.textContent="잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요."}
  ldOff();});
 /* 번호 칸은 접속할 때마다 빈칸 (2026-12-08) · 숫자패드 엔터/이동으로 바로 확인 + 숫자패드 내리기 */
@@ -2772,7 +2782,7 @@ const PAR_API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8R
 .rfx h4{margin:0 0 6px;font-size:18px}.rfx p{font-size:13.5px;line-height:1.6;color:#5f4a3a;margin:6px 0}.rfx table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}.rfx table{table-layout:fixed}.rfx td{border-top:1px solid #eee3d6;padding:8px 4px;vertical-align:top;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.rfx td:first-child{color:#7a6555;width:46%}
 .rfx .rfo{background:#faf5ee;border-radius:12px;padding:10px 12px;color:#3a2e26}.rfx .rfo b{color:#2a1810}.rfx .rfb{display:flex;gap:8px;margin-top:14px}.rfx .rfb a,.rfx .rfb button{flex:1;text-align:center;border-radius:12px;padding:12px;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}.rfx .rfb a{background:#f9c53a;color:#2a1810}.rfx .rfb button{background:#f1e9dd;color:#5f4a3a}`;
  document.head.appendChild(st);
- const ck=document.getElementById("parMode");if(ck){ck.checked=parOn();ck.addEventListener("change",()=>{try{localStorage.setItem("gjpar",ck.checked?"1":"0")}catch(_){}if(LAST)panel(LAST[0],LAST[1])})}
+ const ck=document.getElementById("parMode");if(ck){ck.checked=parOn();/* 학부모 화면은 학부모 번호로 확인했을 때만 켜져요 (2026-12-14) — 체크는 들어올 때 고르는 용도 */ck.addEventListener("change",()=>{})}
  const md=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?(+m[2])+"월 "+(+m[3])+"일":""};
  const d0=s=>{const t=new Date(String(s).slice(0,10)+"T00:00:00");return isNaN(t)?null:t};
  function panel(name,list){

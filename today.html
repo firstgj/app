@@ -78,15 +78,15 @@ function draw(j){var d=j.day,c=j.cur,p=j.prev,T=j.today,mx=Math.max.apply(null,j
  '<div class="note">✨ <b>오늘의 한 줄</b><br>'+line(j)+'</div>';
  $("st").textContent=j.at.slice(11)+" 기준";}
 var busy=false;
-function load(){if(busy)return;busy=true;$("st").innerHTML='<span class="spin"></span>최신 숫자 확인 중';
- fetch(API+"?a=tdy&k="+K,{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+function load(f){if(busy)return;busy=true;$("st").innerHTML='<span class="spin"></span>최신 숫자 확인 중';
+ fetch(API+"?a=tdy"+(f===1?"&f=1":"")+"&k="+K,{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.ok){$("box").innerHTML='<p class="msg">이 링크로는 볼 수 없어요.<br>받은 링크를 다시 열어 주세요.</p>';$("st").textContent="";return}
   try{localStorage.setItem("gjtb_c",JSON.stringify(j))}catch(e){}draw(j)})
  .catch(function(){$("st").textContent="인터넷 연결을 확인해 주세요"}).then(function(){busy=false})}
 if(!K){$("box").innerHTML='<p class="msg">받은 링크로 열어 주세요.</p>';return}
 try{var c=JSON.parse(localStorage.getItem("gjtb_c")||"null");if(c&&c.ok)draw(c)}catch(e){}
 try{if(Q.has("k"))history.replaceState(null,"",location.pathname)}catch(e){}
-$("rf").onclick=load;load();setInterval(function(){if(!document.hidden)load()},180000);
+$("rf").onclick=function(){load(1)};load();setInterval(function(){if(!document.hidden)load()},180000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
 })();
 </script>

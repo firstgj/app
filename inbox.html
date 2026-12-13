@@ -173,7 +173,9 @@ async function load(){
  let j;
  if(window.GJDEMO)j=fake();
  else{if(!TK){$("list").innerHTML="<p class='msg'>관리자 화면에서 관리자 번호를 먼저 넣어 주세요.</p>";return}
-  try{j=await post({a:"apl"})}catch(_){$("list").innerHTML="<p class='msg'>인터넷 연결을 확인해 주세요.</p>";return}
+  /* 빠르게 보기 (2026-12-13): 지난번 목록을 먼저 바로 보여 주고, 새 목록이 오면 바꿔 그려요 */
+  let shown=false;try{const c=JSON.parse(localStorage.getItem("gjapl")||"null");if(c&&c.j&&c.j.ok&&Date.now()-c.t<864e5){L=c.j.list||[];W=c.j.wait||[];draw();shown=true}}catch(_){}
+  try{j=await post({a:"apl"});if(j.ok)try{localStorage.setItem("gjapl",JSON.stringify({t:Date.now(),j}))}catch(_){}}catch(_){if(shown)toast("인터넷 연결이 불안해 지난번 목록을 보여 드려요.");else $("list").innerHTML="<p class='msg'>인터넷 연결을 확인해 주세요.</p>";return}
   if(!j.ok){$("list").innerHTML=`<p class='msg'>${j.auth===false?"관리자 확인이 풀렸어요. 관리자 화면에서 번호를 다시 넣어 주세요.":"불러오지 못했어요."}</p>`;return}}
  L=j.list||[];W=j.wait||[];draw()}
 load();

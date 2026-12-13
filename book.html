@@ -128,6 +128,7 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 
 
 
+
 <div class="foot">퍼스트바리스타제과제빵학원 광주점<br>광주 서구 상무중앙로 43 BYC빌딩 6층 · 062-714-2605<br>© 2026 퍼스트바리스타제과제빵학원 광주점</div>
 </div>
 <div class="bar"><div class="in"><a class="call" href="tel:0627142605" aria-label="전화">📞</a><a class="call" href="https://open.kakao.com/o/s1q7R1Yi" target="_blank" rel="noopener" aria-label="카톡 상담">💬</a><a class="btn" href="https://app.firstgj.kr/#home">📱 학원 홈</a></div></div>
@@ -147,16 +148,18 @@ const FROM=src();
  const k=new Date().toLocaleDateString("sv")+"|"+new Date().getHours();if(localStorage.getItem("bkst")===k)return;localStorage.setItem("bkst",k);
  addEventListener("load",()=>{try{fetch(API+"?a=stat&app=book&d="+id+"&i=0&s=0&n=0&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
 (function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;const d=new Date().toLocaleDateString("sv"),u=localStorage.getItem("bkhd")!==d?1:0;if(u)localStorage.setItem("bkhd",d);addEventListener("load",()=>{try{fetch(API+"?a=hit&app=book&u="+u+"&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
+
 let SENT=false;
 function apply(){const m=document.getElementById('fm'),n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.replace(/\D/g,''),d=document.getElementById('fd').value;
  if(SENT){m.textContent='이미 신청됐어요. 곧 연락드릴게요.';return}
  if(!n){m.textContent='이름을 입력해 주세요.';return}
  if(!/^01\d{9}$/.test(p)){m.textContent='휴대폰 번호 11자리를 입력해 주세요.';return}
+ if(!d){m.textContent='희망 날짜를 골라 주세요.';return}
  if(!pick('tm')){m.textContent='희망 시간을 골라 주세요.';return}
  if(!document.getElementById('fa').checked){m.textContent='개인정보 수집·이용에 동의해 주세요.';return}
  const dd=d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):'날짜 미정';
  const b=document.getElementById('fb');b.disabled=true;b.textContent='신청 중...';
- fetch(API+'?a=lead&k=visit&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(pick('fld')+' · '+pick('pur'))+'&t='+encodeURIComponent(pick('tm'))+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;SENT=true;b.textContent='신청 완료';m.style.color='#2f6b4f';m.textContent='신청 완료됐어요. 원장님이 확인하고 방문 시간을 문자로 확정해 드릴게요.'}).catch(()=>{b.disabled=false;b.textContent='방문 예약하기';m.textContent='잠시 후 다시 시도해 주세요. 급하시면 062-714-2605로 전화 주세요.'})}
+ fetch(API+'?a=lead&k=visit&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(pick('fld')+' · '+pick('pur'))+'&t='+encodeURIComponent(pick('tm'))+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;SENT=true;b.textContent='✅ 신청 완료';m.style.color='#2f6b4f';m.innerHTML='방문 예약 신청이 완료됐어요.<br>원장님이 확인하고 확정 문자를 보내 드릴게요.'}).catch(()=>{b.disabled=false;b.textContent='방문 예약하기';m.textContent='잠시 후 다시 시도해 주세요. 급하시면 062-714-2605로 전화 주세요.'})}
 </script>
 </body>
 </html>

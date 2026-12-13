@@ -103,7 +103,7 @@ let TK='';try{TK=localStorage.getItem('gjat')||''}catch(_){}
 let CUR=+(q.get('r')||0),TQ=[];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const post=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
-function pick(it,scroll){CUR=it.r;$('n').value=it.n;$('d').value=md2iso(it.d);const t=tmap(it.t);if(t)$('t').value=t;
+function pick(it,scroll){CUR=it.r;$('n').value=it.n;if(it.tel&&$('p'))$('p').value=it.tel;$('d').value=md2iso(it.d);const t=tmap(it.t);if(t)$('t').value=t;
  const bs=[...document.querySelectorAll('#sub button')];bs.forEach(b=>b.classList.toggle('on',(it.s||'').indexOf(b.dataset.v)>=0));if(!bs.some(b=>b.classList.contains('on')))bs[0].classList.add('on');
  draw();drawTQ();$('done').style.display='block';$('msg').textContent='';if(scroll)$('cv').scrollIntoView({behavior:'smooth'})}
 function drawTQ(){const b=$('tq');
@@ -111,18 +111,18 @@ function drawTQ(){const b=$('tq');
  b.innerHTML='<h2>확정 대기 '+TQ.length+'명</h2>'+(TQ.length?TQ.map((it,i)=>`<div class="it${it.r===CUR?' on':''}" data-i="${i}"><div style="flex:1;min-width:0"><b>${esc(it.n)}</b><small>${esc([it.s,it.t,it.d].filter(Boolean).join(' · '))} · ${esc(it.tel)}</small><small>신청 ${esc(String(it.at).slice(5))}${it.f?' · '+esc(it.f):''}</small></div><a href="tel:${esc(it.tel)}" aria-label="전화">📞</a><a href="sms:${esc(it.tel)}" aria-label="문자">💬</a></div>`).join(''):'<p class="em">보낼 카드가 없어요. 모두 처리했어요.</p>');
  b.querySelectorAll('.it').forEach(el=>el.onclick=e=>{if(e.target.closest('a'))return;pick(TQ[+el.dataset.i],true)})}
 async function loadTQ(){if(!TK){drawTQ();return}
- try{const j=await post({a:'tq',k:TK});if(j.auth===false){TK='';try{localStorage.removeItem('gjat')}catch(_){}}else TQ=j.list||[]}catch(_){}
+ try{const j=await post({a:'tq',k:TK,v:1});if(j.auth===false){TK='';try{localStorage.removeItem('gjat')}catch(_){}}else TQ=j.list||[]}catch(_){}
  const hit=TQ.find(x=>x.r===CUR);if(CUR&&!hit)CUR=0;
  if(hit)pick(hit,false);else if(!q.get('n')&&TQ.length)pick(TQ[0],false);else drawTQ()}
 const _done=async()=>{const m=$('msg'),it=TQ.find(x=>x.r===CUR);if(!it||!TK)return;m.textContent='처리 중이에요...';
- try{const j=await post({a:'td',k:TK,r:it.r,n:it.n});if(j.ok){TQ=TQ.filter(x=>x!==it);CUR=0;$('done').style.display='none';drawTQ();m.textContent='발송 완료로 표시했어요.';if(TQ.length)setTimeout(()=>{pick(TQ[0],false);$('tq').scrollIntoView({behavior:'smooth'})},700)}
+ try{const j=await post({a:'td',k:TK,r:it.r,n:it.n,v:1});if(j.ok){TQ=TQ.filter(x=>x!==it);CUR=0;$('done').style.display='none';drawTQ();m.textContent='발송 완료로 표시했어요.';if(TQ.length)setTimeout(()=>{pick(TQ[0],false);$('tq').scrollIntoView({behavior:'smooth'})},700)}
  else m.textContent='처리하지 못했어요. 목록을 새로 열어 다시 해 주세요.'}catch(_){m.textContent='인터넷 연결을 확인해 주세요.'}};
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);
 function linkUrl(){const iso=$('d').value,tv=$('t').value;let q=[];if(iso){const d=new Date(iso+'T00:00:00');q.push('d='+(d.getMonth()+1)+'/'+d.getDate())}if(tv)q.push('t='+tv);return 'https://url.kr/fr4g9n'}
 function mkSms(){const name=$('n').value.trim()||'고객',iso=$('d').value,tv=$('t').value;let date='',time='';
  if(iso){const d=new Date(iso+'T00:00:00');date=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'}
  if(tv){const [hh,mm]=tv.split(':').map(Number);time=(hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'')}
- $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 방문 상담 예약이 확정됐어요.\n\n📅 '+(date||'날짜 확인 중')+' '+time+'\n📍 광주 서구 상무중앙로 43 BYC빌딩 6층\n\n상담 전에 3분만 봐 주세요.\n상담 때 받아 가실 것들을 먼저 보여 드려요.\n👉 '+linkUrl()+'\n\n시간이 안 맞으면 취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 062-714-2605\nhttps://firstgj.kr';
+ $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님,\n방문 상담 예약이 확정됐어요.\n\n📅 '+(date||'날짜 확인 중')+' '+time+'\n📍 광주 서구 상무중앙로 43\n     BYC빌딩 6층\n\n상담 전에 3분만 봐 주세요.\n상담 때 받아 가실 것들을\n먼저 보여 드려요.\n\n👉 '+linkUrl()+'\n\n시간이 안 맞으면\n취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 062-714-2605\nhttps://firstgj.kr';
  $('pv').href=linkUrl()}
 $('smsGo').onclick=()=>{const tel=$('p').value.replace(/\D/g,'');location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms').value)};
 $('copy').onclick=async()=>{const m=$('msg');try{await navigator.clipboard.writeText($('sms').value);m.textContent='안내 문구를 복사했어요. 카톡 대화창에 붙여넣어 주세요.'}catch(_){$('sms').select();document.execCommand('copy');m.textContent='안내 문구를 복사했어요.'}};

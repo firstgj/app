@@ -1472,7 +1472,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(!
    제목은 누른 카드 이름을 따라가고, 관리자에게만 전화 상담용 이미지 보내기 버튼이 보여요. */
 /* 교육과정 팝업은 관리자 화면에서만 보여요 (2026-12-09) */
 function gmAdm(){try{if(typeof stfOn==="function"&&stfOn())return true;return typeof nAdm==="function"?nAdm():localStorage.getItem("gjadm")==="1"}catch(_){return false}} /* 강사 모드도 교육과정 팝업을 봐요 (2026-12-11) */
-const GMC={"디저트(제과) 실무":"gm-share-dessert.jpg","구움과자 마스터 클래스":"gm-share-master.jpg","디저트류":"gm-share-hobby.jpg","제빵 실무":"bl-share-baking.jpg","블랑제 마스터 클래스":"bl-share-master.jpg","제빵류":"bl-share-hobby.jpg","제과제빵기능사 합격보장반":"cf-share-k.jpg","제과제빵기능사":"cf-share-k.jpg","타르트 마스터 클래스":"ta-share-master.jpg","마카롱 마스터 클래스":"mc-share-master.jpg","바리스타 실무":"ba-share-master.jpg","바리스타 2급 자격증":"ba2-share.jpg","케이크 마스터 클래스":"ck-share-master.jpg","케이크 실무":"ck-share-master.jpg","각종 대회반 준비":"cp-share.jpg","면접 및 진로 코칭":"cc-share.jpg"};
+const GMC={"디저트(제과) 실무":"gm-share-dessert.jpg","구움과자 마스터 클래스":"gm-share-master.jpg","디저트류":"gm-share-hobby.jpg","제빵 실무":"bl-share-baking.jpg","블랑제 마스터 클래스":"bl-share-master.jpg","제빵류":"bl-share-hobby.jpg","제과제빵기능사 합격보장반":"cf-share-k.jpg","제과제빵기능사":"cf-share-k.jpg","타르트 마스터 클래스":"ta-share-master.jpg","마카롱 마스터 클래스":"mc-share-master.jpg","바리스타 실무":"ba-share-master.jpg","바리스타 2급 자격증":"ba2-share.jpg","케이크 마스터 클래스":"ck-share-master.jpg","케이크 실무":"ck-share-master.jpg","각종 대회반 준비":"cp-share.jpg","면접 및 진로 코칭":"cc-share.jpg","카페 창업 과정":"cs-share.jpg","취업 과정 (숙련도 향상)":"jb-share.jpg","취업 과정(숙련도 향상)":"jb-share.jpg"};
 const CFK=[["c01","초코머핀"],["c02","버터스펀지케이크","별립법"],["c03","젤리롤케이크"],["c04","소프트롤케이크"],["c05","스펀지케이크","공립법"],["c06","마드레느"],["c07","쇼트브레드쿠키"],["c08","슈"],["c09","브라우니"],["c10","과일케이크"],["c11","파운드케이크"],["c12","다쿠와즈"],["c13","타르트"],["c14","흑미롤케이크","공립법"],["c15","시퐁케이크","시퐁법"],["c16","마데라 컵케이크"],["c17","버터쿠키"],["c18","치즈케이크"],["c19","호두파이"],["c20","초코롤케이크"]];
 const CFB=[["b01","빵도넛"],["b02","소시지빵"],["b03","식빵","비상스트레이트법"],["bl-danpat","단팥빵","비상스트레이트법"],["b05","그리시니"],["b06","밤식빵"],["bl-bagel","베이글"],["b08","스위트롤"],["b09","우유식빵"],["b10","단과자빵","트위스트형"],["b11","단과자빵","크림빵"],["b12","풀만식빵"],["bl-soboro","단과자빵","소보로빵"],["b14","쌀식빵"],["b15","호밀빵"],["b16","버터톱식빵"],["b17","옥수수식빵"],["b18","모카빵"],["b19","버터롤"],["b20","통밀빵"]];
 const BLI=[["오징어 먹물식빵","squidink","먹물 반죽과 식빵 틀 발효, 결이 살아 있는 속"],["소보루빵","soboro","바삭한 소보로 토핑과 부드러운 빵 반죽"],["단팥빵","danpat","팥 앙금 싸기와 고른 모양 만들기"],["소금빵","salt","버터 말아 성형하기, 바삭한 바닥과 촉촉한 속"],["마늘바게뜨","garlicbag","바게트 굽기와 마늘 버터 소스 만들기"],["육쪽마늘빵","yukjjok","크림치즈 필링과 마늘 소스로 완성"],["모카번","mocha","커피 향 쿠키 토핑을 올린 번 굽기"],["베이글","bagel","반죽 데치기로 쫄깃한 식감 만들기"]];
@@ -1529,6 +1529,30 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
   s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx")){close(false);return}const b=e.target.closest(".gsh");if(b)share(t,b)});
   if(!A)gmLock(s,t);document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
   try{history.pushState({gms:1},"",location.href);pushed=true}catch(_){}return}
+  /* 카페 창업 과정 (2026-12-14): 무엇을 배우는지 단계별로 */
+  if(/^cs-/.test(GMC[t]||"")){const ST=[["☕","커피 메뉴 생산","에스프레소·라떼·카페 음료를 손님에게 바로 낼 수 있게 익혀요"],["🧁","디저트 메뉴 생산","커피와 함께 팔리는 구움과자·디저트를 직접 만들어요"],["🥐","베이커리 메뉴 생산","매장에서 직접 굽는 빵 메뉴를 반죽부터 굽기까지 익혀요"],["📋","메뉴 구성 · 원가 계산","메뉴별 원가율을 계산해 남는 판매가를 정해요"],["📍","콘셉트 · 상권","타깃 손님과 메뉴 방향에 맞는 입지를 함께 고민해요"],["🏪","매장 운영 · 오픈 준비","하루 생산 계획부터 영업신고·위생교육·사업자등록 순서까지 챙겨요"]],
+   OK=["커피·디저트·빵을 혼자서 직접 생산할 수 있어요","메뉴 원가를 계산해 남는 가격을 정할 수 있어요","오픈까지 무엇을 언제 준비할지 알 수 있어요","필요하면 장비·원두 업체를 원장님이 직접 연결해 드려요"];
+  s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
+  <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(im-startup.webp)"><span class="gtg">카페 창업</span><h2>${xe(t)}</h2><p>혼자서 직접 생산하고 운영할 수 있게, 메뉴부터 매장 운영까지</p></div>
+  <div class="gw"><div class="ginf"><div><b>3개월</b>기간</div><div><b>7시간</b>하루</div><div><b>종일</b>수업</div><div><b>연 4회</b>개강</div></div>
+  <h3>이렇게 배워요</h3>${ST.map(x=>`<div class="git"><div class="gph cpi">${x[0]}</div><div><b>${xe(x[1])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
+  <h3>이 과정을 마치면</h3><div class="ggt">${OK.map(x=>`<div><i>✓</i>${xe(x)}</div>`).join("")}</div>
+  <p class="gnt">수강료와 개강 일정은 상담 때 안내해 드려요</p></div></div></div>`;
+  s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx"))close(false)});
+  document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
+  try{history.pushState({gms:1},"",location.href);pushed=true}catch(_){}return}
+  /* 취업 과정 (숙련도 향상) (2026-12-14): 현장 속도·품질 + 구인 의뢰 연결 */
+  if(/^jb-/.test(GMC[t]||"")){const ST=[["📏","매장 기준 레시피","실제 매장처럼 정해진 레시피와 분량대로 만드는 법을 익혀요"],["🔁","같은 품목 반복 생산","같은 제품을 여러 번 만들어 모양·맛·크기를 일정하게 맞춰요"],["⏱️","시간 안에 완성하기","여러 품목을 동시에 진행하는 작업 순서로 현장 속도를 만들어요"],["🧼","위생 · 작업장 정리","현장에서 바로 통하는 위생 습관과 정리 순서를 몸에 익혀요"],["📸","작품 사진 · 지원서 준비","직접 만든 제품 사진으로 이력서와 지원서를 함께 준비해요"],["🤝","구인 의뢰 연결","학원으로 들어오는 업체 구인 의뢰에 수강생이 먼저 지원할 수 있어요"]],
+   OK=["현장 속도로 일정한 품질을 낼 수 있어요","지원서에 넣을 내 작품 사진이 생겨요","학원으로 들어온 구인 의뢰에 지원할 수 있어요","면접에서 할 수 있는 품목을 자신 있게 말할 수 있어요"];
+  s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
+  <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(im-job.webp)"><span class="gtg">취업</span><h2>${xe(t)}</h2><p>같은 품목을 시간 안에, 일정한 품질로 — 현장에서 바로 통하는 손</p></div>
+  <div class="gw"><div class="ginf"><div><b>4개월</b>기간</div><div><b>3시간</b>1회</div><div><b>반복</b>실전 연습</div><div><b>264명</b>누적 취업</div></div>
+  <h3>이렇게 배워요</h3>${ST.map(x=>`<div class="git"><div class="gph cpi">${x[0]}</div><div><b>${xe(x[1])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
+  <h3>이 과정을 마치면</h3><div class="ggt">${OK.map(x=>`<div><i>✓</i>${xe(x)}</div>`).join("")}</div>
+  <p class="gnt">수강료와 수업 일정은 상담 때 안내해 드려요</p></div></div></div>`;
+  s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx"))close(false)});
+  document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
+  try{history.pushState({gms:1},"",location.href);pushed=true}catch(_){}return}
   /* 각종 대회반 준비 (2026-12-13): 대회 4가지 + 준비 방식 */
   if(/^cp-/.test(GMC[t]||"")){const CP=[["대한민국 국제요리 & 제과 경연대회","금상 입상 대비반","출품 작품 기획부터 현장 경연까지, 금상 수준의 완성도를 목표로 준비해요"],["부산 마리나 쉐프 챌린지 대회","실전 경연 대비","제한 시간 안에 완성하는 실전 연습으로 맛·위생·완성도를 함께 잡아요"],["지자체 경연대회 및 공모전","지역 대회 · 공모전","대회 주제에 맞는 메뉴 기획과 작품 준비를 함께해요"],["제과제빵 대학 경연대회 및 공모전","진학 연결","대학 주최 대회 수상 이력으로 입시 경쟁력을 높여요"]],
    PT=[["실전 중심 커리큘럼","대회 규정과 심사 기준에 맞춘 실전 연습"],["1:1 맞춤 피드백 & 작품 완성도 UP","작품마다 1:1로 보완점을 짚어 완성도를 끌어올려요"],["대회 경험과 입상 노하우 전수","실제 대회 경험에서 나온 준비 요령을 그대로 전해요"],["수상 이력을 함께 만들어 갑니다","대회 선택부터 출전까지 끝까지 함께해요"]],
@@ -1564,7 +1588,7 @@ const GMI=[["마들렌","madeleine","반죽 휴지와 볼록 솟은 배꼽 만�
   if(!A)gmLock(s,t);document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
   try{history.pushState({gms:1},"",location.href);pushed=true}catch(_){}};
  /* 외부인: 회차 1~3까지만 또렷하게, 4회부터는 흐리게 + 상담·체험 안내 (2026-12-13) */
- function gmLock(s,t){if(/^(cp|cc|cf)-/.test(GMC[t]||""))return; /* 제과제빵기능사 시험 품목은 전부 공개 (2026-12-13) */
+ function gmLock(s,t){if(/^(cp|cc|cf|cs|jb)-/.test(GMC[t]||""))return; /* 제과제빵기능사 시험 품목은 전부 공개 (2026-12-13) */
   const groups=new Map();s.querySelectorAll(".gw .git, .gw .cfg").forEach(el=>{const k=el.classList.contains("cfg")?el.parentElement:s;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(el)});
   const cf=/^cf-/.test(GMC[t]||"");let done=false;
   groups.forEach(L=>{L.forEach((el,i)=>{if(i>=3){el.classList.add("glk");el.setAttribute("aria-hidden","true")}});
@@ -1912,7 +1936,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v245";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v246";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

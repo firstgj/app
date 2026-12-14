@@ -40,7 +40,7 @@ h3{font-size:15.5px;margin:18px 2px 9px}h3 small{font-size:12px;color:#7a6555;fo
 </head>
 <body>
 <div id="app"><p class="msg">불러오는 중이에요…</p></div>
-<div class="lb" id="lb" hidden><img id="lbi" alt=""><p>화면을 누르면 닫혀요</p></div>
+<div class="lb" id="lb" hidden><img id="lbi" alt=""><p>화면을 누르거나 뒤로 가기를 누르면 닫혀요</p></div>
 <div class="lock" id="lock" hidden><div>
 <div class="ic">🔒</div><h2 id="lkT">미리 보기 시간이 끝났어요</h2><p id="lkP">지금 보신 화면은 우리 학원 수강생만 계속 쓸 수 있어요.</p>
 <div class="ul" id="lkU"></div>
@@ -115,7 +115,8 @@ function draw(){var p=P[CUR];if(SEL===""||p.cards.indexOf(SEL)<0)SEL=p.cards[0];
  '<a class="btn" href="book.html?from=tour&pur='+encodeURIComponent(CUR)+'">'+CUR+' 과정 상담 예약하기<small>방문 예약에 \''+CUR+'\'이 미리 골라져 있어요</small></a></div>'+
  '<div class="foot">퍼스트바리스타제과제빵학원 광주점<br>광주 서구 상무중앙로 43 BYC빌딩 6층 · 062-714-2605</div>';
  tick()}
-document.addEventListener("click",function(e){var im=e.target.closest("[data-img]");if(im){$("lbi").src=im.dataset.img;$("lb").hidden=false;return}if(e.target.closest("#lb")){$("lb").hidden=true;return}var b=e.target.closest("[data-p]");if(b){CUR=b.dataset.p;SEL="";draw();window.scrollTo(0,0);return}
+window.addEventListener("popstate",function(){if(!$("lb").hidden)$("lb").hidden=true});
+document.addEventListener("click",function(e){var im=e.target.closest("[data-img]");if(im){$("lbi").src=im.dataset.img;$("lb").hidden=false;try{history.pushState({lb:1},"")}catch(x){}return}if(e.target.closest("#lb")){if(history.state&&history.state.lb){history.back()}else{$("lb").hidden=true}return}var b=e.target.closest("[data-p]");if(b){CUR=b.dataset.p;SEL="";draw();window.scrollTo(0,0);return}
  var c=e.target.closest("[data-c]");if(c){SEL=c.dataset.c;var y=window.scrollY;draw();window.scrollTo(0,y)}});
 function fmt(s){s=Math.max(0,s);return ("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
 function tick(){var t=$("tm");if(t)t.textContent=fmt(LEFT)}

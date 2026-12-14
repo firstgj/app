@@ -1020,6 +1020,7 @@ function startupCards(ad){const a=XA.startup,s=xv("steps",[]),cc=xv("cost",null)
   <div class="ccr"><div><small>잔당 원가</small><b id="rC"></b></div><div><small>잔당 마진</small><b id="rM"></b></div><div><small>원가율</small><b id="rR"></b></div></div>
   <p class="note">메뉴마다 숫자를 바꿔 보세요. 마지막에 넣은 숫자가 이 폰에 저장돼요.</p></div>
  <div class="card" style="--acc:${a}">${xh(a,"doc","카페 사장님 세무 가이드")}<p style="margin:0 0 14px;font-size:15px">사업자 유형, 1년 세금 달력, 창업 감면, 직원 4대보험 지원까지 카페 사장님이 꼭 알아야 할 세금만 모았어요.</p><a class="btn" href="tax.html" style="background:#2a1810;color:#fff">세무 가이드 보기 ›</a></div>
+ <div class="card" style="--acc:${a}">${xh(a,"calc","내 카페 세금 미리 계산")}<p style="margin:0 0 14px;font-size:15px">한 달 매출과 비용만 넣으면 부가세·종합소득세를 내는 달마다 얼마쯤 나올지, 직원 원천세·4대보험까지 바로 계산해 줘요.</p><a class="btn" href="tax.html#t8" style="background:#2a1810;color:#fff">세금 계산해 보기 ›</a></div>
  <div class="card" style="--acc:${a}">${xh(a,"chat","장비 · 원두 업체 연결")}<p style="margin:0 0 14px;font-size:15px">필요한 장비와 원두를 알려 주시면 원장님이 학원 거래처를 연결해 드려요.</p><a class="btn" href="https://open.kakao.com/o/s1q7R1Yi" style="background:#2a1810;color:#fff">카톡으로 문의하기</a></div>
  <div class="card" style="--acc:${a}">${xh(a,"star","먼저 창업한 선배들")}<div class="trust" style="margin-top:0"><div><b>100곳+</b><small>창업 매장</small></div><div><b>12평</b><small>소형 카페부터</small></div><div><b>500평</b><small>대형 매장까지</small></div></div><p style="margin:14px 0 0;font-size:15px">테이크아웃 카페부터 대형 베이커리 카페까지, 규모에 맞는 메뉴와 운영을 함께 준비했어요.</p></div>
  <div class="card" style="--acc:${a}">${xh(a,"star","창업하면 드리는 내 카페 관리 앱")}<p style="margin:0 0 12px;font-size:15px">카페창업 과정 수강생이 창업하면, 우리 매장 이름으로 바로 쓸 수 있게 <b>단골·예약·직원 관리 앱</b>을 세팅해 드려요.</p><div class="cfa">${[["단골","스탬프·쿠폰·문자"],["예약","선입금으로 노쇼 방지"],["직원","출퇴근·근무표·계약서"],["사장님","발주·원가·매출"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("")}</div>${(ad||cafeAdm())?`<button type="button" class="btn" style="background:#f6c945;color:#2a1810;margin-top:14px" onclick="cafeOpen()">샘플 앱 직접 눌러 보기 ›</button>`:``}</div>`;
@@ -1937,7 +1938,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v247";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v248";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

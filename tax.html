@@ -35,13 +35,21 @@ ul.ck li small{display:block;color:#7a6555;font-size:12.5px}
 .res div.k{background:#2a1810;color:#fff}.res div.k small{color:#e8d6c2}
 .nt{font-size:12px;color:#8a7766;line-height:1.6;margin:10px 2px 0}
 .warn{background:#fff4dc;border:1.5px solid #e7c46a;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.6;color:#5a3d00}
+.est .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px}.est .row>div{min-width:0}.est .row>div.full{grid-column:1/-1}.est label{display:block;font-size:12.5px;color:#7a6555;font-weight:700;margin-bottom:4px}
+.est .in{display:flex;align-items:center;border:1.5px solid #e6d8c6;border-radius:12px;background:#fbf6ef;padding:0 10px;margin-bottom:10px}.est .in input{flex:1;min-width:0;width:100%;border:0;background:none;padding:10px 0;font-weight:800;font-size:15.5px;outline:none}.est .in span{font-size:12.5px;color:#7a6555;font-weight:700}
+.sg{display:flex;gap:6px;margin-bottom:10px}.sg button{flex:1;border:1.5px solid #e6d8c6;background:#fff;border-radius:99px;padding:9px 4px;font-weight:800;font-size:13.5px;cursor:pointer}.sg button.on{background:#2a1810;color:#fff;border-color:#2a1810}
+.tl{display:grid;gap:8px;margin-top:6px}.tl div{display:flex;align-items:center;gap:12px;background:#fbf6ef;border-radius:14px;padding:11px 12px}.tl b.m{flex:none;width:52px;height:46px;border-radius:12px;background:#2a1810;color:#f9c53a;display:grid;place-items:center;font-size:14.5px}
+.tl span{flex:1;font-size:13.5px;line-height:1.45}.tl span small{display:block;color:#7a6555;font-size:12px}.tl em{font-style:normal;font-weight:900;font-size:16.5px;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:center;background:#2a1810;color:#fff;border-radius:14px;padding:13px 14px;margin-top:8px}.tot b{font-size:19px;color:#f9c53a}
+.emp{margin-top:12px}.emp .tl div{background:#fff4dc}
+.lb2{font-size:13.5px;font-weight:900;margin:12px 0 8px}
 .lock{text-align:center;padding:40px 16px}.lock b{display:block;font-size:18px;margin:8px 0}
 </style>
 </head>
 <body><div class="w">
 <a class="back" href="./#student">‹ 홈으로</a>
 <div class="hd"><span class="tg">카페창업 수강생 전용</span><h1>카페 사장님 세무 가이드</h1><p>오픈 전에 정해야 할 것부터 1년 동안 챙길 신고까지, 카페 사장님이 꼭 알아야 할 세금만 모았어요.</p></div>
-<div class="nav"><a href="#t1">사업자 유형</a><a href="#t2">세금 달력</a><a href="#t3">오픈 전 증빙</a><a href="#t4">줄일 수 있는 세금</a><a href="#t7">창업 감면</a><a href="#t5">직원 인건비</a><a href="#t6">판매가 계산</a></div>
+<div class="nav"><a href="#t1">사업자 유형</a><a href="#t2">세금 달력</a><a href="#t8">세금 예상</a><a href="#t3">오픈 전 증빙</a><a href="#t4">줄일 수 있는 세금</a><a href="#t7">창업 감면</a><a href="#t5">직원 인건비</a><a href="#t6">판매가 계산</a></div>
 
 <div class="c" id="t1"><h2><i>🏷️</i>사업자 유형 고르기</h2><p class="s">사업자등록 때 간이과세자와 일반과세자 중 하나로 정해져요. 점포 계약 전에 먼저 확인하세요.</p>
 <div class="two"><div class="box y"><b>간이과세자</b><small>1년 매출 1억 400만 원 미만<br>부가세 부담이 적고 신고가 1년에 1번<br>매출 4,800만 원 미만이면 부가세 납부 면제</small></div>
@@ -56,6 +64,26 @@ ul.ck li small{display:block;color:#7a6555;font-size:12.5px}
 <div><b>10월<br>25일</b><span>부가세 예정고지 납부 (일반과세자)<small>4월과 같은 방식으로 고지서대로 내요</small></span></div>
 <div><b>매월<br>10일</b><span>원천세 신고 (직원이 있을 때)<small>지난달 직원·아르바이트에게 준 급여분</small></span></div></div>
 <p class="nt">※ 매년 7월 1일, 지난해 매출을 기준으로 간이과세자와 일반과세자가 바뀌어요. 매출이 늘면 일반과세자로 바뀔 수 있으니 6월쯤 미리 확인하세요.</p></div>
+
+<div class="c est" id="t8"><h2><i>🧮</i>내 카페 세금 미리 계산</h2><p class="s">한 달 평균 숫자만 넣으면, 세금 내는 달마다 대략 얼마가 나올지 보여 줘요.</p>
+<div class="sg" id="ty"><button type="button" class="on" data-v="g">일반과세자</button><button type="button" data-v="s">간이과세자</button></div>
+<div class="row"><div><label for="e1">한 달 매출</label><div class="in"><input id="e1" type="number" inputmode="numeric" value="1500"><span>만 원</span></div></div>
+<div><label for="e2">그중 카드·현금영수증</label><div class="in"><input id="e2" type="number" inputmode="numeric" value="90"><span>%</span></div></div>
+<div><label for="e3">재료비 (세금계산서)</label><div class="in"><input id="e3" type="number" inputmode="numeric" value="400"><span>만 원</span></div></div>
+<div><label for="e4">면세 식재료</label><div class="in"><input id="e4" type="number" inputmode="numeric" value="50"><span>만 원</span></div></div>
+<div><label for="e5">월세·관리비</label><div class="in"><input id="e5" type="number" inputmode="numeric" value="150"><span>만 원</span></div></div>
+<div><label for="e11">직원 수</label><div class="in"><input id="e11" type="number" inputmode="numeric" value="1"><span>명</span></div></div>
+<div><label for="e6">직원 급여 합계 (한 달)</label><div class="in"><input id="e6" type="number" inputmode="numeric" value="200"><span>만 원</span></div></div>
+<div><label for="e7">그 밖의 비용</label><div class="in"><input id="e7" type="number" inputmode="numeric" value="100"><span>만 원</span></div></div>
+<div><label for="e8">인테리어·장비 (한 번)</label><div class="in"><input id="e8" type="number" inputmode="numeric" value="5000"><span>만 원</span></div></div>
+<div><label for="e9">부양가족 (본인 빼고)</label><div class="in"><input id="e9" type="number" inputmode="numeric" value="0"><span>명</span></div></div>
+<div><label for="e10">노란우산공제 (한 달)</label><div class="in"><input id="e10" type="number" inputmode="numeric" value="0"><span>만 원</span></div></div>
+<div class="full"><label>두루누리 4대보험 지원 (새로 가입한 직원)</label><div class="sg" id="dn"><button type="button" data-v="0" class="on">받지 않음</button><button type="button" data-v="1">받음</button></div></div>
+<div class="full"><label>창업 감면 (종합소득세)</label><div class="sg" id="yg"><button type="button" data-v="0" class="on">없음</button><button type="button" data-v="50">50%</button><button type="button" data-v="100">100%</button></div></div></div>
+<p class="nt" id="au" style="margin:0 2px 4px"></p><p class="lb2">세금 내는 달마다 예상 금액</p><div class="tl" id="tl"></div>
+<div class="tot"><span>1년 사장님 세금 합계</span><b id="tt">-</b></div>
+<div id="emp"></div>
+<p class="nt" id="en"></p></div>
 
 <div class="c" id="t3"><h2><i>🧾</i>오픈 전 증빙 챙기기</h2><p class="s">창업 비용은 증빙이 있어야 비용으로 인정되고, 부가세도 공제받을 수 있어요.</p>
 <ul class="ck"><li><span>사업자등록은 되도록 빨리 하기<small>등록 전에 쓴 비용도 그 반기(1~6월·7~12월)가 끝난 뒤 20일 안에 등록을 신청하면 부가세 공제를 받을 수 있어요 — 등록 전에는 대표자 주민등록번호로 세금계산서를 받아 두세요</small></span></li>
@@ -96,6 +124,50 @@ ul.ck li small{display:block;color:#7a6555;font-size:12.5px}
 const $=id=>document.getElementById(id),won=n=>Math.round(n).toLocaleString("ko-KR")+"원";
 function calc(){const p=Math.max(0,Number($("pp").value)||0),v=p*10/110,s=p-v;$("rv").textContent=won(v);$("rs").textContent=won(s);$("rm").textContent=won(s-1200)}
 $("pp").addEventListener("input",calc);calc();
+/* 세금 미리 계산 (2026년 세법·요율 기준, 매달 매출이 비슷하다고 보고 계산) */
+let TY="g",YG=0,DN=0;const M=v=>Math.max(0,Number($(v).value)||0)*1e4,N=v=>Math.max(0,Math.floor(Number($(v).value)||0));
+function itax(x){const B=[[14e6,.06,0],[5e7,.15,126e4],[8.8e7,.24,576e4],[1.5e8,.35,1544e4],[3e8,.38,1994e4],[5e8,.40,2594e4],[1e9,.42,3594e4],[1/0,.45,6594e4]];for(const b of B)if(x<=b[0])return Math.max(0,x*b[1]-b[2]);return 0}
+const mw=n=>{n=Math.round(n/1e4);return n<=0?"0원":n.toLocaleString("ko-KR")+"만 원"},ww=n=>Math.round(n/10)*10<=0?"0원":(Math.round(n/10)*10).toLocaleString("ko-KR")+"원";
+const PC=637e4,PF=4e5; /* 국민연금 기준소득월액 상·하한 */
+const pen=m=>Math.min(PC,Math.max(PF,m))*.0475; /* 국민연금 한쪽 몫 4.75% */
+/* 근로소득 간이세액(직원 본인 1명 공제 기준) — 국세청 간이세액표 산식을 따라 계산 */
+function wht(m){if(m<=0)return 0;const A=m*12;let g=A<=5e6?A*.7:A<=15e6?35e5+(A-5e6)*.4:A<=45e6?75e5+(A-15e6)*.15:A<=1e8?12e6+(A-45e6)*.05:1475e4+(A-1e8)*.02;
+ const sp=A<=3e7?31e5+A*.04:A<=45e6?31e5+A*.04-(A-3e7)*.05:A<=7e7?31e5+A*.015:A<=12e7?31e5+A*.005:31e5;
+ const base=Math.max(0,A-g-15e5-pen(m)*12-sp),t=itax(base);let c=t<=13e5?t*.55:715e3+(t-13e5)*.3;
+ const cap=A<=33e6?74e4:A<=7e7?Math.max(66e4,74e4-(A-33e6)*.008):Math.max(5e5,66e4-(A-7e7)*.5);c=Math.min(c,cap);return Math.max(0,t-c)/12*1.1}
+function est(){const S=M("e1")*12,cr=Math.min(100,Number($("e2").value)||0)/100,P=M("e3")*12,F=M("e4")*12,R=M("e5")*12,O=M("e7")*12,I=M("e8"),fam=N("e9"),yu=M("e10")*12,nE=N("e11"),Wm=M("e6"),W=Wm*12;
+ const pm=nE>0?Wm/nE:0; /* 직원 1명 월급 */
+ let vatY=0,rows=[],note=[];const card=x=>Math.min(x,1e7);
+ if(TY==="g"){const sup=S/1.1,out=sup*.1,inn=(P+R+O)/11,lim=sup<=1e8?.75:sup<=2e8?.7:.6,rt=sup<=4e8?9/109:8/108,ded=Math.min(F,sup*lim)*rt;
+  const pre=Math.max(0,out-inn-ded);vatY=Math.max(0,pre-card(S*cr*.013));const h=vatY/2;
+  if(h/2>=5e5)rows.push(["1월","부가세 확정 (7~12월분)","10월 예정고지 낸 금액을 뺀 나머지",h/2],["4월","부가세 예정고지","직전 반기 납부세액의 절반",h/2],["7월","부가세 확정 (1~6월분)","4월 예정고지 낸 금액을 뺀 나머지",h/2],["10월","부가세 예정고지","직전 반기 납부세액의 절반",h/2]);
+  else{rows.push(["1월","부가세 확정 (7~12월분)","",h],["7월","부가세 확정 (1~6월분)","",h]);note.push("예정고지 금액이 50만 원 미만이면 고지가 나오지 않아 1월·7월에 한 번에 내요.")}
+  if(F>sup*lim)note.push("면세 식재료가 많아 공제 한도(매출의 "+Math.round(lim*100)+"%)에 걸렸어요. 한도까지만 계산했어요.")}
+ else{const out=S*.15*.1,dd=(P+R+O)*.005+card(S*cr*.013);vatY=S<48e6?0:Math.max(0,out-dd);if(S<48e6)note.push("1년 매출 4,800만 원 미만이라 부가세 납부가 면제돼요.");
+  if(vatY/2>=5e5)rows.push(["1월","부가세 (1년분)","7월 예정부과 낸 금액을 뺀 나머지",vatY/2],["7월","부가세 예정부과","직전 납부세액의 절반",vatY/2]);else rows.push(["1월","부가세 (1년분)","",vatY]);
+  if(S>=104e6)note.push("1년 매출이 1억 400만 원 이상이면 다음 해 7월부터 일반과세자로 바뀌어요.")}
+ /* 직원 4대보험 사장님 부담분 (국민연금 4.75%·건강 3.595%·장기요양 건강의 13.14%·고용 1.15%·산재 약 0.95%) */
+ const emp1=pm>0?pen(pm)+pm*(.03595*1.1314+.0115+.0095):0,dn1=(DN&&pm>0&&pm<27e5&&nE<10)?(pen(pm)+pm*.009)*.8:0,insM=(emp1-dn1)*nE,ins=insM*12,whM=wht(pm)*nE;
+ const fr=S<=3e8?.004:S<=5e8?.01:S<=1e9?.0115:.015,fee=S*cr*fr,dep=(TY==="g"?I/1.1:I)/5;
+ /* 사장님 본인 건강보험(장기요양 포함)은 비용, 국민연금은 소득공제 */
+ const inc0=Math.max(0,S/1.1-P-F-R-W-O-fee-ins-dep-(TY==="s"?vatY:0)),oh=inc0*.0719*1.1314,inc=Math.max(0,inc0-oh),op=Math.min(PC,Math.max(PF,inc/12))*.095*12*(inc>0?1:0);
+ const yl=inc<=4e7?6e6:inc<=1e8?4e6:2e6,base=Math.max(0,inc-15e5*(1+fam)-op-Math.min(yu,yl)),nat=Math.max(0,itax(base)*(1-YG/100)-7e4),loc=nat*.1;
+ const mid=nat/2>=5e5?nat/2:0;
+ rows.push(["5월","종합소득세 + 지방소득세","1년 동안 남은 돈 "+mw(inc)+" 기준"+(mid?" · 11월 중간예납 낸 금액을 뺀 나머지":""),nat-mid+loc]);
+ if(mid)rows.push(["11월","종합소득세 중간예납","지난해 종합소득세의 절반",mid]);
+ const ord={"1월":1,"4월":4,"5월":5,"7월":7,"10월":10,"11월":11};rows.sort((a,b)=>ord[a[0]]-ord[b[0]]);
+ $("au").innerHTML="자동으로 비용에 넣은 것 (1년): 카드 수수료 약 "+mw(fee)+" · 직원 4대보험 사장님 부담분 약 "+mw(ins)+" · 인테리어·장비 감가상각 약 "+mw(dep)+" (5년에 나눠서) · 사장님 본인 건강보험료 약 "+mw(oh)+"<br>소득공제로 넣은 것: 사장님 본인 국민연금 약 "+mw(op)+(yu?" · 노란우산 "+mw(Math.min(yu,yl)):"");
+ $("tl").innerHTML=rows.map(r=>`<div><b class="m">${r[0]}</b><span>${r[1]}${r[2]?`<small>${r[2]}</small>`:""}</span><em>${mw(r[3])}</em></div>`).join("");
+ $("tt").textContent=mw(vatY+nat+loc);
+ $("emp").innerHTML=nE>0&&Wm>0?`<div class="emp"><p class="lb2">직원이 있으면 매달 나가는 돈</p><div class="tl"><div><b class="m">매월<br>10일</b><span>원천세 (직원 ${nE}명)<small>직원 월급에서 떼어 사장님이 대신 내요 · 1명 월급 ${mw(pm)} 기준</small></span><em>${ww(whM)}</em></div><div><b class="m">매월</b><span>4대보험 사장님 부담분<small>${dn1?"두루누리 지원 80%를 뺀 금액이에요":"국민연금·건강·장기요양·고용·산재"}${(DN&&!dn1)?" · 1명 월급 270만 원 이상이거나 10명 이상이라 지원 대상이 아니에요":""}</small></span><em>${ww(insM)}</em></div></div></div>`:"";
+ if(I>0)note.push(TY==="g"?"인테리어·장비 부가세 약 "+mw(I/11)+"은 산 반기의 부가세에서 한 번 돌려받거나 덜 내요 (위 금액에는 넣지 않았어요).":"간이과세자는 인테리어·장비 부가세를 돌려받지 못해요.");
+ note.push("창업 첫해에는 예정고지·중간예납이 나오지 않아 1월·7월·5월에 한꺼번에 내요.");
+ note.push("장부를 쓰는 사업자 기준이에요. 원천세는 직원 본인만 있는 경우로 계산했고, 직원 부양가족이 있으면 줄어요. 계산 기준은 2026년 세법·4대보험 요율이에요.");
+ $("en").innerHTML="※ "+note.join("<br>※ ")}
+["e1","e2","e3","e4","e5","e6","e7","e8","e9","e10","e11"].forEach(id=>$(id).addEventListener("input",est));
+[["ty",v=>TY=v],["yg",v=>YG=+v],["dn",v=>DN=+v]].forEach(([g,f])=>$(g).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f(b.dataset.v);[].forEach.call($(g).children,x=>x.classList.toggle("on",x===b));est()}));
+est();
+
 </script>
 </body>
 </html>

@@ -47,8 +47,8 @@ ul.ck li small{display:block;color:#7a6555;font-size:12.5px}
 </style>
 </head>
 <body><div class="w">
-<a class="back" href="./#student">‹ 홈으로</a>
-<div class="hd"><span class="tg">카페창업 수강생 전용</span><h1>카페 사장님 세무 가이드</h1><p>오픈 전에 정해야 할 것부터 1년 동안 챙길 신고까지, 카페 사장님이 꼭 알아야 할 세금만 모았어요.</p></div>
+<a class="back" href="app.html">‹ 사장님 화면으로</a>
+<div class="hd"><span class="tg">사장님 전용</span><h1>카페 사장님 세무 가이드</h1><p>오픈 전에 정해야 할 것부터 1년 동안 챙길 신고까지, 카페 사장님이 꼭 알아야 할 세금만 모았어요.</p></div>
 <div class="nav"><a href="#t1">사업자 유형</a><a href="#t2">세금 달력</a><a href="#t8">세금 예상</a><a href="#t3">오픈 전 증빙</a><a href="#t4">줄일 수 있는 세금</a><a href="#t7">창업 감면</a><a href="#t5">직원 인건비</a><a href="#t6">판매가 계산</a></div>
 
 <div class="c" id="t1"><h2><i>🏷️</i>사업자 유형 고르기</h2><p class="s">사업자등록 때 간이과세자와 일반과세자 중 하나로 정해져요. 점포 계약 전에 먼저 확인하세요.</p>
@@ -80,7 +80,7 @@ ul.ck li small{display:block;color:#7a6555;font-size:12.5px}
 <div><label for="e10">노란우산공제 (한 달)</label><div class="in"><input id="e10" type="number" inputmode="numeric" value="0"><span>만 원</span></div></div>
 <div class="full"><label>두루누리 4대보험 지원 (새로 가입한 직원)</label><div class="sg" id="dn"><button type="button" data-v="0" class="on">받지 않음</button><button type="button" data-v="1">받음</button></div></div>
 <div class="full"><label>창업 감면 (종합소득세)</label><div class="sg" id="yg"><button type="button" data-v="0" class="on">없음</button><button type="button" data-v="50">50%</button><button type="button" data-v="100">100%</button></div></div></div>
-<p class="nt" id="au" style="margin:0 2px 4px"></p><p class="lb2">세금 내는 달마다 예상 금액</p><div class="tl" id="tl"></div>
+<p class="nt" id="au" style="margin:0 2px 4px"></p><div class="warn" id="sw" style="display:none;margin:10px 0 2px"></div><p class="lb2">세금 내는 달마다 예상 금액</p><div class="tl" id="tl"></div>
 <div class="tot"><span>1년 사장님 세금 합계</span><b id="tt">-</b></div>
 <div id="emp"></div>
 <p class="nt" id="en"></p></div>
@@ -145,7 +145,7 @@ function est(){const S=M("e1")*12,cr=Math.min(100,Number($("e2").value)||0)/100,
   if(F>sup*lim)note.push("면세 식재료가 많아 공제 한도(매출의 "+Math.round(lim*100)+"%)에 걸렸어요. 한도까지만 계산했어요.")}
  else{const out=S*.15*.1,dd=(P+R+O)*.005+card(S*cr*.013);vatY=S<48e6?0:Math.max(0,out-dd);if(S<48e6)note.push("1년 매출 4,800만 원 미만이라 부가세 납부가 면제돼요.");
   if(vatY/2>=5e5)rows.push(["1월","부가세 (1년분)","7월 예정부과 낸 금액을 뺀 나머지",vatY/2],["7월","부가세 예정부과","직전 납부세액의 절반",vatY/2]);else rows.push(["1월","부가세 (1년분)","",vatY]);
-  if(S>=104e6)note.push("1년 매출이 1억 400만 원 이상이면 다음 해 7월부터 일반과세자로 바뀌어요.")}
+}
  /* 직원 4대보험 사장님 부담분 (국민연금 4.75%·건강 3.595%·장기요양 건강의 13.14%·고용 1.15%·산재 약 0.95%) */
  const emp1=pm>0?pen(pm)+pm*(.03595*1.1314+.0115+.0095):0,dn1=(DN&&pm>0&&pm<27e5&&nE<10)?(pen(pm)+pm*.009)*.8:0,insM=(emp1-dn1)*nE,ins=insM*12,whM=wht(pm)*nE;
  const fr=S<=3e8?.004:S<=5e8?.01:S<=1e9?.0115:.015,fee=S*cr*fr,dep=(TY==="g"?I/1.1:I)/5;
@@ -157,6 +157,7 @@ function est(){const S=M("e1")*12,cr=Math.min(100,Number($("e2").value)||0)/100,
  if(mid)rows.push(["11월","종합소득세 중간예납","지난해 종합소득세의 절반",mid]);
  const ord={"1월":1,"4월":4,"5월":5,"7월":7,"10월":10,"11월":11};rows.sort((a,b)=>ord[a[0]]-ord[b[0]]);
  $("au").innerHTML="자동으로 비용에 넣은 것 (1년): 카드 수수료 약 "+mw(fee)+" · 직원 4대보험 사장님 부담분 약 "+mw(ins)+" · 인테리어·장비 감가상각 약 "+mw(dep)+" (5년에 나눠서) · 사장님 본인 건강보험료 약 "+mw(oh)+"<br>소득공제로 넣은 것: 사장님 본인 국민연금 약 "+mw(op)+(yu?" · 노란우산 "+mw(Math.min(yu,yl)):"");
+ const sw=$("sw");if(TY==="s"&&S>=104e6){sw.style.display="block";sw.innerHTML='<b style="display:block;font-size:14.5px;margin-bottom:4px">⚠️ 이 매출이면 간이과세자로 계속 있을 수 없어요</b>1년 매출 '+(()=>{const m=Math.round(S/1e4),e=Math.floor(m/1e4),r=m%1e4;return e+'억'+(r?' '+r.toLocaleString()+'만':'')+' 원'})()+'은 간이과세자 기준(1억 400만 원 미만)을 넘어요. 창업 첫해만 간이과세자로 내고, <b>다음 해 7월부터는 일반과세자</b>로 바뀌어요. 세무서가 예상 매출이 크다고 보면 처음부터 일반과세자로 정해지기도 해요. 아래 금액은 첫해에만 해당하니, 2년째부터는 일반과세자 금액으로 준비하세요.<button type="button" onclick="document.querySelector(\'#ty button[data-v=g]\').click()" style="display:block;width:100%;margin-top:10px;border:0;border-radius:12px;background:#2a1810;color:#fff;padding:11px;font-weight:800;cursor:pointer">일반과세자로 바꿔 계산해 보기</button>'}else sw.style.display="none";
  $("tl").innerHTML=rows.map(r=>`<div><b class="m">${r[0]}</b><span>${r[1]}${r[2]?`<small>${r[2]}</small>`:""}</span><em>${mw(r[3])}</em></div>`).join("");
  $("tt").textContent=mw(vatY+nat+loc);
  $("emp").innerHTML=nE>0&&Wm>0?`<div class="emp"><p class="lb2">직원이 있으면 매달 나가는 돈</p><div class="tl"><div><b class="m">매월<br>10일</b><span>원천세 (직원 ${nE}명)<small>직원 월급에서 떼어 사장님이 대신 내요 · 1명 월급 ${mw(pm)} 기준</small></span><em>${ww(whM)}</em></div><div><b class="m">매월</b><span>4대보험 사장님 부담분<small>${dn1?"두루누리 지원 80%를 뺀 금액이에요":"국민연금·건강·장기요양·고용·산재"}${(DN&&!dn1)?" · 1명 월급 270만 원 이상이거나 10명 이상이라 지원 대상이 아니에요":""}</small></span><em>${ww(insM)}</em></div></div></div>`:"";

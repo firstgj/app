@@ -32,6 +32,9 @@
     var m = (init && init.method || 'GET').toUpperCase(), a = '', p = '';
     try { var u = new URL(url); a = u.searchParams.get('a') || ''; p = u.searchParams.get('p') || ''; } catch (e) {}
     if (m === 'GET' && !p && /^(notice|sched|today|result|jobs|school|exam|tls|open|vslots)$/.test(a)) return oF(input, init);
+    if (m === 'POST') { var bq = {}; try { bq = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+      if (bq.a === 'splan') return oF(input, init); /* 학교 평가 계획은 실제로 받아 와요 (읽기만) */
+      if (/^(exget|extip|exsync)$/.test(bq.a || '')) return reply({ ok: bq.a !== 'extip', d: '' }); }
     if (m === 'POST' && Date.now() - lastTap < 4000) tst('체험 중이라 원장님께 실제로 보내지 않았어요.');
     return reply({ ok: true, list: [] });
   };
@@ -66,17 +69,17 @@
     '자격증': { reg: '제과제빵기능사 자격증반', c: { room: '605호', day: '월수금', time: '19:00-22:00', course: '제과제빵기능사' } },
     '취미': { reg: '취미 베이킹', c: { room: '602호', day: '토', time: '14:00-17:00', course: '디저트 실무' } }
   };
-  function build(n, cs) {
+  function build(n, cs, mc) {
     var reg = [], list = [];
     (cs || []).forEach(function (x) { var o = C[String(x).trim()]; if (!o) return; reg.push(o.reg);
       if (!list.some(function (l) { return l.course === o.c.course; })) list.push(Object.assign({ st: '수강', k: 'a', start: ymd(-9), end: ymd(20 + list.length * 7) }, o.c)); });
     if (!list.length) { reg.push(C['카페창업'].reg); list.push(Object.assign({ st: '수강', k: 'a', start: ymd(-9), end: ymd(20) }, C['카페창업'].c)); }
-    return { ok: true, name: n || '체험 수강생', list: list, reg: reg, abs: [], mc: '', hk: { st: '', months: 1, can: false, targets: [] } };
+    return { ok: true, name: n || '체험 수강생', list: list, reg: reg, abs: [], mc: mc || '', hk: { st: '', months: 1, can: false, targets: [] } };
   }
   function render() {
     var d = null; try { d = JSON.parse(g('gjtdd') || 'null'); } catch (e) {}
     if (!d || typeof window.showMine !== 'function') return;
-    window.REG = d.reg || []; window.ABS = []; window.MC = ''; window.HK = d.hk || null;
+    window.REG = d.reg || []; window.ABS = []; window.MC = d.mc || ''; window.HK = d.hk || null;
     window.showMine(d.name, d.list); bar();
   }
   function left() { return Math.max(0, Number(g('gjtdexp') || 0) - Date.now()); }
@@ -88,7 +91,7 @@
     var pk = document.getElementById('perk'); if (pk) pk.style.display = 'none';
     clearInterval(bar.k); bar.k = setInterval(function () { var t = document.getElementById('tdT'); if (left() <= 0) { end(); return; } if (t) t.textContent = fmt(left()); }, 1000);
   }
-  function stop() { clearInterval(bar.k); r('gjtd'); r('gjtdexp'); r('gjtdd'); var b = document.getElementById('tdBar'); if (b) b.remove(); }
+  function stop() { clearInterval(bar.k); try { var d0 = JSON.parse(g('gjtdd') || 'null'); if (d0 && d0.mc && g('gjmcode') === d0.mc) r('gjmcode'); } catch (e) {} if (g('gjtdex') === '1') { r('gjex'); r('gjtdex'); } window.MC = ''; r('gjtd'); r('gjtdexp'); r('gjtdd'); var b = document.getElementById('tdBar'); if (b) b.remove(); }
   function end() {
     stop(); addCss(); try { window.showMine('', []); } catch (e) {}
     if (document.getElementById('tdEnd')) return;
@@ -105,7 +108,7 @@
       msg.textContent = '확인하고 있어요…';
       var j = await oF((window.XAPI || '') + '?a=tls&t=' + tt + '&p=' + v).then(function (x) { return x.json(); });
       if (j.ok && j.left > 0) {
-        var d = build(j.n, j.cs); s('gjtd', '1'); s('gjtdexp', String(Date.now() + j.left * 1000)); s('gjtdd', JSON.stringify(d));
+        if (g('gjex') === null) s('gjtdex', '1'); var d = build(j.n, j.cs, j.mc); s('gjtd', '1'); s('gjtdexp', String(Date.now() + j.left * 1000)); s('gjtdd', JSON.stringify(d));
         msg.textContent = ''; try { document.getElementById('code').value = ''; } catch (e) {}
         var h = document.getElementById('tdHint'); if (h) h.remove();
         render(); try { window.scrollTo(0, document.getElementById('mine').offsetTop - 10); } catch (e) {}

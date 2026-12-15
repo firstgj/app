@@ -139,6 +139,8 @@ function nameOk(n){n=String(n||"").trim().replace(/\s+/g," ");
 function telOk(p){p=String(p||"").replace(/\D/g,"");if(!/^010\d{8}$/.test(p))return false;const s=p.slice(3);
  if(/^(\d)\1{7}$/.test(s))return false;
  if("0123456789012".includes(s)||"9876543210987".includes(s))return false;return true}
+/* 서버 미리 깨우기 (2026-12-15): 오래 쉬던 서버는 첫 요청이 9초쯤 걸려서, 화면을 열 때와 4분 넘게 지나 입력을 시작할 때 미리 가벼운 요청을 보내요 */
+const warm=()=>{try{fetch(API+"?a=askb",{cache:"no-store"}).catch(()=>{})}catch(_){}};warm();let WT=Date.now();document.addEventListener("focusin",()=>{if(Date.now()-WT>240000){WT=Date.now();warm()}});
 let SENT=false;
 $("go").onclick=()=>{if(SENT)return;const m=$("m");m.textContent="";
  const n=$("fn").value.trim(),p=$("fp").value.replace(/\D/g,""),g=pick("gb"),c=$("fc").value,t=pick("ty");

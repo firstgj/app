@@ -104,8 +104,8 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
  <a class="btn" href="./" style="margin-top:22px">홈으로 가기</a></div>
 <div class="fit" id="fit">
  <div class="done"><i>✓</i><div><b>수강료 조회가 접수됐어요</b><span>원장님이 확인 후 연락드려요. 그동안 예산에 맞는 과목을 먼저 살펴보세요.</span></div></div>
- <div class="fbox"><div class="lb">생각하는 예산</div><div class="bud"><span id="fbv">100만 원</span> <small id="fbk">까지</small></div><div class="fhist" id="fhi"></div>
- <input type="range" class="frng" id="frg" min="0" max="1000" step="10" value="100" aria-label="생각하는 예산"><div class="fax"><span>0</span><span>250만</span><span>500만</span><span>750만</span><span>1,000만+</span></div></div>
+ <div class="fbox"><div class="lb">생각하는 예산</div><div class="bud"><span id="fbv">50만 원</span> <small id="fbk">까지</small></div><div class="fhist" id="fhi"></div>
+ <input type="range" class="frng" id="frg" min="0" max="1000" step="10" value="50" aria-label="생각하는 예산"><div class="fax"><span>0</span><span>250만</span><span>500만</span><span>750만</span><span>1,000만+</span></div></div>
  <div class="fcnt">이 예산으로 가능한 과목 <em id="fct">0개</em></div>
  <div id="fls"></div>
  <div class="fbt"><a class="w" href="tel:0627142605">📞 전화 상담</a><a href="book.html?from=fee">📅 방문 상담 예약</a></div>
@@ -157,7 +157,7 @@ $("go").onclick=()=>{if(SENT)return;const m=$("m");m.textContent="";
 
 /* 수강료 조회 뒤 예산 맞춤 과목 찾기 (2026-12-15): 신청한 사람에게만 서버가 과목 기준을 보내 줘요. 금액은 화면에 나오지 않아요 */
 const FCAT=[["패키지","📦","여러 과목을 한 번에"],["전문 과정","👨‍🍳","창업·취업·입시 집중 과정"],["실무·마스터 클래스","🧁","1개월 단과"],["자격증","📜","바리스타·제과제빵"],["취미","🎨","가볍게 배우기"]];
-let FLOAD=false,FIT=[],FR=0,FTK="",FB=100,FOPEN=null,FBT=null,FMAN=false;const FPICK=new Set();
+let FLOAD=false,FIT=[],FR=0,FTK="",FB=50,FOPEN=null,FBT=null,FMAN=false;const FPICK=new Set();
 const fesc=x=>String(x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 function fitLoad(on){FLOAD=on;if(on){FIT=[];$("apply").style.display="none";$("fit").classList.add("on");scrollTo(0,0);fitDraw(true)}else{$("fit").classList.remove("on");$("apply").style.display=""}}
 function fitOpen(j){FLOAD=false;FIT=j.fit.filter(x=>Array.isArray(x)&&x.length===3);FR=j.r||0;FTK=j.tk||"";$("apply").style.display="none";$("fit").classList.add("on");scrollTo(0,0);fitDraw(true)}
@@ -172,7 +172,7 @@ function fitDraw(first){const NB=40,h=Array(NB).fill(0);FIT.forEach(x=>h[Math.mi
  :`<div class="fnone"><div class="ic">🧁</div><b>먼저 무료 체험부터 해 보세요</b><p>이 예산으로 가능한 과목은 아직 없어요.<br>구움과자·제빵·바리스타 1인 1회 무료 · 원하는 날짜 선택</p><a class="btn" href="trial.html?from=fee" style="margin-top:12px">🧁 무료 체험 신청하기</a></div>`}
 function fitSend(i){if(!FR||!FTK)return Promise.resolve(false);return fetch(API+"?a=askb&r="+FR+"&tk="+FTK+"&b="+FB+(i?"&i="+encodeURIComponent(i):"")).then(r=>r.json()).then(j=>!!j.ok).catch(()=>false)}
 function ftoast(t){const e=$("ftt");e.textContent=t;e.classList.add("on");clearTimeout(ftoast.t);ftoast.t=setTimeout(()=>e.classList.remove("on"),2400)}
-$("frg").addEventListener("input",e=>{const v=Number(e.target.value);FB=isNaN(v)?100:v;fitDraw()});
+$("frg").addEventListener("input",e=>{const v=Number(e.target.value);FB=isNaN(v)?50:v;fitDraw()});
 $("frg").addEventListener("change",()=>{clearTimeout(FBT);FBT=setTimeout(()=>fitSend(""),1200)});
 $("fls").addEventListener("click",e=>{const g=e.target.closest("[data-fg]");if(g){FMAN=true;const i=Number(g.dataset.fg);FOPEN.has(i)?FOPEN.delete(i):FOPEN.add(i);g.parentElement.classList.toggle("op");return}
  const b=e.target.closest("[data-fi]");if(!b||FPICK.has(b.dataset.fi))return;const n=b.dataset.fi;b.textContent="보내는 중…";

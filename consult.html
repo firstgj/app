@@ -58,10 +58,10 @@ textarea{min-height:70px;resize:vertical}
 <p class="sub">문의마다 진행상태·상담 날짜·메모를 여기서 기록해요. 저장하면 재연락 문자 대상과 상담예정 목록에도 바로 반영돼요.</p>
 <p class="note">본사 전산(FMS)이 열려 있는 동안은 FMS에도 똑같이 적어 주세요. FMS가 멈추면 이 화면의 기록이 원본이 돼요.</p>
 <div class="tabs" id="tabs">
-<button data-f="todo" class="on">처리할 문의</button>
+<button data-f="all" class="on">전체 최근</button>
+<button data-f="todo">처리할 문의</button>
 <button data-f="soon">오늘·내일 상담 및 등록</button>
 <button data-f="chk">⚠️ 꼭 확인</button>
-<button data-f="all">전체 최근</button>
 <button data-new="1" style="margin-left:auto;background:#f9c53a;border-color:#f9c53a;color:#2a1810">＋ 새 문의</button>
 </div>
 <div class="srch"><input id="q" placeholder="이름 또는 전화번호 뒤 4자리" inputmode="search"><button class="btn g" id="qb">찾기</button></div>
@@ -94,7 +94,7 @@ const TM=["","10:00","10:30","11:00","11:30","12:00","13:00","14:00","14:30","15
 const opt=(a,v)=>a.map(x=>`<option value="${esc(x)}"${x===v?" selected":""}>${x?esc(x):"선택 안 함"}</option>`).join("");
 const pc=s=>/접수대기|재전화|부재|앱접수|폼접수/.test(s)?"p-wait":s==="상담예정"?"p-plan":/등록|상담완료/.test(s)?"p-done":/오류/.test(s)?"p-no":"";
 const md=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?Number(m[2])+"/"+Number(m[3]):""};
-let F="todo",L=[],LAST=0;
+let F="all",L=[],LAST=0; /* 처음 열면 전체 최근부터 (2026-12-15) */
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2200)}
 /* 오늘·내일 상담 및 등록 탭의 문자 = 일정 취소 안내 문자 (2026-12-09) */
 const WD="일월화수목금토";

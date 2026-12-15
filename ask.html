@@ -53,6 +53,7 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 
 /* 수강료 조회 뒤 예산 맞춤 과목 찾기 (2026-12-15) */
 .fit{display:none;padding:14px 14px 10px}.fit.on{display:block}
+.fwait{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 0;color:#7a6555;font-size:15px}.fwait i{width:18px;height:18px;border:3px solid #eadfce;border-top-color:#f3b43c;border-radius:50%;animation:fsp .8s linear infinite}@keyframes fsp{to{transform:rotate(360deg)}}
 .fit .done{background:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(42,24,16,.06)}
 .fit .done i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:20px}
 .fit .done b{display:block;font-size:15.5px}.fit .done span{font-size:12.5px;color:var(--mu);line-height:1.5}
@@ -148,19 +149,22 @@ $("go").onclick=()=>{if(SENT)return;const m=$("m");m.textContent="";
  if(t!=="수강료 조회"&&!c){m.textContent="관심 과정을 골라 주세요.";return}
  if(!$("fa").checked){m.textContent="개인정보 수집·이용에 동의해 주세요.";return}
  SENT=true;$("go").textContent="보내는 중…";
+ const fee=t==="수강료 조회";if(fee)fitLoad(true); /* 기다리지 않게 결과 화면을 먼저 띄워요 (2026-12-15) */
  const url=API+"?a=lead&k=ask&n="+encodeURIComponent(n)+"&p="+p+"&ty="+encodeURIComponent(t)+"&cs="+encodeURIComponent(c)+"&g="+encodeURIComponent(t==="수강료 조회"?"":g)+"&f="+encodeURIComponent(FROM);
  const done=()=>{$("o1").textContent=t;$("o2").textContent=n+" ("+g+")";$("o3").textContent=c;$("okt").textContent=t+" 신청이 접수됐어요";$("apply").style.display="none";$("ok").classList.add("on");scrollTo(0,0)};
- const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;if(t==="수강료 조회"&&Array.isArray(j.fit)&&j.fit.length)fitOpen(j);else done()}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{SENT=false;$("go").textContent="다시 신청하기";m.innerHTML='접수가 잘 전달되지 않았어요. <a href="tel:0627142605" style="color:inherit">062-714-2605</a>로 전화 주세요.'}});
+ const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;if(t==="수강료 조회"&&Array.isArray(j.fit)&&j.fit.length)fitOpen(j);else{if(fee)fitLoad(false);done()}}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{if(fee)fitLoad(false);SENT=false;$("go").textContent="다시 신청하기";m.innerHTML='접수가 잘 전달되지 않았어요. <a href="tel:0627142605" style="color:inherit">062-714-2605</a>로 전화 주세요.'}});
  send()};
 
 /* 수강료 조회 뒤 예산 맞춤 과목 찾기 (2026-12-15): 신청한 사람에게만 서버가 과목 기준을 보내 줘요. 금액은 화면에 나오지 않아요 */
 const FCAT=[["패키지","📦","여러 과목을 한 번에"],["전문 과정","👨‍🍳","창업·취업·입시 집중 과정"],["실무·마스터 클래스","🧁","1개월 단과"],["자격증","📜","바리스타·제과제빵"],["취미","🎨","가볍게 배우기"]];
-let FIT=[],FR=0,FTK="",FB=100,FOPEN=null,FBT=null,FMAN=false;const FPICK=new Set();
+let FLOAD=false,FIT=[],FR=0,FTK="",FB=100,FOPEN=null,FBT=null,FMAN=false;const FPICK=new Set();
 const fesc=x=>String(x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-function fitOpen(j){FIT=j.fit.filter(x=>Array.isArray(x)&&x.length===3);FR=j.r||0;FTK=j.tk||"";$("apply").style.display="none";$("fit").classList.add("on");scrollTo(0,0);fitDraw(true)}
+function fitLoad(on){FLOAD=on;if(on){FIT=[];$("apply").style.display="none";$("fit").classList.add("on");scrollTo(0,0);fitDraw(true)}else{$("fit").classList.remove("on");$("apply").style.display=""}}
+function fitOpen(j){FLOAD=false;FIT=j.fit.filter(x=>Array.isArray(x)&&x.length===3);FR=j.r||0;FTK=j.tk||"";$("apply").style.display="none";$("fit").classList.add("on");scrollTo(0,0);fitDraw(true)}
 function fitDraw(first){const NB=40,h=Array(NB).fill(0);FIT.forEach(x=>h[Math.min(NB-1,Math.floor(x[2]/25))]++);const mx=Math.max(1,...h);
  $("fhi").innerHTML=h.map((c,i)=>`<i class="${i*25<FB?"on":""}" style="height:${c?Math.max(14,c/mx*100):4}%"></i>`).join("");
  $("frg").style.setProperty("--pc",(FB/1000*100)+"%");$("fbv").textContent=FB>=1000?"1,000만 원 이상":FB<10?"10만 원 미만":FB.toLocaleString()+"만 원";$("fbk").style.display=FB<10?"none":"";
+ if(FLOAD){$("fct").textContent="확인 중…";$("fls").innerHTML='<div class="fwait"><i></i>예산별 과목을 불러오는 중이에요</div>';return}
  const ok=FIT.filter(x=>x[2]<=FB||FB>=1000),gs=FCAT.map((c,i)=>[i,ok.filter(x=>x[1]===i).sort((a,b)=>b[2]-a[2])]).filter(g=>g[1].length);
  $("fct").textContent=ok.length+"개";
  if(first||!FMAN||FOPEN===null||!gs.some(g=>FOPEN.has(g[0])))FOPEN=new Set(gs.length?[gs[0][0]]:[]);

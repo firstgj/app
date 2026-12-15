@@ -600,6 +600,7 @@ body.adm-on .tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 .donenav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 .donenav span{font-size:13.5px;font-weight:700;color:var(--sub);min-width:44px;text-align:center}
 /* 탭바 */
+.cask{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:100%;max-width:480px;z-index:9;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px;background:rgba(246,241,234,.97);backdrop-filter:blur(6px);border-top:1px solid #eadfce;transition:opacity .2s,visibility .2s}.cask.off{opacity:0;visibility:hidden;pointer-events:none}.cask a{display:block;text-align:center;padding:14px 8px;border-radius:14px;font-weight:900;font-size:15px;text-decoration:none;background:#f9c53a;color:#2a1810}.cask a.on{background:#2a1810;color:#fff}#v-detail.on .wrap:has(.cask){padding-bottom:84px}
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:500;color:var(--sub);min-height:50px;justify-content:center}
 .tabbar a.on{color:var(--ink);font-weight:700}
@@ -614,6 +615,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
  body{font-size:17px}
  .app{max-width:1000px}
  .tabbar{max-width:1000px}
+ .cask{max-width:1000px}
  .top{min-height:400px;padding:24px 36px 40px}
  .hero h1{font-size:46px}.hero p.lead{font-size:18px}
  .bar .nm b{font-size:22px}.bar .nm small{font-size:15px}
@@ -1631,8 +1633,9 @@ function body(k,d,lock){
  ${lock?`<div class="card lock"><h3><i style="background:#f3b43c;color:#2a1810"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>입시 전용 앱 · 입시맵</h3><p>5등급제 성적으로 지원 가능한 대학, 대학별 합격선과 입시 일정·소식을 입시맵에서 확인하세요. 등록 후 코드를 받은 수강생에 한해 상세 정보를 확인할 수 있습니다.</p><a class="btn" href="https://firstgj.github.io/ipsimap/">입시맵 열기 ›</a></div>`:""}
  <div class="card trial"><h3>수강료 조회 · 상담 신청</h3><p>수강료가 궁금하거나 상담이 필요하시면 신청서를 남겨 주세요. 확인 후 바로 연락드려요.</p>
   <a class="btn" href="ask.html?t=fee&c=${encodeURIComponent(d.name+" 과정")}" style="background:#f9c53a;color:#2a1810;margin:0 0 8px">💰 수강료 조회 ›</a>
-  <a class="btn" href="ask.html?t=online&c=${encodeURIComponent(d.name+" 과정")}" style="background:#2a1810;color:#fff">💬 온라인 상담 신청</a>
-  <div class="two"><a class="btn ghost" href="trial.html?from=gjapp" style="background:#fff;color:#3a2008">🧁 무료 체험 신청</a><a class="btn ghost" href="tel:0627142605" style="background:#fff;color:#3a2008">062-714-2605</a></div></div>
+  <a class="btn" href="ask.html?t=online&c=${encodeURIComponent(d.name+" 과정")}" style="background:#2a1810;color:#fff">💬 온라인 상담</a>
+  <div class="two"><a class="btn ghost" href="trial.html?from=gjapp" style="background:#fff;color:#3a2008">🧁 무료 체험</a><a class="btn ghost" href="tel:0627142605" style="background:#fff;color:#3a2008">062-714-2605</a></div></div>
+ <div class="cask" aria-hidden="false"><a class="on" href="ask.html?t=online&c=${encodeURIComponent(d.name+" 과정")}">💬 온라인 상담</a><a class="fe" href="ask.html?t=fee&c=${encodeURIComponent(d.name+" 과정")}">💰 수강료 조회</a></div>
  </div>`;
 }
 function exam(a){
@@ -1933,13 +1936,21 @@ function render(){
    for(const b of det.querySelectorAll("[data-t]"))b.onclick=()=>{certTab=b.dataset.t;render()};
   }else det.innerHTML=head(k,C[k].name,C[k])+body(k,C[k],C[k].locked);
   det.classList.add("on");
+  cAsk(det);
  }else document.getElementById("v-home").classList.add("on");
  window.scrollTo(0,0);
 }
+/* 과정 화면: 내려 보는 동안 온라인 상담·수강료 조회 바를 아래에 고정, 맨 아래 칸이 보이면 숨김 (2026-12-15) */
+let cAskIO=null;
+function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
+ const bar=det.querySelector(".cask"),cards=[...det.querySelectorAll(".card.trial")],end=cards[cards.length-1];if(!bar||!end)return;
+ const pos=()=>{const t=document.querySelector(".tabbar"),r=t&&t.getClientRects().length?t.getBoundingClientRect():null;bar.style.bottom=(r&&r.height?Math.max(0,innerHeight-r.top):0)+"px"};pos();addEventListener("resize",pos,{passive:true});
+ if(!("IntersectionObserver" in window))return;
+ cAskIO=new IntersectionObserver(es=>{for(const e of es){const v=e.isIntersecting;bar.classList.toggle("off",v);bar.setAttribute("aria-hidden",v?"true":"false")}},{threshold:0.05});cAskIO.observe(end)}catch(_){}}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v254";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v255";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

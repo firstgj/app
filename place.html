@@ -106,7 +106,7 @@ h2{font-size:23px;line-height:1.35;margin:6px 0 8px;font-weight:900;letter-spaci
 .cta small{display:block;margin-top:8px;color:#d9c8b6;font-size:12.5px}
 footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
 /* 하단 고정 */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 64px;gap:8px}
 .bar a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;border-radius:12px;text-decoration:none;font-weight:900;font-size:14px;color:#fff;background:rgba(255,255,255,.1)}
 .bar a.y{background:var(--butter);color:var(--ink)}
 @media(min-width:560px){.bar{left:50%;right:auto;transform:translateX(-50%);width:520px;border-radius:16px 16px 0 0}}
@@ -207,6 +207,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
   <h2>방문 예약하고<br>무료 체험 쿠폰 받아 가세요</h2>
   <p>1:1 목적 진단 + 나만의 로드맵 + 무료 체험 수업 1회</p>
   <a class="btn" href="book.html?from=place">📅 방문 예약하기</a>
+  <a class="btn" style="background:#fff;color:#2a1810;margin-top:8px" href="trial.html?from=nplace">🧁 무료 체험 신청</a>
   <small>상담 때 무료 체험 쿠폰을 드려요 · 재료비 부담 없이 오세요</small>
  </div>
 </div></section>
@@ -223,8 +224,9 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
 <footer>퍼스트바리스타제과제빵학원 광주점<br>우리는 정확한 방향을 제시하고 성공을 돕습니다</footer>
 
 <nav class="bar">
- <a href="book.html?from=place">📅 방문 예약 · 체험 쿠폰</a>
- <a class="y" href="https://app.firstgj.kr/?from=nplace">🏠 홈으로</a>
+ <a href="ask.html?t=online&from=nplace">💬 온라인 상담</a>
+ <a class="y" href="ask.html?t=fee&from=nplace">💰 수강료 조회</a>
+ <a href="https://app.firstgj.kr/?from=nplace">🏠 홈</a>
 </nav>
 
 <script>

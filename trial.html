@@ -92,7 +92,7 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 .foot{text-align:center;font-size:12px;color:var(--mu);padding:26px 18px 10px;line-height:1.7}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(246,239,230,.96);backdrop-filter:blur(8px);border-top:1px solid #eadccb}
 .bar .in{max-width:480px;margin:0 auto;display:flex;gap:8px}
-.bar .btn{flex:1;padding:13px;font-size:15px}
+.bar .btn{flex:1;padding:13px 6px;font-size:14.5px;white-space:nowrap}
 .bar .call{flex:none;width:52px;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;text-decoration:none;font-size:20px}
 .prm{background:#fff;border-radius:18px;padding:16px 16px 6px;margin:0 0 14px;box-shadow:0 2px 10px rgba(42,24,16,.06)}
 .prm .why{font-size:14px;line-height:1.65;margin:0 0 12px;padding-bottom:12px;border-bottom:1px dashed #e9dccb}
@@ -196,7 +196,7 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 
 <div class="foot">퍼스트바리스타제과제빵학원 광주점<br>광주 서구 상무중앙로 43 BYC빌딩 6층 · 062-714-2605<br>© 2026 퍼스트바리스타제과제빵학원 광주점</div>
 </div>
-<div class="bar"><div class="in"><a class="call" href="tel:0627142605" aria-label="전화">📞</a><button class="call" onclick="shareTrial()" aria-label="친구에게 보내기" style="font-family:inherit;cursor:pointer">💌</button><a class="btn" href="https://app.firstgj.kr/?from=trial">🏠 홈으로</a></div></div>
+<div class="bar"><div class="in"><a class="call" href="tel:0627142605" aria-label="전화">📞</a><a class="btn" style="background:#2a1810;color:#fff" href="ask.html?t=online&from=trial">💬 온라인 상담</a><a class="btn" style="background:#f9c53a;color:#2a1810" href="ask.html?t=fee&from=trial">💰 수강료 조회</a><a class="call" href="https://app.firstgj.kr/?from=trial" aria-label="홈으로">🏠</a></div></div>
 <script>
 const M=[[["휘낭시에","im-p7e7be71a.webp"],["마들렌","im-pac9d74df.webp"],["파운드케이크","im-p329b4f88.webp"],["에그타르트","im-p9dc74e01.webp"],["마카롱","im-p5c5f2b5d.webp"],["스콘 · 쿠키","im-pcaea6fb6.webp"]],[["식빵","im-p4f1d26dd.webp"],["베이글","im-p0565626d.webp"],["소금빵","im-p2c0f43df.webp"],["바게트","im-p6a9bacea.webp"],["육쪽마늘빵","im-p957b57cf.webp"],["소보로빵","im-pe81bc6fe.webp"]]];
 function tab(i,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('mn').innerHTML=M[i].map(([n,s])=>`<div class="it">${(/\.(jpe?g|png|webp)$/i.test(s)||s.startsWith('data:'))?`<img src="${s}" alt="${n}">`:`<div class="ph">${s}</div>`}<span>${n}</span></div>`).join('')}

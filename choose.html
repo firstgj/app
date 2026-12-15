@@ -99,7 +99,7 @@ h2{font-size:23px;line-height:1.35;margin:6px 0 8px;font-weight:900;letter-spaci
 .btn.g{background:#fff;border:1.5px solid var(--line)}
 footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
 /* 하단 고정 */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 64px;gap:8px}
 .bar a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;border-radius:12px;text-decoration:none;font-weight:900;font-size:14px;color:#fff;background:rgba(255,255,255,.1)}
 .bar a.y{background:var(--butter);color:var(--ink)}
 @media(min-width:560px){.bar{left:50%;right:auto;transform:translateX(-50%);width:520px;border-radius:16px 16px 0 0}}
@@ -195,8 +195,8 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
 <section style="padding-top:0"><div class="w">
  <div class="kick">직접 확인해 보세요</div>
  <h2>보고, 듣고,<br>그다음에 고르세요</h2>
- <p class="lead">아직 고민 중이시라면 무료 체험 수업부터 들어 보세요.</p>
- <div class="card" style="display:flex;flex-direction:column;gap:10px"><a class="btn" style="width:100%;text-align:center" href="https://app.firstgj.kr/trial.html?from=choose">🧁 무료 체험 수업 신청하기</a><a class="btn g" style="width:100%;text-align:center" href="book.html?from=choose">📅 방문 상담 예약하기</a></div>
+ <p class="lead">아직 고민 중이시라면 궁금한 점을 먼저 물어보세요.</p>
+ <div class="card" style="display:flex;flex-direction:column;gap:10px"><a class="btn" style="width:100%;text-align:center;background:#2a1810;color:#fff" href="ask.html?t=online&from=choose">💬 온라인 상담</a><a class="btn" style="width:100%;text-align:center;background:#f9c53a;color:#2a1810" href="ask.html?t=fee&from=choose">💰 수강료 조회</a></div>
 </div></section>
 
 <section class="map" style="padding-top:0"><div class="w">
@@ -211,8 +211,9 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
 <footer>퍼스트바리스타제과제빵학원 광주점<br>우리는 정확한 방향을 제시하고 성공을 돕습니다</footer>
 
 <nav class="bar">
- <a href="https://app.firstgj.kr/trial.html?from=choose">🧁 무료 체험 신청</a>
- <a class="y" href="https://app.firstgj.kr/?from=choose">🏠 홈으로</a>
+ <a href="ask.html?t=online&from=choose">💬 온라인 상담</a>
+ <a class="y" href="ask.html?t=fee&from=choose">💰 수강료 조회</a>
+ <a href="https://app.firstgj.kr/?from=choose">🏠 홈</a>
 </nav>
 
 <script>

@@ -185,7 +185,7 @@ function apply(){const m=document.getElementById('fm'),n=document.getElementById
  $('on').textContent=n+'님';$('od').textContent=(dt.getMonth()+1)+'월 '+dt.getDate()+'일 ('+W[dt.getDay()]+')';$('ot').textContent=(hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'');$('os').textContent=sub;
  document.querySelector('header.top').scrollIntoView();$('apply').style.display='none';$('ok').classList.add('on');scrollTo(0,0);
  const fail=()=>{const e=$('oer');e.hidden=false;e.innerHTML='접수가 잘 전달되지 않았어요.<br><a href="tel:0627142605" style="color:inherit">062-714-2605</a>로 전화 주시거나 <a href="#" id="retry" style="color:inherit">다시 보내기</a>를 눌러 주세요.';$('retry').onclick=e=>{e.preventDefault();$('oer').hidden=true;send()}};
- const send=(k=0)=>fetch(url,{keepalive:true}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else fail()});
+ const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else fail()});
  send()}
 </script>
 <script>/* 미리 보기에서 넘어오면 과정을 미리 골라 둬요 (2026-12-14) */try{const pu=new URL(location.href).searchParams.get("pur");if(pu){const g=document.querySelector('.chips[data-g="pur"]');if(g)[].forEach.call(g.querySelectorAll("button"),x=>x.classList.toggle("on",x.textContent.trim()===pu))}}catch(_){}</script>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a1810">
+<title>퍼스트바리스타제과제빵학원 광주점 · 상담 신청</title>
+<meta name="description" content="수강료 조회 · 온라인 상담 신청">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="퍼스트바리스타제과제빵학원 광주점 · 상담 신청">
+<meta property="og:description" content="수강료 조회 · 온라인 상담 신청">
+<meta property="og:url" content="https://app.firstgj.kr/ask.html">
+<meta property="og:image" content="https://app.firstgj.kr/trial-og.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--br:#2a1810;--y:#f9c53a;--cr:#f6efe6;--ac:#c45a2a;--mu:#7a6555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cr);font-family:'Noto Sans KR',sans-serif;color:var(--br);-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+header.top{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--br);color:#fff}
+header.top a.bk{color:#fff;text-decoration:none;font-size:22px;font-weight:700;padding-right:4px}
+header.top b{font-size:15px;line-height:1.25}
+header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
+.hd{padding:26px 18px 14px}
+.hd .k{font-size:12px;font-weight:900;color:var(--ac);letter-spacing:.5px}
+.hd h1{font-size:24px;line-height:1.35;margin:6px 0 6px;font-weight:900;letter-spacing:-.4px}
+.hd p{margin:0;font-size:14px;line-height:1.6;color:var(--mu)}
+.form{background:#fff;border-radius:18px;padding:18px;margin:0 14px;box-shadow:0 2px 10px rgba(42,24,16,.06)}
+.form label{display:block;font-size:13.5px;font-weight:700;margin:18px 0 7px}
+.form label:first-child{margin-top:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:13px 8px;border-radius:12px;border:1.5px solid #e6d8c6;background:#fff;font-family:inherit;font-size:15px;font-weight:700;color:var(--br);cursor:pointer}
+.seg button.on{background:var(--y);border-color:var(--y);font-weight:900}
+.seg.ty button.on{background:var(--br);border-color:var(--br);color:#fff}
+.form input{width:100%;padding:13px;border-radius:12px;border:1.5px solid #e6d8c6;font-family:inherit;font-size:16px;background:#fffdf9;color:var(--br)}
+.form input:focus{outline:0;border-color:var(--y)}
+.form .hint{font-size:12px;color:var(--mu);margin:6px 2px 0}
+.agree{display:flex!important;gap:8px;align-items:flex-start;font-weight:400!important;font-size:12px!important;color:var(--mu);line-height:1.5;margin-top:18px!important}
+.agree input{width:auto;margin-top:2px}
+.btn{display:block;text-align:center;background:var(--y);color:var(--br);font-weight:900;font-size:16.5px;padding:16px;border-radius:14px;text-decoration:none;border:0;width:100%;font-family:inherit;cursor:pointer;margin-top:16px}
+.msg{min-height:18px;font-size:13px;color:#c0392b;text-align:center;margin:10px 0 0;font-weight:700}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 14px 0}
+.alt a{display:block;text-align:center;background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:13px;text-decoration:none;color:var(--br);font-weight:700;font-size:14.5px}
+.ok{display:none;padding:50px 22px 20px;text-align:center}.ok.on{display:block}
+.ok .ck{width:84px;height:84px;border-radius:50%;background:var(--y);margin:0 auto 18px;display:grid;place-items:center;font-size:42px;font-weight:900}
+.ok h2{font-size:22px;margin:0 0 8px;font-weight:900}
+.ok p{font-size:14.5px;line-height:1.7;color:var(--mu);margin:0 0 6px}
+.ok .sum{background:#fff;border-radius:16px;padding:14px 16px;margin:18px 0 0;text-align:left;font-size:14px;line-height:1.9}
+.ok .sum b{display:inline-block;width:72px;color:var(--mu);font-weight:700}
+.foot{text-align:center;font-size:12px;color:var(--mu);padding:26px 18px 10px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="bk" href="./" aria-label="홈으로">‹</a><div><b>퍼스트바리스타제과제빵학원 광주점</b><small>상담 신청서</small></div></header>
+<div id="apply">
+<div class="hd"><span class="k">상담 신청</span><h1 id="ttl">수강료 조회</h1><p id="sub">남겨 주시면 확인 후 바로 연락드려요.</p></div>
+<div class="form">
+ <label>신청 종류</label>
+ <div class="seg ty" id="ty"><button type="button" data-v="수강료 조회">💰 수강료 조회</button><button type="button" data-v="온라인 상담">💬 온라인 상담</button></div>
+ <label for="fn">이름</label>
+ <input id="fn" maxlength="20" placeholder="이름" autocomplete="name">
+ <label for="fp">연락처</label>
+ <input id="fp" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (숫자만)" autocomplete="tel">
+ <label>구분</label>
+ <div class="seg" id="gb"><button type="button" data-v="일반">일반</button><button type="button" data-v="학생">학생</button></div>
+ <label for="fc">관심 과정</label>
+ <input id="fc" maxlength="40" placeholder="예: 카페창업, 제과제빵기능사">
+ <p class="hint">보고 계시던 과정이 자동으로 들어가요. 바꾸셔도 돼요.</p>
+ <label class="agree"><input type="checkbox" id="fa"> 상담 안내를 위한 개인정보(이름·연락처) 수집·이용에 동의합니다. 상담이 끝나면 지체 없이 삭제해요.</label>
+ <button class="btn" id="go" type="button">신청하기</button>
+ <p class="msg" id="m"></p>
+</div>
+<div class="alt"><a href="https://open.kakao.com/o/s1q7R1Yi">카톡 상담</a><a href="tel:0627142605">062-714-2605</a></div>
+</div>
+<div class="ok" id="ok"><div class="ck">✓</div><h2 id="okt">신청이 접수됐어요</h2><p>확인 후 원장님이 바로 연락드려요.<br>운영 시간: 매일 09:00~22:00</p>
+ <div class="sum"><div><b>신청 종류</b><span id="o1"></span></div><div><b>이름</b><span id="o2"></span></div><div><b>관심 과정</b><span id="o3"></span></div></div>
+ <a class="btn" href="./" style="margin-top:22px">홈으로 가기</a></div>
+<p class="foot">퍼스트바리스타제과제빵학원 광주점<br>광주광역시 서구 상무중앙로 43 BYC빌딩 6층 · 062-714-2605</p>
+</div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+const Q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+const FROM=Q.get("from")||"gjapp";
+function seg(id,v){[...$(id).children].forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
+function pick(id){const b=$(id).querySelector(".on");return b?b.dataset.v:""}
+function setTy(v){seg("ty",v);$("ttl").textContent=v;$("sub").textContent=v==="수강료 조회"?"관심 과정의 수강료와 할인 혜택을 알려 드려요.":"궁금한 점을 편하게 상담해 드려요. 확인 후 바로 연락드려요."}
+setTy(Q.get("t")==="online"?"온라인 상담":"수강료 조회");
+$("ty").onclick=e=>{const b=e.target.closest("button");if(b)setTy(b.dataset.v)};
+$("gb").onclick=e=>{const b=e.target.closest("button");if(b)seg("gb",b.dataset.v)};
+$("fc").value=(Q.get("c")||"").slice(0,40);
+let SENT=false;
+$("go").onclick=()=>{if(SENT)return;const m=$("m");m.textContent="";
+ const n=$("fn").value.trim(),p=$("fp").value.replace(/\D/g,""),g=pick("gb"),c=$("fc").value.trim(),t=pick("ty");
+ if(!n){m.textContent="이름을 입력해 주세요.";return}
+ if(!/^01\d{8,9}$/.test(p)){m.textContent="휴대폰 번호를 확인해 주세요.";return}
+ if(!g){m.textContent="일반·학생 중 하나를 골라 주세요.";return}
+ if(!c){m.textContent="관심 과정을 적어 주세요.";return}
+ if(!$("fa").checked){m.textContent="개인정보 수집·이용에 동의해 주세요.";return}
+ SENT=true;$("go").textContent="보내는 중…";
+ const url=API+"?a=lead&k=ask&n="+encodeURIComponent(n)+"&p="+p+"&ty="+encodeURIComponent(t)+"&c="+encodeURIComponent(c)+"&g="+encodeURIComponent(g)+"&f="+encodeURIComponent(FROM);
+ const done=()=>{$("o1").textContent=t;$("o2").textContent=n+" ("+g+")";$("o3").textContent=c;$("okt").textContent=t+" 신청이 접수됐어요";$("apply").style.display="none";$("ok").classList.add("on");scrollTo(0,0)};
+ const send=(k=0)=>fetch(url,{keepalive:true}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;done()}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{SENT=false;$("go").textContent="다시 신청하기";m.innerHTML='접수가 잘 전달되지 않았어요. <a href="tel:0627142605" style="color:inherit">062-714-2605</a>로 전화 주세요.'}});
+ send()};
+</script>
+</body>
+</html>

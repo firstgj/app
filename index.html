@@ -87,7 +87,7 @@ h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.02em;line-height:1.2;text-wra
 
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
 .trust div,.trust a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
-.trust a{display:block;color:inherit;text-decoration:none;border-color:#f0c9a8;box-shadow:0 2px 8px rgba(196,90,42,.10)}.trust a:active{transform:scale(.97)}.trust a small{color:#c45a2a;font-weight:700}
+.trust a{display:block;color:inherit;text-decoration:none;border-color:#f0c9a8;box-shadow:0 2px 8px rgba(196,90,42,.10)}.trust a:active{transform:scale(.97)}.trust a small{color:#c45a2a;font-weight:800;font-size:14px;white-space:nowrap}.trust a{padding:16px 4px}.trust a.tfee{background:#f9c53a;border-color:#f9c53a}.trust a.tfee small{color:#2a1810}.trust a.ton{background:#2a1810;border-color:#2a1810}.trust a.ton small{color:#fff}
 .trust b{display:block;font-size:15px;white-space:nowrap}.trust small{color:var(--sub);font-size:12.5px}
 .visit{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center}
 .visit .pin{flex:none;width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
@@ -735,9 +735,9 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
     <div class="label"><h2>목적을 골라 주세요</h2><span>5가지 과정</span></div>
     <div class="grid" id="picks"></div>
     <div class="trust">
-      <div><b>매일</b><small>09:00~22:00</small></div>
-      <a href="trial.html?from=gjapp"><b>무료</b><small>체험 수업 신청 ›</small></a>
-      <a href="https://open.kakao.com/o/s1q7R1Yi" target="_blank" rel="noopener"><b>1:1</b><small>원장 직접 상담 ›</small></a>
+      <a href="trial.html?from=gjapp"><small>🧁 무료 체험</small></a>
+      <a class="tfee" href="ask.html?t=fee"><small>💰 수강료 조회</small></a>
+      <a class="ton" href="ask.html?t=online"><small>💬 온라인 상담</small></a>
     </div>
     <a class="visit" href="book.html?from=gjapp">
       <span class="pin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c45a2a" stroke-width="2.2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
@@ -1939,7 +1939,7 @@ function render(){
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v252";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v253";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

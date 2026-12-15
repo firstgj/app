@@ -1279,7 +1279,7 @@ function fiCanvas(op){const W=1080,P=40,F='"Noto Sans KR",system-ui,sans-serif',
    if(i<op.cs.length-1){x.fillStyle="#eee3d6";x.fillRect(P+32,ry+rh-1,CW-64,2)}});y+=h+24}
  if(op.lk){rr(P,y,CW,124,32,"#2a1810");fo(900,32);x.fillStyle="#f9c53a";x.fillText("🎁 수료 전 연계 등록 시 20% 할인",P+32,y+52);fo(400,25);x.fillStyle="rgba(255,255,255,.85)";x.fillText("지금 과정이 끝나기 전에 다음 과정을 등록하면 받을 수 있어요.",P+32,y+94);y+=148}
  op.nt.forEach(t=>{fo(500,26);x.fillStyle="#5a4636";wrap("✔ "+t,CW-16).forEach(l=>{x.fillText(l,P+8,y+30);y+=40})});
- y+=24;x.fillStyle="#2a1810";x.fillRect(0,y,W,140);x.textAlign="center";fo(900,34);x.fillStyle="#f9c53a";x.fillText("수강 문의 062-714-2605",W/2,y+58);fo(400,24);x.fillStyle="rgba(255,255,255,.8)";x.fillText("광주 서구 상무중앙로 43 BYC빌딩 6층 · app.firstgj.kr",W/2,y+102);x.textAlign="left";y+=140;
+ y+=24;x.fillStyle="#2a1810";x.fillRect(0,y,W,140);x.textAlign="center";fo(900,34);x.fillStyle="#f9c53a";x.fillText("수강 문의 062-714-2605",W/2,y+58);fo(400,24);x.fillStyle="rgba(255,255,255,.8)";x.fillText("광주 서구 상무중앙로 43 BYC빌딩 6층 · firstgj.kr",W/2,y+102);x.textAlign="left";y+=140;
  const out=document.createElement("canvas");out.width=W;out.height=y;out.getContext("2d").drawImage(cv,0,0);return out}
 function fiW(){let w=document.getElementById("fiW");if(!w){w=document.createElement("div");w.id="fiW";w.className="fiw";document.body.appendChild(w)}return w}
 function fiList(k){FIK=k;const o=fiOpts(k);if(o.length===1)return fiShow(o[0],false);FIO=o;const w=fiW();
@@ -1956,7 +1956,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v259";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v260";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2141,7 +2141,7 @@ if(!window.GJDEMO&&(location.hostname==="firstgj.github.io"||location.hostname==
    if(O.User.PushSubscription.optedIn)tagPush();
   }catch(e){osErr="알림 설정 오류: "+(e&&e.message||e)}
  });
-}else osErr="알림은 설치한 앱(app.firstgj.kr)에서만 켤 수 있어요";
+}else osErr="알림은 설치한 홈(firstgj.kr)에서만 켤 수 있어요";
 pushUI(false);
 try{if(Notification.permission==="granted")pushUI(true)}catch(_){}
 function clearBadge(){try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(_){}

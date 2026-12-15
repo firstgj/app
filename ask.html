@@ -50,6 +50,29 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 .ok .sum{background:#fff;border-radius:16px;padding:14px 16px;margin:18px 0 0;text-align:left;font-size:14px;line-height:1.9}
 .ok .sum b{display:inline-block;width:72px;color:var(--mu);font-weight:700}
 .foot{text-align:center;font-size:12px;color:var(--mu);padding:26px 18px 10px;line-height:1.7}
+
+/* 수강료 조회 뒤 예산 맞춤 과목 찾기 (2026-12-15) */
+.fit{display:none;padding:14px 14px 10px}.fit.on{display:block}
+.fit .done{background:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(42,24,16,.06)}
+.fit .done i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:20px}
+.fit .done b{display:block;font-size:15.5px}.fit .done span{font-size:12.5px;color:var(--mu);line-height:1.5}
+.fbox{background:#fff;border-radius:18px;padding:14px 14px 12px;margin-top:10px;box-shadow:0 2px 10px rgba(42,24,16,.06)}
+.fbox .lb{font-size:13px;font-weight:700;color:var(--mu)}.fbox .bud{font-size:26px;font-weight:900;margin:2px 0 8px}.fbox .bud small{font-size:14px;font-weight:700;color:var(--mu)}
+.fhist{display:flex;align-items:flex-end;gap:2px;height:60px;padding:0 11px}.fhist i{flex:1;background:#e6d8c6;border-radius:3px 3px 0 0;min-height:3px}.fhist i.on{background:var(--y)}
+.frng{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;padding:0}
+.frng::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--br) var(--pc,10%),#e6d8c6 var(--pc,10%))}
+.frng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--br);margin-top:-10px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.frng::-moz-range-track{height:6px;border-radius:3px;background:#e6d8c6}.frng::-moz-range-progress{height:6px;border-radius:3px;background:var(--br)}.frng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--br)}
+.fax{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);padding:0 2px}
+.fcnt{margin:14px 2px 8px;font-size:15px;font-weight:900}.fcnt em{font-style:normal;color:var(--ac)}
+.fg{background:#fff;border-radius:14px;margin-bottom:7px;box-shadow:0 2px 8px rgba(42,24,16,.06);overflow:hidden}
+.fg .gh{display:flex;align-items:center;gap:9px;padding:13px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.fg .gh .ic{font-size:20px}.fg .gh b{flex:1;font-size:15px}.fg .gh b small{display:block;font-size:11.5px;color:var(--mu);font-weight:500;margin-top:1px}.fg .gh .n{background:var(--y);border-radius:20px;padding:2px 9px;font-size:12.5px;font-weight:900}.fg .gh .ar{font-size:14px;color:var(--mu);transition:transform .2s}
+.fg.op .gh{border-bottom:1px solid #f0e6d8}.fg.op .gh .ar{transform:rotate(180deg)}.fg .its{display:none}.fg.op .its{display:block}
+.fg .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px 10px 44px;font-size:14px;font-weight:700;border-bottom:1px dashed #f0e6d8}.fg .it:last-child{border:0}
+.fg .it button{flex:none;border:0;background:none;font:inherit;font-size:12.5px;color:var(--ac);font-weight:900;cursor:pointer;padding:4px 0}.fg .it button.dn{color:var(--mu)}
+.fnone{background:#fff;border-radius:16px;padding:18px 14px;text-align:center}.fnone .ic{font-size:40px}.fnone b{display:block;font-size:17px;font-weight:900;margin:4px 0}.fnone p{font-size:13px;color:var(--mu);margin:0;line-height:1.6}
+.fbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.fbt a{display:block;text-align:center;border-radius:14px;padding:14px 4px;font-weight:900;font-size:14.5px;text-decoration:none;color:var(--br);background:var(--y)}.fbt a.w{background:#fff;border:1.5px solid #e6d8c6;font-weight:700}
+.ftoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--br);color:#fff;font-size:13.5px;padding:11px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:88%;text-align:center;z-index:9}.ftoast.on{opacity:1}
 </style>
 </head>
 <body>
@@ -64,11 +87,11 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
  <input id="fn" maxlength="20" placeholder="이름" autocomplete="name">
  <label for="fp">연락처</label>
  <input id="fp" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (숫자만)" autocomplete="tel">
- <label>구분</label>
+ <div id="xtra"><label>구분</label>
  <div class="seg" id="gb"><button type="button" data-v="일반">일반</button><button type="button" data-v="학생">학생</button></div>
  <label for="fc">관심 과정</label>
  <div class="sel"><select id="fc"></select></div>
- <p class="hint">보고 계시던 과정이 자동으로 들어가요. 화살표를 눌러 바꿀 수 있어요.</p>
+ <p class="hint">보고 계시던 과정이 자동으로 들어가요. 화살표를 눌러 바꿀 수 있어요.</p></div>
  <label class="agree"><input type="checkbox" id="fa"> 상담 안내를 위한 개인정보(이름·연락처) 수집·이용에 동의합니다. 상담이 끝나면 지체 없이 삭제해요.</label>
  <button class="btn" id="go" type="button">신청하기</button>
  <p class="msg" id="m"></p>
@@ -78,6 +101,15 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 <div class="ok" id="ok"><div class="ck">✓</div><h2 id="okt">신청이 접수됐어요</h2><p>확인 후 원장님이 바로 연락드려요.<br>운영 시간: 매일 09:00~22:00</p>
  <div class="sum"><div><b>신청 종류</b><span id="o1"></span></div><div><b>이름</b><span id="o2"></span></div><div><b>관심 과정</b><span id="o3"></span></div></div>
  <a class="btn" href="./" style="margin-top:22px">홈으로 가기</a></div>
+<div class="fit" id="fit">
+ <div class="done"><i>✓</i><div><b>수강료 조회가 접수됐어요</b><span>원장님이 확인 후 연락드려요. 그동안 예산에 맞는 과목을 먼저 살펴보세요.</span></div></div>
+ <div class="fbox"><div class="lb">생각하는 예산</div><div class="bud"><span id="fbv">100만 원</span> <small id="fbk">까지</small></div><div class="fhist" id="fhi"></div>
+ <input type="range" class="frng" id="frg" min="0" max="1000" step="10" value="100" aria-label="생각하는 예산"><div class="fax"><span>0</span><span>250만</span><span>500만</span><span>750만</span><span>1,000만+</span></div></div>
+ <div class="fcnt">이 예산으로 가능한 과목 <em id="fct">0개</em></div>
+ <div id="fls"></div>
+ <div class="fbt"><a class="w" href="tel:0627142605">📞 전화 상담</a><a href="book.html?from=fee">📅 방문 상담 예약</a></div>
+</div>
+<div class="ftoast" id="ftt"></div>
 <p class="foot">퍼스트바리스타제과제빵학원 광주점<br>광주광역시 서구 상무중앙로 43 BYC빌딩 6층 · 062-714-2605</p>
 </div>
 <script>
@@ -86,7 +118,7 @@ const Q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
 const FROM=Q.get("from")||"gjapp";
 function seg(id,v){[...$(id).children].forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 function pick(id){const b=$(id).querySelector(".on");return b?b.dataset.v:""}
-function setTy(v){seg("ty",v);$("ttl").textContent=v;$("sub").textContent=v==="수강료 조회"?"관심 과정의 수강료와 할인 혜택을 알려 드려요.":"궁금한 점을 편하게 상담해 드려요. 확인 후 바로 연락드려요."}
+function setTy(v){seg("ty",v);$("ttl").textContent=v;const fee=v==="수강료 조회";$("sub").textContent=fee?"이름과 연락처만 남기시면 예산별로 수강 가능한 과목을 바로 확인할 수 있어요.":"궁금한 점을 편하게 상담해 드려요. 확인 후 바로 연락드려요.";$("xtra").style.display=fee?"none":"";$("go").textContent=fee?"💰 예산별 수강 과목 확인하기":"신청하기"}
 setTy(Q.get("t")==="online"?"온라인 상담":"수강료 조회");
 $("ty").onclick=e=>{const b=e.target.closest("button");if(b)setTy(b.dataset.v)};
 $("gb").onclick=e=>{const b=e.target.closest("button");if(b)seg("gb",b.dataset.v)};
@@ -95,19 +127,52 @@ const CL=["카페창업 과정","취업 과정","입시 과정","자격증 과�
 (function(){const c=(Q.get("c")||"").replace(/\s+/g," ").trim().slice(0,60),all=CL;const esc=x=>x.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
  $("fc").innerHTML=`<option value="">관심 과정을 골라 주세요</option>`+(c&&!all.includes(c)?`<option>${esc(c)}</option>`:"")+CL.map(x=>`<option>${x}</option>`).join("");
  $("fc").value=c||""})();
+
+/* 가짜 이름·번호 거르기 (2026-12-15): 한글 2~5글자 또는 영문 이름, 010 11자리, 반복·연속 번호 차단 */
+const FAKE_K=["홍길동","테스트","아무개","익명","없음","모름","고객","학생","손님","김씨","이씨","박씨","최씨","정씨","나","저","본인","엄마","아빠","학부모","관리자","무명","비밀","가나다","가나다라","이름","성함"];
+const FAKE_E=["test","testing","tester","asdf","asdfg","qwer","qwerty","abc","abcd","abcde","aaa","none","name","user","guest","admin","unknown","anonymous","nobody","hello","hi","ok","no","na","xxx","zzz","fake","sample","demo","null"];
+function nameOk(n){n=String(n||"").trim().replace(/\s+/g," ");
+ if(/^[가-힣]{2,5}$/.test(n)){if(/^(.)\1+$/.test(n)||FAKE_K.includes(n))return false;return true}
+ if(n.length>=2&&n.length<=30&&/^[A-Za-z]+(?:[ .'-][A-Za-z]+)*$/.test(n)){const l=n.toLowerCase().replace(/[^a-z]/g,"");if(l.length<2||/^(.)\1+$/.test(l)||FAKE_E.includes(l))return false;return true}
+ return false}
+function telOk(p){p=String(p||"").replace(/\D/g,"");if(!/^010\d{8}$/.test(p))return false;const s=p.slice(3);
+ if(/^(\d)\1{7}$/.test(s))return false;if(s.slice(0,4)==="0000"&&s.slice(4)==="0000")return false;
+ const up="0123456789012",dn="9876543210987";if(up.includes(s)||dn.includes(s))return false;return true}
 let SENT=false;
 $("go").onclick=()=>{if(SENT)return;const m=$("m");m.textContent="";
  const n=$("fn").value.trim(),p=$("fp").value.replace(/\D/g,""),g=pick("gb"),c=$("fc").value,t=pick("ty");
  if(!n){m.textContent="이름을 입력해 주세요.";return}
- if(!/^01\d{8,9}$/.test(p)){m.textContent="휴대폰 번호를 확인해 주세요.";return}
- if(!g){m.textContent="일반·학생 중 하나를 골라 주세요.";return}
- if(!c){m.textContent="관심 과정을 골라 주세요.";return}
+ if(!nameOk(n)){m.textContent="실명을 입력해 주세요. (한글 2~5글자, 외국인은 영문 이름)";return}
+ if(!telOk(p)){m.textContent="연락 가능한 휴대폰 번호를 입력해 주세요.";return}
+ if(t!=="수강료 조회"&&!g){m.textContent="일반·학생 중 하나를 골라 주세요.";return}
+ if(t!=="수강료 조회"&&!c){m.textContent="관심 과정을 골라 주세요.";return}
  if(!$("fa").checked){m.textContent="개인정보 수집·이용에 동의해 주세요.";return}
  SENT=true;$("go").textContent="보내는 중…";
- const url=API+"?a=lead&k=ask&n="+encodeURIComponent(n)+"&p="+p+"&ty="+encodeURIComponent(t)+"&c="+encodeURIComponent(c)+"&g="+encodeURIComponent(g)+"&f="+encodeURIComponent(FROM);
+ const url=API+"?a=lead&k=ask&n="+encodeURIComponent(n)+"&p="+p+"&ty="+encodeURIComponent(t)+"&c="+encodeURIComponent(c)+"&g="+encodeURIComponent(t==="수강료 조회"?"":g)+"&f="+encodeURIComponent(FROM);
  const done=()=>{$("o1").textContent=t;$("o2").textContent=n+" ("+g+")";$("o3").textContent=c;$("okt").textContent=t+" 신청이 접수됐어요";$("apply").style.display="none";$("ok").classList.add("on");scrollTo(0,0)};
- const send=(k=0)=>fetch(url,{keepalive:true}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;done()}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{SENT=false;$("go").textContent="다시 신청하기";m.innerHTML='접수가 잘 전달되지 않았어요. <a href="tel:0627142605" style="color:inherit">062-714-2605</a>로 전화 주세요.'}});
+ const send=(k=0)=>fetch(url,{keepalive:true}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;if(t==="수강료 조회"&&Array.isArray(j.fit)&&j.fit.length)fitOpen(j);else done()}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{SENT=false;$("go").textContent="다시 신청하기";m.innerHTML='접수가 잘 전달되지 않았어요. <a href="tel:0627142605" style="color:inherit">062-714-2605</a>로 전화 주세요.'}});
  send()};
+
+/* 수강료 조회 뒤 예산 맞춤 과목 찾기 (2026-12-15): 신청한 사람에게만 서버가 과목 기준을 보내 줘요. 금액은 화면에 나오지 않아요 */
+const FCAT=[["패키지","📦","여러 과목을 한 번에"],["전문 과정","👨‍🍳","창업·취업·입시 집중 과정"],["실무·마스터 클래스","🧁","1개월 단과"],["자격증","📜","바리스타·제과제빵"],["취미","🎨","가볍게 배우기"]];
+let FIT=[],FR=0,FTK="",FB=100,FOPEN=null,FBT=null,FMAN=false;const FPICK=new Set();
+const fesc=x=>String(x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function fitOpen(j){FIT=j.fit.filter(x=>Array.isArray(x)&&x.length===3);FR=j.r||0;FTK=j.tk||"";$("apply").style.display="none";$("fit").classList.add("on");scrollTo(0,0);fitDraw(true)}
+function fitDraw(first){const NB=40,h=Array(NB).fill(0);FIT.forEach(x=>h[Math.min(NB-1,Math.floor(x[2]/25))]++);const mx=Math.max(1,...h);
+ $("fhi").innerHTML=h.map((c,i)=>`<i class="${i*25<FB?"on":""}" style="height:${c?Math.max(14,c/mx*100):4}%"></i>`).join("");
+ $("frg").style.setProperty("--pc",(FB/1000*100)+"%");$("fbv").textContent=FB>=1000?"1,000만 원 이상":FB<10?"10만 원 미만":FB.toLocaleString()+"만 원";$("fbk").style.display=FB<10?"none":"";
+ const ok=FIT.filter(x=>x[2]<=FB||FB>=1000),gs=FCAT.map((c,i)=>[i,ok.filter(x=>x[1]===i).sort((a,b)=>b[2]-a[2])]).filter(g=>g[1].length);
+ $("fct").textContent=ok.length+"개";
+ if(first||!FMAN||FOPEN===null||!gs.some(g=>FOPEN.has(g[0])))FOPEN=new Set(gs.length?[gs[0][0]]:[]);
+ $("fls").innerHTML=gs.length?gs.map(([i,it])=>`<div class="fg${FOPEN.has(i)?" op":""}" data-g="${i}"><button type="button" class="gh" data-fg="${i}"><span class="ic">${FCAT[i][1]}</span><b>${FCAT[i][0]}<small>${FCAT[i][2]}</small></b><span class="n">${it.length}</span><span class="ar">⌄</span></button><div class="its">${it.map(x=>`<div class="it"><span>${fesc(x[0])}</span><button type="button" data-fi="${fesc(x[0])}"${FPICK.has(x[0])?' class="dn"':""}>${FPICK.has(x[0])?"신청됨 ✓":"상담받기 ›"}</button></div>`).join("")}</div></div>`).join("")
+ :`<div class="fnone"><div class="ic">🧁</div><b>먼저 무료 체험부터 해 보세요</b><p>이 예산으로 가능한 과목은 아직 없어요.<br>구움과자·제빵·바리스타 1인 1회 무료 · 원하는 날짜 선택</p><a class="btn" href="trial.html?from=fee" style="margin-top:12px">🧁 무료 체험 신청하기</a></div>`}
+function fitSend(i){if(!FR||!FTK)return Promise.resolve(false);return fetch(API+"?a=askb&r="+FR+"&tk="+FTK+"&b="+FB+(i?"&i="+encodeURIComponent(i):""),{keepalive:true}).then(r=>r.json()).then(j=>!!j.ok).catch(()=>false)}
+function ftoast(t){const e=$("ftt");e.textContent=t;e.classList.add("on");clearTimeout(ftoast.t);ftoast.t=setTimeout(()=>e.classList.remove("on"),2400)}
+$("frg").addEventListener("input",e=>{const v=Number(e.target.value);FB=isNaN(v)?100:v;fitDraw()});
+$("frg").addEventListener("change",()=>{clearTimeout(FBT);FBT=setTimeout(()=>fitSend(""),1200)});
+$("fls").addEventListener("click",e=>{const g=e.target.closest("[data-fg]");if(g){FMAN=true;const i=Number(g.dataset.fg);FOPEN.has(i)?FOPEN.delete(i):FOPEN.add(i);g.parentElement.classList.toggle("op");return}
+ const b=e.target.closest("[data-fi]");if(!b||FPICK.has(b.dataset.fi))return;const n=b.dataset.fi;b.textContent="보내는 중…";
+ fitSend(n).then(ok=>{if(ok){FPICK.add(n);b.textContent="신청됨 ✓";b.classList.add("dn");ftoast(n+" 상담 희망을 원장님께 전했어요")}else{b.textContent="상담받기 ›";ftoast("잘 전달되지 않았어요. 062-714-2605로 전화 주세요.")}})});
 </script>
 </body>
 </html>

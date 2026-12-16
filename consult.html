@@ -138,7 +138,7 @@ function smPick(it){if(F==="soon"&&it.d)return"cancel";if(it.trial&&it.ended)ret
 function smDt(d,t){if(!d)return"(날짜·시간)";const x=new Date(String(d).slice(0,10)+"T00:00:00");if(isNaN(x))return d+(t?" "+t:"");return(x.getMonth()+1)+"월 "+x.getDate()+"일("+WD[x.getDay()]+")"+(t?" "+String(t).slice(0,5):"")}
 function smBody(k,it){const sj=it.subj?String(it.subj).split(/[,\n]/)[0].trim().slice(0,20).replace(/\s*과정$/,"")+" 과정":"과정",hi="안녕하세요, "+it.n+"님.\n퍼스트바리스타제과제빵학원 광주점입니다.\n\n",end="\n\n▶ 과정 안내 보기\nhttps://firstgj.kr\n\n☎ 062-714-2605",adr="광주 서구 상무중앙로 43 BYC빌딩 6층",tri="\n\n▶ 무료 체험 수업 신청\nhttps://firstgj.kr/trial.html?from=sms";
  const isT=!!(it.trial&&it.st==="무료 체험"),when=isT?smDt(it.trial.d||it.d,it.trial.time||it.t):smDt(it.d,it.t),kind=isT?"무료 체험":it.st==="등록예정"?"등록 방문":"방문 상담";
- return{first:hi+sj+" 문의 주셔서 감사합니다.\n통화 편하신 시간을 답장으로 알려 주시면\n전문 상담 선생님이 연락드리겠습니다."+tri+end,
+ return{first:hi+"방금 통화 감사합니다.\n말씀드린 "+(it.subj?sj+" ":"")+"내용을\n다시 보실 수 있도록 안내를 보내 드려요.\n\n▶ 3분만 보세요\nhttps://firstgj.kr/choose.html\n\n더 궁금하신 점이 있으시면\n이 문자로 편하게 답장 주세요."+end,
  absent:hi+"문의 주신 "+sj+" 안내로 전화드렸는데\n연결이 되지 않았어요.\n편하신 시간을 답장으로 알려 주시면\n전문 상담 선생님이 다시 연락드리겠습니다."+tri+end,
  recall:hi+"지난번 말씀 주신 대로 다시 연락드려요.\n"+sj+"에 대해 궁금하신 점이 있으시면\n편하신 시간을 답장으로 알려 주세요.\n전문 상담 선생님이 연락드리겠습니다."+tri+end,
  confirm:hi+kind+" 일정을 안내드려요.\n📅 "+when+"\n📍 "+adr+"\n\n일정이 바뀌시면 미리 연락 주세요.\n\n▶ 상담 오시기 전 3분만 보세요\nhttps://firstgj.kr/visit.html"+end,

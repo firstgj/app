@@ -41,7 +41,7 @@ textarea{width:100%;padding:11px;border-radius:12px;border:1.5px solid #e6d8c6;f
 <h1>무료 체험 확정 카드</h1>
 <div class="tq" id="tq"></div>
 <div class="f">
- <label for="n">이름</label><input id="n" placeholder="홍길동">
+ <label for="n">이름</label><input id="n" placeholder="홍길동"><label for="tel">연락처</label><input id="tel" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="off">
  <label>과목</label><div class="chips" id="sub"><button data-v="구움과자" class="on">구움과자</button><button data-v="제빵">제빵</button><button data-v="바리스타">바리스타</button></div>
  <div class="two"><div><label for="d">날짜</label><input id="d" type="date"></div>
  <div><label for="t">시간</label><select id="t"><option value="10:00 ~ 13:00">오전 10~13시</option><option value="14:00 ~ 17:00" selected>오후 14~17시</option><option value="19:00 ~ 22:00">저녁 19~22시</option></select></div></div>
@@ -69,7 +69,7 @@ let P={};
 const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
 function md2iso(v){if(!v)return'';if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;const m=v.match(/(\d{1,2})\/(\d{1,2})/);if(!m)return'';const t=new Date(),y=t.getFullYear(),mo=+m[1];const yy=mo<t.getMonth()+1-6?y+1:y;return yy+'-'+String(mo).padStart(2,'0')+'-'+String(m[2]).padStart(2,'0')}
 function tmap(v){v=v||'';return /오전|^10/.test(v)?'10:00 ~ 13:00':/저녁|^19/.test(v)?'19:00 ~ 22:00':/오후|^14/.test(v)?'14:00 ~ 17:00':''}
-$('n').value=q.get('n')||'';
+$('n').value=q.get('n')||'';$('tel').value=q.get('tel')||'';
 $('d').value=md2iso(q.get('d')||'');
 const tv=tmap(q.get('t'));if(tv)$('t').value=tv;
 const sv=q.get('s');if(sv)document.querySelectorAll('#sub button').forEach(b=>b.classList.toggle('on',sv.indexOf(b.dataset.v)>=0));
@@ -113,9 +113,9 @@ function mkSms(){const name=$('n').value.trim()||'고객',on=document.querySelec
  const m=String(tv).match(/(\d{1,2}):\d{2}\s*~\s*(\d{1,2}):\d{2}/);if(m){const a=+m[1],b=+m[2];time=(a<12?'오전 ':'오후 ')+((a%12)||12)+'시~'+((b%12)||12)+'시'}
  $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 무료 체험 예약이 확정됐어요.\n\n📅 '+date+(time?' '+time:'')+'\n'+(sub==='바리스타'?'☕ ':'🧁 ')+(sub||'무료')+' 체험\n📍 광주 서구 상무중앙로 43 BYC빌딩 6층\n\n편하게 오셔서 수업만 즐기다 가세요.\n재료비는 받지 않고,\n만든 제품은 모두 가져가실 수 있어요.\n재료와 도구는 모두 준비돼 있으니\n편한 복장으로 오시면 돼요.\n\n🎁 체험 후 등록하시면\n20~50% 할인 혜택을 드려요.\n\n체험 전에 3분만 봐 주세요.\n👉 https://firstgj.kr/trial-guide.html\n\n시간이 안 맞으면 취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 062-714-2605\nhttps://firstgj.kr';
  $('sms2').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 무료 체험을 신청해 주셔서 감사해요.\n\n신청하신 일정\n📅 '+date+(time?' '+time:'')+'\n'+(sub==='바리스타'?'☕ ':'🧁 ')+(sub||'무료')+' 체험\n\n아쉽게도 이 일정에는 체험 수업이 진행되지 않아요.\n다른 날짜나 시간대를 골라 답장 주시면\n바로 체험을 확정해 드릴게요.\n\n👉 무료 체험 다시 예약하기\nhttps://firstgj.kr/trial.html?from=sms\n\n☎ 062-714-2605\nhttps://firstgj.kr'}
-$('sms2Go').onclick=()=>{const it=TQ.find(x=>x.r===CUR),tel=it?String(it.tel).replace(/\D/g,''):'';location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms2').value)};
+$('sms2Go').onclick=()=>{const it=TQ.find(x=>x.r===CUR),tel=String($('tel').value||(it?it.tel:'')).replace(/\D/g,'');location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms2').value)};
 $('copy2').onclick=async()=>{const m=$('msg');try{await navigator.clipboard.writeText($('sms2').value);m.textContent='재안내 문구를 복사했어요. 카톡 대화창에 붙여넣어 주세요.'}catch(_){$('sms2').select();document.execCommand('copy');m.textContent='재안내 문구를 복사했어요.'}};
-$('smsGo').onclick=()=>{const it=TQ.find(x=>x.r===CUR),tel=it?String(it.tel).replace(/\D/g,''):'';location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms').value)};
+$('smsGo').onclick=()=>{const it=TQ.find(x=>x.r===CUR),tel=String($('tel').value||(it?it.tel:'')).replace(/\D/g,'');location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms').value)};
 $('copy').onclick=async()=>{const m=$('msg');try{await navigator.clipboard.writeText($('sms').value);m.textContent='문구를 복사했어요. 카톡 대화창에 붙여넣어 주세요.'}catch(_){$('sms').select();document.execCommand('copy');m.textContent='문구를 복사했어요.'}};
 $('sub').addEventListener('click',()=>setTimeout(mkSms,0));
 $('share').onclick=()=>{const m=$('msg');$('cv').toBlob(async b=>{const f=new File([b],'체험확정카드.png',{type:'image/png'});
@@ -126,7 +126,7 @@ let TK='';try{TK=localStorage.getItem('gjat')||''}catch(_){}
 let CUR=+(q.get('r')||0),TQ=[];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const post=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
-function pick(it,scroll){CUR=it.r;$('n').value=it.n;$('d').value=md2iso(it.d);const t=tmap(it.t);if(t)$('t').value=t;
+function pick(it,scroll){CUR=it.r;$('n').value=it.n;$('tel').value=it.tel||'';$('d').value=md2iso(it.d);const t=tmap(it.t);if(t)$('t').value=t;
  const bs=[...document.querySelectorAll('#sub button')];bs.forEach(b=>b.classList.toggle('on',(it.s||'').indexOf(b.dataset.v)>=0));if(!bs.some(b=>b.classList.contains('on')))bs[0].classList.add('on');
  draw();drawTQ();$('done').style.display='block';$('msg').textContent='';if(scroll)$('cv').scrollIntoView({behavior:'smooth'})}
 function drawTQ(){const b=$('tq');

@@ -105,6 +105,25 @@ function smsHref(it){const tel=String(it.tel||"").replace(/[^\d]/g,"");if(F!=="s
  return"sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body)}
 /* 종료 = 등록완료 · 등록예정 · 재연락 · 취소 중 고르기 (2026-12-09) */
 async function saveSt(it,o){const q=Object.assign({a:"css",id:it.id,d:"",t:"",memo:""},o);if(it.noRec)Object.assign(q,{a:"csn",priv:0,n:it.n,tel:it.tel,subj:"무료 체험",src:"무료 체험"});return post(q)}
+/* 바로 수정 (2026-12-16 원장님 요청): 기록하기를 열지 않고 진행상태·날짜·시간만 바로 바꿔요. 화면은 먼저 바뀌고 저장은 뒤에서 해요(실패하면 되돌림) */
+function qeOpen(i){const it=L[i];if(!it||it.ended)return;const d=document.createElement("div");d.className="sh";let st=ST.indexOf(it.st)>-1?it.st:"";
+ const need=s=>s==="상담예정"||s==="등록예정";
+ d.innerHTML=`<div><h3>${esc(it.n)} 님 바로 수정</h3><p>바꿀 진행상태를 누르고 날짜·시간을 고친 뒤 저장해 주세요.</p>
+ <div class="qs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">${ST.map(x=>`<button type="button" data-qs="${esc(x)}" style="border:1.5px solid ${x===st?"#2a1810":"#e6d8c6"};background:${x===st?"#2a1810":"#fff"};color:${x===st?"#fff":"#2a1810"};border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer">${esc(x)}</button>`).join("")}</div>
+ <div style="display:flex;gap:8px;margin-bottom:6px"><input type="date" value="${esc(String(it.d||"").slice(0,10))}" style="flex:1;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:15px"><select style="flex:1;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:15px">${opt(TM,String(it.t||"").slice(0,5))}</select></div>
+ <p class="qh" style="font-size:12.5px;margin:0 0 12px"></p>
+ <button type="button" data-qk="ok" style="width:100%;border:0;background:#f3b43c;color:#2a1810;border-radius:14px;padding:13px;font:inherit;font-size:16px;font-weight:900;cursor:pointer">저장</button>
+ <button class="x" data-qk="x">닫기</button></div>`;
+ const hint=()=>{d.querySelector(".qh").textContent=need(st)?"📅 "+st+"은 날짜를 꼭 골라 주세요.":"날짜·시간은 비워 둬도 돼요."};hint();document.body.appendChild(d);
+ d.onclick=e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-qs],[data-qk]");if(!b)return;
+  if(b.dataset.qs!=null){st=b.dataset.qs;d.querySelectorAll("[data-qs]").forEach(x=>{const on=x.dataset.qs===st;x.style.background=on?"#2a1810":"#fff";x.style.color=on?"#fff":"#2a1810";x.style.borderColor=on?"#2a1810":"#e6d8c6"});hint();return}
+  if(b.dataset.qk==="x"){d.remove();return}
+  const dv=d.querySelector("input").value,tv=d.querySelector("select").value;
+  if(!st){toast("진행상태를 골라 주세요");return}if(need(st)&&!dv){toast("날짜를 골라 주세요");return}
+  if(st===it.st&&dv===String(it.d||"").slice(0,10)&&tv===String(it.t||"").slice(0,5)){d.remove();return}
+  d.remove();const bak={st:it.st,d:it.d,t:it.t,app:it.app},o={st:st,d:dv,t:tv,memo:""};
+  it.app=(it.app||[]).concat([{at:new Date(Date.now()+9*36e5).toISOString().slice(0,16).replace("T"," "),st:st,d:dv,t:tv,memo:""}]);it.st=st;it.d=dv;it.t=tv;draw();toast("바꿨어요 · 저장하는 중이에요");
+  saveSt(it,o).then(j=>{if(j&&j.ok){toast("저장했어요");if(!$("q").value.trim())cSet(F,L);if(it.noRec)load(undefined,1)}else throw j}).catch(j=>{Object.assign(it,bak);draw();toast((j&&j.msg)||"저장하지 못했어요 · 원래대로 돌렸어요")})}}
 function endSheet(i){const it=L[i];if(!it)return;const d=document.createElement("div");d.className="sh";
  d.innerHTML=`<div><h3>${esc(it.n)} 님 정리하기</h3><p>어떻게 정리할지 골라 주세요.</p>
  <button class="o" data-k="done">✅ 등록완료<small>등록이 끝났어요 — 지금처럼 등록완료로 기록</small></button>
@@ -173,7 +192,7 @@ function card(it,i){
  return `<div class="it" data-i="${i}"${it.trial?' style="border-color:#f3d48a;background:#fffaf0"':""}>
  <div class="hd"><div><b>${esc(it.n)}</b>${it.priv?` <span style="background:#faeeda;color:#633806;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700">📌 시트 미반영</span>`:""} <span style="font-size:13px;color:#7a6555">${esc(tel)}</span>
  <div class="meta">${it.at?`접수 ${esc(md(it.at))} ${esc(String(it.at).slice(11))} · ${esc(it.src||it.acc||"")}`:""}${it.subj?"<br>관심: "+esc(String(it.subj).slice(0,60)):""}${it.st==="상담예정"&&it.d?"<br>📅 상담 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.st==="등록예정"&&it.d?"<br>💳 등록 예정 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.trial?`${it.at?"<br>":""}<span style="color:#5a3d00;font-weight:700">🧁 무료 체험 ${esc(md(it.trial.d))} ${esc(it.trial.time||it.t||"")}${it.trial.room?" · "+esc(it.trial.room):""}</span>${it.trial.memo?" · "+esc(String(it.trial.memo).slice(0,60)):""}`:""}${it.why?`<br><b style="color:#a32d2d">⚠️ ${esc(it.why)}</b>`:""}</div></div>
- ${it.ended?`<span class="pill" style="background:#f1efe8;color:#444441">⛔ 종료</span>`:it.trial&&it.st==="무료 체험"?`<span class="pill" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험</span>`:`<span class="pill ${pc(it.st)}">${esc(it.st||"-")}</span>`}</div>${it.ended?`<div style="font-size:12px;color:#5f5e5a;margin-top:4px">${esc(it.ended)}</div>`:""}
+ <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none">${it.ended?`<span class="pill" style="background:#f1efe8;color:#444441">⛔ 종료</span>`:it.trial&&it.st==="무료 체험"?`<span class="pill" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험</span>`:`<span class="pill ${pc(it.st)}" data-qe="${i}" style="cursor:pointer">${esc(it.st||"-")}</span>`}${it.ended?"":`<button type="button" data-qe="${i}" style="border:1.5px solid #f3b43c;background:#fff4dc;color:#5a3d00;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">✏️ 수정</button>`}</div></div>${it.ended?`<div style="font-size:12px;color:#5f5e5a;margin-top:4px">${esc(it.ended)}</div>`:""}
  ${it.memoF?`<div class="memo"><small>${it.fms?"FMS":"접수"} 메모 ${esc(md(it.memoAt))}</small><br>${esc(String(it.memoF).slice(0,300))}</div>`:""}
  ${app?`<div class="memo"><small>앱에 기록한 내용</small>${app}</div>`:""}
  <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><a href="${esc(smsHref(it))}" data-sm="${i}">💬 문자</a><button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>
@@ -213,10 +232,11 @@ function srt(l,f){return l.slice().sort((a,b)=>f==="soon"?(DT(a)<DT(b)?-1:DT(a)>
 /* 다른 탭도 미리 받아 두기 → 탭을 눌러도 바로 보임 */
 function prefetch(){["todo","soon","chk","all"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,srt(j.list||[],f))}).catch(()=>{}),i*400))}
 document.addEventListener("click",e=>{
- const t=e.target.closest("button,[data-f]");if(!t)return;
+ const t=e.target.closest("button,[data-f],[data-qe]");if(!t)return;
  if(t.parentElement&&t.parentElement.id==="tabs"){
   if(t.dataset.new){$("nb").classList.toggle("on");return}
   [...$("tabs").children].forEach(b=>b.classList.toggle("on",b===t));F=t.dataset.f;$("q").value="";try{history.replaceState(null,"","#"+F);sessionStorage.setItem("gjcs_tab",F)}catch(_){}scrollTo(0,0);load();return}
+ if(t.dataset.qe!=null){qeOpen(+t.dataset.qe);return}
  if(t.dataset.end!=null){endSheet(+t.dataset.end);return}
  if(t.dataset.ed!=null){document.querySelectorAll("form.ed").forEach(f=>f.classList.toggle("on",f.dataset.f===t.dataset.ed&&!f.classList.contains("on")));return}
  if(t.dataset.x!=null){t.closest("form").classList.remove("on");return}

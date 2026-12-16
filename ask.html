@@ -125,7 +125,7 @@ $("ty").onclick=e=>{const b=e.target.closest("button");if(b)setTy(b.dataset.v)};
 $("gb").onclick=e=>{const b=e.target.closest("button");if(b)seg("gb",b.dataset.v)};
 /* 관심 과정: 보고 있던 과정·과목이 자동으로 들어가고, 화살표 목록은 목적별 과정명만 (2026-12-15) */
 const CL=["카페창업 과정","취업 과정","입시 과정","자격증 과정","취미 과정"];
-(function(){const c=(Q.get("c")||"").replace(/\s+/g," ").trim().slice(0,60),all=CL;const esc=x=>x.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+(function(){const c=(Q.get("c")||"").replace(/undefined|null/g,"").replace(/\s+/g," ").trim().replace(/^과정$/,"").slice(0,60),all=CL;const esc=x=>x.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
  $("fc").innerHTML=`<option value="">관심 과정을 골라 주세요</option>`+(c&&!all.includes(c)?`<option>${esc(c)}</option>`:"")+CL.map(x=>`<option>${x}</option>`).join("");
  $("fc").value=c||""})();
 
@@ -143,7 +143,7 @@ function telOk(p){p=String(p||"").replace(/\D/g,"");if(!/^010\d{8}$/.test(p))ret
 const warm=()=>{try{fetch(API+"?a=askb",{cache:"no-store"}).catch(()=>{})}catch(_){}};warm();let WT=Date.now();document.addEventListener("focusin",()=>{if(Date.now()-WT>240000){WT=Date.now();warm()}});
 let SENT=false;
 $("go").onclick=()=>{if(SENT)return;const m=$("m");m.textContent="";
- const n=$("fn").value.trim(),p=$("fp").value.replace(/\D/g,""),g=pick("gb"),c=$("fc").value,t=pick("ty");
+ const n=$("fn").value.trim(),p=$("fp").value.replace(/\D/g,""),g=pick("gb"),c=String($("fc").value||"").replace(/undefined|null/g,"").replace(/^\s*과정\s*$/,"").trim(),t=pick("ty");
  if(!n){m.textContent="이름을 입력해 주세요.";return}
  if(!nameOk(n)){m.textContent="실명을 입력해 주세요. (한글 2~5글자, 외국인은 영문 이름)";return}
  if(!telOk(p)){m.textContent="연락 가능한 휴대폰 번호를 입력해 주세요.";return}

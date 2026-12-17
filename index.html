@@ -1094,7 +1094,7 @@ hobby:{name:"취미",line:"집에서 직접 만들어 보기",
  title:"한 달이면 집에서 혼자 굽습니다",
  lead:"좋은 재료로 제대로 배우면 집에서도 실패하지 않습니다. 수업에서 쓴 레시피를 그대로 가져가세요.",
  course:"제과제빵 취미 과정",facts:[["기간","1개월"],["수업","주 2회"],["반","월화·목금·토일"]],
- learn:[["디저트류","쿠키, 마들렌, 스콘 등 구움과자"],["제빵류","식빵, 소금빵 등 매일 먹는 빵"]],
+ learn:[["디저트류","쿠키, 마들렌, 스콘 등 구움과자"],["제빵류","식빵, 소금빵 등 매일 먹는 빵"],["케이크 마스터 클래스","시트, 아이싱, 데코레이션까지 케이크 한 판"]],
  who:"취미로 베이킹을 배우고 싶은 분",result:"집에서도 혼자 만들 수 있는 실력",
  point:"좋은 재료와 레시피를 제공합니다. 배운 레시피 그대로 집에서 다시 만들 수 있어요.",
  field:{t:"취미 베이킹, 이렇게 즐겨요",chips:["선물용 쿠키·구움과자","주말 홈베이킹","아이와 함께 만들기","가족 생일 케이크"],
@@ -1159,7 +1159,8 @@ const CUR={
   ["면접 및 진로 코칭","startup","학과 선택부터 면접 답변까지","상시"]]},
  hobby:{lead:"집에서 혼자 만들 수 있게 과목이 정해져 있어요. 원하는 과목부터 골라 시작하세요.",list:[
   ["디저트류","hobby","쿠키·마들렌·스콘 등 구움과자"],
-  ["제빵류","baking","식빵·소금빵 등 매일 먹는 빵"]]},
+  ["제빵류","baking","식빵·소금빵 등 매일 먹는 빵"],
+  ["케이크 마스터 클래스","ipsi","시트·아이싱·데코레이션","일3시간 · 2개월","280%:72% 52%"]]},
  cert_barista:{lead:"바리스타 자격증에 필요한 과목이 정해져 있어요. 배운 자리에서 바로 응시해요.",list:[
   ["바리스타 2급 자격증","barista","추출·핸드드립·카푸치노 6회 후 2급 시험","일3시간 · 3주"]]},
  cert_baking:{cnt:2,lead:"기능사 실기 40품목을 모두 연습해요. 시험장에서 어떤 품목이 나와도 당황하지 않아요.",list:[
@@ -1990,7 +1991,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v300";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v301";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

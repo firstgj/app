@@ -906,7 +906,12 @@ function extraPublic(k){
  <div class="card" id="qz-ipsi">${qzHTML("ipsi")}</div>
  <div class="card">${xh(a,"map","제과제빵 진로 지도")}<ol class="tl"><li data-n="1"><b>중학교</b><span>진로 결정 · 기초 실기 시작</span></li><li data-n="2"><b>고등학교</b><span>특성화고 또는 일반고 · 자격증과 대회</span></li><li data-n="3"><b>대학</b><span>4년제 · 전문대 제과제빵 계열</span></li><li data-n="4"><b>진로</b><span>파티시에 · 호텔 베이커리 · 창업 · 유학</span></li></ol></div>
  <div class="card">${xh(a,"cal","학년별 준비 시기")}<div class="info" style="margin-top:0"><div><small>중2</small><span>제과제빵 체험, 진로 탐색</span></div><div><small>중3</small><span>진로 결정, 고등학교 유형 선택, 기초 실기 시작</span></div><div><small>고1</small><span>제과·제빵기능사 취득, 기본기 다지기</span></div><div><small>고2</small><span>대회 출전, 심화 실기, 포트폴리오 시작</span></div><div><small>고3</small><span>수시 원서, 실기·면접, 자기소개서 준비</span></div></div></div>`}
- if(k==="startup"){return `
+ if(k==="startup"){let ad=false;try{ad=nAdm()}catch(_){}
+  /* 관리자 모드: 체크리스트 받기 대신 '창업에 필요한 모든 것'을 바로 보여 줘요 (2026-12-17) */
+  if(ad)return `
+ <div class="card" id="qz-startup">${qzHTML("startup")}</div>
+ <p class="hi" style="margin:10px 2px 4px">☕ 창업에 필요한 모든 것</p><div id="stu-startup-d">${startupCards(1)}</div>`;
+  return `
  <div class="card" id="qz-startup">${qzHTML("startup")}</div>
  <div class="card lock" id="ckBox">${xh("#f3b43c","doc","카페 창업 체크리스트 받기")}<p>장비 · 원두 · 인테리어 점검표를 바로 보여 드려요.</p>
   <label for="ckN">이름</label><input id="ckN" autocomplete="name" placeholder="홍길동" style="letter-spacing:0">
@@ -983,7 +988,7 @@ function jobAsk(id){const j=JOBL.find(x=>x.id===id);if(!j)return;const old=docum
    if(d&&d.ok){close();jbToast(d.st==="업체 확인 중"?"지원했어요 · 업체에 바로 전달됐어요":"지원했어요 · 원장님이 확인 후 업체에 전달해요");j.mine=d.st||"지원 완료";jobStuDraw();jobStuLoad()}else{err.textContent=(d&&d.msg)||"지원하지 못했어요. 잠시 후 다시 눌러 주세요";b.disabled=false;b.textContent="최종 지원하기"}}
   catch(_){err.textContent="인터넷 연결을 확인해 주세요";b.disabled=false;b.textContent="최종 지원하기"}}}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-jap]");if(t)jobAsk(t.dataset.jap)});
-function previewLink(k){if(!XA[k])return "";
+function previewLink(k){if(!XA[k])return "";if(k==="startup"){let ad=false;try{ad=nAdm()}catch(_){}if(ad)return ""}
  const t=k==="ipsi"?"입시 로드맵 · 입시 일정 · 자격증 현황 · 면접 체크":"창업 준비 체크 · 원가 계산기 · 업체 연결";
  return `<a class="card smpl" href="#${k}-my"><span class="ico" aria-hidden="true">${XI.user}</span><span class="tx"><small>🔒 수강생 전용</small><b>${k==="ipsi"?"합격까지 필요한 모든 것":"창업에 필요한 모든 것"}</b><em>${t}</em></span><span class="go">보기 ›</span></a>`}
 
@@ -1504,7 +1509,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(!
    제목은 누른 카드 이름을 따라가고, 관리자에게만 전화 상담용 이미지 보내기 버튼이 보여요. */
 /* 교육과정 팝업은 관리자 화면에서만 보여요 (2026-12-09) */
 /* 과목 상세: 수강료 조회·온라인 상담 → 상담 신청서(과목명 자동) (2026-12-15) */
-function gAsk(t){const c=encodeURIComponent(String(t||"").replace(/\s+/g," ").trim());return `<div class="gask"><a class="on" href="ask.html?t=online&c=${c}">💬 온라인 상담</a><a class="fe" href="ask.html?t=fee&c=${c}">💰 수강료 조회</a></div>`}
+function gAsk(t){let ad=false;try{ad=nAdm()}catch(_){}if(ad)return "";/* 관리자 모드에서는 과목 안의 온라인 상담·수강료 조회도 숨김 (2026-12-17) */const c=encodeURIComponent(String(t||"").replace(/\s+/g," ").trim());return `<div class="gask"><a class="on" href="ask.html?t=online&c=${c}">💬 온라인 상담</a><a class="fe" href="ask.html?t=fee&c=${c}">💰 수강료 조회</a></div>`}
 function gmAdm(){try{if(typeof stfOn==="function"&&stfOn())return true;return typeof nAdm==="function"?nAdm():localStorage.getItem("gjadm")==="1"}catch(_){return false}} /* 강사 모드도 교육과정 팝업을 봐요 (2026-12-11) */
 const GMC={"디저트(제과) 실무":"gm-share-dessert.jpg","구움과자 마스터 클래스":"gm-share-master.jpg","디저트류":"gm-share-hobby.jpg","제빵 실무":"bl-share-baking.jpg","블랑제 마스터 클래스":"bl-share-master.jpg","제빵류":"bl-share-hobby.jpg","제과제빵기능사 합격보장반":"cf-share-k.jpg","제과제빵기능사":"cf-share-k.jpg","타르트 마스터 클래스":"ta-share-master.jpg","마카롱 마스터 클래스":"mc-share-master.jpg","바리스타 실무":"ba-share-master.jpg","바리스타 2급 자격증":"ba2-share.jpg","케이크 마스터 클래스":"ck-share-master.jpg","케이크 실무":"ck-share-master.jpg","각종 대회반 준비":"cp-share.jpg","면접 및 진로 코칭":"cc-share.jpg","카페 창업 과정":"cs-share.jpg","취업 과정 (숙련도 향상)":"jb-share.jpg","취업 과정(숙련도 향상)":"jb-share.jpg"};
 const CFK=[["c01","초코머핀"],["c02","버터스펀지케이크","별립법"],["c03","젤리롤케이크"],["c04","소프트롤케이크"],["c05","스펀지케이크","공립법"],["c06","마드레느"],["c07","쇼트브레드쿠키"],["c08","슈"],["c09","브라우니"],["c10","과일케이크"],["c11","파운드케이크"],["c12","다쿠와즈"],["c13","타르트"],["c14","흑미롤케이크","공립법"],["c15","시퐁케이크","시퐁법"],["c16","마데라 컵케이크"],["c17","버터쿠키"],["c18","치즈케이크"],["c19","호두파이"],["c20","초코롤케이크"]];
@@ -1976,7 +1981,7 @@ function render(){
   if(k==="cert"){const d=CERT.all; /* 위쪽 바리스타·제과제빵기능사 탭 없이 한 화면으로 (2026-12-13) */
    det.innerHTML=head("cert","자격증",d,"")+body("cert",d,false);
    for(const b of det.querySelectorAll("[data-t]"))b.onclick=()=>{certTab=b.dataset.t;render()};
-  }else det.innerHTML=head(k,C[k].name,C[k])+body(k,C[k],C[k].locked);
+  }else{det.innerHTML=head(k,C[k].name,C[k])+body(k,C[k],C[k].locked);if(k==="startup")try{if(document.getElementById("stu-startup-d"))ccCalc()}catch(_){}}
   det.classList.add("on");
   cAsk(det);
  }else document.getElementById("v-home").classList.add("on");
@@ -1992,7 +1997,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v305";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v306";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

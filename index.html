@@ -1245,7 +1245,7 @@ ${stfOn()?`<label class="lb">강사 혜택 적용</label><div class="opt2"><butt
  b.innerHTML=`${stp}<div class="rdn"><div class="ic">🎉</div><b class="t">등록이 완료됐어요</b><p class="rsub">아래 확인서를 카톡으로 보내 주세요.</p>
 <p class="err" id="rgErr"></p><button type="button" class="bb kk" data-rg="kakao">${RG.sent?"✓ 카톡 발송 완료 · 다시 보내기":"💬 등록 안내 카톡 보내기"}</button><button type="button" class="bb kk" data-rg="rcpt">🧾 영수증 보내기</button><button type="button" class="bb g" data-rg="save">🖼 확인서 이미지 저장</button><button type="button" class="bb g" data-fik="${RG.key}">💰 등록생용 수강료 이미지 보내기</button>
 <img class="rcpt" id="rgImg" alt="수강 등록 확인서">
-${stfOn()?"":`<a class="bb g" href="https://docs.google.com/spreadsheets/d/1VOqnMrdPJ4XAxDFDWsyH5Cn9wo22ZbnzUqN6Kxxa36I/edit#gid=511173399" target="_blank" rel="noopener">수강 배정하러 가기</a>`}<button type="button" class="bb g" data-rg="close">닫기</button></div>`;
+${stfOn()?"":`<button type="button" class="bb g" onclick="asgOpen(RG&&RG.tel,RG&&RG.name,RG&&RG.days,RG&&RG.times)">📋 수강 배정하러 가기</button>`}<button type="button" class="bb g" data-rg="close">닫기</button></div>`;
  const cv=rgRcpt();document.getElementById("rgImg").src=cv.toDataURL("image/png");cv.toBlob(bl=>{if(RG)RG.blob=bl},"image/png")}
 /* 등록생용 수강료 이미지 (2026-12-06) */
 const FI_L={startup:"카페창업",job:"취업",ipsi:"입시",hobby:"취미",cert_barista:"바리스타 자격증",cert_baking:"제과제빵 자격증"},FI_LK={hobby:1,cert_barista:1,cert_baking:1};
@@ -1991,7 +1991,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v302";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v303";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3424,6 +3424,77 @@ function admSumWatch(){const S=[...document.querySelectorAll(".admSum[data-ids]"
  const num=t=>{const m=String(t||"").match(/(\d+)/);return m?+m[1]:0};
  const upd=()=>S.forEach(el=>{const h=el.dataset.ids.split(",").map(x=>{const [id,l]=x.split(":"),e=document.getElementById(id);const n=e?num(e.textContent):0;return n>0?`<i>${l} ${n}</i>`:""}).join("");if(el.innerHTML!==h)el.innerHTML=h});
  upd();const mo=new MutationObserver(upd);S.forEach(el=>el.dataset.ids.split(",").forEach(x=>{const e=document.getElementById(x.split(":")[0]);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true})}))}
+</script>
+<style>
+/* 앱에서 수강 배정 (2026-12-17) */
+.asgw{position:fixed;inset:0;z-index:100000;background:rgba(20,10,5,.55);display:flex;align-items:flex-end;justify-content:center}
+.asgw>div{background:#f6f1ea;width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));color:#2a1810}
+.asgw .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.asgw .hd b{font-size:18px}
+.asgw .x{border:0;background:#e9e0d4;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
+.asgw .sub{font-size:12.5px;color:#7a6555;margin:0 0 10px;line-height:1.5}
+.asgw .sj{background:#fff;border:1.5px solid #eadfcf;border-radius:14px;padding:11px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;cursor:pointer;color:inherit}
+.asgw .sj.on{border-color:#2a1810;background:#fff8e6}.asgw .sj b{font-size:14.5px}.asgw .sj small{display:block;font-size:12px;color:#8a7768;margin-top:2px}
+.asgw .pl{flex:none;font-size:12px;font-weight:800;border-radius:9px;padding:4px 9px;background:#fdece2;color:#b5532a}.asgw .pl.ok{background:#e4f3e6;color:#2f7a3a}
+.asgw h6{font-size:13.5px;margin:14px 2px 4px}
+.asgw .cl{background:#fff;border:1.5px solid #eadfcf;border-radius:14px;padding:10px 12px;margin:7px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.asgw .cl b{font-size:14px}.asgw .cl small{display:block;font-size:12px;color:#8a7768;margin-top:2px}
+.asgw .cl .wi{display:inline-block;font-size:11px;font-weight:800;background:#f9c53a;color:#2a1810;border-radius:7px;padding:1px 6px;margin-left:4px}
+.asgw .go{flex:none;border:0;border-radius:11px;padding:9px 13px;font:inherit;font-weight:900;font-size:13.5px;background:#2a1810;color:#fff;cursor:pointer}.asgw .go:disabled{opacity:.45}
+.asgw .lf{font-size:11.5px;font-weight:800}.asgw .lf.n{color:#c0392b}
+.asgw .mo{border:0;background:transparent;color:#8a5a2a;font:inherit;font-weight:800;font-size:13px;padding:8px 2px;cursor:pointer}
+.asgw .em{font-size:13px;color:#7a6555;text-align:center;padding:14px 4px}
+.asgw .bt{display:block;width:100%;border:0;border-radius:13px;padding:12px;margin-top:10px;font:inherit;font-weight:800;font-size:14px;background:#e9e0d4;color:#2a1810;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+@media (min-width:700px){.asgw{align-items:center}.asgw>div{zoom:1.15;width:calc(min(92vw,860px) / 1.15);max-width:calc(min(92vw,860px) / 1.15);max-height:calc(90vh / 1.15);border-radius:22px}}
+</style>
+<script>
+(function(){
+ const API2="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+ const tk=()=>{try{return localStorage.getItem("gjat")||""}catch(_){return ""}};
+ const post=o=>fetch(API2,{method:"POST",body:JSON.stringify(Object.assign({k:tk()},o))}).then(r=>r.json());
+ const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const md=d=>{const m=String(d||"").match(/\d{4}-(\d{2})-(\d{2})/);return m?(+m[1])+"/"+(+m[2]):""};
+ /* 과목 → 맞는 반 찾기 */
+ const RULE=[[/바리스타/,/바리스타/],[/기능사/,/기능사/],[/타르트/,/타르트/],[/마카롱/,/마카롱/],[/구움과자|디저트/,/구움과자|타르트|마카롱|디저트/],[/케이크/,/케이크/],[/블랑제|제빵/,/제빵(?!기능사)/],[/창업/,/창업/],[/취업/,/취업/]];
+ const fit=(subj,cls)=>{const s=String(subj||"");for(const [a,b] of RULE)if(a.test(s))return b.test(cls.course);return false};
+ const HR={"오전":"10","오후":"14","저녁":"19"};
+ let ST=null;
+ function close(){const w=document.getElementById("asgW");if(w)w.remove();if(ST&&ST.pushed){ST.pushed=0;try{history.back()}catch(_){}}ST=null}
+ addEventListener("popstate",()=>{if(ST&&ST.pushed){ST.pushed=0;const w=document.getElementById("asgW");if(w)w.remove();ST=null}});
+ window.asgOpen=function(tel,name,days,times){tel=String(tel||"").replace(/\D/g,"");if(tel.length<10){try{toast("연락처를 확인해 주세요.")}catch(_){}return}
+  const old=document.getElementById("asgW");if(old)old.remove();
+  ST={tel,name:name||"",days:days||[],times:times||[],pick:-1,more:false,j:null,pushed:0};
+  try{history.pushState({asg:1},"",location.href);ST.pushed=1}catch(_){}
+  const w=document.createElement("div");w.id="asgW";w.className="asgw";w.innerHTML=`<div><div class="hd"><b>📋 수강 배정${ST.name?" · "+E(ST.name):""}</b><button type="button" class="x" data-ax="1" aria-label="닫기">✕</button></div><div id="asgB"><p class="em">불러오는 중…</p></div></div>`;
+  w.addEventListener("click",onClick);document.body.appendChild(w);load()};
+ async function load(keep){const B=document.getElementById("asgB");if(!B)return;try{const j=await post({a:"asgq",p:ST.tel});if(!ST)return;
+   if(!j.ok){B.innerHTML=`<p class="em">${j.auth===false?"관리자 확인이 풀렸어요. 관리자 모드로 다시 들어와 주세요.":E(j.msg||"불러오지 못했어요.")}</p>`;return}
+   ST.j=j;if(!keep){const k=j.rows.findIndex(r=>!r.room);ST.pick=k>=0?k:(j.rows.length?0:-1)}draw()}catch(_){if(B)B.innerHTML=`<p class="em">인터넷 연결을 확인해 주세요.</p>`}}
+ function draw(){const B=document.getElementById("asgB");if(!B||!ST||!ST.j)return;const j=ST.j,R=j.rows;
+  if(!R.length){B.innerHTML=`<p class="em">아직 수강등록에 과목 줄이 생기지 않았어요.<br>원서를 막 저장했다면 잠시 뒤 다시 불러와 주세요.</p><button type="button" class="bt" data-ar="1">🔄 다시 불러오기</button>`;return}
+  const wish=(ST.days.join("·")||"요일 상관없음")+" / "+(ST.times.join("·")||"시간 상관없음");
+  let h=`<p class="sub">과목을 고르고, 들어갈 반의 <b>선택</b>을 누르면 수강등록에 바로 배정돼요.<br>희망: ${E(wish)}</p>`;
+  h+=R.map((r,i)=>`<button type="button" class="sj${i===ST.pick?" on":""}" data-ap="${i}"><span><b>${E(r.c)}</b>${r.room?`<small>${E(r.room)} ${E(r.day)} ${E(String(r.time).slice(0,11))} · ${md(r.s)}~${md(r.e)}</small>`:`<small>아직 반이 정해지지 않았어요</small>`}</span><i class="pl${r.room?" ok":""}" style="font-style:normal">${r.room?"배정됨":"배정 대기"}</i></button>`).join("");
+  const r=R[ST.pick];
+  if(r){const isW=c=>(!ST.days.length||ST.days.some(d=>String(c.day).indexOf(d)===0))&&(!ST.times.length||ST.times.some(t=>String(c.time).indexOf(HR[t])===0));
+   const all=j.cls,mine=all.filter(c=>fit(r.c,c)).sort((a,b)=>(isW(b)-isW(a))||a.start.localeCompare(b.start)),rest=all.filter(c=>!fit(r.c,c));
+   const row=c=>{const cur=r.room===c.room&&r.day===c.day&&r.time===c.time&&r.s===c.start;return `<div class="cl"><span><b>${E(c.course)}${isW(c)?'<i class="wi" style="font-style:normal">희망</i>':""}</b><small>${E(c.room)} ${E(c.day)} ${E(String(c.time).slice(0,11))} · ${md(c.start)}~${md(c.end)}</small><span class="lf${c.left<1?" n":""}">${c.left<1?"정원 마감":"남은 자리 "+c.left}</span></span><button type="button" class="go" data-ag="${all.indexOf(c)}"${cur?" disabled":""}>${cur?"현재 반":"선택"}</button></div>`};
+   h+=`<h6>‘${E(r.c)}’ 개강 예정 반</h6>`+(mine.length?mine.map(row).join(""):`<p class="em">이 과목과 맞는 개강 예정 반이 없어요. 아래 '다른 반 모두 보기'에서 골라 주세요.</p>`);
+   h+=rest.length?`<button type="button" class="mo" data-am="1">${ST.more?"다른 반 접기 ▲":"다른 반 모두 보기 ("+rest.length+") ▼"}</button>`+(ST.more?rest.map(row).join(""):""):"";}
+  h+=`<a class="bt" href="https://docs.google.com/spreadsheets/d/1VOqnMrdPJ4XAxDFDWsyH5Cn9wo22ZbnzUqN6Kxxa36I/edit#gid=511173399" target="_blank" rel="noopener">구글 시트에서 직접 고치기</a><button type="button" class="bt" data-ax="1">닫기</button>`;
+  B.innerHTML=h}
+ async function onClick(e){const t=e.target;if(t.id==="asgW"||t.closest("[data-ax]")){close();return}
+  if(t.closest("[data-ar]")){document.getElementById("asgB").innerHTML='<p class="em">불러오는 중…</p>';load();return}
+  const p=t.closest("[data-ap]");if(p){ST.pick=+p.dataset.ap;ST.more=false;draw();return}
+  if(t.closest("[data-am]")){ST.more=!ST.more;draw();return}
+  const g=t.closest("[data-ag]");if(g&&!g.disabled){const c=ST.j.cls[+g.dataset.ag],r=ST.j.rows[ST.pick];if(!c||!r)return;
+   if(c.left<1&&!confirm("정원이 찬 반이에요. 그래도 배정할까요?"))return;
+   if(r.room&&!confirm("이미 배정된 반을 '"+c.room+" "+c.day+" "+String(c.time).slice(0,5)+"' 반으로 바꿀까요?"))return;
+   g.disabled=true;g.textContent="배정 중…";
+   try{const j=await post({a:"asgdo",p:ST.tel,r:r.r,room:c.room,day:c.day,time:c.time,start:c.start});
+    if(j.ok){try{toast("‘"+r.c+"’을 "+c.room+" "+c.day+" "+String(c.time).slice(0,5)+" 반에 배정했어요")}catch(_){}const nx=ST.j.rows.findIndex((x,i)=>i!==ST.pick&&!x.room);if(nx>=0)ST.pick=nx;load(true)}
+    else{try{toast(j.auth===false?"관리자 확인이 풀렸어요.":(j.msg||"배정하지 못했어요."))}catch(_){}g.disabled=false;g.textContent="선택"}}
+   catch(_){try{toast("인터넷 연결을 확인해 주세요.")}catch(__){}g.disabled=false;g.textContent="선택"}}}
+})();
 </script>
 </body>
 </html>

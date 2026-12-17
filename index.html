@@ -1399,7 +1399,7 @@ function rgRcptAsk(btn){RG.rcBl=null;const pre=()=>{try{rgReceipt().toBlob(bl=>{
 const tel=String(RG.tel||"").replace(/\D/g,""),gd=String(RG.guard||"").replace(/\D/g,""),fm=t=>t.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3"),c=rgCalc();
  const B="display:block;width:100%;padding:14px;margin-top:9px;border-radius:14px;font:inherit;font-weight:800;font-size:16px;text-align:left;border:1.5px solid #e6d8c6;color:#2a1810;background:",S='<small style="display:block;font-weight:500;font-size:13px;color:#7a6555;margin-top:2px">';
  const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(42,24,16,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9999";
- d.innerHTML=`<div style="background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 26px;width:100%;max-width:560px"><h3 style="margin:0 0 6px;font-size:19px">🧾 영수증 보내기</h3><p style="margin:0 0 4px;font-size:14px;color:#7a6555;line-height:1.6"><b>${esc(RG.name)}</b> · ${rgWon(c.fin)}</p>${tel?`<button type="button" style="${B}#f9c53a;border-color:#f9c53a" data-w="me">📱 본인 연락처로 문자${S}${fm(tel)}</small></button>`:""}${gd?`<button type="button" style="${B}#f9c53a;border-color:#f9c53a" data-w="gd">👨‍👩‍👧 학부모 연락처로 문자${S}${fm(gd)}</small></button>`:""}<button type="button" style="${B}#fff" data-w="img">⬇️ 영수증 이미지 다운로드${S}휴대폰에 저장</small></button><button type="button" style="${B}#fff;text-align:center" data-n>닫기</button></div>`;
+ d.className="gjpo";d.innerHTML=`<div class="gjpi" style="background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 26px;width:100%;max-width:560px"><h3 style="margin:0 0 6px;font-size:19px">🧾 영수증 보내기</h3><p style="margin:0 0 4px;font-size:14px;color:#7a6555;line-height:1.6"><b>${esc(RG.name)}</b> · ${rgWon(c.fin)}</p>${tel?`<button type="button" style="${B}#f9c53a;border-color:#f9c53a" data-w="me">📱 본인 연락처로 문자${S}${fm(tel)}</small></button>`:""}${gd?`<button type="button" style="${B}#f9c53a;border-color:#f9c53a" data-w="gd">👨‍👩‍👧 학부모 연락처로 문자${S}${fm(gd)}</small></button>`:""}<button type="button" style="${B}#fff" data-w="img">⬇️ 영수증 이미지 다운로드${S}휴대폰에 저장</small></button><button type="button" style="${B}#fff;text-align:center" data-n>닫기</button></div>`;
  d.onclick=e=>{if(e.target===d||e.target.closest("[data-n]"))d.remove()};
  d.querySelectorAll("[data-w]").forEach(x=>x.onclick=()=>{d.remove();const w=x.dataset.w;if(w==="img")rgRcptSend(btn);else rgRcptSms(btn,w==="gd")});document.body.appendChild(d)}
 function rgRcptSms(btn,toGuard){const c=rgCalc(),to=String(toGuard?RG.guard:RG.tel||"").replace(/\D/g,"");if(to.length<10){rgErr("연락처가 올바르지 않아요.");return}
@@ -1990,7 +1990,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v293";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v294";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3384,5 +3384,19 @@ body.fv #v-home .wrap>*:not(#first){display:none!important}
  IDS.forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true})});
 })();
 </script>
+
+<style>
+/* 팝업 화면 크기 자동 맞춤 (2026-12-17 원장님 지시): 태블릿·큰 화면에서는 팝업을 넓고 크게(글씨·버튼도 함께), 가운데에 띄워요. 휴대폰은 그대로 */
+@media (min-width:700px){
+ .stmy,.rqs,.rfx,.dmbox,.jbm,.sheet,.sh,#gjSms,.gjpo{align-items:center!important}
+ .exlock>div,.gbox{zoom:1.15}
+ .stmb,.rqs>div,.rfx>div,.dmin,.jbm>div,.sheet .bx,.sheet .bx.rgx,.sh>div,.sh form,#gjSms>div,.gjpi{zoom:1.15;width:calc(min(92vw,860px) / 1.15)!important;max-width:calc(min(92vw,860px) / 1.15)!important;max-height:calc(90vh / 1.15)!important;border-radius:22px!important;margin:0 auto}
+ #gmSh .gb{max-width:min(94vw,900px)!important;height:94%!important}
+ .pp-w{--w:min(82vw,62vh,520px)!important}
+}
+@media (min-width:1100px){
+ .stmb,.rqs>div,.rfx>div,.dmin,.jbm>div,.sheet .bx,.sheet .bx.rgx,.sh>div,.sh form,#gjSms>div,.gjpi{zoom:1.25;width:calc(min(86vw,1000px) / 1.25)!important;max-width:calc(min(86vw,1000px) / 1.25)!important;max-height:calc(90vh / 1.25)!important}
+}
+</style>
 </body>
 </html>

@@ -295,5 +295,18 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Dat
  addEventListener("pagehide",()=>{try{sessionStorage.setItem("gjcs_y_"+F,String(scrollY))}catch(_){}})})();
 load();
 </script>
+
+<style>
+/* 팝업 화면 크기 자동 맞춤 (2026-12-17 원장님 지시): 태블릿·큰 화면에서는 팝업을 넓고 크게(글씨·버튼도 함께), 가운데에 띄워요. 휴대폰은 그대로 */
+@media (min-width:700px){
+ .stmy,.rqs,.rfx,.dmbox,.jbm,.sheet,.sh,#gjSms{align-items:center!important}
+ .stmb,.rqs>div,.rfx>div,.dmin,.jbm>div,.sheet .bx,.sheet .bx.rgx,.sh>div,.sh form,#gjSms>div{zoom:1.15;width:calc(min(92vw,860px) / 1.15)!important;max-width:calc(min(92vw,860px) / 1.15)!important;max-height:calc(90vh / 1.15)!important;border-radius:22px!important;margin:0 auto}
+ #gmSh .gb{max-width:min(94vw,900px)!important;height:94%!important}
+ .pp-w{--w:min(82vw,62vh,520px)!important}
+}
+@media (min-width:1100px){
+ .stmb,.rqs>div,.rfx>div,.dmin,.jbm>div,.sheet .bx,.sheet .bx.rgx,.sh>div,.sh form,#gjSms>div{zoom:1.25;width:calc(min(86vw,1000px) / 1.25)!important;max-width:calc(min(86vw,1000px) / 1.25)!important;max-height:calc(90vh / 1.25)!important}
+}
+</style>
 </body>
 </html>

@@ -59,7 +59,7 @@ function card(p,i){
  const wish=[p.days,p.times].filter(Boolean).join(" / ");
  return`<div class="it${p.cx?" cxd":""}"><div class="hd"><b>${esc(p.name)}</b>${badge(p)}</div>
  <div class="ln">${esc(p.course)} · ${esc(md(p.at))} 제출${p.stf?` <span class="tg stf">👩‍🏫 강사 ${esc(p.stf)}</span>`:""}</div>
- <div class="amt">${esc(won(p.amt))} <small>${esc(p.pay)}${disc?" · "+esc(disc):""}</small>${p.cx?"":`<button class="amed" data-am="${i}">✏️ 금액 수정</button>`}</div>
+ <div class="amt">${esc(won(p.amt))} <small>${esc(p.pay)}${disc?" · "+esc(disc):""}</small>${p.cx?"":`<button class="amed" data-am="${i}">✏️ 금액·결제 수정</button>`}</div>
  <div class="ln">${wish?"희망 "+esc(wish):""}${p.ch?(wish?" · ":"")+"알게 된 경로 "+esc(p.ch):""}${p.guard?"<br>보호자 "+esc(p.guard):""}</div>
  ${p.note?`<div class="nt">매출현황 메모: ${esc(p.note)}</div>`:""}
  <button class="apv" data-ap="${i}">📄 원서 보기</button>
@@ -191,20 +191,23 @@ function apView(i){const p=L[i];if(!p)return;const cv=apDraw(p),u=cv.toDataURL("
 /* 입학원서 금액 수정 (2026-12-17): 학생이 금액을 바꿔 보낸 경우 원장님이 최종 수강료를 고쳐요 → 입학원서·매출현황 함께 바뀌어요 */
 function askAmt(i){const p=L[i];if(!p)return;const d=document.createElement("div"),n0=numv(p.amt);d.className="sh";
  const ref=[p.orig?"원수강료 "+won(p.orig):"",p.base?"할인 수강료 "+won(p.base):"",p.today?"당일 "+esc(p.today):"",p.extra?"추가 "+esc(p.extra):""].filter(Boolean).join(" · ");
- d.innerHTML=`<div><h3>✏️ 금액 수정</h3><p><b>${esc(p.name)}</b> · ${esc(p.course)}<br>학생이 보낸 금액 <b>${esc(won(p.amt))}</b>${ref?"<br><small>"+ref+"</small>":""}</p>
+ d.innerHTML=`<div><h3>✏️ 금액·결제 수정</h3><p><b>${esc(p.name)}</b> · ${esc(p.course)}<br>학생이 보낸 금액 <b>${esc(won(p.amt))}</b>${ref?"<br><small>"+ref+"</small>":""}</p>
  <label style="display:block;font-weight:800;font-size:14px;margin:4px 0 6px">실제 결제 금액</label><input class="amin" inputmode="numeric" value="${n0?n0.toLocaleString():""}" style="width:100%;box-sizing:border-box;border:2px solid #f3b43c;border-radius:14px;padding:13px;font:inherit;font-size:22px;font-weight:900;text-align:right">
  <p class="amh" style="margin:6px 2px 12px;font-size:13.5px;color:#7a6555"></p>
- <ul><li>입학원서의 <b>최종 수강료</b>와 매출현황 같은 줄의 <b>${/카드/.test(p.pay||"")?"카드금액":"현금금액"}</b>이 함께 바뀌어요</li>${p.rs?"<li>영수증을 이미 보냈어요 · 고친 뒤 <b>영수증 다시 보내기</b>를 눌러 주세요</li>":""}</ul>
+ <label style="display:block;font-weight:800;font-size:14px;margin:4px 0 6px">결제 방법 <small style="font-weight:500;color:#7a6555">(학생이 고른 것: ${esc(p.pay||"없음")})</small></label><div class="pyw" style="display:flex;gap:8px;margin-bottom:12px"><button type="button" data-py="카드">💳 카드</button><button type="button" data-py="이체">🏦 계좌 이체</button></div>
+ <ul><li>입학원서의 <b>최종 수강료·결제 방법</b>과 매출현황 같은 줄의 <b class="amcol"></b>이 함께 바뀌어요</li>${p.rs?"<li>영수증을 이미 보냈어요 · 고친 뒤 <b>영수증 다시 보내기</b>를 눌러 주세요</li>":""}</ul>
  <div class="bt"><button data-n>닫기</button><button class="y" data-y>저장</button></div></div>`;
- const inp=d.querySelector(".amin"),h=d.querySelector(".amh"),val=()=>Number(inp.value.replace(/[^\d]/g,""))||0;
+ const inp=d.querySelector(".amin"),h=d.querySelector(".amh"),val=()=>Number(inp.value.replace(/[^\d]/g,""))||0,py0=/카드/.test(p.pay||"")?"카드":"이체";let py=py0;
+ const pyDraw=()=>{d.querySelectorAll("[data-py]").forEach(b=>{const on=b.dataset.py===py;b.style.cssText="flex:1;padding:12px;border-radius:12px;font:inherit;font-weight:800;font-size:15px;border:2px solid "+(on?"#2a1810":"#e6d8c6")+";background:"+(on?"#2a1810":"#fff")+";color:"+(on?"#fff":"#2a1810")});d.querySelector(".amcol").textContent=py==="카드"?(py!==py0?"카드금액 (현금금액은 비워요)":"카드금액"):(py!==py0?"현금금액 (카드금액은 비워요)":"현금금액")};
+ d.querySelectorAll("[data-py]").forEach(b=>b.onclick=()=>{py=b.dataset.py;pyDraw()});pyDraw();
  const hint=()=>{const v=val();h.textContent=v?(v>=10000&&v%10000===0?(v/10000).toLocaleString()+"만 원":v.toLocaleString()+"원")+(n0&&v!==n0?" (원래 "+won(n0)+")":""):"금액을 숫자로 넣어 주세요"};
  inp.oninput=()=>{const v=val();inp.value=v?v.toLocaleString():"";hint()};hint();
  d.onclick=e=>{if(e.target===d||e.target.hasAttribute("data-n"))d.remove()};
- d.querySelector("[data-y]").onclick=async e=>{const v=val(),b=e.target;if(v<1000){toast("금액을 확인해 주세요.");return}if(v===n0){d.remove();return}
-  if(window.GJDEMO){p.amt=String(v);d.remove();draw();toast("금액을 바꿨어요. (체험 화면이라 저장 안 됨)");return}
+ d.querySelector("[data-y]").onclick=async e=>{const v=val(),b=e.target;if(v<1000){toast("금액을 확인해 주세요.");return}if(v===n0&&py===py0){d.remove();return}
+  if(window.GJDEMO){p.amt=String(v);p.pay=py;d.remove();draw();toast("바꿨어요. (체험 화면이라 저장 안 됨)");return}
   b.disabled=true;b.textContent="저장 중...";
-  try{const j=await post({a:"apamt",row:p.row,amt:v});if(j.ok){p.amt=j.amt;try{localStorage.removeItem("gjapl");localStorage.removeItem("gjsal")}catch(_){}d.remove();draw();
-    toast(j.sales==="ok"?"금액을 바꿨어요. 매출현황에도 반영했어요.":j.sales==="split"?"원서 금액은 바꿨어요. 매출현황은 카드·현금이 나뉘어 있어 직접 고쳐 주세요.":"원서 금액은 바꿨어요. 매출현황 줄은 찾지 못했어요.")}
+  try{const j=await post({a:"apamt",row:p.row,amt:v,pay:py});if(j.ok){p.amt=j.amt;if(j.pay)p.pay=j.pay;try{localStorage.removeItem("gjapl");localStorage.removeItem("gjsal")}catch(_){}d.remove();draw();
+    toast(j.sales==="ok"?"바꿨어요. 매출현황에도 반영했어요.":j.sales==="split"?"원서는 바꿨어요. 매출현황은 카드·현금이 나뉘어 있어 직접 고쳐 주세요.":"원서는 바꿨어요. 매출현황 줄은 찾지 못했어요.")}
    else{b.disabled=false;b.textContent="저장";toast(j.msg||(j.auth===false?"관리자 모드로 다시 들어가 주세요.":"저장하지 못했어요."))}}
   catch(_){b.disabled=false;b.textContent="저장";toast("인터넷 연결을 확인해 주세요.")}};
  document.body.appendChild(d);setTimeout(()=>inp.focus(),50)}

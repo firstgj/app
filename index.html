@@ -1245,7 +1245,7 @@ ${stfOn()?`<label class="lb">강사 혜택 적용</label><div class="opt2"><butt
  b.innerHTML=`${stp}<div class="rdn"><div class="ic">🎉</div><b class="t">등록이 완료됐어요</b><p class="rsub">아래 확인서를 카톡으로 보내 주세요.</p>
 <p class="err" id="rgErr"></p><button type="button" class="bb kk" data-rg="kakao">${RG.sent?"✓ 카톡 발송 완료 · 다시 보내기":"💬 등록 안내 카톡 보내기"}</button><button type="button" class="bb kk" data-rg="rcpt">🧾 영수증 보내기</button><button type="button" class="bb g" data-rg="save">🖼 확인서 이미지 저장</button><button type="button" class="bb g" data-fik="${RG.key}">💰 등록생용 수강료 이미지 보내기</button>
 <img class="rcpt" id="rgImg" alt="수강 등록 확인서">
-${stfOn()?"":`<button type="button" class="bb g" onclick="asgOpen(RG&&RG.tel,RG&&RG.name,RG&&RG.days,RG&&RG.times)">📋 수강 배정하러 가기</button>`}<button type="button" class="bb g" data-rg="close">닫기</button></div>`;
+${stfOn()?"":`<button type="button" class="bb g" data-rg="asg">🪑 자리배정하기</button>`}<button type="button" class="bb g" data-rg="close">닫기</button></div>`;
  const cv=rgRcpt();document.getElementById("rgImg").src=cv.toDataURL("image/png");cv.toBlob(bl=>{if(RG)RG.blob=bl},"image/png")}
 /* 등록생용 수강료 이미지 (2026-12-06) */
 const FI_L={startup:"카페창업",job:"취업",ipsi:"입시",hobby:"취미",cert_barista:"바리스타 자격증",cert_baking:"제과제빵 자격증"},FI_LK={hobby:1,cert_barista:1,cert_baking:1};
@@ -1458,6 +1458,7 @@ document.addEventListener("click",e=>{const t=e.target;
  else if(x.dataset.rgh){const d=x.dataset.rgh;RG.times=RG.times.includes(d)?RG.times.filter(v=>v!==d):RG.times.concat(d)}
  else if(x.dataset.rgc)RG.ch=RG.ch===x.dataset.rgc?"":x.dataset.rgc;
  else{const a=x.dataset.rg;
+  if(a==="asg"){window.asgOpen(RG.tel,RG.name,RG.days,RG.times);return}/* 자리배정하기 (2026-12-17) */
   if(a==="tog")RG.open=!RG.open;
   else if(a==="close"){if(RG.step===1&&(RG.name||RG.tel)&&!confirm("작성 중인 입학원서를 닫을까요?"))return;rgClose();return}
   else if(a==="link"){const c=rgCalc();if(!c.it.length)return rgErr("등록 과정을 골라 주세요.");if(!(c.fin>0))return rgErr("최종 수강료를 확인해 주세요.");rgLink(x);return}
@@ -1991,7 +1992,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v303";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v304";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3460,11 +3461,11 @@ function admSumWatch(){const S=[...document.querySelectorAll(".admSum[data-ids]"
  let ST=null;
  function close(){const w=document.getElementById("asgW");if(w)w.remove();if(ST&&ST.pushed){ST.pushed=0;try{history.back()}catch(_){}}ST=null}
  addEventListener("popstate",()=>{if(ST&&ST.pushed){ST.pushed=0;const w=document.getElementById("asgW");if(w)w.remove();ST=null}});
- window.asgOpen=function(tel,name,days,times){tel=String(tel||"").replace(/\D/g,"");if(tel.length<10){try{toast("연락처를 확인해 주세요.")}catch(_){}return}
+ window.asgOpen=function(tel,name,days,times){tel=String(tel||"").replace(/\D/g,"");if(tel.length<10){alert("연락처를 확인할 수 없어요. 원서의 연락처를 확인해 주세요.");return}
   const old=document.getElementById("asgW");if(old)old.remove();
   ST={tel,name:name||"",days:days||[],times:times||[],pick:-1,more:false,j:null,pushed:0};
   try{history.pushState({asg:1},"",location.href);ST.pushed=1}catch(_){}
-  const w=document.createElement("div");w.id="asgW";w.className="asgw";w.innerHTML=`<div><div class="hd"><b>📋 수강 배정${ST.name?" · "+E(ST.name):""}</b><button type="button" class="x" data-ax="1" aria-label="닫기">✕</button></div><div id="asgB"><p class="em">불러오는 중…</p></div></div>`;
+  const w=document.createElement("div");w.id="asgW";w.className="asgw";w.innerHTML=`<div><div class="hd"><b>🪑 자리배정${ST.name?" · "+E(ST.name):""}</b><button type="button" class="x" data-ax="1" aria-label="닫기">✕</button></div><div id="asgB"><p class="em">불러오는 중…</p></div></div>`;
   w.addEventListener("click",onClick);document.body.appendChild(w);load()};
  async function load(keep){const B=document.getElementById("asgB");if(!B)return;try{const j=await post({a:"asgq",p:ST.tel});if(!ST)return;
    if(!j.ok){B.innerHTML=`<p class="em">${j.auth===false?"관리자 확인이 풀렸어요. 관리자 모드로 다시 들어와 주세요.":E(j.msg||"불러오지 못했어요.")}</p>`;return}

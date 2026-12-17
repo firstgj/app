@@ -769,6 +769,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
       <p class="msg" id="codeMsg">번호로 조회가 안 되면 원장님 카톡이나 전화로 문의해 주세요.</p>
     </form>
     <div class="mine" id="mine"></div>
+    <div id="stfBox"></div>
     <div class="perk" id="perk">
       <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c45a2a" stroke-width="2.2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i><span><b>내 수업 일정</b><small>요일 · 시간 · 수강 기간</small></span></div>
       <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c45a2a" stroke-width="2.2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span><b>내 강의실</b><small>수업하는 강의실</small></span></div>
@@ -1989,7 +1990,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v282";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v291";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2025,7 +2026,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  try{const r=await fetch(API+"?p="+v+devQ());const d=await r.json();
   if(fast&&d.ok&&d.list&&d.list.length&&JSON.stringify(d)===JSON.stringify(mc.d)){try{localStorage.setItem("gjmc",JSON.stringify({p:v,d,t:Date.now()}))}catch(_){}ldOff();return}
   if(d.ok&&d.list&&d.list.length){try{localStorage.setItem("gjmc",JSON.stringify({p:v,d,t:Date.now()}))}catch(_){}}else{try{localStorage.removeItem("gjmc")}catch(_){}if(fast)showMine("",[])}
-  if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"");localStorage.setItem("gjstaffp",v)}catch(_){}try{feeLoad()}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 입시 정보를 모두 볼 수 있고, 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);ldOff();return}
+  if(d.ok&&d.staff){try{localStorage.setItem("gjstaff","1");localStorage.setItem("gjstaffnm",d.name||"");localStorage.setItem("gjstaffp",v)}catch(_){}try{feeLoad()}catch(_){}msg.textContent=(d.name||"")+" 선생님 기기로 등록됐어요. 입시 정보를 모두 볼 수 있고, 이 기기는 방문 통계에서 빠져요.";btn.disabled=false;if(window.staffHi)staffHi(true);try{stfBoxDraw()}catch(_){}ldOff();return}
   if(d.ok&&d.list&&d.list.length){msg.textContent="";mineSet(d);try{localStorage.setItem("gjp",v);spSet(v);const was=localStorage.getItem("gjs"),nw=window.STU_ACTIVE===false?"0":"1";localStorage.setItem("gjs",nw);if(was!==nw){stat(true);tagPush();drawNotice()}}catch(_){}}
   else if(d.dev)msg.textContent="이 번호는 다른 기기에서 이미 쓰고 있어요. 기기를 바꾸셨으면 원장님께 기기 변경을 요청해 주세요.";
   else msg.textContent=d.gd?"학부모님 번호예요. 위의 '학부모님이세요?'에 체크하고 다시 확인해 주세요.":"이 번호로 등록된 수업이 없어요. 원장님 카톡이나 전화로 문의해 주세요.";
@@ -2075,7 +2076,7 @@ document.addEventListener("click",async e=>{const c=e.target.closest("[data-gcp]
   d.disabled=true;try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"gstx",k:LS("gjat"),c:g.c})}).then(r=>r.json());toast(j.ok?"임시 번호를 삭제했어요. 바로 막혀요.":"삭제하지 못했어요.")}catch(_){toast("인터넷 연결을 확인해 주세요.")}gstLoad()}});
 {const _sa=showAdmin;showAdmin=function(){_sa.apply(this,arguments);try{gstDecor()}catch(_){}}}
 function showAdmin(){LS("gjadm","1");try{tagPush()}catch(_){}const m=document.getElementById("mine");XM="";document.getElementById("perk").style.display="none";
- m.innerHTML=`<div class="adm" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>관리자 모드</b><button type="button" onclick="admOut()" style="border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">관리자 나가기</button></div><p>수강생 전용 화면을 제한 없이 모두 볼 수 있어요. 여기서 누른 합격 체크는 시트에 기록되지 않아요.</p><div class="admH">🔔 오늘 할 일</div><div class="admk admTodo"><a href="card.html" class="td">🧁 체험 확정 대기<span id="tqn"></span></a><a href="card_visit.html" class="td">📍 방문 예약 확정 대기<span id="vqn"></span></a><a href="inbox.html" class="td">📝 도착한 원서<span id="apn"></span></a><a href="javascript:void(0)" data-akopen="1" class="td">💬 상담 신청서<span id="akn"></span></a><a href="hk.html" class="td">⏸ 휴학·복학<span id="hkn"></span></a><a href="parent.html" class="td">👨‍👩‍👧 학부모 요청<span id="prn"></span></a></div></div><div class="upc" style="grid-column:1/-1"><details class="upd"><summary><span>🗓️ 앞으로 예정된 일</span><small id="upsm">불러오는 중…</small></summary><ul class="upn" id="upn"><li class="ld">불러오는 중…</li></ul></details></div><div class="admG" style="grid-column:1/-1"><div class="admH2">📋 상담·등록</div><div class="admk g"><a href="consult.html" class="cn" style="background:#dcf3ec;color:#085041">상담 관리<b class="admc" id="csn2">새 문의 …</b></a><a href="inbox.html#st" class="cn" style="background:#fff4dc;color:#5a3d00">👩‍🏫 강사별 등록 현황<b class="admc" id="stn">새 등록 …</b></a><a href="trials.html" class="cn" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험 관리<b class="admc" id="trn">새 체험 …</b></a><a href="card_visit.html" style="background:#dcf3ec;color:#085041">상담 예약 확정 카드</a><a href="fit.html?adm=1" style="background:#dcf3ec;color:#085041">보습학원 시간 맞추기</a><a href="tourmk.html" style="background:#dcf3ec;color:#085041">통화 후 문자 (미리 보기)</a><a href="javascript:void(0)" data-dmopen="1" style="background:#dcf3ec;color:#085041">다른 원장님 체험 링크</a></div><div class="admH2">🎓 수강생 관리</div><div class="admk g"><a href="javascript:void(0)" data-exadm="1" style="background:#fff3cf;color:#5a3d00">시험 준비·응원</a><a href="jobs.html" style="background:#fff3cf;color:#5a3d00">구인·지원 관리</a></div><div class="admH2">💰 돈 관리</div><div class="admk g"><a href="sales.html" style="background:#e9f6ec;color:#1d5c30">매출 분석</a><a href="pay.html" style="background:#e9f6ec;color:#1d5c30">강사 급여</a><a href="cardin.html" style="background:#e9f6ec;color:#1d5c30">카드 입금 내역</a></div><details class="admV"><summary>👁 상담용 화면 보기 (7개)</summary><div class="admk g"><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a><a href="javascript:void(0)" onclick="document.getElementById('stu-startup').scrollIntoView({behavior:'smooth'})">창업 준비</a><a href="javascript:void(0)" onclick="document.getElementById('stu-ipsi').scrollIntoView({behavior:'smooth'})">입시 준비</a><a href="javascript:void(0)" onclick="exDemo()">내신 준비</a></div></details><a href="javascript:void(0)" onclick="adPushTest()" class="admPt">🔔 관리자 알림 연결 · 시험 보내기<span id="adps"></span></a></div><p class="wh sample" style="grid-column:1/-1">합격 가이드 · 제과·제빵 모두 열람</p>`+guideHTML(true)+`<p class="hi" style="grid-column:1/-1;margin-top:8px">창업에 필요한 모든 것</p><div id="stu-startup" style="grid-column:1/-1">${startupCards(1)}</div><p class="hi" style="grid-column:1/-1;margin-top:8px">합격까지 필요한 모든 것</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;try{admPreApl()}catch(_){}
+ m.innerHTML=`<div class="adm" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>관리자 모드</b><button type="button" onclick="admOut()" style="border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">관리자 나가기</button></div><p>수강생 전용 화면을 제한 없이 모두 볼 수 있어요. 여기서 누른 합격 체크는 시트에 기록되지 않아요.</p><div class="admH">🔔 오늘 할 일</div><div class="admk admTodo"><a href="card.html" class="td">🧁 체험 확정 대기<span id="tqn"></span></a><a href="card_visit.html" class="td">📍 방문 예약 확정 대기<span id="vqn"></span></a><a href="inbox.html" class="td">📝 도착한 원서<span id="apn"></span></a><a href="javascript:void(0)" data-akopen="1" class="td">💬 상담 신청서<span id="akn"></span></a><a href="hk.html" class="td">⏸ 휴학·복학<span id="hkn"></span></a><a href="parent.html" class="td">👨‍👩‍👧 학부모 요청<span id="prn"></span></a><a href="leave.html" class="td">🌴 연차 승인<span id="lvn"></span></a></div></div><div class="upc" style="grid-column:1/-1"><details class="upd"><summary><span>🗓️ 앞으로 예정된 일</span><small id="upsm">불러오는 중…</small></summary><ul class="upn" id="upn"><li class="ld">불러오는 중…</li></ul></details></div><div class="admG" style="grid-column:1/-1"><div class="admH2">📋 상담·등록</div><div class="admk g"><a href="consult.html" class="cn" style="background:#dcf3ec;color:#085041">상담 관리<b class="admc" id="csn2">새 문의 …</b></a><a href="inbox.html#st" class="cn" style="background:#fff4dc;color:#5a3d00">👩‍🏫 강사별 등록 현황<b class="admc" id="stn">새 등록 …</b></a><a href="trials.html" class="cn" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험 관리<b class="admc" id="trn">새 체험 …</b></a><a href="card_visit.html" style="background:#dcf3ec;color:#085041">상담 예약 확정 카드</a><a href="fit.html?adm=1" style="background:#dcf3ec;color:#085041">보습학원 시간 맞추기</a><a href="tourmk.html" style="background:#dcf3ec;color:#085041">통화 후 문자 (미리 보기)</a><a href="javascript:void(0)" data-dmopen="1" style="background:#dcf3ec;color:#085041">다른 원장님 체험 링크</a></div><div class="admH2">🎓 수강생 관리</div><div class="admk g"><a href="javascript:void(0)" onclick="stSeatOpen(0,1)" style="background:#fff3cf;color:#5a3d00">🪑 자리배정 (전체)</a><a href="javascript:void(0)" data-exadm="1" style="background:#fff3cf;color:#5a3d00">시험 준비·응원</a><a href="jobs.html" style="background:#fff3cf;color:#5a3d00">구인·지원 관리</a></div><div class="admH2">💰 돈 관리</div><div class="admk g"><a href="sales.html" style="background:#e9f6ec;color:#1d5c30">매출 분석</a><a href="pay.html" style="background:#e9f6ec;color:#1d5c30">강사 급여</a><a href="cardin.html" style="background:#e9f6ec;color:#1d5c30">카드 입금 내역</a></div><details class="admV"><summary>👁 상담용 화면 보기 (7개)</summary><div class="admk g"><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a><a href="javascript:void(0)" onclick="document.getElementById('stu-startup').scrollIntoView({behavior:'smooth'})">창업 준비</a><a href="javascript:void(0)" onclick="document.getElementById('stu-ipsi').scrollIntoView({behavior:'smooth'})">입시 준비</a><a href="javascript:void(0)" onclick="exDemo()">내신 준비</a></div></details><a href="javascript:void(0)" onclick="adPushTest()" class="admPt">🔔 관리자 알림 연결 · 시험 보내기<span id="adps"></span></a></div><p class="wh sample" style="grid-column:1/-1">합격 가이드 · 제과·제빵 모두 열람</p>`+guideHTML(true)+`<p class="hi" style="grid-column:1/-1;margin-top:8px">창업에 필요한 모든 것</p><div id="stu-startup" style="grid-column:1/-1">${startupCards(1)}</div><p class="hi" style="grid-column:1/-1;margin-top:8px">합격까지 필요한 모든 것</p><div id="stu-ipsi" style="grid-column:1/-1">${ipsiCards()}</div>`;try{admPreApl()}catch(_){}
  bindGuide();ccCalc();admHlWatch();tqCount();hkCount();try{prCount()}catch(_){}try{upNext()}catch(_){}try{apCount()}catch(_){}try{akCount()}catch(_){}try{csCount()}catch(_){}try{if(localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}}
 /* 공지 · 알림 · 통계 */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
@@ -2345,6 +2346,122 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
  addEventListener("visibilitychange",()=>{if(!document.hidden)staffHi(false)});
 }catch(_){}})();
 </script><script>try{feeLoad()}catch(_){}</script>
+<style>
+/* 강사 자리배정 · 연차 (2026-12-17) */
+.stfb{background:#fff8e6;border:2px solid #f9c53a;border-radius:18px;padding:14px;margin:14px 0}
+.stfb h4{margin:0 0 4px;font-size:16px}.stfb p{margin:0 0 10px;font-size:13px;color:#7a6555}
+.stfb .bb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stfb .bb button{border:0;border-radius:14px;padding:14px 6px;font:inherit;font-weight:900;font-size:15.5px;background:#f6c53f;color:#2a1810;cursor:pointer}
+.stfb .bb button.b{background:#2a1810;color:#fff}
+.stfb .bb small{display:block;font-weight:600;font-size:11.5px;margin-top:3px;opacity:.8}
+.stt{display:flex;gap:6px;margin-bottom:10px}.stt button{flex:1;border:0;border-radius:10px;padding:9px;font:inherit;font-weight:800;font-size:13.5px;background:#e9e0d4;color:#2a1810;cursor:pointer}.stt button.on{background:#2a1810;color:#fff}
+.stc{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.stc .h{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:14.5px}.stc .h i{font-style:normal;color:#a35a12;font-size:12.5px;white-space:nowrap}
+.stc .sub{font-size:12px;color:#8a7768;margin:2px 0 0}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.sts button{border:0;background:#f6f1ea;border-radius:9px;padding:8px 4px;font:inherit;font-size:13.5px;font-weight:700;color:#2a1810;cursor:pointer;line-height:1.25}
+.sts button small{display:block;font-size:10.5px;font-weight:700;color:#a35a12}
+.sts button.tr{background:#eaf1ff;color:#2f4c99}.sts button.tr small{color:#2f4c99}
+.sts button.wt{background:#fff4dc}
+.sts span{background:#faf6f1;border-radius:9px;padding:8px 4px;font-size:12.5px;color:#c8b8a8;text-align:center}
+.stoff{font-size:12px;color:#a32d2d;margin-top:6px}
+.stpi{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.stpi .r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #eadfd3;font-size:14px}.stpi .r:last-child{border:0}.stpi .r span{color:#8a7768;flex:none}
+.stcr{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13.5px;border-bottom:1px dashed #eadfd3}.stcr:last-child{border:0}
+.stcr i{font-style:normal;font-size:11.5px;font-weight:800;border-radius:8px;padding:2px 8px;white-space:nowrap;background:#f1ece5;color:#6b5a4c}
+.stcr i.ok{background:#e3f4e8;color:#1d5c30}.stcr i.go{background:#fff4dc;color:#7a5200}
+.stcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13.5px}
+.stcal b{font-size:11.5px;color:#8a7768;padding:2px 0}.stcal button{border:0;background:none;border-radius:9px;padding:8px 0;font:inherit;color:#bba89a}
+.stcal button.c{background:#fff1e0;color:#a35a12;font-weight:800;cursor:pointer}.stcal button.on{background:#2a1810;color:#fff}
+.stcal button.lv{box-shadow:inset 0 0 0 2px #3d5fb8}
+.staff{background:#fff7ee;border:1px solid #f1d7b8;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;margin-top:10px}.staff b{color:#a35a12}
+.stgo{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:900;font-size:15px;background:#2a1810;color:#fff;margin-top:10px;cursor:pointer}.stgo:disabled{opacity:.45}
+</style>
+<script>
+/* ===== 강사 자리배정 · 연차 (2026-12-17 원장님 지시) =====
+   강사 번호로 들어온 기기 → 수강생 탭에 '강사 메뉴' 카드. 자리배정(내 담당 반 · 이번 달/다음 달, 학생 누르면 정보), 연차 신청(다음 달만, 원장님 승인 후 반영) */
+(function(){
+ const L_=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}};
+ const on=()=>L_("gjstaff")==="1"&&!!L_("gjstaffp");
+ const ES=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const W="일월화수목금토",dw=d=>W[new Date(d+"T12:00:00").getDay()];
+ const md=d=>{const m=String(d||"").match(/\d{4}-(\d{2})-(\d{2})/);return m?(+m[1])+"/"+(+m[2]):""},mdw=d=>md(d)+"("+dw(d)+")";
+ const SAPI="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+ const post=o=>fetch(SAPI,{method:"POST",body:JSON.stringify(Object.assign({sp:L_("gjstaffp")},o))}).then(r=>r.json());
+ /* 뒤로 가기 (2026-12-17): 학생 정보 → 자리배정 → 닫기 순서로 한 단계씩 */
+ let DEPTH=0,BACKTO=null;
+ function sheet(title,lvl){let d=document.getElementById("stMy");if(d)d.remove();d=document.createElement("div");d.id="stMy";d.className="stmy";
+  const want=lvl||1;try{while(DEPTH<want){history.pushState({stm:DEPTH+1},"",location.href);DEPTH++}}catch(_){}
+  d.innerHTML=`<div class="stmb"><div class="stmh"><b>${title}</b><button type="button" class="stmx" aria-label="닫기">✕</button></div><div id="stmL"><p class="stmn">불러오는 중…</p></div></div>`;
+  d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".stmx")){d.remove();const n=DEPTH;DEPTH=0;BACKTO=null;if(n)try{history.go(-n)}catch(_){}}});document.body.appendChild(d);return d.querySelector("#stmL")}
+ addEventListener("popstate",()=>{const d=document.getElementById("stMy");if(!d){DEPTH=0;return}const s=(history.state||{}).stm||0;
+  if(s>=1&&s<DEPTH){DEPTH=s;if(BACKTO){const f=BACKTO;BACKTO=null;f()}}else{DEPTH=0;BACKTO=null;d.remove()}});
+ const authMsg=`<p class="stmn">확인이 풀렸어요. 강사는 수강생 탭에서 강사 번호를, 원장님은 관리자 모드로 다시 들어와 주세요.</p>`;
+ window.stfBoxDraw=function(){const b=document.getElementById("stfBox");if(!b)return;if(!on()){b.innerHTML="";return}
+  b.innerHTML=`<div class="stfb"><h4>👩‍🏫 ${ES(L_("gjstaffnm"))} 선생님 강사 메뉴</h4><p>담당 반 자리배정을 보고, 다음 달 연차를 신청할 수 있어요.</p><div class="bb"><button type="button" onclick="stSeatOpen()">🪑 자리배정<small>내 반 학생 자리</small></button><button type="button" class="b" onclick="stLvOpen()">🌴 연차 신청<small>다음 달 연차</small></button></div></div>`};
+ /* 자리배정 */
+ let SEAT=null,TAB="cur",ADM=0,ROOM="",SHOWN=[];
+ function seatDraw(el){const S=SEAT,AL=S[TAB]||[],RM=[...new Set((S.cur||[]).concat(S.nxt||[]).map(c=>c.room))].sort(),L=SHOWN=S.adm&&ROOM?AL.filter(c=>c.room===ROOM):AL,mo=m=>+String(m).slice(5,7)+"월";
+  const stat=x=>x.st==="체험"?["tr","체험 "+md(x.tr)]:x.st==="대기"?["wt","대기"]:x.s>S.today?["","시작 "+md(x.s)]:(x.ab&&x.ab.length)?["","결석 "+x.ab.map(md).join(",")]:["",""];
+  el.innerHTML=`<div class="stt"><button type="button" data-tb="cur" class="${TAB==="cur"?"on":""}">이번 달 (${mo(S.m.cur)})</button><button type="button" data-tb="nxt" class="${TAB==="nxt"?"on":""}">다음 달 (${mo(S.m.nxt)})</button></div>`+(S.adm?`<div class="stt">${["","…"].slice(0,1).concat(RM).map(r=>`<button type="button" data-rm="${ES(r)}" class="${ROOM===r?"on":""}" style="padding:7px 4px;font-size:12.5px">${r?ES(r):"전체"}</button>`).join("")}</div><input id="stQ" type="search" placeholder="🔍 이름 또는 연락처 검색" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid #e2d6c8;border-radius:9px;padding:6px 10px;font:inherit;font-size:13.5px;height:36px;min-height:0;letter-spacing:0;margin:0 0 10px;background:#fff;outline:none"><div id="stQR"></div>`:"")+'<div id="stCL">'+
+  (L.length?L.map((c,ci)=>{const n=c.list.length,cap=Math.max(6,Math.ceil(n/3)*3);
+   return `<div class="stc"><div class="h"><span>${ES(c.room)} ${ES(c.day)} ${ES(String(c.time).slice(0,11))}</span><i>${md(c.start)}-${md(c.end)}${c.end<S.today?" · 종료":""}</i></div><p class="sub">${ES(c.course)}${S.adm&&c.tch?" · "+ES(c.tch)+" 선생님":""} · ${c.list.filter(x=>x.st!=="체험").length}명${c.list.some(x=>x.st==="체험")?" · 체험 "+c.list.filter(x=>x.st==="체험").length+"명":""}</p><div class="sts">${c.list.map((x,i)=>{const s=stat(x);return `<button type="button" class="${s[0]}" data-si="${ci}:${i}">${ES(x.n)}${s[1]?`<small>${ES(s[1])}</small>`:""}</button>`}).join("")}${Array.from({length:cap-n},(_,i)=>`<span>${n+i+1}</span>`).join("")}</div>${c.off&&c.off.length?`<p class="stoff">휴강 ${c.off.map(mdw).join(", ")}</p>`:""}</div>`}).join(""):`<p class="stmn">${TAB==="cur"?"이번 달":"다음 달"} 담당 반이 없어요.</p>`)+
+  `<p class="stmn" style="font-size:12.5px">학생 이름을 누르면 생년월일·연락처·등록 과정을 볼 수 있어요. 파란 칸은 무료 체험이에요.</p></div>`;
+  const q=el.querySelector("#stQ");if(q){q.oninput=()=>stSearch(el,q.value)}}
+ /* 원장님 검색 (2026-12-17): 이번 달·다음 달 모든 반 + 수강등록 전체(반 배정 안 된 학생·지난 학생 포함) */
+ let SR=[];
+ function stSearch(el,v){const R=el.querySelector("#stQR"),CL=el.querySelector("#stCL"),t=String(v||"").trim(),dg=t.replace(/\D/g,"");
+  if(!t){R.innerHTML="";CL.style.display="";return}CL.style.display="none";
+  const S=SEAT,mo=m=>+String(m).slice(5,7)+"월",by={};
+  const key=x=>String(x.tel||"").replace(/\D/g,"")||("n:"+x.n),hit=x=>(x.n&&x.n.indexOf(t)>=0)||(dg.length>=3&&String(x.tel||"").replace(/\D/g,"").indexOf(dg)>=0);
+  [["cur",S.m.cur],["nxt",S.m.nxt]].forEach(([k,m])=>(S[k]||[]).forEach(c=>c.list.forEach(x=>{if(!hit(x))return;const kk=key(x);(by[kk]=by[kk]||{x:x,w:[]}).w.push(mo(m)+" "+c.room+" "+c.day+" "+String(c.time).slice(0,5)+(x.st==="체험"?" 체험":""))})));
+  (S.all||[]).forEach(x=>{if(!hit(x))return;const kk=key(x);if(!by[kk])by[kk]={x:x,w:[]}});
+  SR=Object.values(by).slice(0,40);
+  R.innerHTML=SR.length?SR.map((r,i)=>`<button type="button" data-sr="${i}" class="stc" style="display:block;width:100%;text-align:left;border:0;font:inherit;cursor:pointer"><div class="h"><span>${ES(r.x.n)}</span><i>${ES(r.x.tel||"")}</i></div><p class="sub">${r.w.length?r.w.map(ES).join("<br>"):"이번 달·다음 달 반 배정 없음 · "+ES(r.x.st||"")}</p></button>`).join(""):`<p class="stmn">찾는 학생이 없어요.</p>`}
+ /* 원장님만: 등록일·등록 금액·매월 수강 과목 (2026-12-17) */
+ function admInfo(x){const won=s=>{const n=Number(String(s||"").replace(/[^\d]/g,""))||0;return n?n.toLocaleString()+"원":"-"};
+  const R=(x.reg||[]).filter(r=>r.d||r.c).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+  const TD=(SEAT&&SEAT.today)||new Date().toLocaleDateString("sv"),M={};(x.crs||[]).forEach(c=>{if(!c.s||c.s>TD)return;let y=+c.s.slice(0,4),m=+c.s.slice(5,7);const e0=c.e||c.s,e=e0>TD?TD:e0,ey=+e.slice(0,4),em=+e.slice(5,7);for(let i=0;i<36&&(y<ey||(y===ey&&m<=em));i++){const k=y+"-"+String(m).padStart(2,"0"),n=c.cc||c.c;(M[k]=M[k]||[]);if(M[k].indexOf(n)<0)M[k].push(n);m++;if(m>12){m=1;y++}}});
+  const MK=Object.keys(M).sort().reverse(),ym=(SEAT&&SEAT.today||"").slice(0,7);
+  return `<div class="stpi"><b style="font-size:14.5px">등록 · 결제</b>${R.length?R.map(r=>`<div class="stcr"><span>${md(r.d)||"-"} 등록<br><small style="color:#8a7768">${ES(r.c||"-")}</small></span><b style="font-size:14px;text-align:right">${won(r.amt)}${r.rf?`<br><small style="color:#a32d2d">환불 ${ES(r.rf)}</small>`:""}</b></div>`).join(""):`<p class="stmn">매출현황에 등록 기록이 없어요.</p>`}${R.length>1?`<div class="stcr"><span><b>합계</b></span><b>${won(R.reduce((t,r)=>t+(Number(String(r.net||r.amt||"").replace(/[^\d]/g,""))||0),0))}</b></div>`:""}</div>`}
+ function admHist(x){const TD=(SEAT&&SEAT.today)||new Date().toLocaleDateString("sv"),M={};(x.crs||[]).forEach(c=>{if(!c.s||c.s>TD)return;let y=+c.s.slice(0,4),m=+c.s.slice(5,7);const e0=c.e||c.s,e=e0>TD?TD:e0,ey=+e.slice(0,4),em=+e.slice(5,7);for(let i=0;i<36&&(y<ey||(y===ey&&m<=em));i++){const k=y+"-"+String(m).padStart(2,"0"),n=c.cc||c.c;(M[k]=M[k]||[]);if(M[k].indexOf(n)<0)M[k].push(n);m++;if(m>12){m=1;y++}}});
+  const MK=Object.keys(M).sort().reverse(),ym=TD.slice(0,7);
+  return `<div class="stpi"><b style="font-size:14.5px">수강 이력</b>${MK.length?MK.map(k=>`<div class="stcr"><span>${+k.slice(0,4)}년 ${+k.slice(5)}월${k===ym?" <i class=\"go\">이번 달</i>":""}</span><b style="font-size:13.5px;text-align:right;font-weight:700">${M[k].map(ES).join("<br>")}</b></div>`).join(""):`<p class="stmn">아직 수강한 이력이 없어요.</p>`}</div>`}
+ function stuInfo(x){const el=sheet("👤 "+ES(x.n),2);BACKTO=()=>stSeatOpen(1);const tel=String(x.tel||"").replace(/\D/g,"");
+  const bd=String(x.birth||"").replace(/\D/g,"");const birth=bd.length===8?bd.slice(0,4)+"."+bd.slice(4,6)+"."+bd.slice(6):bd.length===6?bd.slice(0,2)+"."+bd.slice(2,4)+"."+bd.slice(4):(x.birth||"");
+  const seen={},cr=(x.crs||[]).filter(c=>{const k=c.c+"|"+c.st+"|"+c.s;if(seen[k])return false;seen[k]=1;return true}).sort((a,b)=>String(a.s).localeCompare(String(b.s)));
+  const cls=s=>s==="수강 완료"?"ok":s==="수강 중"?"go":"";
+  el.innerHTML=`<div class="stpi"><div class="r"><span>생년월일</span><b>${ES(birth||"-")}</b></div><div class="r"><span>연락처</span><b>${tel?`<a href="tel:${tel}" style="color:inherit">${ES(x.tel)}</a>`:"-"}</b></div>${x.st==="체험"?`<div class="r"><span>무료 체험</span><b>${mdw(x.tr)}</b></div>`:""}${x.memo?`<div class="r"><span>메모</span><b style="font-weight:600;text-align:right">${ES(x.memo)}</b></div>`:""}</div>
+  <div class="stpi"><b style="font-size:14.5px">등록 과정</b>${cr.length?cr.map(c=>`<div class="stcr"><span>${ES(c.c)}${c.s?`<br><small style="color:#8a7768">${md(c.s)}${c.e?" ~ "+md(c.e):""}</small>`:""}</span><i class="${cls(c.st)}">${ES(c.st)}</i></div>`).join(""):`<p class="stmn">등록 과정 정보가 없어요.</p>`}</div>${SEAT&&SEAT.adm?admInfo(x)+admHist(x):""}<button type="button" class="stgo" style="background:#e9e0d4;color:#2a1810" onclick="history.back()">‹ 자리배정으로</button>`}
+ window.stSeatOpen=async function(back,adm){if(!back)ADM=adm?1:0;const el=sheet(ADM?"🪑 자리배정 · 전체 강의실":"🪑 자리배정");
+  if(back&&SEAT){seatDraw(el);bind(el);return}
+  try{const j=await post(ADM?{a:"stseat",k:L_("gjat"),sp:""}:{a:"stseat"});if(!j.ok){el.innerHTML=j.auth===false?authMsg:`<p class="stmn">불러오지 못했어요.</p>`;return}SEAT=j;seatDraw(el);bind(el)}catch(_){try{console.error(_)}catch(__){}el.innerHTML=`<p class="stmn">인터넷 연결을 확인해 주세요.</p>`}};
+ function bind(el){el.onclick=e=>{const t=e.target.closest("[data-tb]");if(t){TAB=t.dataset.tb;seatDraw(el);return}const rm=e.target.closest("[data-rm]");if(rm){ROOM=rm.dataset.rm;seatDraw(el);return}const sr=e.target.closest("[data-sr]");if(sr){const r=SR[+sr.dataset.sr];if(r)stuInfo(r.x);return}
+  const s=e.target.closest("[data-si]");if(s){const [a,b]=s.dataset.si.split(":").map(Number);const x=((SHOWN[a]||{}).list||[])[b];if(x)stuInfo(x)}}}
+ /* 연차 */
+ let LV=null,PICK="";
+ const nextDay=(d,day,offs)=>{let x=new Date(d+"T12:00:00");for(let i=0;i<60;i++){x.setDate(x.getDate()+1);const s=x.toLocaleDateString("sv");if(day.indexOf(W[x.getDay()])>=0&&offs.indexOf(s)<0)return s}return d};
+ const aff=d=>(LV.cls||[]).filter(c=>c.day.indexOf(dw(d))>=0&&c.start<=d&&d<=c.end);
+ function lvDraw(el){const M=LV.m,y=+M.nxt.slice(0,4),mo=+M.nxt.slice(5,7),first=new Date(y,mo-1,1).getDay(),last=new Date(y,mo,0).getDate();
+  const mine={};(LV.mine||[]).forEach(x=>{if(x.st!=="반려"&&x.st!=="취소")mine[x.d]=x.st});
+  let cal=W.split("").map(w=>`<b>${w}</b>`).join("")+Array.from({length:first},()=>"<span></span>").join("");
+  for(let i=1;i<=last;i++){const d=M.nxt+"-"+String(i).padStart(2,"0"),has=aff(d).length>0;cal+=`<button type="button" data-d="${d}" class="${has?"c":""}${PICK===d?" on":""}${mine[d]?" lv":""}">${i}</button>`}
+  const A=PICK?aff(PICK):[],tr=A.flatMap(c=>c.tr.filter(t=>t.d===PICK).map(t=>t.n)),stu=A.reduce((s,c)=>s+c.n,0);
+  const ends={};A.forEach(c=>{const k=c.end;ends[k]=nextDay(c.end,c.day,c.off||[])});
+  const deadline=M.curE;
+  el.innerHTML=`<p class="stmn" style="margin:0 0 10px">${mo}월 연차는 ${md(deadline)}(${dw(deadline)})까지 신청할 수 있어요. 원장님이 승인하면 반영돼요.</p><div class="stc"><div class="stcal">${cal}</div><p class="sub" style="margin-top:8px">주황 = 내 수업이 있는 날 · 파란 테두리 = 신청한 날</p></div>`+
+  (PICK?`<div class="staff">📅 <b>${mdw(PICK)}</b> 연차를 쓰면<br>${A.length?`${A.map(c=>`${ES(c.room)} ${ES(c.day)} ${ES(String(c.time).slice(0,5))} ${ES(c.course)} (${c.n}명)`).join("<br>")}<br>이 그날 <b>휴강</b>되고, 반 기간이 ${Object.keys(ends).map(e=>`<b>${md(e)} → ${md(ends[e])}</b>`).join(", ")}로 한 번 늘어나요.${tr.length?`<br>⚠️ 이날 무료 체험 ${tr.length}명(${tr.map(ES).join(", ")})은 원장님이 날짜를 다시 잡아요.`:""}`:"이날은 내 수업이 없어요."}</div>${mine[PICK]?`<button type="button" class="stgo" disabled>이미 신청한 날이에요 · ${ES(mine[PICK])}</button>${mine[PICK]==="확인 전"?`<button type="button" class="stgo" style="background:#e9e0d4;color:#2a1810" data-lvx="${PICK}">신청 취소</button>`:""}`:`<button type="button" class="stgo" data-lvgo="${PICK}">${mdw(PICK)} 연차 신청하기</button>`}`:`<p class="stmn">연차 쓸 날짜를 눌러 주세요.</p>`)+
+  `<div class="stc" style="margin-top:12px"><b style="font-size:14.5px">내 연차</b>${(LV.mine||[]).length?LV.mine.map(x=>`<div class="stcr"><span>${mdw(x.d)}</span><i class="${x.st==="승인"?"ok":x.st==="확인 전"?"go":""}">${x.st==="확인 전"?"원장님 확인 중":ES(x.st)}</i></div>`).join(""):`<p class="stmn">아직 신청한 연차가 없어요.</p>`}</div>`}
+ window.stLvOpen=async function(){const el=sheet("🌴 연차 신청");PICK="";
+  try{const j=await post({a:"stlv"});if(!j.ok){el.innerHTML=j.auth===false?authMsg:`<p class="stmn">불러오지 못했어요.</p>`;return}LV=j;lvDraw(el);
+   el.onclick=async e=>{const d=e.target.closest("[data-d]");if(d){PICK=d.dataset.d;lvDraw(el);return}
+    const g=e.target.closest("[data-lvgo],[data-lvx]");if(!g)return;const isX=g.hasAttribute("data-lvx"),dd=isX?g.dataset.lvx:g.dataset.lvgo;g.disabled=true;g.textContent="보내는 중…";
+    try{const r=await post({a:isX?"stlvx":"stlvadd",d:dd});if(r.ok){const j2=await post({a:"stlv"});if(j2.ok)LV=j2;lvDraw(el);try{toast(isX?"연차 신청을 취소했어요.":"연차를 신청했어요. 원장님이 승인하면 '내 연차'에 승인으로 바뀌어요.")}catch(_){}}else{try{toast(r.msg||"보내지 못했어요.")}catch(_){}lvDraw(el)}}catch(_){try{toast("인터넷 연결을 확인해 주세요.")}catch(__){}lvDraw(el)}}}
+  catch(_){el.innerHTML=`<p class="stmn">인터넷 연결을 확인해 주세요.</p>`}};
+ try{stfBoxDraw()}catch(_){}
+})();
+</script>
+
 <div id="exW" class="exw" role="dialog" aria-label="시험 준비"></div>
 <script>
 /* ===== 시험 준비 — 공부법 데이터 (2026-12-05) =====
@@ -3075,7 +3192,7 @@ setTimeout(()=>{try{const e=document.getElementById("prn");if(e&&(!e.textContent
    if(e.target===go&&pick>=0){if(await send({t:"free",course:o.l[pick]},go,"무료 과목 신청을 보냈어요. 원장님이 확인하면 알려 드릴게요."))d.remove()}})}
  function freeCard(){const f=(MINE2||{}).free;if(!f||!f.earned)return "";
   const R=(f.regs||[]).map(r=>`<div class="row"><span>${md(r.d)} 등록</span><b>${r.n}과목 → 무료 ${r.k}과목</b></div>`).join("");
-  return `<div class="rqc" id="rqFree"><h5>🎁 재수강 무료 과목</h5><small class="m">한 번에 3과목을 등록하면, 등록한 과목 중 1과목을 무료로 한 번 더 들을 수 있어요. (3과목마다 1과목 · 수강 중에만)</small>
+  return `<div class="rqc" id="rqFree"><h5>🎁 재수강 무료 과목</h5><small class="m">창업·취업·입시 과정을 한 번에 3과목 등록하면, 등록한 과목 중 1과목을 무료로 한 번 더 들을 수 있어요. (3과목마다 1과목 · 수강 중에만)</small>
 ${R}<div class="row"><span>받은 무료 과목</span><b>${f.earned}과목${f.used?` · 사용 ${f.used}`:""}</b></div>
 ${f.left>0&&f.live?`<button type="button" class="fgo" data-rq="free">무료 과목 ${f.left}과목 신청하기</button>`:(f.left>0?`<small class="m">수강 중일 때 신청할 수 있어요.</small>`:`<small class="m">무료 과목을 모두 사용했어요.</small>`)}</div>`}
  function mineCard(){const L=((MINE2||{}).list||[]).filter(x=>x.st==="확인 전"||x.st==="자리 알림"||Date.now()-new Date(String(x.at).replace(" ","T")).getTime()<7*864e5).slice(0,6);if(!L.length)return "";
@@ -3207,8 +3324,10 @@ body.fv #v-home .wrap>*:not(#first){display:none!important}
  setTimeout(vq,0);addEventListener("hashchange",()=>{if(document.body.classList.contains("adm-on"))vq()})})();
 </script>
 <script>
+/* 연차 승인 대기 건수 (2026-12-17) */
+(function(){const go=()=>{let t="";try{t=localStorage.getItem("gjat")||""}catch(_){}const el=document.getElementById("lvn");if(!t||!el)return;fetch("https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec",{method:"POST",body:JSON.stringify({a:"lvq",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok)el.textContent=(j.list||[]).filter(x=>x.st==="확인 전").length+"건"}).catch(()=>{})};setTimeout(go,0);setTimeout(()=>{const e=document.getElementById("lvn");if(e&&!e.dataset.lv){e.dataset.lv="1";go()}},1500)})();
 /* 관리자 숫자 바로 보이기 (2026-12-16): 지난번 숫자를 먼저 보여 주고, 새 숫자가 오면 바로 바꿔요 */
-(function(){const IDS=["tqn","vqn","apn","akn","hkn","prn","csn2","stn","trn"];let C={};try{C=JSON.parse(localStorage.getItem("gjcnt")||"{}")}catch(_){}
+(function(){const IDS=["tqn","vqn","apn","akn","hkn","prn","lvn","csn2","stn","trn"];let C={};try{C=JSON.parse(localStorage.getItem("gjcnt")||"{}")}catch(_){}
  const empty=t=>!t||/…$/.test(t);
  IDS.forEach(id=>{const e=document.getElementById(id);if(e&&empty(e.textContent)&&C[id]){e.textContent=C[id];e.dataset.c="1"}});
  const mo=new MutationObserver(()=>{let ch=false;IDS.forEach(id=>{const e=document.getElementById(id);if(!e)return;const t=e.textContent;if(!empty(t)&&C[id]!==t){C[id]=t;ch=true}});if(ch)try{localStorage.setItem("gjcnt",JSON.stringify(C))}catch(_){}});

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="demo.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1810">
+<title>연차 승인</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a1810}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{font-size:13px;color:#7a6555;margin:0 0 14px;line-height:1.55}
+.back{display:inline-block;margin-bottom:10px;color:#7a6555;text-decoration:none;font-size:14px}
+h2{font-size:15px;margin:18px 0 8px}
+.it{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;border:1.5px solid #e6d8c6}
+.it.w{border-color:#e7c46a}.it.x{border-color:#9fb4e6}.it.b{border-color:#7fc493}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd b{font-size:17px}.hd a{font-size:13px;color:#7a6555;text-decoration:none}
+.pill{font-size:12px;font-weight:900;padding:3px 9px;border-radius:99px;background:#e7c46a;color:#4a3300;white-space:nowrap}
+.pill.x{background:#3d5fb8;color:#fff}.pill.b{background:#256b3a;color:#fff}.pill.r{background:#eee3d6;color:#5a4636}
+.ls{margin:10px 0 0;background:#f8f2ea;border-radius:12px;padding:8px 12px}
+.ls div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;border-bottom:1px dashed #e6d8c6}
+.ls div:last-child{border:0}.ls span{color:#7a6555;flex:none}.ls b{text-align:right;font-weight:700}.ls small{color:#7a6555;font-weight:500}
+.bt{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}
+.bt button{min-height:46px;border-radius:12px;border:0;font-family:inherit;font-weight:900;font-size:15px;background:#2a1810;color:#fff;cursor:pointer}
+.bt button.g{background:#fff;border:1.5px solid #e6d8c6;color:#7a6555}
+.bt button:disabled{opacity:.5}
+.note{font-size:12.5px;color:#7a6555;margin:8px 0 0;line-height:1.5}
+.em{font-size:13.5px;color:#7a6555;background:#fff;border-radius:12px;padding:14px;margin:0}
+#msg{text-align:center;font-size:13.5px;color:#7a6555;margin:10px 0;min-height:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./#student">‹ 홈으로</a>
+<h1>🌴 연차 승인</h1>
+<p class="sub">강사가 앱에서 신청한 다음 달 연차예요. 승인하면 그날 그 강사의 반은 휴강이 되고, 반 기간과 학생 종료일이 수업 한 번만큼 뒤로 밀려요(그 뒤 기수도 같이). 학생 앱에 휴강 알림이 가요.</p>
+<div id="msg">불러오는 중…</div>
+<div id="list"></div>
+</div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+const $=id=>document.getElementById(id);
+let TK="";try{TK=localStorage.getItem("gjat")||""}catch(_){}
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})/);if(!m)return esc(s||"");const t=new Date(+m[1],m[2]-1,+m[3]);return (+m[2])+"/"+(+m[3])+"("+"일월화수목금토"[t.getDay()]+")"};
+const post=o=>fetch(API,{method:"POST",body:JSON.stringify(Object.assign({k:TK},o))}).then(r=>r.json());
+let L=[];
+function card(x,i){
+ if(x.st!=="확인 전")return `<div class="it ${x.st==="승인"?"b":""}"><div class="hd"><b>${esc(x.nm)} 선생님 · ${md(x.d)}</b><span class="pill ${x.st==="승인"?"b":"r"}">${esc(x.st)}</span></div>${x.log?`<p class="note">${esc(x.log)}</p>`:""}</div>`;
+ const tr=x.af.flatMap(a=>a.tr);
+ return `<div class="it w"><div class="hd"><b>${esc(x.nm)} 선생님 · ${md(x.d)}</b><span class="pill">승인 대기</span></div><p class="note" style="margin-top:4px">${esc(x.at)} 신청</p>
+ <div class="ls">${x.af.length?x.af.map(a=>`<div><span>${esc(a.room)} ${esc(a.day)} ${esc(String(a.time).slice(0,5))}<br><small>${esc(a.course)} · ${a.n}명</small></span><b>${md(a.end)} →<br>${md(a.end2)}</b></div>`).join(""):`<div><span>휴강되는 반</span><b>없음 (이날 수업 없음)</b></div>`}</div>
+ ${tr.length?`<p class="note" style="color:#b4521f">⚠️ 이날 무료 체험 ${tr.length}명(${tr.map(esc).join(", ")}) — 승인 후 체험 날짜를 다시 잡아 주세요.</p>`:""}
+ <div class="bt"><button data-ok="${i}">승인</button><button class="g" data-no="${i}">반려</button></div></div>`;
+}
+function draw(){const a=L.filter(x=>x.st==="확인 전"),b=L.filter(x=>x.st!=="확인 전");
+ $("list").innerHTML=`<h2>승인할 연차 ${a.length}건</h2>${a.length?a.map(x=>card(x,L.indexOf(x))).join(""):`<p class="em">지금 승인할 연차가 없어요.</p>`}<h2>최근 처리한 연차</h2>${b.length?b.map(x=>card(x,L.indexOf(x))).join(""):`<p class="em">처리한 연차가 없어요.</p>`}`}
+async function load(){
+ if(!TK){$("msg").textContent="홈 수강생 화면에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
+ try{const j=await post({a:"lvq"});if(j.auth===false){$("msg").textContent="관리자 확인이 끝났어요. 홈에서 관리자 모드로 다시 들어와 주세요.";return}
+  L=j.list||[];$("msg").textContent="";draw()}catch(_){$("msg").textContent="불러오지 못했어요. 잠시 후 다시 열어 주세요."}}
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-ok],[data-no]");if(!b)return;
+ const ok=b.hasAttribute("data-ok"),x=L[+(ok?b.dataset.ok:b.dataset.no)];if(!x)return;
+ if(!confirm(x.nm+" 선생님 "+md(x.d).replace(/<[^>]+>/g,"")+" 연차를 "+(ok?"승인":"반려")+"할까요?"+(ok?"\n휴강 반 기간과 학생 종료일이 바뀌고 학생에게 알림이 가요.":"")))return;
+ b.disabled=true;$("msg").textContent="처리 중…";
+ try{const j=await post({a:"lvok",r:x.r,x:ok?"ok":"no"});
+  if(j.ok){$("msg").textContent=ok?`승인 완료 · 휴강 ${j.cls}개 반 · 수강등록 ${j.n}줄 변경 · 알림 ${j.push}명${j.trials&&j.trials.length?" · 체험 다시 잡기: "+j.trials.join(", "):""}`:"반려했어요.";load()}
+  else{$("msg").textContent=j.msg||"처리하지 못했어요. 새로고침 후 다시 해 주세요.";b.disabled=false}}
+ catch(_){$("msg").textContent="처리하지 못했어요. 인터넷 연결을 확인해 주세요.";b.disabled=false}});
+load();
+</script>
+</body>
+</html>

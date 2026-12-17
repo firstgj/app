@@ -1990,7 +1990,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v291";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v292";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2300,7 +2300,9 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
   w.querySelectorAll("[data-p]").forEach(e=>e.style.display=e.dataset.p===id?"":"none");
   note.style.visibility=id==="sale"?"":"hidden";note.style.display=order.includes("sale")?"":"none";
   dots.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===ix));fit()}
- function start(){if(off()||!atHome()||pp.classList.contains("on")||document.body.classList.contains("fv"))return;let stu=false;try{stu=localStorage.getItem("gjs")==="1"}catch(_){}
+ /* 2026-12-17: 수강생·강사·관리자 기기에는 홈 팝업을 띄우지 않아요 */
+ const member=()=>{try{const g=k=>localStorage.getItem(k)||"";return g("gjs")==="1"||!!g("gjp")||g("gjstaff")==="1"||g("gjadm")==="1"||!!g("gjat")}catch(_){return false}};
+ function start(){if(member()||off()||!atHome()||pp.classList.contains("on")||document.body.classList.contains("fv"))return;let stu=false;try{stu=localStorage.getItem("gjs")==="1"}catch(_){}
   order=stu?["stu","adu"]:["sale","stu","adu"];
   dots.innerHTML=order.length>1?order.map((_,k)=>`<button type="button" aria-label="${k+1}번째 안내"></button>`).join(""):"";
   dots.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>go(k));go(0);pp.classList.add("on");fit();try{const d=new Date().toLocaleDateString("sv"),L=ppDays();if(L.indexOf(d)<0){L.push(d);localStorage.setItem("gjppd",JSON.stringify(L.slice(-5)))}}catch(_){}}
@@ -2346,6 +2348,42 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
  addEventListener("visibilitychange",()=>{if(!document.hidden)staffHi(false)});
 }catch(_){}})();
 </script><script>try{feeLoad()}catch(_){}</script>
+<style>
+.mcx{background:#fff;border:1px solid #eadfcf;border-radius:18px;padding:16px 14px;margin:12px 0;color:#2a1810}
+.mcx h5{margin:0;font-size:17px;font-weight:900}.mcx .sb{font-size:12.5px;color:#8a7768;margin:3px 0 10px}
+.mcx .ch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mcx .ch div{background:#f6f1ea;border-radius:12px;padding:9px 2px;text-align:center}.mcx .ch b{display:block;font-size:20px;font-weight:900}.mcx .ch small{font-size:11.5px;color:#8a7768}
+.mcx .bar{height:8px;border-radius:9px;background:#efe6da;overflow:hidden;display:flex;margin:12px 0 6px}.mcx .bar i{display:block;height:100%}
+.mcx .nt{font-size:12px;color:#8a7768;margin:0 0 4px}.mcx h6{font-size:14px;font-weight:900;margin:14px 0 2px}
+.mcx .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px dashed #eadfcf}.mcx .it span{font-size:14px;line-height:1.4}.mcx .it small{display:block;font-size:12px;color:#8a7768}
+.mcx .pl{flex:none;font-style:normal;font-size:12px;font-weight:900;border-radius:9px;padding:4px 9px;background:#f1ebe3;color:#6b5848}.mcx .pl.go{background:#fff3d6;color:#8a5a00}.mcx .pl.ok{background:#e4f3e6;color:#2f7a3a}.mcx .pl.wt{background:#fdece2;color:#b5532a}.mcx .pl.bl{background:#e8eefb;color:#2c4b95}
+.mcx .fr{background:#eef3fd;border-radius:14px;padding:13px 12px;margin-top:14px}.mcx .fr b.t{font-size:15.5px;font-weight:900;color:#2c4b95}.mcx .fr p{font-size:12.5px;color:#4a4a5a;margin:3px 0 4px;line-height:1.5}.mcx .fr .it{border-top-color:#d6def0}
+.mcx .fgo2{display:block;width:100%;border:0;border-radius:13px;padding:13px;margin-top:10px;font:inherit;font-size:15px;font-weight:900;background:#2c4b95;color:#fff;cursor:pointer}
+.mcx .fn{font-size:12px;color:#5a6075;line-height:1.55;margin:8px 0 0}.mcx .ft{font-size:12px;color:#8a7768;line-height:1.55;margin:12px 0 0}
+</style>
+<script>
+/* 내 과정 한눈에 (2026-12-17): 정규 과정 학생의 등록 과목·수강 상태·무료 지원 — 학생 화면과 원장님 학생 정보에서 같은 모양 */
+window.crsHTML=function(C,o){o=o||{};if(!C||!C.reg||!(C.list||[]).length)return "";
+ const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const md=d=>{const m=String(d||"").match(/\d{4}-(\d{2})-(\d{2})/);return m?(+m[1])+"/"+(+m[2]):""};
+ const nm=s=>String(s||"").replace(/\s*\(최대[^)]*\)/g,"").trim(),G={},ord=[];
+ C.list.forEach(x=>{const k=nm(x.c);if(!G[k]){G[k]={c:k,a:[]};ord.push(k)}G[k].a.push(x)});
+ const L=ord.map(k=>{const g=G[k],ss=g.a.map(x=>x.st),has=s=>ss.indexOf(s)>=0;
+  const st=has("수강 중")?"수강 중":has("휴학")?"휴학":has("수강 완료")&&(has("시작 전")||has("배정 대기"))?"수강 중":ss.every(s=>s==="수강 완료")?"수강 완료":has("시작 전")?"시작 전":"배정 대기";
+  const S=g.a.map(x=>x.s).filter(Boolean).sort(),Z=g.a.map(x=>x.e).filter(Boolean).sort(),cur=g.a.find(x=>x.st===st&&x.room)||g.a.find(x=>x.room);
+  return {c:g.c,st:st,s:S[0]||"",e:Z[Z.length-1]||"",w:cur?cur.room+" "+cur.day+" "+String(cur.time).slice(0,2).replace(/^0/,"")+"시":""}});
+ const n=L.length,dn=L.filter(x=>x.st==="수강 완료").length,on=L.filter(x=>x.st==="수강 중"||x.st==="휴학").length,lf=n-dn-on;
+ const pc=s=>s==="수강 완료"?"ok":s==="수강 중"?"go":s==="배정 대기"?"wt":"";
+ const row=x=>`<div class="it"><span>${E(x.c)}${x.s?`<small>${md(x.s)}${x.e?" ~ "+md(x.e):""}${x.w?" · "+E(x.w):""}</small>`:x.st==="배정 대기"?`<small>원장님이 반을 정해 알려 드려요</small>`:""}</span><i class="pl ${pc(x.st)}">${E(x.st)}</i></div>`;
+ const A=L.filter(x=>x.st==="수강 중"||x.st==="휴학"||x.st==="수강 완료"),R=L.filter(x=>x.st==="시작 전"||x.st==="배정 대기");
+ const f=C.free||{},fl=C.fl||[],rg=(f.regs||[])[0];
+ const fst=s=>s==="확인 전"?["원장님 확인 중","bl"]:s==="확정"?["확정","ok"]:s==="반려"?["반려",""]:[s||"신청 완료","bl"];
+ const FR=f.earned?`<div class="fr"><b class="t">🎁 무료 지원 과목 ${f.earned}과목</b><p>등록한 과목 중 원하는 과목을 한 번 더 들을 수 있어요.</p>${fl.map(x=>{const s=fst(x.st);return `<div class="it"><span>${E(nm(x.c))}<small>${md(x.at)} 신청</small></span><i class="pl ${s[1]}">${E(s[0])}</i></div>`}).join("")}<div class="it"><span>남은 무료 지원</span><b style="color:#2c4b95">${f.left}과목</b></div>${o.adm?"":f.left>0&&f.live?`<button type="button" class="fgo2" data-rq="free">무료 지원 과목 신청하기</button>`:f.left>0?`<p>수강 중일 때 신청할 수 있어요.</p>`:""}<p class="fn">※ 무료 지원은 정규 과정 등록 혜택이에요. 정규 과정을 마치기 전에 취소하면 무료 지원 과목은 차감돼요.</p></div>`:"";
+ return `<div class="mcx" id="${o.adm?"mcxA":"rqFree"}"><h5>📚 ${o.adm?"과정 한눈에":"내 과정 한눈에"}</h5><p class="sb">정규 과정${rg?" · "+(+rg.d.slice(5,7))+"월 "+(+rg.d.slice(8))+"일 등록":""}</p>
+<div class="ch"><div><b>${n}</b><small>등록 과목</small></div><div><b style="color:#2f7a3a">${dn}</b><small>수강 완료</small></div><div><b style="color:#b07a00">${on}</b><small>수강 중</small></div><div><b>${lf}</b><small>남은 과목</small></div></div>
+<div class="bar"><i style="width:${n?dn/n*100:0}%;background:#3f9a55"></i><i style="width:${n?on/n*100:0}%;background:#e6b23a"></i></div><p class="nt">${n}과목 중 ${dn+on}과목 시작${f.earned?" · 무료 지원 "+f.earned+"과목 별도":""}</p>
+${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>남은 과목</h6>${R.map(row).join("")}`:""}${FR}${o.adm?"":`<p class="ft">남은 과목을 수강하기 시작하면 '수강한 과목'으로 자동으로 옮겨져요. 반은 원장님이 정해 알려 드려요.</p>`}</div>`};
+</script>
+
 <style>
 /* 강사 자리배정 · 연차 (2026-12-17) */
 .stfb{background:#fff8e6;border:2px solid #f9c53a;border-radius:18px;padding:14px;margin:14px 0}
@@ -2431,8 +2469,11 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
   const bd=String(x.birth||"").replace(/\D/g,"");const birth=bd.length===8?bd.slice(0,4)+"."+bd.slice(4,6)+"."+bd.slice(6):bd.length===6?bd.slice(0,2)+"."+bd.slice(2,4)+"."+bd.slice(4):(x.birth||"");
   const seen={},cr=(x.crs||[]).filter(c=>{const k=c.c+"|"+c.st+"|"+c.s;if(seen[k])return false;seen[k]=1;return true}).sort((a,b)=>String(a.s).localeCompare(String(b.s)));
   const cls=s=>s==="수강 완료"?"ok":s==="수강 중"?"go":"";
-  el.innerHTML=`<div class="stpi"><div class="r"><span>생년월일</span><b>${ES(birth||"-")}</b></div><div class="r"><span>연락처</span><b>${tel?`<a href="tel:${tel}" style="color:inherit">${ES(x.tel)}</a>`:"-"}</b></div>${x.st==="체험"?`<div class="r"><span>무료 체험</span><b>${mdw(x.tr)}</b></div>`:""}${x.memo?`<div class="r"><span>메모</span><b style="font-weight:600;text-align:right">${ES(x.memo)}</b></div>`:""}</div>
-  <div class="stpi"><b style="font-size:14.5px">등록 과정</b>${cr.length?cr.map(c=>`<div class="stcr"><span>${ES(c.c)}${c.s?`<br><small style="color:#8a7768">${md(c.s)}${c.e?" ~ "+md(c.e):""}</small>`:""}</span><i class="${cls(c.st)}">${ES(c.st)}</i></div>`).join(""):`<p class="stmn">등록 과정 정보가 없어요.</p>`}</div>${SEAT&&SEAT.adm?admInfo(x)+admHist(x):""}<button type="button" class="stgo" style="background:#e9e0d4;color:#2a1810" onclick="history.back()">‹ 자리배정으로</button>`}
+  const AD=!!(SEAT&&SEAT.adm),wn=n=>n?n.toLocaleString()+"원":"-",RG=(x.reg||[]).filter(r=>r.d||r.c),TOT=RG.reduce((t,r)=>t+(Number(String(r.net||r.amt||"").replace(/[^\d]/g,""))||0),0);
+  el.innerHTML=`<div class="stpi"><div class="r"><span>생년월일</span><b>${ES(birth||"-")}</b></div><div class="r"><span>연락처</span><b>${tel?`<a href="tel:${tel}" style="color:inherit">${ES(x.tel)}</a>`:"-"}</b></div>${AD?`<div class="r"><span>등록 금액</span><b>${wn(TOT)}</b></div>`:""}${x.st==="체험"?`<div class="r"><span>무료 체험</span><b>${mdw(x.tr)}</b></div>`:""}${x.memo?`<div class="r"><span>메모</span><b style="font-weight:600;text-align:right">${ES(x.memo)}</b></div>`:""}</div>
+  <div id="stCrsB"><div class="stpi"><b style="font-size:14.5px">등록 과정</b>${cr.length?cr.map(c=>`<div class="stcr"><span>${ES(c.c)}${c.s?`<br><small style="color:#8a7768">${md(c.s)}${c.e?" ~ "+md(c.e):""}</small>`:""}</span><i class="${cls(c.st)}">${ES(c.st)}</i></div>`).join(""):`<p class="stmn">등록 과정 정보가 없어요.</p>`}</div></div>${AD?admInfo(x)+admHist(x):""}<button type="button" class="stgo" style="background:#e9e0d4;color:#2a1810" onclick="history.back()">‹ 자리배정으로</button>`;
+  /* 원장님: 학생 화면과 같은 '과정 한눈에' 카드로 등록 과정 칸을 바꿔요 (2026-12-17) */
+  if(AD&&tel.length>=10)post({a:"stcrs",k:L_("gjat"),sp:"",p:tel}).then(j=>{const h=j&&j.ok&&window.crsHTML?window.crsHTML(j,{adm:1}):"";const b=el.querySelector("#stCrsB");if(h&&b)b.innerHTML=h}).catch(()=>{})}
  window.stSeatOpen=async function(back,adm){if(!back)ADM=adm?1:0;const el=sheet(ADM?"🪑 자리배정 · 전체 강의실":"🪑 자리배정");
   if(back&&SEAT){seatDraw(el);bind(el);return}
   try{const j=await post(ADM?{a:"stseat",k:L_("gjat"),sp:""}:{a:"stseat"});if(!j.ok){el.innerHTML=j.auth===false?authMsg:`<p class="stmn">불러오지 못했어요.</p>`;return}SEAT=j;seatDraw(el);bind(el)}catch(_){try{console.error(_)}catch(__){}el.innerHTML=`<p class="stmn">인터넷 연결을 확인해 주세요.</p>`}};
@@ -3155,7 +3196,12 @@ setTimeout(()=>{try{const e=document.getElementById("prn");if(e&&(!e.textContent
 .rqc .pill{font-size:11.5px;font-weight:800;border-radius:8px;padding:1px 7px;background:#fff1c9;color:#7a4a00}.rqc .pill.ok{background:#e3f3e6;color:#1d5c30}.rqc .pill.no{background:#f6e3dc;color:#8a3a1a}
 .parp .pbt.two{grid-template-columns:1fr 1fr}.parp .pbt button.w{background:#fff;border:1px solid #eadfcf}.parp .pbt button.w small{color:#7a6555}`;
  document.head.appendChild(st);
- function sheet(html){const d=document.createElement("div");d.className="rqs";d.innerHTML=`<div>${html}</div>`;d.addEventListener("click",e=>{if(e.target===d||e.target.classList.contains("no"))d.remove()});document.body.appendChild(d);return d}
+ /* 뒤로 가기로 신청 창만 닫기 (2026-12-17) */
+ function sheet(html){const d=document.createElement("div");d.className="rqs";d.innerHTML=`<div>${html}</div>`;
+  try{history.pushState({rqs:1},"",location.href);d._ps=1}catch(_){}
+  d.remove=function(){if(this._ps){this._ps=0;Element.prototype.remove.call(this);try{if(history.state&&history.state.rqs)history.back()}catch(_){}}else Element.prototype.remove.call(this)};
+  d.addEventListener("click",e=>{if(e.target===d||e.target.classList.contains("no"))d.remove()});document.body.appendChild(d);return d}
+ addEventListener("popstate",()=>{const a=document.querySelectorAll(".rqs");const d=a[a.length-1];if(d&&d._ps){d._ps=0;Element.prototype.remove.call(d)}});
  async function send(q,btn,ok){const p=ph();if(p.length!==11){toast("번호를 다시 확인해 주세요.");return false}
   if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent="보내는 중…"}
   try{const u=API+"?a=rq&p="+p+"&who="+encodeURIComponent(who())+Object.keys(q).map(k=>"&"+k+"="+encodeURIComponent(q[k])).join("");
@@ -3186,11 +3232,11 @@ setTimeout(()=>{try{const e=document.getElementById("prn");if(e&&(!e.textContent
  function purpose(){const t=(LASTL||[]).map(c=>c.course||"").join(" ");if(/마스터|기능사|대회|면접|2급|입시/.test(t))return "입시";if(/창업/.test(t))return "창업";if(/취업/.test(t))return "취업";return ""}
  function freeOpts(){const f=(MINE2||{}).free||{};if(f.opts&&f.opts.length)return {p:"등록한",l:f.opts};const p=purpose();if(p)return {p,l:FREE[p]};const a=[];FREE["창업"].concat(FREE["취업"]).forEach(x=>{if(a.indexOf(x)<0)a.push(x)});return {p:"창업·취업",l:a}}
  function free(){const f=(MINE2||{}).free||{},o=freeOpts();
-  const d=sheet(`<h4>재수강 무료 과목 신청</h4><p>지금 받을 수 있는 무료 과목 <b>${f.left}과목</b> · ${o.p==="등록한"?"등록한 과목 중에서 한 번 더 들을 과목을 골라요.":esc(o.p)+" 과정 안에서 골라요."}</p>${o.l.map((x,i)=>`<button type="button" class="op" data-i="${i}"><div><b>${esc(x)}</b></div></button>`).join("")}<p style="font-size:12.5px">고르면 원장님께 알림이 가요. 원장님이 반을 정해 알려 드려요. 무료 과목은 수강 중에만 쓸 수 있어요.</p><button class="go" disabled>과목을 골라 주세요</button><button class="no">닫기</button>`),box=d.firstChild;
+  const d=sheet(`<h4>🎁 무료 지원 과목 신청</h4><p>지금 신청할 수 있는 무료 지원 <b>${f.left}과목</b> · ${o.p==="등록한"?"등록한 과목 중에서 한 번 더 들을 과목을 골라요.":esc(o.p)+" 과정 안에서 골라요."}</p>${o.l.map((x,i)=>`<button type="button" class="op" data-i="${i}"><div><b>${esc(x)}</b></div></button>`).join("")}<p style="font-size:12.5px">고르면 원장님께 알림이 가요. 원장님이 반을 정해 알려 드려요. 무료 지원은 수강 중에만 신청할 수 있어요.</p><p style="font-size:12.5px;color:#2c4b95">※ 무료 지원은 정규 과정 등록 혜택이에요. 정규 과정을 마치기 전에 취소하면 무료 지원 과목은 차감돼요.</p><button class="go" disabled>과목을 골라 주세요</button><button class="no">닫기</button>`),box=d.firstChild;
   let pick=-1;const go=box.querySelector(".go");
   box.addEventListener("click",async e=>{const op=e.target.closest(".op");if(op){pick=+op.dataset.i;box.querySelectorAll(".op").forEach(z=>z.classList.toggle("on",z===op));go.disabled=false;go.textContent=o.l[pick]+" 신청하기";return}
-   if(e.target===go&&pick>=0){if(await send({t:"free",course:o.l[pick]},go,"무료 과목 신청을 보냈어요. 원장님이 확인하면 알려 드릴게요."))d.remove()}})}
- function freeCard(){const f=(MINE2||{}).free;if(!f||!f.earned)return "";
+   if(e.target===go&&pick>=0){if(await send({t:"free",course:o.l[pick]},go,"무료 지원 과목 신청을 보냈어요. 원장님이 확인하면 알려 드릴게요."))d.remove()}})}
+ function freeCard(){try{const h=window.crsHTML&&window.crsHTML((MINE2||{}).crs);if(h)return h}catch(_){}const f=(MINE2||{}).free;if(!f||!f.earned)return "";
   const R=(f.regs||[]).map(r=>`<div class="row"><span>${md(r.d)} 등록</span><b>${r.n}과목 → 무료 ${r.k}과목</b></div>`).join("");
   return `<div class="rqc" id="rqFree"><h5>🎁 재수강 무료 과목</h5><small class="m">창업·취업·입시 과정을 한 번에 3과목 등록하면, 등록한 과목 중 1과목을 무료로 한 번 더 들을 수 있어요. (3과목마다 1과목 · 수강 중에만)</small>
 ${R}<div class="row"><span>받은 무료 과목</span><b>${f.earned}과목${f.used?` · 사용 ${f.used}`:""}</b></div>

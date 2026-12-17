@@ -1999,7 +1999,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v321";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v322";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2726,7 +2726,7 @@ function exPhi(z){const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2)
 function exAch(v){return v>=90?"A":v>=80?"B":v>=70?"C":v>=60?"D":"E"}
 function exGr5(){const y=new Date(),yr=y.getMonth()<2?y.getFullYear()-1:y.getFullYear();return (yr-(+EX.grade||1)+1)>=2025}
 function exRank(v,mu,sd){if(!(sd>0)||mu==null||mu==="")return null;const z=(v-mu)/sd-.5,top=1-exPhi(z),p=Math.min(1,top+.05);/* 0.5 표준편차 + 5%p 여유 */
- const C=exGr5()?[.10,.34,.66,.90,1]:[.04,.11,.23,.40,.60,.77,.89,.96,1];let g=C.findIndex(c=>p<=c)+1;if(g<1)g=C.length;return {g,n:C.length,p:Math.round(p*100)}}
+ const C=exGr5()?[.10,.34,.66,.90,1]:[.04,.11,.23,.40,.60,.77,.89,.96,1];let g=C.findIndex(c=>p<=c)+1;if(g<1)g=C.length;/* 2026-12-17 원장님 지시: 소수점 한 자리까지 — 같은 등급 안에서 위쪽이면 .0, 아래쪽일수록 .9에 가까워요 */const lo=g>1?C[g-2]:0,hi=C[g-1],gd=Math.min(g+.9,g+Math.floor(Math.max(0,Math.min(.999,(p-lo)/(hi-lo)))*10)/10);return {g,gd:gd.toFixed(1),n:C.length,p:Math.round(p*100)}}
 /* 2026-12-15 원장님 지시: 지난 점수 확인 방법 안내 + 성적표 사진으로 점수 자동 채우기 (사진은 서버가 읽기만 하고 저장하지 않음) */
 let EXOB="s3",EXOCR=null,EXOCRB=false,EXOCRM="";
 function exOcrNm(x){return String(x||"").replace(/\(.*?\)|\s|[ⅠⅡⅢⅣ]|[0-9]/g,"").replace(/I{1,3}$/,"")}
@@ -2782,7 +2782,7 @@ ${c.others.map(o=>`<label class="exl">${exE(o.n)} 지필 점수 <small>(${o.pct}
 ${exGradeBox(k,c)}
 <p class="exn" style="margin:8px 0 0">수행평가는 내기만 해도 기본 점수가 있어요. 과제를 빠짐없이, 마감 하루 전에 내요.</p></div>`}
 function exGradeHTML(k,c){const s=EX.subs[k],hi=exHigh(),a=exAch(c.total),r=hi?exRank(c.total,s.mu,s.sd):null;
- return `<div class="exgr"><div><small>예상 성취도</small><b>${a}</b></div>${hi?`<div><small>예상 석차등급 <em>(보수적)</em></small><b>${r?"최소 "+r.g+"등급":"—"}</b></div>`:""}</div>`+(hi&&!r?`<p class="exn" style="margin:6px 0 0"><b>이전 학기 성적표</b>의 과목 평균·표준편차를 넣으면 예상 석차등급이 나와요.</p>`:"")}
+ return `<div class="exgr"><div><small>예상 성취도</small><b>${a}</b></div>${hi?`<div><small>예상 석차등급 <em>(보수적)</em></small><b>${r?"최소 "+r.gd+"등급":"—"}</b></div>`:""}</div>`+(hi&&!r?`<p class="exn" style="margin:6px 0 0"><b>이전 학기 성적표</b>의 과목 평균·표준편차를 넣으면 예상 석차등급이 나와요.</p>`:"")}
 function exGradeBox(k,c){const s=EX.subs[k],K=exE(k),hi=exHigh();
  return `<p class="exht" style="margin:14px 0 6px">📊 예상 등급 <small data-exgt>합산 ${c.total}점 기준</small></p><div data-exgr>${exGradeHTML(k,c)}</div>
 ${hi?`<button type="button" class="exocrb" data-exocr="subj" style="margin-top:10px"><b>📷 성적표 사진으로 평균·표준편차 채우기</b><span>성적표 어디를 보면 되는지도 알려 드려요 ›</span></button><div class="exms"><label class="exl">이전 학기 과목 평균<input class="exi" inputmode="decimal" value="${exE(s.mu==null?"":s.mu)}" placeholder="예: 68.5" data-exmu="${K}"></label><label class="exl">이전 학기 표준편차<input class="exi" inputmode="decimal" value="${exE(s.sd==null?"":s.sd)}" placeholder="예: 18.2" data-exsd="${K}"></label></div>

@@ -2005,7 +2005,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v340";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v341";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2422,6 +2422,8 @@ ${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>
 .sts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .sts button{border:0;background:#f6f1ea;border-radius:9px;padding:8px 4px;font:inherit;font-size:13.5px;font-weight:700;color:#2a1810;cursor:pointer;line-height:1.25}
 .sts button small{display:block;font-size:10.5px;font-weight:700;color:#a35a12}
+.sts button.es{background:#fffaf0;border:1.5px dashed #e0b84a;color:#b07a10;font-weight:900}.sts button.es small{color:#b07a10}
+.spk{display:block;width:100%;text-align:left;border:1px solid #eee3d6;background:#fff;border-radius:12px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}.spk b{font-size:14.5px}.spk small{display:block;color:#8a7768;font-size:12px;margin-top:2px}.spk .ok{display:inline-block;background:#fff4dc;color:#a35a12;border-radius:999px;font-size:11px;font-weight:900;padding:1px 7px;margin-left:6px}
 .sts button.tr{background:#eaf1ff;color:#2f4c99}.sts button.tr small{color:#2f4c99}
 .sts button.wt{background:#fff4dc}
 .sts span{background:#faf6f1;border-radius:9px;padding:8px 4px;font-size:12.5px;color:#c8b8a8;text-align:center}
@@ -2466,7 +2468,7 @@ ${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>
   const stat=(x,c)=>x.st==="체험"?["tr","체험 "+md(x.tr)]:x.st==="대기"?["wt","대기"]:x.s>S.today?["","시작 "+md(x.s)]:(x.ab&&x.ab.length)?["","결석 "+x.ab.map(md).join(",")]:(c&&x.e&&x.e<c.end)?["","~"+md(x.e)+" 종료"]:["",""];/* 반보다 먼저 끝나는 학생(바리스타 통합과정 2급 등)은 종료일 표시 (2026-12-17) */
   el.innerHTML=`<div class="stt"><button type="button" data-tb="cur" class="${TAB==="cur"?"on":""}">이번 달 (${mo(S.m.cur)})</button><button type="button" data-tb="nxt" class="${TAB==="nxt"?"on":""}">다음 달 (${mo(S.m.nxt)})</button></div>`+(S.adm?`<div class="stt">${["","…"].slice(0,1).concat(RM).map(r=>`<button type="button" data-rm="${ES(r)}" class="${ROOM===r?"on":""}" style="padding:7px 4px;font-size:12.5px">${r?ES(r):"전체"}</button>`).join("")}</div><input id="stQ" type="search" placeholder="🔍 이름 또는 연락처 검색" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid #e2d6c8;border-radius:9px;padding:6px 10px;font:inherit;font-size:13.5px;height:36px;min-height:0;letter-spacing:0;margin:0 0 10px;background:#fff;outline:none"><div id="stQR"></div>`:"")+'<div id="stCL">'+
   (L.length?L.map((c,ci)=>{const n=c.list.length,cap=Math.max(6,Math.ceil(n/3)*3);
-   return `<div class="stc"><div class="h"><span>${ES(c.room)} ${ES(c.day)} ${ES(String(c.time).slice(0,11))}</span><i>${md(c.start)}-${md(c.end)}${c.end<S.today?" · 종료":""}</i></div><p class="sub">${ES(c.course)}${S.adm&&c.tch?" · "+ES(c.tch)+" 선생님":""} · ${c.list.filter(x=>x.st!=="체험").length}명${c.list.some(x=>x.st==="체험")?" · 체험 "+c.list.filter(x=>x.st==="체험").length+"명":""}</p><div class="sts">${c.list.map((x,i)=>{const s=stat(x,c);return `<button type="button" class="${s[0]}" data-si="${ci}:${i}">${ES(x.n)}${s[1]?`<small>${ES(s[1])}</small>`:""}</button>`}).join("")}${Array.from({length:cap-n},(_,i)=>`<span>${n+i+1}</span>`).join("")}</div>${c.off&&c.off.length?`<p class="stoff">휴강 ${c.off.map(mdw).join(", ")}</p>`:""}</div>`}).join(""):`<p class="stmn">${TAB==="cur"?"이번 달":"다음 달"} 담당 반이 없어요.</p>`)+
+   return `<div class="stc"><div class="h"><span>${ES(c.room)} ${ES(c.day)} ${ES(String(c.time).slice(0,11))}</span><i>${md(c.start)}-${md(c.end)}${c.end<S.today?" · 종료":""}</i></div><p class="sub">${ES(c.course)}${S.adm&&c.tch?" · "+ES(c.tch)+" 선생님":""} · ${c.list.filter(x=>x.st!=="체험").length}명${c.list.some(x=>x.st==="체험")?" · 체험 "+c.list.filter(x=>x.st==="체험").length+"명":""}</p><div class="sts">${c.list.map((x,i)=>{const s=stat(x,c);return `<button type="button" class="${s[0]}" data-si="${ci}:${i}">${ES(x.n)}${s[1]?`<small>${ES(s[1])}</small>`:""}</button>`}).join("")}${Array.from({length:cap-n},(_,i)=>S.adm&&c.end>=S.today?`<button type="button" class="es" data-es="${ci}">＋ 배정<small>${n+i+1}번 자리</small></button>`:`<span>${n+i+1}</span>`).join("")}</div>${c.off&&c.off.length?`<p class="stoff">휴강 ${c.off.map(mdw).join(", ")}</p>`:""}</div>`}).join(""):`<p class="stmn">${TAB==="cur"?"이번 달":"다음 달"} 담당 반이 없어요.</p>`)+
   `<p class="stmn" style="font-size:12.5px">학생 이름을 누르면 생년월일·연락처·등록 과정을 볼 수 있어요. 파란 칸은 무료 체험이에요.</p></div>`;
   const q=el.querySelector("#stQ");if(q){q.oninput=()=>stSearch(el,q.value)}}
  /* 원장님 검색 (2026-12-17): 이번 달·다음 달 모든 반 + 수강등록 전체(반 배정 안 된 학생·지난 학생 포함) */
@@ -2488,6 +2490,28 @@ ${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>
  function admHist(x){const TD=(SEAT&&SEAT.today)||new Date().toLocaleDateString("sv"),M={};(x.crs||[]).forEach(c=>{if(!c.s||c.s>TD)return;let y=+c.s.slice(0,4),m=+c.s.slice(5,7);const e0=c.e||c.s,e=e0>TD?TD:e0,ey=+e.slice(0,4),em=+e.slice(5,7);for(let i=0;i<36&&(y<ey||(y===ey&&m<=em));i++){const k=y+"-"+String(m).padStart(2,"0"),n=c.cc||c.c;(M[k]=M[k]||[]);if(M[k].indexOf(n)<0)M[k].push(n);m++;if(m>12){m=1;y++}}});
   const MK=Object.keys(M).sort().reverse(),ym=TD.slice(0,7);
   return `<div class="stpi"><b style="font-size:14.5px">수강 이력</b>${MK.length?MK.map(k=>`<div class="stcr"><span>${+k.slice(0,4)}년 ${+k.slice(5)}월${k===ym?" <i class=\"go\">이번 달</i>":""}</span><b style="font-size:13.5px;text-align:right;font-weight:700">${M[k].map(ES).join("<br>")}</b></div>`).join(""):`<p class="stmn">아직 수강한 이력이 없어요.</p>`}</div>`}
+/* 빈자리 배정 (2026-12-18 원장님 지시): 자리배정에서 빈자리(＋ 배정)를 누르면 반 배정 전 학생을 불러와서 바로 이 반에 배정해요 */
+ function seatPick(c){const el=sheet("🪑 빈자리 배정",2);BACKTO=()=>stSeatOpen(1);const S=SEAT,k=L_("gjat");
+  const kw=String(c.course||"").replace(/\s/g,"").slice(0,2),fitC=x=>(x.crs||[]).some(y=>y.st==="배정 전"&&String(y.c).replace(/\s/g,"").indexOf(kw)>=0);
+  const cand=(S.all||[]).filter(x=>x.tel&&(x.crs||[]).some(y=>y.st==="배정 전")).sort((a,b)=>fitC(b)-fitC(a));
+  const head=`<div class="stc" style="background:#2a1810;color:#fff"><div class="h"><span>${ES(c.room)} ${ES(c.day)} ${ES(String(c.time).slice(0,11))}</span><i style="color:#f9c53a">${md(c.start)}-${md(c.end)}</i></div><p class="sub" style="color:#eadccb">${ES(c.course)} · 지금 ${c.list.filter(x=>x.st!=="체험").length}명</p></div>`;
+  const card=(x,i)=>`<button type="button" class="spk" data-pk="${i}"><b>${ES(x.n)}</b>${fitC(x)?'<span class="ok">맞는 과정</span>':""}<small>${ES(x.tel)} · 배정 전: ${ES((x.crs||[]).filter(y=>y.st==="배정 전").map(y=>y.c).join(", ")||"없음")}</small></button>`;
+  let LIST=cand;
+  const draw=(q)=>{const t=String(q||"").trim(),dg=t.replace(/\D/g,"");LIST=t?(S.all||[]).filter(x=>x.tel&&((x.n||"").indexOf(t)>=0||(dg.length>=3&&String(x.tel).replace(/\D/g,"").indexOf(dg)>=0))).slice(0,30):cand;
+   el.querySelector("#spL").innerHTML=LIST.length?LIST.map(card).join(""):`<p class="stmn">${t?"찾는 학생이 없어요.":"반 배정을 기다리는 학생이 없어요. 위에서 이름이나 연락처로 찾아 주세요."}</p>`};
+  el.innerHTML=head+`<input id="spQ" type="search" placeholder="🔍 이름 또는 연락처로 다른 학생 찾기" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid #e2d6c8;border-radius:9px;padding:8px 10px;font:inherit;font-size:13.5px;margin:6px 0"><p class="stmn" style="text-align:left;font-size:12.5px;margin:4px 2px">반 배정을 기다리는 학생이에요. 학생을 누르면 이 반에 배정돼요.</p><div id="spL"></div>`;
+  draw("");el.querySelector("#spQ").oninput=e=>draw(e.target.value);
+  const call=o=>fetch(SAPI,{method:"POST",body:JSON.stringify(Object.assign({k:k},o))}).then(r=>r.json());
+  const assign=async(x,row)=>{if(!confirm(x.n+" · "+row.c+"\n→ "+c.room+" "+c.day+" "+String(c.time).slice(0,11)+" ("+md(c.start)+" 시작)\n이 반에 배정할까요?"))return;
+   el.querySelector("#spL").innerHTML='<p class="stmn">배정하는 중…</p>';
+   try{const j=await call({a:"asgdo",p:String(x.tel).replace(/\D/g,""),r:row.r,room:c.room,day:c.day,time:c.time,start:c.start});
+    if(j&&j.ok){BACKTO=null;try{history.back()}catch(_){}setTimeout(()=>stSeatOpen(0,1),250);try{toast(x.n+" 학생을 배정했어요")}catch(_){}}else{el.querySelector("#spL").innerHTML=`<p class="stmn">${ES((j&&j.msg)||(j&&j.auth===false?"관리자 모드로 다시 들어와 주세요.":"배정하지 못했어요."))}</p>`}}catch(_){el.querySelector("#spL").innerHTML='<p class="stmn">인터넷 연결을 확인해 주세요.</p>'}};
+  el.onclick=async e=>{const b=e.target.closest("[data-pk]");if(b){const x=LIST[+b.dataset.pk];if(!x)return;el.querySelector("#spL").innerHTML='<p class="stmn">'+ES(x.n)+' 학생 과목을 불러오는 중…</p>';
+    try{const j=await call({a:"asgq",p:String(x.tel).replace(/\D/g,"")});if(!j||!j.ok){el.querySelector("#spL").innerHTML=`<p class="stmn">${ES((j&&j.msg)||"불러오지 못했어요.")}</p>`;return}
+     const R=(j.rows||[]);if(!R.length){el.querySelector("#spL").innerHTML='<p class="stmn">배정할 수 있는 과목(수강·대기)이 없어요.</p>';return}
+     const un=R.filter(y=>!y.room);if(R.length===1||un.length===1){assign(x,un.length===1?un[0]:R[0]);if(document.querySelector("#spL"))draw(el.querySelector("#spQ").value);return}
+     el.querySelector("#spL").innerHTML=`<p class="stmn" style="text-align:left;margin:6px 2px"><b>${ES(x.n)}</b> 학생의 어느 과목을 이 반에 넣을까요?</p>`+R.map((y,i)=>`<button type="button" class="spk" data-rw="${i}"><b>${ES(y.c)}</b><small>${y.room?"지금 "+ES(y.room)+" "+ES(y.day)+" "+ES(String(y.time).slice(0,5))+(y.s?" · "+md(y.s)+"~":""):"반 배정 전"}</small></button>`).join("");
+     el.querySelectorAll("[data-rw]").forEach(bt=>bt.onclick=ev=>{ev.stopPropagation();assign(x,R[+bt.dataset.rw])})}catch(_){el.querySelector("#spL").innerHTML='<p class="stmn">인터넷 연결을 확인해 주세요.</p>'}}}}
  function stuInfo(x){const el=sheet("👤 "+ES(x.n),2);BACKTO=()=>stSeatOpen(1);const tel=String(x.tel||"").replace(/\D/g,"");
   const bd=String(x.birth||"").replace(/\D/g,"");const birth=bd.length===8?bd.slice(0,4)+"."+bd.slice(4,6)+"."+bd.slice(6):bd.length===6?bd.slice(0,2)+"."+bd.slice(2,4)+"."+bd.slice(4):(x.birth||"");
   const seen={},cr=(x.crs||[]).filter(c=>{const k=c.c+"|"+c.st+"|"+c.s;if(seen[k])return false;seen[k]=1;return true}).sort((a,b)=>String(a.s).localeCompare(String(b.s)));
@@ -2504,7 +2528,7 @@ ${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>
   try{const c=JSON.parse(localStorage.getItem(LK)||"null");if(c&&c.ok){SEAT=c;seatDraw(el);bind(el);shown=true}}catch(_){}
   try{const j=await post(ADM?{a:"stseat",k:L_("gjat"),sp:""}:{a:"stseat"});if(!live())return;if(!j.ok){if(j.auth===false)try{localStorage.removeItem(LK)}catch(_){}if(!shown||j.auth===false)el.innerHTML=j.auth===false?authMsg:`<p class="stmn">불러오지 못했어요.</p>`;return}
    SEAT=j;try{localStorage.setItem(LK,JSON.stringify(j))}catch(_){}const qv=(el.querySelector("#stQ")||{}).value||"";seatDraw(el);bind(el);if(qv){const q=el.querySelector("#stQ");if(q){q.value=qv;stSearch(el,qv)}}}catch(_){try{console.error(_)}catch(__){}if(!shown&&live())el.innerHTML=`<p class="stmn">인터넷 연결을 확인해 주세요.</p>`}};
- function bind(el){el.onclick=e=>{const t=e.target.closest("[data-tb]");if(t){TAB=t.dataset.tb;seatDraw(el);return}const rm=e.target.closest("[data-rm]");if(rm){ROOM=rm.dataset.rm;seatDraw(el);return}const sr=e.target.closest("[data-sr]");if(sr){const r=SR[+sr.dataset.sr];if(r)stuInfo(r.x);return}
+ function bind(el){el.onclick=e=>{const t=e.target.closest("[data-tb]");if(t){TAB=t.dataset.tb;seatDraw(el);return}const rm=e.target.closest("[data-rm]");if(rm){ROOM=rm.dataset.rm;seatDraw(el);return}const sr=e.target.closest("[data-sr]");if(sr){const r=SR[+sr.dataset.sr];if(r)stuInfo(r.x);return}const es=e.target.closest("[data-es]");if(es){const c=SHOWN[+es.dataset.es];if(c)seatPick(c);return}
   const s=e.target.closest("[data-si]");if(s){const [a,b]=s.dataset.si.split(":").map(Number);const x=((SHOWN[a]||{}).list||[])[b];if(x)stuInfo(x)}}}
  /* 월차 */
  let LV=null,PICK="";

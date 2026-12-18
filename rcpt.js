@@ -30,4 +30,23 @@ window.rcDrawData=function(D){const W=1080,P=72,F='"Noto Sans KR",system-ui,sans
 window.rcSmsBody=function(D,toGuard,url){const nm=String(D.name||"").trim();
  return "[퍼스트바리스타제과제빵학원 광주점]\n\n"+(toGuard?nm+" 학생의\n수강 등록 영수증을 보내 드려요.":nm+"님,\n수강 등록 영수증을 보내 드려요.")+"\n\n등록해 주셔서 감사합니다.\n\n☎ 062-714-2605\nhttps://firstgj.kr\n\n환불 규정\nhttps://firstgj.kr/refund.html"};
 window.rcSmsHref=function(tel,body){return "sms:"+String(tel||"").replace(/\D/g,"")+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body)};
+/* 영수증 이미지 드라이브 보관 (2026-12-18): 관리자 화면을 열면 아직 이미지가 없는 영수증을 그대로 그려서 서버로 보내요.
+   서버가 구글 드라이브 '영수증' 폴더(월별)에 PNG로 저장하고, 영수증발행 탭에 링크를 적어요. 지난 영수증도 같은 방식으로 채워요. */
+window.rcSync=async function(API,k){
+ if(!API||!k||window.__rcSyncing)return;window.__rcSyncing=1;
+ try{
+  await Promise.all([window.rcReady(),document.fonts.load('900 60px "Noto Sans KR"'),document.fonts.load('700 30px "Noto Sans KR"'),document.fonts.load('400 30px "Noto Sans KR"')].map(p=>p.catch(()=>{})));
+  for(let round=0;round<10;round++){
+   const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"rcptpend",k:k})}).then(r=>r.json());
+   if(!j||!j.ok||!Array.isArray(j.list)||!j.list.length)break;
+   let done=0;
+   for(const D of j.list){
+    try{const png=window.rcDrawData(D).toDataURL("image/png").split(",")[1];
+     const r=await fetch(API,{method:"POST",body:JSON.stringify({a:"rcptimg",k:k,t:D.t,png:png})}).then(r=>r.json());
+     if(r&&r.ok)done++;else if(r&&r.stop)return}catch(_){}
+   }
+   if(!done)break;
+  }
+ }catch(_){}finally{window.__rcSyncing=0}
+};
 })();

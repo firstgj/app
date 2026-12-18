@@ -73,7 +73,7 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 .fg .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px 10px 44px;font-size:14px;font-weight:700;border-bottom:1px dashed #f0e6d8}.fg .it:last-child{border:0}
 .fg .it button{flex:none;border:0;background:none;font:inherit;font-size:12.5px;color:var(--ac);font-weight:900;cursor:pointer;padding:4px 0}.fg .it button.dn{color:var(--mu)}
 .fg .it a.fv{color:inherit;text-decoration:underline;text-decoration-color:#e3d3bf;text-underline-offset:4px;cursor:pointer}.fg .it a.fv:after{content:" ›";color:var(--ac)}
-#cvw{position:fixed;inset:0;z-index:90;background:#fff;display:none;flex-direction:column}#cvw.on{display:flex}#cvw .hd2{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#2a1810;color:#fff;font-weight:900;font-size:15px}#cvw .hd2 button{border:0;background:#f9c53a;color:#2a1810;font:inherit;font-weight:900;border-radius:999px;padding:6px 14px;cursor:pointer}#cvw iframe{flex:1;border:0;width:100%}
+#cvw{position:fixed;inset:0;z-index:90;background:#fff;display:none;flex-direction:column}#cvw.on{display:flex}#cvw .hd2{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#2a1810;color:#fff;font-weight:900;font-size:15px}#cvw .hd2 button{border:0;background:#f9c53a;color:#2a1810;font:inherit;font-weight:900;border-radius:999px;padding:6px 14px;cursor:pointer}#cvw iframe{flex:1;border:0;width:100%}#cvw.gm .hd2{display:none}#cvw{background:#2a1810}#cvw.ld:after{content:"교육과정을 불러오는 중이에요…";position:absolute;left:0;right:0;top:46%;text-align:center;color:#f9c53a;font-weight:900;font-size:14px}#cvw.ld iframe{opacity:0}
 .fnone{background:#fff;border-radius:16px;padding:18px 14px;text-align:center}.fnone .ic{font-size:40px}.fnone b{display:block;font-size:17px;font-weight:900;margin:4px 0}.fnone p{font-size:13px;color:var(--mu);margin:0;line-height:1.6}
 .fbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.fbt a{display:block;text-align:center;border-radius:14px;padding:14px 4px;font-weight:900;font-size:14.5px;text-decoration:none;color:var(--br);background:var(--y)}.fbt a.w{background:#fff;border:1.5px solid #e6d8c6;font-weight:700}
 .ftoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--br);color:#fff;font-size:13.5px;padding:11px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:88%;text-align:center;z-index:9}.ftoast.on{opacity:1}
@@ -185,13 +185,13 @@ $("fls").addEventListener("click",e=>{const v=e.target.closest("[data-fv]");if(v
 </script>
 <div id="cvw"><div class="hd2"><span id="cvt">과목 보기</span><button type="button" id="cvx">✕ 닫기</button></div><iframe id="cvf" title="과목 보기"></iframe></div>
 <script>/* 예산 맞춤 과목 이름을 누르면 그 과목 교육과정을 바로 보여 줘요 (2026-12-18) — 닫으면 예산 화면 그대로 */
-let CVL=0;
-function cvOpen(n,c){const w=document.getElementById("cvw"),f=document.getElementById("cvf");document.getElementById("cvt").textContent=n;CVL=history.length;try{history.pushState({cv:1},"",location.href)}catch(_){}
- const u="index.html#crs="+encodeURIComponent(n)+"|"+(c||"");try{f.contentWindow.location.replace(u)}catch(_){f.src=u}w.classList.add("on")}
-function cvHide(){const w=document.getElementById("cvw"),f=document.getElementById("cvf");if(!w.classList.contains("on"))return;w.classList.remove("on");try{f.contentWindow.location.replace("about:blank")}catch(_){}}
-/* 닫기: 과목 화면 안에서 쌓인 뒤로 가기 기록까지 한 번에 되돌려요. 휴대폰 뒤로 가기는 과목 화면 안에서 먼저 동작하고, 끝까지 가면 예산 화면으로 돌아와요 */
-document.getElementById("cvx").onclick=()=>{const n=history.length-CVL;if(n>0)history.go(-n);else cvHide()};
+function cvOpen(n,c){const w=document.getElementById("cvw"),f=document.getElementById("cvf");document.getElementById("cvt").textContent=n;w.classList.remove("gm");w.classList.add("ld");try{history.pushState({cv:1},"",location.href)}catch(_){}
+ const u="index.html?cv="+encodeURIComponent(n)+"&c="+(c||"");try{f.contentWindow.location.replace(u)}catch(_){f.src=u}w.classList.add("on")}
+function cvHide(){const w=document.getElementById("cvw"),f=document.getElementById("cvf");if(!w.classList.contains("on"))return;w.classList.remove("on","gm","ld");try{f.contentWindow.location.replace("about:blank")}catch(_){}}
+function cvBack(){if(history.state&&history.state.cv)history.back();else cvHide()}
+document.getElementById("cvx").onclick=cvBack;
 addEventListener("popstate",()=>{if(!(history.state&&history.state.cv))cvHide()});
+addEventListener("message",e=>{const m=e.data&&e.data.cv,w=document.getElementById("cvw");if(!m||!w.classList.contains("on"))return;if(m==="close")cvBack();else{w.classList.remove("ld");if(m==="gm")w.classList.add("gm")}});
 </script>
 </body>
 </html>

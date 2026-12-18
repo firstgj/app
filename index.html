@@ -3,7 +3,8 @@
 <head>
 <script src="rt.js"></script>
 <script>/* 2026-12-18: 문자 속 개강 일정 링크(#schedule) → 공지사항의 [모집] 공지를 바로 펼쳐요 */try{if(location.hash==="#schedule"){window.__ntRec=1;history.replaceState(null,"",location.pathname+location.search+"#notice")}}catch(_){}
-/* 2026-12-18: 문자 속 #purpose 링크 → 바리스타·제과제빵 고르기 없이 목적별 과정 고르기로 바로 */try{if(location.hash==="#purpose"){window.__goPur=1;history.replaceState(null,"",location.pathname+location.search+"#home")}}catch(_){}</script>
+/* 2026-12-18: 문자 속 #purpose 링크 → 바리스타·제과제빵 고르기 없이 목적별 과정 고르기로 바로 */try{if(/^#crs=/.test(location.hash)){window.__crs=decodeURIComponent(location.hash.slice(5));history.replaceState(null,"",location.pathname+location.search+"#home")}}catch(_){}
+try{if(location.hash==="#purpose"){window.__goPur=1;history.replaceState(null,"",location.pathname+location.search+"#home")}}catch(_){}</script>
 <meta charset="utf-8">
 <script src="demo.js"></script>
 <script src="tdemo.js"></script>
@@ -1646,6 +1647,7 @@ const GMI=[["흑임자 마들렌 · 황치즈 마들렌","madeleine","반죽 휴
  document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".cc2.gmc");if(!c||e.target.closest("button,a"))return;gmOpen(c.dataset.gm)});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("gmSh"))close(false);const c=e.target.closest&&e.target.closest(".cc2.gmc");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();gmOpen(c.dataset.gm)}});
 })();
+window.__CUR=CUR;/* 과목 바로 보기용 (2026-12-18) */
 function courseCards(k){const c=k==="cert"?{cnt:2,lead:"바리스타 2급 자격증과 제과제빵기능사, 자격증 과정 2가지예요. 카드를 누르면 교육과정을 볼 수 있어요.",list:CUR.cert_barista.list.concat(CUR.cert_baking.list)}:CUR[k];if(!c)return ""; /* 자격증: 교육 과정에 바리스타·제과제빵기능사 함께 (2026-12-13) */const a=ACC[k]||"#c45a2a";
  return `<div class="card curs" style="--acc:${a}"><h3><i style="background:${a}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9.5V15c3 2 7 2 10 0V9.5"/></svg></i>교육 과정 <span class="cn">${c.cnt||c.list.length}과목</span></h3>${feeTabs()}${FEE&&FEETAB==="fee"?feeHTML(k==="cert"?"cert_"+certTab:k)+"</div>":`
  <p class="cl">${c.lead}</p>
@@ -2002,7 +2004,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v335";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v336";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2322,7 +2324,7 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
   dots.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===ix));fit()}
  /* 2026-12-17: 수강생·강사·관리자 기기에는 홈 팝업을 띄우지 않아요 */
  const member=()=>{try{const g=k=>localStorage.getItem(k)||"";return g("gjs")==="1"||!!g("gjp")||g("gjstaff")==="1"||g("gjadm")==="1"||!!g("gjat")}catch(_){return false}};
- function start(){if(window.__goPur||member()||off()||!atHome()||pp.classList.contains("on")||document.body.classList.contains("fv"))return;let stu=false;try{stu=localStorage.getItem("gjs")==="1"}catch(_){}
+ function start(){if(window.__goPur||window.__crs||member()||off()||!atHome()||pp.classList.contains("on")||document.body.classList.contains("fv"))return;let stu=false;try{stu=localStorage.getItem("gjs")==="1"}catch(_){}
   order=stu?["stu","adu"]:["sale","stu","adu"];
   dots.innerHTML=order.length>1?order.map((_,k)=>`<button type="button" aria-label="${k+1}번째 안내"></button>`).join(""):"";
   dots.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>go(k));go(0);pp.classList.add("on");fit();try{const d=new Date().toLocaleDateString("sv"),L=ppDays();if(L.indexOf(d)<0){L.push(d);localStorage.setItem("gjppd",JSON.stringify(L.slice(-5)))}}catch(_){}}
@@ -2352,7 +2354,7 @@ addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElemen
  const done=()=>{st("gjstuask","1");box.hidden=true};
  document.getElementById("stuAskGo").onclick=done;
  document.getElementById("stuAskX").onclick=done;
- const show=()=>{if(window.__goPur||!ok())return;const h=(location.hash||"#home");if(h!=="#home"&&h!=="#")return;const pp=document.getElementById("pp");if(pp&&pp.classList.contains("on")){setTimeout(show,4000);return}box.hidden=false};
+ const show=()=>{if(window.__goPur||window.__crs||!ok())return;const h=(location.hash||"#home");if(h!=="#home"&&h!=="#")return;const pp=document.getElementById("pp");if(pp&&pp.classList.contains("on")){setTimeout(show,4000);return}box.hidden=false};
  setTimeout(show,2500);
  addEventListener("hashchange",()=>{if(!box.hidden&&location.hash==="#student")done()});
 }catch(_){}})();
@@ -3533,5 +3535,19 @@ function admSumWatch(){const S=[...document.querySelectorAll(".admSum[data-ids]"
 </style>
 <script>/* #purpose: 이미 와 본 분은 목적 고르기 칸으로 바로 내려가요 (2026-12-18) */if(window.__goPur&&!document.getElementById("first"))addEventListener("load",()=>setTimeout(()=>{const e=document.getElementById("purL");if(e)e.scrollIntoView({block:"start"})},300));</script>
 <script>/* 관리자 모드: 영수증 이미지를 드라이브에 보관 (2026-12-18) */setTimeout(()=>{try{if(!(typeof nAdm==="function"&&nAdm()))return;const k=localStorage.getItem("gjat")||"";if(!k)return;const go=()=>window.rcSync&&rcSync(API,k);if(window.rcSync)go();else{const s=document.createElement("script");s.src="rcpt.js";s.onload=go;document.head.appendChild(s)}}catch(_){}},8000)</script>
+<script>/* 수강료 조회 '예산 맞춤 과목'에서 과목 이름을 누르면(#crs=이름|분류) 그 목적 페이지로 가서 과목 교육과정을 바로 열어요 (2026-12-18) */
+if(window.__crs)addEventListener("load",()=>setTimeout(()=>{try{const [n,c]=String(window.__crs).split("|");let k="";
+ const CUR=window.__CUR||{};const has=key=>CUR[key]&&CUR[key].list.some(x=>x[0]===n||n.indexOf(x[0])===0);
+ if(c==="3")k="cert";else if(c==="4")k="hobby";
+ if(!k){if(/창업/.test(n))k="startup";else if(/취업/.test(n))k="job";else if(/코칭반|대비반|대회반/.test(n))k="ipsi";else if(/프리패스|원데이/.test(n))k="hobby"}
+ if(!k)for(const key of ["startup","job","ipsi","hobby"])if(has(key)){k=key;break}
+ if(!k&&(has("cert_barista")||has("cert_baking")))k="cert";
+ const fb=document.getElementById("first");if(fb)fb.remove();document.body.classList.remove("fv");
+ location.replace("#"+(k||"home"));
+ setTimeout(()=>{const q=s=>{try{return document.querySelector(s)}catch(_){return null}};let el=q('[data-gm="'+CSS.escape(n)+'"]');
+  if(el){el.click();return}
+  el=[...document.querySelectorAll(".cc2")].find(x=>{const b=x.querySelector("b");return b&&(b.textContent.trim()===n||n.indexOf(b.textContent.trim())===0)});
+  if(el){el.scrollIntoView({block:"center"});el.style.outline="3px solid #f9c53a";el.style.outlineOffset="3px";el.style.borderRadius="16px";setTimeout(()=>{el.style.outline=""},2600)}},700)}catch(_){}},400));
+</script>
 </body>
 </html>

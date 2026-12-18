@@ -157,6 +157,7 @@ $("go").onclick=()=>{if(SENT)return;const m=$("m");m.textContent="";
  const fee=t==="수강료 조회";if(fee)fitLoad(true); /* 기다리지 않게 결과 화면을 먼저 띄워요 (2026-12-15) */
  const url=API+"?a=lead&k=ask&n="+encodeURIComponent(n)+"&p="+p+"&ty="+encodeURIComponent(t)+"&cs="+encodeURIComponent(c)+"&g="+encodeURIComponent(t==="수강료 조회"?"":g)+"&f="+encodeURIComponent(FROM)+"&trk="+encodeURIComponent(window.gjRT?gjRT():"");
  const done=()=>{$("o1").textContent=t;$("o2").textContent=n+" ("+g+")";$("o3").textContent=c;$("okt").textContent=t+" 신청이 접수됐어요";$("apply").style.display="none";$("ok").classList.add("on");scrollTo(0,0)};
+ askSv({u:url,t:t});
  const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;if(t==="수강료 조회"&&Array.isArray(j.fit)&&j.fit.length)fitOpen(j);else{if(fee)fitLoad(false);done()}}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{if(fee)fitLoad(false);SENT=false;$("go").textContent="다시 신청하기";m.innerHTML='접수가 잘 전달되지 않았어요. <a href="tel:0627142605" style="color:inherit">062-714-2605</a>로 전화 주세요.'}});
  send()};
 
@@ -165,7 +166,7 @@ const FCAT=[["패키지","📦","여러 과목을 한 번에"],["전문 과정",
 let FLOAD=false,FIT=[],FR=0,FTK="",FB=50,FOPEN=null,FBT=null,FMAN=false;const FPICK=new Set();
 const fesc=x=>String(x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 function fitLoad(on){FLOAD=on;if(on){FIT=[];$("apply").style.display="none";$("fit").classList.add("on");scrollTo(0,0);fitDraw(true)}else{$("fit").classList.remove("on");$("apply").style.display=""}}
-function fitOpen(j){FLOAD=false;FIT=j.fit.filter(x=>Array.isArray(x)&&x.length===3);FR=j.r||0;FTK=j.tk||"";$("apply").style.display="none";$("fit").classList.add("on");scrollTo(0,0);fitDraw(true)}
+function fitOpen(j){askSv({u:(ASKST&&ASKST.u)||"",t:"수강료 조회",fit:j.fit,r:j.r||0,tk:j.tk||""});FLOAD=false;FIT=j.fit.filter(x=>Array.isArray(x)&&x.length===3);FR=j.r||0;FTK=j.tk||"";$("apply").style.display="none";$("fit").classList.add("on");scrollTo(0,0);fitDraw(true)}
 function fitDraw(first){const NB=40,h=Array(NB).fill(0);FIT.forEach(x=>h[Math.min(NB-1,Math.floor(x[2]/25))]++);const mx=Math.max(1,...h);
  $("fhi").innerHTML=h.map((c,i)=>`<i class="${i*25<FB?"on":""}" style="height:${c?Math.max(14,c/mx*100):4}%"></i>`).join("");
  $("frg").style.setProperty("--pc",(FB/1000*100)+"%");$("fbv").textContent=FB>=1000?"1,000만 원 이상":FB<10?"10만 원 미만":FB.toLocaleString()+"만 원";$("fbk").style.display=FB<10?"none":"";
@@ -177,11 +178,20 @@ function fitDraw(first){const NB=40,h=Array(NB).fill(0);FIT.forEach(x=>h[Math.mi
  :`<div class="fnone"><div class="ic">🧁</div><b>먼저 무료 체험부터 해 보세요</b><p>이 예산으로 가능한 과목은 아직 없어요.<br>구움과자·제빵·바리스타 1인 1회 무료 · 원하는 날짜 선택</p><a class="btn" href="trial.html?from=fee" style="margin-top:12px">🧁 무료 체험 신청하기</a></div>`}
 function fitSend(i){if(!FR||!FTK)return Promise.resolve(false);return fetch(API+"?a=askb&r="+FR+"&tk="+FTK+"&b="+FB+(i?"&i="+encodeURIComponent(i):"")).then(r=>r.json()).then(j=>!!j.ok).catch(()=>false)}
 function ftoast(t){const e=$("ftt");e.textContent=t;e.classList.add("on");clearTimeout(ftoast.t);ftoast.t=setTimeout(()=>e.classList.remove("on"),2400)}
-$("frg").addEventListener("input",e=>{const v=Number(e.target.value);FB=isNaN(v)?50:v;fitDraw()});
+$("frg").addEventListener("input",e=>{const v=Number(e.target.value);FB=isNaN(v)?50:v;fitDraw();askSv({fb:FB})});
 $("frg").addEventListener("change",()=>{clearTimeout(FBT);FBT=setTimeout(()=>fitSend(""),1200)});
 $("fls").addEventListener("click",e=>{const v=e.target.closest("[data-fv]");if(v){cvOpen(v.dataset.fv,v.dataset.fc);return}const g=e.target.closest("[data-fg]");if(g){FMAN=true;const i=Number(g.dataset.fg);FOPEN.has(i)?FOPEN.delete(i):FOPEN.add(i);g.parentElement.classList.toggle("op");return}
  const b=e.target.closest("[data-fi]");if(!b||FPICK.has(b.dataset.fi))return;const n=b.dataset.fi;b.textContent="보내는 중…";
- fitSend(n).then(ok=>{if(ok){FPICK.add(n);b.textContent="신청됨 ✓";b.classList.add("dn");ftoast(n+" 상담 희망을 원장님께 전했어요")}else{b.textContent="상담받기 ›";ftoast("잘 전달되지 않았어요. 062-714-2605로 전화 주세요.")}})});
+ fitSend(n).then(ok=>{if(ok){FPICK.add(n);askSv({pk:[...FPICK]});b.textContent="신청됨 ✓";b.classList.add("dn");ftoast(n+" 상담 희망을 원장님께 전했어요")}else{b.textContent="상담받기 ›";ftoast("잘 전달되지 않았어요. 062-714-2605로 전화 주세요.")}})});
+</script>
+<script>/* 새로고침해도 예산 화면 그대로 (2026-12-18): 신청 내용·예산·고른 과목을 이 탭에만 30분 기억해요 */
+var ASKST=null;function askSv(o){try{const c=JSON.parse(sessionStorage.getItem("gjask")||"null")||{};ASKST=Object.assign(c,o,{at:Date.now()});sessionStorage.setItem("gjask",JSON.stringify(ASKST))}catch(_){}}
+(function(){let st=null;try{st=JSON.parse(sessionStorage.getItem("gjask")||"null")}catch(_){}if(!st||!st.at||Date.now()-st.at>18e5||st.t!=="수강료 조회")return;ASKST=st;
+ const setB=()=>{if(st.fb){FB=st.fb;try{$("frg").value=FB}catch(_){}}(st.pk||[]).forEach(x=>FPICK.add(x))};
+ SENT=true;try{$("go").textContent="보내는 중…"}catch(_){}
+ if(Array.isArray(st.fit)&&st.fit.length){setB();fitOpen({fit:st.fit,r:st.r,tk:st.tk});return}
+ if(!st.u)return;setB();fitLoad(true);
+ const go=(k=0)=>fetch(st.u).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;if(Array.isArray(j.fit)&&j.fit.length)fitOpen(j);else fitLoad(false)}).catch(()=>{if(k<1)setTimeout(()=>go(k+1),1500);else{fitLoad(false);SENT=false;try{$("go").textContent="다시 신청하기"}catch(_){}}});go()})();
 </script>
 <div id="cvw"><div class="hd2"><span id="cvt">과목 보기</span><button type="button" id="cvx">✕ 닫기</button></div><iframe id="cvf" title="과목 보기"></iframe></div>
 <script>/* 예산 맞춤 과목 이름을 누르면 그 과목 교육과정을 바로 보여 줘요 (2026-12-18) — 닫으면 예산 화면 그대로 */

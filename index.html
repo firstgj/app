@@ -2005,7 +2005,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v339";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v340";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3552,6 +3552,19 @@ if(window.__crs)addEventListener(window.__cvm?"DOMContentLoaded":"load",()=>setT
   if(el){el.click();return}
   el=[...document.querySelectorAll(".cc2")].find(x=>{const b=x.querySelector("b");return b&&(b.textContent.trim()===n||n.indexOf(b.textContent.trim())===0)});
   if(el){el.scrollIntoView({block:"center"});el.style.outline="3px solid #f9c53a";el.style.outlineOffset="3px";el.style.borderRadius="16px";setTimeout(()=>{el.style.outline=""},2600)}},700)}catch(_){}},window.__cvm?0:400));
+</script>
+<script>/* 입학원서(등록) 화면 뒤로 가기 (2026-12-18): 휴대폰 뒤로 가기를 누르면 뒤 화면이 아니라 입학원서 안에서 한 단계씩 돌아가요
+   확인 단계 → 작성 단계, 작성 중이면 닫을지 묻고, 그 외에는 입학원서만 닫아요 */
+(function(){const sh=document.getElementById("regSheet");if(!sh)return;let pushed=false,skip=0;
+ const isOn=()=>sh.classList.contains("on");
+ new MutationObserver(()=>{if(isOn()&&!pushed){pushed=true;try{history.pushState({rgs:1},"",location.href)}catch(_){}}
+  else if(!isOn()&&pushed){pushed=false;if(history.state&&history.state.rgs){skip++;try{history.back()}catch(_){skip--}}}}).observe(sh,{attributes:true,attributeFilter:["class"]});
+ addEventListener("popstate",()=>{if(skip){skip--;return}if(!pushed||!isOn())return;pushed=false;
+  const again=()=>{pushed=true;try{history.pushState({rgs:1},"",location.href)}catch(_){}};
+  try{if(RG&&RG.step===2){RG.step=1;rgDraw();again();return}
+   if(RG&&RG.step===1&&(RG.name||RG.tel||RG.birth)&&!confirm("작성 중인 입학원서를 닫을까요?")){again();return}}catch(_){}
+  try{rgClose()}catch(_){sh.classList.remove("on")}});
+})();
 </script>
 </body>
 </html>

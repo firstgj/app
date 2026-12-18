@@ -159,7 +159,7 @@ function src(){let f='';try{f=sessionStorage.getItem('bfrom')||''}catch(_){}if(f
 const FROM=src();
 (function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;let id=localStorage.getItem("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("gjd",id)}
  const k=new Date().toLocaleDateString("sv")+"|"+new Date().getHours();if(localStorage.getItem("bkst")===k)return;localStorage.setItem("bkst",k);
- addEventListener("load",()=>{try{fetch(API+"?a=stat&app=book&d="+id+"&i=0&s=0&n=0&f="+encodeURIComponent(FROM)+"&rt="+encodeURIComponent(window.gjRT?gjRT():""))}catch(_){}})}catch(_){}})();
+ addEventListener("load",()=>{try{fetch(API+"?a=stat&app=book&d="+id+"&i=0&s=0&n=0&f="+encodeURIComponent(FROM)+"&trk="+encodeURIComponent(window.gjRT?gjRT():""))}catch(_){}})}catch(_){}})();
 (function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;const d=new Date().toLocaleDateString("sv"),u=localStorage.getItem("bkhd")!==d?1:0;if(u)localStorage.setItem("bkhd",d);addEventListener("load",()=>{try{fetch(API+"?a=hit&app=book&u="+u+"&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
 
 
@@ -180,7 +180,7 @@ function apply(){const m=document.getElementById('fm'),n=document.getElementById
  if(!pick('tm')){m.textContent='희망 시간을 골라 주세요.';return}
  if(!document.getElementById('fa').checked){m.textContent='개인정보 수집·이용에 동의해 주세요.';return}
  SENT=true;const dd=(+d.slice(5,7))+'/'+(+d.slice(8,10)),tm=pick('tm'),sub=pick('fld')+' · '+pick('pur');
- const url=API+'?a=lead&k=visit&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(sub)+'&t='+encodeURIComponent(tm)+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)+"&rt="+encodeURIComponent(window.gjRT?gjRT():"");
+ const url=API+'?a=lead&k=visit&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(sub)+'&t='+encodeURIComponent(tm)+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)+"&trk="+encodeURIComponent(window.gjRT?gjRT():"");
  // 화면은 바로 완료로 바꾸고, 접수는 뒤에서 보내요 (2026-12-13)
  const dt=new Date(d+'T00:00:00'),W='일월화수목금토',[hh,mm]=tm.split(':').map(Number),$=id=>document.getElementById(id);
  $('on').textContent=n+'님';$('od').textContent=(dt.getMonth()+1)+'월 '+dt.getDate()+'일 ('+W[dt.getDay()]+')';$('ot').textContent=(hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'');$('os').textContent=sub;

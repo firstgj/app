@@ -216,7 +216,7 @@ function src(){let f='';try{f=sessionStorage.getItem('tfrom')||''}catch(_){}if(f
 const FROM=src();
 (function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;let id=localStorage.getItem("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("gjd",id)}
  const k=new Date().toLocaleDateString("sv")+"|"+new Date().getHours();if(localStorage.getItem("trst")===k)return;localStorage.setItem("trst",k);
- addEventListener("load",()=>{try{fetch(API+"?a=stat&app=trial&d="+id+"&i=0&s=0&n=0&f="+encodeURIComponent(FROM)+"&rt="+encodeURIComponent(window.gjRT?gjRT():""))}catch(_){}})}catch(_){}})();
+ addEventListener("load",()=>{try{fetch(API+"?a=stat&app=trial&d="+id+"&i=0&s=0&n=0&f="+encodeURIComponent(FROM)+"&trk="+encodeURIComponent(window.gjRT?gjRT():""))}catch(_){}})}catch(_){}})();
 (function(){try{if(localStorage.getItem("gjadm")==="1"||localStorage.getItem("gjstaff")==="1")return;const d=new Date().toLocaleDateString("sv"),u=localStorage.getItem("trhd")!==d?1:0;if(u)localStorage.setItem("trhd",d);addEventListener("load",()=>{try{fetch(API+"?a=hit&app=trial&u="+u+"&f="+encodeURIComponent(FROM))}catch(_){}})}catch(_){}})();
 let SENT=false;
 function apply(){const m=document.getElementById('fm'),n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.replace(/\D/g,''),d=document.getElementById('fd').value;
@@ -226,7 +226,7 @@ function apply(){const m=document.getElementById('fm'),n=document.getElementById
  if(!document.getElementById('fa').checked){m.textContent='개인정보 수집·이용에 동의해 주세요.';return}
  const dd=d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):'날짜 미정';
  const b=document.getElementById('fb');b.disabled=true;b.textContent='신청 중...';
- fetch(API+'?a=lead&k=trial&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(pick('sub'))+'&t='+encodeURIComponent(pick('tm'))+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)+"&rt="+encodeURIComponent(window.gjRT?gjRT():"")).then(r=>r.json()).then(j=>{if(j.dup){SENT=true;b.textContent='신청 불가';m.textContent='이미 무료 체험을 신청하신 번호예요. 무료 체험은 1인 1회만 가능해요. 궁금한 점은 062-714-2605로 연락 주세요.';return}if(!j.ok)throw 0;SENT=true;b.textContent='신청 완료';m.style.color='#2f6b4f';m.textContent='신청 완료됐어요. 최종 확정 문자 보내 드릴게요.'}).catch(()=>{b.disabled=false;b.textContent='체험 신청하기';m.textContent='전송이 안 됐어요. 잠시 후 다시 눌러 주시거나 062-714-2605로 전화 주세요.'})}
+ fetch(API+'?a=lead&k=trial&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(pick('sub'))+'&t='+encodeURIComponent(pick('tm'))+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)+"&trk="+encodeURIComponent(window.gjRT?gjRT():"")).then(r=>r.json()).then(j=>{if(j.dup){SENT=true;b.textContent='신청 불가';m.textContent='이미 무료 체험을 신청하신 번호예요. 무료 체험은 1인 1회만 가능해요. 궁금한 점은 062-714-2605로 연락 주세요.';return}if(!j.ok)throw 0;SENT=true;b.textContent='신청 완료';m.style.color='#2f6b4f';m.textContent='신청 완료됐어요. 최종 확정 문자 보내 드릴게요.'}).catch(()=>{b.disabled=false;b.textContent='체험 신청하기';m.textContent='전송이 안 됐어요. 잠시 후 다시 눌러 주시거나 062-714-2605로 전화 주세요.'})}
 
 function shareTrial(){const url='https://firstgj.kr/trial.html?from=share',text='퍼스트바리스타제과제빵학원 광주점 무료 체험 안내예요. 구움과자·제빵·바리스타를 직접 체험해 볼 수 있어요.',m=document.getElementById('sm');
  if(navigator.share){navigator.share({title:'퍼스트 광주점 무료 체험',text:text,url:url}).catch(()=>{});return}

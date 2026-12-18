@@ -153,7 +153,7 @@ $("go").onclick=()=>{if(SENT)return;const m=$("m");m.textContent="";
  if(!$("fa").checked){m.textContent="개인정보 수집·이용에 동의해 주세요.";return}
  SENT=true;$("go").textContent="보내는 중…";
  const fee=t==="수강료 조회";if(fee)fitLoad(true); /* 기다리지 않게 결과 화면을 먼저 띄워요 (2026-12-15) */
- const url=API+"?a=lead&k=ask&n="+encodeURIComponent(n)+"&p="+p+"&ty="+encodeURIComponent(t)+"&cs="+encodeURIComponent(c)+"&g="+encodeURIComponent(t==="수강료 조회"?"":g)+"&f="+encodeURIComponent(FROM)+"&rt="+encodeURIComponent(window.gjRT?gjRT():"");
+ const url=API+"?a=lead&k=ask&n="+encodeURIComponent(n)+"&p="+p+"&ty="+encodeURIComponent(t)+"&cs="+encodeURIComponent(c)+"&g="+encodeURIComponent(t==="수강료 조회"?"":g)+"&f="+encodeURIComponent(FROM)+"&trk="+encodeURIComponent(window.gjRT?gjRT():"");
  const done=()=>{$("o1").textContent=t;$("o2").textContent=n+" ("+g+")";$("o3").textContent=c;$("okt").textContent=t+" 신청이 접수됐어요";$("apply").style.display="none";$("ok").classList.add("on");scrollTo(0,0)};
  const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;if(t==="수강료 조회"&&Array.isArray(j.fit)&&j.fit.length)fitOpen(j);else{if(fee)fitLoad(false);done()}}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{if(fee)fitLoad(false);SENT=false;$("go").textContent="다시 신청하기";m.innerHTML='접수가 잘 전달되지 않았어요. <a href="tel:0627142605" style="color:inherit">062-714-2605</a>로 전화 주세요.'}});
  send()};

@@ -164,7 +164,7 @@ $("shX").onclick=function(){$("sh").hidden=true};
 $("fm").onsubmit=function(e){e.preventDefault();var n=$("nm").value.trim(),p=$("ph").value.replace(/\D/g,"");
  if(!n||!/^01\d{8,9}$/.test(p)){alert("이름과 휴대폰 번호를 확인해 주세요.");return}
  $("shGo").disabled=true;$("shGo").textContent="보내는 중…";
- var u=API+"?a=lead&k=fit&n="+encodeURIComponent(n)+"&p="+p+"&s="+encodeURIComponent(S.grp+" 주"+S.need+"회")+"&t="+encodeURIComponent(pickTxt())+"&d="+encodeURIComponent("보습 "+(bosTxt()||"없음")+" / "+condTxt())+"&f=fit"+"&rt="+encodeURIComponent(window.gjRT?gjRT():"");
+ var u=API+"?a=lead&k=fit&n="+encodeURIComponent(n)+"&p="+p+"&s="+encodeURIComponent(S.grp+" 주"+S.need+"회")+"&t="+encodeURIComponent(pickTxt())+"&d="+encodeURIComponent("보습 "+(bosTxt()||"없음")+" / "+condTxt())+"&f=fit"+"&trk="+encodeURIComponent(window.gjRT?gjRT():"");
  fetch(u).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;$("fm").innerHTML='<h3>신청했어요 🙌</h3><p>원장님이 시간표를 확인하고 연락드릴게요.<br>문의 ☎ 062-714-2605</p><div class="row"><button type="button" class="s" onclick="document.getElementById(\'sh\').hidden=true">닫기</button></div>'})
  .catch(function(){$("shGo").disabled=false;$("shGo").textContent="신청하기";alert("보내지 못했어요. 잠시 뒤 다시 눌러 주세요.")})};
 function grpBtns(){var have={};L.forEach(function(o){var g=grpOf(o.c);if(g)have[g]=1});var gs=GR.map(function(g){return g[0]}).filter(function(g){return have[g]});

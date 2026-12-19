@@ -1485,7 +1485,7 @@ document.addEventListener("click",e=>{const t=e.target;
   else if(a==="agree")RG.agree=!RG.agree;
   else if(a==="done"){if(!RG.agree)return rgErr("개인정보 수집·이용 동의에 체크해 주세요.");if(!/^\d{4}-\d{2}-\d{2}$/.test(RG.date))return rgErr("등록일을 골라 주세요.");rgSubmit(x);return}}
  const sc=document.getElementById("regBx").scrollTop;rgDraw();document.getElementById("regBx").scrollTop=sc});
-function feeTabs(){return FEE?`<div class="ftab${FEETAB==="fee"?" r":""}"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료 <small>상담용</small></button></div>`:""}
+function feeTabs(){return FEE?`<div class="ftab${FEETAB==="fee"?" r":""}"><button type="button" data-ft="cur"${FEETAB==="cur"?' class="on"':""}>교육 과정</button><button type="button" data-ft="fee"${FEETAB==="fee"?' class="on"':""}>수강료</button></div>`:""}
 function feeRedraw(){const c=document.querySelector(".card.curs");if(!c)return;const k=(location.hash||"#home").slice(1),h=courseCards(k);if(h)c.outerHTML=h}
 function admExpired(){const t=LS("gjat");if(!t)return true;const at=Number(LS("gjatT")||0);if(!at||Date.now()-at>864e5){admClear();return true}return false}
 function admClear(){try{["gjguest","gjgn","gjgexp"].forEach(k=>localStorage.removeItem(k));localStorage.removeItem("gjat");localStorage.removeItem("gjatT");localStorage.removeItem("gjfee");localStorage.removeItem("gjsal")}catch(_){}FEE=null;FEETAB="cur";document.body.classList.remove("adm-on")}
@@ -2008,7 +2008,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v360";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v361";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

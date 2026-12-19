@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="demo.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1810">
+<title>교육과정 보내기 카드</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a1810}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:20px;margin:4px 0 12px}
+.f{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(42,24,16,.06)}
+label{display:block;font-size:12.5px;font-weight:700;margin:10px 0 5px}
+label:first-child{margin-top:0}
+input,select{width:100%;padding:11px;border-radius:10px;border:1.5px solid #e6d8c6;font-family:inherit;font-size:15px;background:#fffdf9}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:8px 12px;border-radius:18px;border:1.5px solid #e6d8c6;background:#fff;font-family:inherit;font-size:13.5px;color:#2a1810}
+.chips button.on{background:#f9c53a;border-color:#f9c53a;font-weight:900}
+canvas{width:100%;height:auto;border-radius:14px;margin:14px 0;box-shadow:0 4px 16px rgba(42,24,16,.12);background:#fff}
+.btn{display:block;width:100%;text-align:center;padding:14px;border-radius:14px;border:0;font-family:inherit;font-weight:900;font-size:16px;background:#f9c53a;color:#2a1810;text-decoration:none;cursor:pointer}
+.btn.g{background:#fff;border:1.5px solid #e6d8c6;margin-top:8px}
+.tq{margin:0 0 12px}.tq h2{font-size:15px;margin:0 0 8px}
+.tq .it{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;border:1.5px solid #e6d8c6;cursor:pointer}
+.tq .it.on{border-color:#f9c53a;background:#fffbe9}.tq .it b{font-size:15px}.tq .it small{display:block;color:#7a6555;font-size:12px;margin-top:2px}
+.tq .it a{font-size:20px;text-decoration:none}.tq .em{font-size:13px;color:#7a6555;background:#fff;border-radius:12px;padding:12px;margin:0}
+#done{display:none;background:#2a1810;color:#fff;border:0}
+.step{margin:18px 0 8px;font-weight:900;font-size:14px}
+textarea{width:100%;padding:11px;border-radius:12px;border:1.5px solid #e6d8c6;font-family:inherit;font-size:13.5px;line-height:1.55;background:#fff;margin-bottom:8px;resize:vertical}
+#msg{text-align:center;font-size:13px;color:#7a6555;margin:10px 0 0;min-height:18px}
+.rs{margin-top:16px;background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:12px 14px}.rs summary{font-weight:900;font-size:15px;cursor:pointer;list-style:none}.rs summary::-webkit-details-marker{display:none}.rs summary b:after{content:"  ›";color:#b9a58f}.rs[open] summary b:after{content:"  ⌄"}.rs summary small{display:block;font-weight:500;font-size:12.5px;color:#7a6555;margin-top:2px}.rs textarea{margin-top:10px}
+
+.chips button.on2{background:#2a1810;color:#f9c53a;border-color:#2a1810}
+.pv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0 4px;padding-bottom:6px}
+.pv img{flex:0 0 100%;width:100%;border-radius:14px;scroll-snap-align:center;box-shadow:0 4px 14px #0002;background:#fff}
+.pvn{text-align:center;font-size:12.5px;color:#8a7768;margin:0 0 6px}
+.op{background:#fff;border-radius:14px;padding:6px 14px;margin:8px 0}.op label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;margin:10px 0;color:#2a1810}
+.op input[type=checkbox]{width:18px;height:18px;accent-color:#c45a2a;flex:0 0 auto}.op small{color:#8a7768;font-weight:400}
+.op .sub{margin:-4px 0 8px 26px}.op .sub input{width:auto;padding:7px 10px;font-size:14px;border-radius:10px;border:1.5px solid #e2d6c8;background:#fbf7f2;font-family:inherit}
+#sms{background:#fff}.hint{font-size:12px;color:#8a7768;margin:4px 2px 10px}
+.lg{font-size:12.5px;color:#7a6555;background:#fff;border-radius:12px;padding:10px 12px;margin:10px 0;line-height:1.7}
+.lg b{color:#2a1810}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>교육과정 보내기 카드</h1>
+<p class="em" id="auth" style="display:none;font-size:13px;color:#7a6555;background:#fff;border-radius:12px;padding:12px">홈 관리자 모드로 한 번 들어가면 수강료 이미지를 만들 수 있어요.</p>
+<div class="f">
+ <label for="n">이름</label><input id="n" placeholder="홍길동">
+ <label for="tel">연락처</label><input id="tel" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="off">
+ <label>목적</label><div class="chips" id="pur"></div>
+ <label>보낼 이미지 <small style="font-weight:400;color:#8a7768">(여러 장 고를 수 있어요)</small></label><div class="chips" id="img"></div>
+</div>
+<div class="pv" id="pv"></div><p class="pvn" id="pvn"></p>
+<p class="step">① 카드 이미지 보내기</p>
+<button class="btn" id="share">📤 카드 보내기 (카톡·문자)</button>
+<button class="btn g" id="save">⬇️ 이미지 저장</button>
+<p class="step">② 안내 문자 보내기</p>
+<div class="op">
+ <label><input type="checkbox" id="oTd" checked>🎁 당일 등록 혜택</label><div class="sub"><input type="date" id="tdD"> 까지</div>
+ <label><input type="checkbox" id="oFix">상담 금액 그대로 적용 <small>· 할인율 정정</small></label>
+ <label><input type="checkbox" id="oNx">다음 주 개강반 안내</label>
+ <label><input type="checkbox" id="oTr">무료 체험 안내</label>
+</div>
+<textarea id="sms" rows="18"></textarea>
+<p class="hint">✏️ 문구는 직접 고칠 수 있어요 · 위 체크나 과정을 바꾸면 문구가 다시 만들어져요</p>
+<button class="btn" id="smsGo">💬 문자로 안내 보내기</button>
+<button class="btn g" id="copy">📋 문구 복사 (카톡에 붙여넣기)</button>
+<p id="msg"></p>
+<div class="lg" id="lg"></div>
+</div>
+<script>
+/* 교육과정 보내기 카드 (2026-12-19 원장님 요청): 상담 후 부모님과 상의했는지 확인하면서 교육과정·수강료 이미지를 보내요.
+   수강료 이미지는 학원 앱(index.html)과 같은 그림 함수로 만들어요 — 수강료 탭 금액이 바뀌면 그대로 따라가요.
+   당일 등록 혜택은 이미지가 아니라 문자에만 넣어요(날짜가 분명하게, 상황 따라 넣고 빼기). */
+const API='https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec';
+const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+let TK='';try{TK=localStorage.getItem('gjat')||''}catch(_){}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FEE_P={startup:"카페창업",job:"취업",ipsi:"입시",hobby:"취미",cert_barista:"자격증 바리스타",cert_baking:"자격증 제과제빵"};
+const FI_L={startup:"카페창업",job:"취업",ipsi:"입시",hobby:"취미",cert_barista:"바리스타 자격증",cert_baking:"제과제빵 자격증"},FI_LK={hobby:1,cert_barista:1,cert_baking:1};
+const PH={startup:"startup",job:"job",ipsi:"ipsi",hobby:"hobby",cert_barista:"cert",cert_baking:"cert"};
+const WD=["일","월","화","수","목","금","토"];
+let FEE=null;try{const c=JSON.parse(localStorage.getItem('gjfee')||'null');if(c&&c.length)FEE=c}catch(_){}
+function feeNum(w){w=String(w||"");return /[^\d,\s원]/.test(w)?0:Number(w.replace(/[^\d]/g,""))||0}
+function feeN(s){return String(s||"").replace(/\s|\(|\)/g,"")}
+function fiWon(n){return n%10000===0?(n/10000).toLocaleString()+"만 원":n.toLocaleString()+"원"}
+function fiData(k){const rows=(FEE||[]).filter(r=>r.p===FEE_P[k]),cs=rows.filter(r=>r.k==="과정"&&feeNum(r.w)),pk=rows.filter(r=>r.k==="패키지"&&feeNum(r.w)),nt=rows.filter(r=>r.k==="안내"&&String(r.n||"").trim()).map(r=>String(r.n).trim());return {cs,pk,nt}}
+function fiOpts(k){const d=fiData(k),L=FI_L[k],o=[];
+ if(d.pk.length>1){d.pk.forEach(p=>{const inc=String(p.inc||"").split(/[,，]/).map(x=>x.trim()).filter(Boolean),rs=inc.map(n=>d.cs.find(x=>feeN(x.n)===feeN(n))).filter(Boolean);o.push({lab:(p.rec?"🏆 ":"")+p.n,title:L+" · "+p.n,pk:[p],cs:rs,cst:rs.length?"포함 과정 ("+rs.length+"개)":"",chips:!rs.length,nt:d.nt,lk:FI_LK[k]})});if(d.cs.length)o.push({lab:"과정별 수강료",title:L+" · 과정별 수강료",pk:[],cs:d.cs,cst:"",nt:d.nt,lk:FI_LK[k]})}
+ else o.push({lab:L,title:L+" 수강료 안내",pk:d.pk,cs:d.cs,cst:d.pk.length&&d.cs.length?"과정별 수강료":"",chips:true,nt:d.nt,lk:FI_LK[k]});
+ return o}
+function fiCanvas(op){const W=1080,P=40,F='"Noto Sans KR",system-ui,sans-serif',cv=document.createElement("canvas");cv.width=W;cv.height=8000;const x=cv.getContext("2d");x.textBaseline="alphabetic";
+ const fo=(w,z)=>{x.font=w+" "+z+"px "+F},tw=t=>x.measureText(t).width;
+ const rr=(X,Y,w,h,r,fill,stroke,lw)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke()}};
+ const wrap=(t,mw)=>{const o=[];let l="";for(const ch of String(t)){if(tw(l+ch)>mw&&l){o.push(l);l=ch}else l+=ch}if(l)o.push(l);return o};
+ const del=(t,X,Y)=>{x.fillText(t,X,Y);const w=tw(t);x.fillRect(X,Y-x.measureText("가").actualBoundingBoxAscent*.42,w,2)};
+ x.fillStyle="#f6f1ea";x.fillRect(0,0,W,8000);
+ const hg=x.createLinearGradient(0,0,W,250);hg.addColorStop(0,"#3a2216");hg.addColorStop(1,"#2a1810");x.fillStyle=hg;x.fillRect(0,0,W,250);
+ fo(700,26);x.fillStyle="#f9c53a";x.fillText("퍼스트바리스타제과제빵학원 광주점",52,78);
+ fo(900,54);x.fillStyle="#fff";let tl=wrap(op.title,W-104),ty=150;if(tl.length>1){fo(900,44);tl=wrap(op.title,W-104);ty=136}tl.slice(0,2).forEach((l,i)=>x.fillText(l,52,ty+i*54));
+ const dd=new Date(Date.now()+9*3600e3);fo(400,26);x.fillStyle="rgba(255,255,255,.7)";x.fillText(dd.getUTCFullYear()+"년 "+(dd.getUTCMonth()+1)+"월 "+dd.getUTCDate()+"일 기준",52,222);
+ let y=290;const CW=W-2*P;
+ op.pk.forEach(p=>{const inc=op.chips?String(p.inc||"").split(/[,，]/).map(v=>v.trim()).filter(Boolean):[],w=feeNum(p.w),o=Math.max(feeNum(p.o),w),bx=P,by=y+(p.rec?16:0),ix=bx+36;
+  let h=36+44;fo(500,24);let cy=0,cx=0;const chipPos=[];inc.forEach(c=>{const cwid=tw(c)+32;if(cx+cwid>CW-72&&cx>0){cx=0;cy+=54}chipPos.push([cx,cy,c,cwid]);cx+=cwid+10});if(inc.length)h+=cy+54+16;h+=(o>w?34:0)+62+30;if(p.b)h+=90;
+  rr(bx,by,CW,h,36,"#fff","#f9c53a",4);
+  if(p.rec){fo(800,24);const rw=tw("🏆 "+p.rec)+40;rr(bx+32,by-24,rw,48,24,"#c0392b");x.fillStyle="#fff";x.fillText("🏆 "+p.rec,bx+52,by+8)}
+  let yy=by+36+40;fo(900,38);x.fillStyle="#2a1810";x.fillText(p.n,ix,yy);if(p.d){const nx=ix+tw(p.n)+14;fo(700,24);const dw=tw(p.d)+28;rr(nx,yy-32,dw,40,12,"#2a1810");x.fillStyle="#f9c53a";x.fillText(p.d,nx+14,yy-4)}
+  yy+=20;if(inc.length){fo(500,24);chipPos.forEach(([cx2,cy2,c,cwid])=>{rr(ix+cx2,yy+cy2,cwid,44,16,"#f4ece1");x.fillStyle="#5a4636";x.fillText(c,ix+cx2+16,yy+cy2+30)});yy+=cy+54+16}
+  if(o>w){fo(500,28);x.fillStyle="#a8968a";del(fiWon(o),ix,yy+28);yy+=34}
+  fo(900,54);x.fillStyle="#2a1810";x.fillText(fiWon(w),ix,yy+56);
+  if(o>w){fo(800,26);const s=fiWon(o-w)+" 할인",sw=tw(s)+40;rr(bx+CW-36-sw,yy+6,sw,56,16,"#fde8e4");x.fillStyle="#c0392b";x.fillText(s,bx+CW-36-sw+20,yy+44)}
+  yy+=62+20;if(p.b){rr(ix,yy,CW-72,70,20,"#fff8e6");fo(700,27);x.fillStyle="#7a5200";x.fillText("🎁 "+p.b,ix+24,yy+45);yy+=90}
+  y=by+h+28});
+ if(op.cs.length){if(op.cst){fo(800,32);x.fillStyle="#2a1810";x.fillText(op.cst,P+8,y+34);y+=58}
+  const rh=96,h=op.cs.length*rh+8;rr(P,y,CW,h,32,"#fff");op.cs.forEach((r,i)=>{const ry=y+4+i*rh,w=feeNum(r.w),o=Math.max(feeNum(r.o),w);fo(800,30);x.fillStyle="#2a1810";const nm=wrap(r.n,CW-330)[0];x.fillText(nm,P+32,ry+46);if(r.d){fo(400,24);x.fillStyle="#8a7666";x.fillText(r.d,P+32,ry+80)}
+   x.textAlign="right";if(o>w){fo(500,24);x.fillStyle="#a8968a";const t=fiWon(o);x.fillText(t,P+CW-32,ry+38);x.fillRect(P+CW-32-tw(t),ry+29,tw(t),2)}fo(900,32);x.fillStyle="#2a1810";x.fillText(fiWon(w),P+CW-32,ry+(o>w?78:62));x.textAlign="left";
+   if(i<op.cs.length-1){x.fillStyle="#eee3d6";x.fillRect(P+32,ry+rh-1,CW-64,2)}});y+=h+24}
+ if(op.lk){rr(P,y,CW,124,32,"#2a1810");fo(900,32);x.fillStyle="#f9c53a";x.fillText("🎁 수료 전 연계 등록 시 20% 할인",P+32,y+52);fo(400,25);x.fillStyle="rgba(255,255,255,.85)";x.fillText("지금 과정이 끝나기 전에 다음 과정을 등록하면 받을 수 있어요.",P+32,y+94);y+=148}
+ op.nt.forEach(t=>{fo(500,26);x.fillStyle="#5a4636";wrap("✔ "+t,CW-16).forEach(l=>{x.fillText(l,P+8,y+30);y+=40})});
+ y+=24;x.fillStyle="#2a1810";x.fillRect(0,y,W,140);x.textAlign="center";fo(900,34);x.fillStyle="#f9c53a";x.fillText("수강 문의 062-714-2605",W/2,y+58);fo(400,24);x.fillStyle="rgba(255,255,255,.8)";x.fillText("광주 서구 상무중앙로 43 BYC빌딩 6층 · firstgj.kr",W/2,y+102);x.textAlign="left";y+=140;
+ const out=document.createElement("canvas");out.width=W;out.height=y;out.getContext("2d").drawImage(cv,0,0);return out}
+let PK=q.get('p')||'ipsi',SEL=new Set(),OPS=[],CVS=[];
+if(!FEE_P[PK])PK='ipsi';
+if(q.get('n'))$('n').value=q.get('n');if(q.get('tel'))$('tel').value=q.get('tel');
+function kst(){return new Date(Date.now()+9*3600e3)}
+function isoAdd(n){const d=kst();d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+$('tdD').value=isoAdd(1);
+function drawPur(){$('pur').innerHTML=Object.keys(FI_L).map(k=>`<button type="button" data-k="${k}" class="${k===PK?'on':''}">${esc(FI_L[k])}</button>`).join('')}
+function drawImg(){OPS=FEE?fiOpts(PK):[];if(!SEL.size||[...SEL].some(i=>i>=OPS.length))SEL=new Set(OPS.length?[0]:[]);
+ $('img').innerHTML=OPS.length?OPS.map((o,i)=>`<button type="button" data-i="${i}" class="${SEL.has(i)?'on2':''}">${esc(o.lab)}</button>`).join(''):'<span style="font-size:13px;color:#8a7768">'+(FEE?'이 목적은 수강료가 아직 없어요.':'수강료를 불러오는 중이에요…')+'</span>';
+ drawPv()}
+function drawPv(){CVS=[...SEL].sort((a,b)=>a-b).map(i=>fiCanvas(OPS[i]));
+ $('pv').innerHTML='';CVS.forEach(c=>{const im=new Image();im.src=c.toDataURL('image/png');$('pv').appendChild(im)});
+ $('pvn').textContent=CVS.length>1?'옆으로 넘겨 보세요 · '+CVS.length+'장':'';
+ $('share').textContent='📤 카드 '+(CVS.length>1?CVS.length+'장 ':'')+'보내기 (카톡·문자)';mkSms()}
+function wonS(n){return n%10000===0?(n/10000).toLocaleString()+'만 원':n.toLocaleString()+'원'}
+function feeO(r){const o=feeNum(r.o),w=feeNum(r.w);return o>w?o:w}
+function tdLines(){const L=[],sel=[...SEL].sort((a,b)=>a-b).map(i=>OPS[i]);
+ sel.forEach(o=>o.pk.forEach(p=>{const v=Math.round(feeO(p)/2/10000)*10000;if(v>0)L.push('· '+p.n+' → '+wonS(v))}));
+ if(!L.length)sel.forEach(o=>o.cs.forEach(r=>{if(/합격보장/.test(r.n))return;const v=Math.round(feeO(r)/2/10000)*10000;if(v>0&&!L.some(x=>x.startsWith('· '+r.n+' ')))L.push('· '+r.n+' → '+wonS(v))}));
+ return L.slice(0,6)}
+function dLab(iso){const d=new Date(iso+'T00:00:00+09:00'),t=new Date(d.getTime()+9*3600e3);return (t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일('+WD[t.getUTCDay()]+')'}
+function mkSms(){const n=($('n').value||'').trim()||'고객',L=FI_L[PK],nm=n.replace(/님$/,'');
+ let b='[퍼스트바리스타제과제빵학원 광주점]\n'+nm+'님, 안녕하세요.\n어제 상담해 드렸던 김종윤 원장입니다.\n상담 후 부모님과 상의는 잘 해보셨나요?\n\n상의하실 때 보시기 편하도록 상담한 '+L+' 과정의 교육과정과 수강료를 이미지로 보내 드렸어요.';
+ if($('oTd').checked&&$('tdD').value){const tl=tdLines();b+='\n\n🎁 당일 등록 혜택\n'+dLab($('tdD').value)+'까지 등록을 결정하시면 당일 등록 혜택을 그대로 적용해 드릴게요.'+(tl.length?'\n'+tl.join('\n'):'')+'\n첫 등록 때 단 한 번만 적용되고, 다음 등록부터는 최대 20%예요.'}
+ if($('oFix').checked)b+='\n\n상담 때 제가 할인율을 잘못 계산해 이미지 금액이 더 높게 보일 거예요. 제 실수이니 수강료는 상담 때 안내해 드린 금액 그대로 적용해 드릴게요.';
+ if($('oNx').checked)b+='\n\n'+(PK==='ipsi'?'대학 진학을 목표로 준비한다면 일정이 빠듯한 편이에요. ':'')+'결정하시면 다음 주 개강반부터 바로 수업에 들어갈 수 있도록 맞춰 드릴게요.';
+ if($('oTr').checked)b+='\n\n바로 결정하기 어려우시면 무료 체험 수업으로 먼저 들어 보실 수 있어요.\n▶ 무료 체험 신청\nhttps://firstgj.kr/trial.html?from=sms';
+ b+='\n\n상의하시면서 궁금한 점이 생기면 언제든 연락 주세요.\n▶ 홈페이지 https://firstgj.kr/?from=sms#'+PH[PK]+'\n☎ 062-714-2605';
+ $('sms').value=b}
+document.addEventListener('click',e=>{const p=e.target.closest('#pur button');if(p){PK=p.dataset.k;SEL=new Set();drawPur();drawImg();return}
+ const g=e.target.closest('#img button');if(g){const i=+g.dataset.i;if(SEL.has(i)){if(SEL.size>1)SEL.delete(i)}else SEL.add(i);drawImg()}});
+['oTd','oFix','oNx','oTr','tdD'].forEach(id=>$(id).addEventListener('change',mkSms));
+$('n').addEventListener('input',mkSms);
+function files(){return Promise.all(CVS.map((c,i)=>new Promise(r=>c.toBlob(b=>r(new File([b],'수강료안내_'+FI_L[PK].replace(/\s/g,'')+'_'+(i+1)+'.png',{type:'image/png'})),'image/png'))))}
+$('share').onclick=async()=>{const m=$('msg');if(!CVS.length){m.textContent='보낼 이미지를 골라 주세요.';return}const fs=await files();
+ if(navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs});m.textContent='보냈으면 아래 안내 문자도 보내 주세요.';logSend('이미지')}catch(_){m.textContent=''}}
+ else m.textContent='이 폰에서는 바로 보내기가 안 돼요. "이미지 저장" 후 카톡·문자에서 사진으로 보내 주세요.'};
+$('save').onclick=async()=>{const fs=await files();fs.forEach((f,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()},i*400));$('msg').textContent=fs.length+'장을 저장했어요.'};
+$('smsGo').onclick=()=>{const tel=String($('tel').value||'').replace(/\D/g,'');if(tel.length<10){$('msg').textContent='연락처를 확인해 주세요.';$('tel').focus();return}logSend('문자');location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms').value)};
+$('copy').onclick=async()=>{const m=$('msg');try{await navigator.clipboard.writeText($('sms').value);m.textContent='문구를 복사했어요. 카톡 대화창에 붙여넣어 주세요.'}catch(_){$('sms').select();document.execCommand('copy');m.textContent='문구를 복사했어요.'}logSend('복사')};
+/* 이 휴대폰에서 보낸 기록 (최근 10건) */
+function logSend(how){try{const a=JSON.parse(localStorage.getItem('gjcurlog')||'[]'),d=kst(),t=(d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');
+ a.unshift({n:($('n').value||'').trim(),p:FI_L[PK],h:how,t});localStorage.setItem('gjcurlog',JSON.stringify(a.slice(0,10)))}catch(_){}drawLog()}
+function drawLog(){let a=[];try{a=JSON.parse(localStorage.getItem('gjcurlog')||'[]')}catch(_){}
+ $('lg').style.display=a.length?'':'none';$('lg').innerHTML='<b>최근 보낸 기록</b><br>'+a.map(x=>esc(x.t+' · '+(x.n||'이름 없음')+' · '+x.p+' · '+x.h)).join('<br>')}
+drawPur();drawImg();drawLog();
+if(!TK)$('auth').style.display='';
+else fetch(API,{method:'POST',body:JSON.stringify({a:'fee',k:TK})}).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.list){const ch=JSON.stringify(j.list)!==JSON.stringify(FEE);FEE=j.list;try{localStorage.setItem('gjfee',JSON.stringify(j.list))}catch(_){}if(ch)drawImg()}else if(j&&j.auth===false){$('auth').style.display=''}}).catch(()=>{});
+document.fonts&&document.fonts.ready.then(()=>{if(FEE)drawPv()});
+</script>
+</body>
+</html>

@@ -149,7 +149,7 @@ function tdLines(){const L=[],sel=[...SEL].sort((a,b)=>a-b).map(i=>OPS[i]);
 function dLab(iso){const d=new Date(iso+'T00:00:00+09:00'),t=new Date(d.getTime()+9*3600e3);return (t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일('+WD[t.getUTCDay()]+')'}
 function mkSms(){const n=($('n').value||'').trim()||'고객',L=FI_L[PK],nm=n.replace(/님$/,'');
  let b='[퍼스트바리스타제과제빵학원 광주점]\n'+nm+'님, 안녕하세요.\n어제 상담해 드렸던 김종윤 원장입니다.\n상담 후 부모님과 상의는 잘 해보셨나요?\n\n상의하실 때 보시기 편하도록 상담한 '+L+' 과정의 교육과정과 수강료를 이미지로 보내 드렸어요.';
- if($('oTd').checked&&$('tdD').value){const tl=tdLines();b+='\n\n🎁 당일 등록 혜택\n'+dLab($('tdD').value)+'까지 등록을 결정하시면 당일 등록 혜택을 그대로 적용해 드릴게요.'+(tl.length?'\n'+tl.join('\n'):'')+'\n첫 등록 때 단 한 번만 적용되고, 다음 등록부터는 최대 20%예요.'}
+ if($('oTd').checked&&$('tdD').value){const tl=tdLines();b+='\n\n🎁 당일 등록 혜택\n'+dLab($('tdD').value)+'까지 등록을 결정하시면 당일 등록 혜택을 그대로 적용해 드릴게요.'+(tl.length?'\n'+tl.join('\n'):'')+'\n이 혜택은 '+dLab($('tdD').value)+'까지 등록할 때 한 번만 적용돼요. 추가로 등록하실 때는 최대 20%까지 할인돼요.'}
  if($('oFix').checked)b+='\n\n상담 때 제가 할인율을 잘못 계산해 이미지 금액이 더 높게 보일 거예요. 제 실수이니 수강료는 상담 때 안내해 드린 금액 그대로 적용해 드릴게요.';
  if($('oNx').checked)b+='\n\n'+(PK==='ipsi'?'대학 진학을 목표로 준비한다면 일정이 빠듯한 편이에요. ':'')+'결정하시면 다음 주 개강반부터 바로 수업에 들어갈 수 있도록 맞춰 드릴게요.';
  if($('oTr').checked)b+='\n\n바로 결정하기 어려우시면 무료 체험 수업으로 먼저 들어 보실 수 있어요.\n▶ 무료 체험 신청\nhttps://firstgj.kr/trial.html?from=sms';

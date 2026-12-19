@@ -2008,7 +2008,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v346";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v347";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2514,13 +2514,34 @@ ${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>
      const R=(j.rows||[]);if(!R.length){el.querySelector("#spL").innerHTML='<p class="stmn">배정할 수 있는 과목(수강·대기)이 없어요.</p>';return}
      const ok2=y=>String(y.c||"").replace(/\s/g,"").indexOf(kw)>=0||String(c.course||"").replace(/\s/g,"").indexOf(String(y.c||"").replace(/\s/g,"").slice(0,2))>=0;const pick=R.find(y=>!y.room&&ok2(y))||R.find(y=>!y.room)||R.find(ok2)||R[0];assign(x,pick);return;
      el.querySelectorAll("[data-rw]").forEach(bt=>bt.onclick=ev=>{ev.stopPropagation();assign(x,R[+bt.dataset.rw])})}catch(_){el.querySelector("#spL").innerHTML='<p class="stmn">인터넷 연결을 확인해 주세요.</p>'}}}}
- function stuInfo(x){const el=sheet("👤 "+ES(x.n),2);BACKTO=()=>stSeatOpen(1);const tel=String(x.tel||"").replace(/\D/g,"");
+/* 배정 변경·배정 취소 (2026-12-19 원장님 지시): 자리배정에서 학생을 누르면 이 반 배정을 다른 반으로 옮기거나 취소해요 — 수강등록·자리배정(자동)·학생 수강카드에 모두 반영 */
+ function asgEdit(el,x,C0){const k=L_("gjat"),tel=String(x.tel||"").replace(/\D/g,""),box=el.querySelector("#asgBox");if(!box||tel.length<10)return;
+  const call=o=>fetch(SAPI,{method:"POST",body:JSON.stringify(Object.assign({k:k},o))}).then(r=>r.json());
+  const msg=t=>{box.querySelector(".asgm")?box.querySelector(".asgm").innerHTML=t:box.insertAdjacentHTML("beforeend",`<p class="stmn asgm" style="margin:8px 0 0">${t}</p>`)};
+  const tn=t=>String(t||"").slice(0,5);
+  const findRow=async()=>{const j=await call({a:"asgq",p:tel});if(!j||!j.ok)throw new Error((j&&j.msg)||"불러오지 못했어요.");const R=j.rows||[];
+   return R.find(y=>y.room===C0.room&&y.day===C0.day&&tn(y.time)===tn(C0.time))||R.find(y=>y.room===C0.room&&y.day===C0.day)||null};
+  const done=t=>{BACKTO=null;try{history.back()}catch(_){}setTimeout(()=>stSeatOpen(0,1),250);try{toast(t)}catch(_){}};
+  box.onclick=async e=>{const b=e.target.closest("[data-ac]");if(b){
+    if(b.dataset.ac==="cl"){if(!confirm(x.n+" 학생의 "+C0.room+" "+C0.day+" "+tn(C0.time)+" 배정을 취소할까요?\n수강등록에서 '배정 전'으로 돌아가요."))return;msg("배정을 취소하는 중…");
+     try{const row=await findRow();if(!row){msg("이 반에 배정된 과목 줄을 찾지 못했어요.");return}const j=await call({a:"asgclr",p:tel,r:row.r,room:row.room});if(j&&j.ok)done(x.n+" 학생 배정을 취소했어요");else msg(ES((j&&j.msg)||"취소하지 못했어요."))}catch(err){msg(ES(err.message||"인터넷 연결을 확인해 주세요."))}return}
+    if(b.dataset.ac==="mv"){const S=SEAT,kw=String(C0.course||"").replace(/\s/g,"").slice(0,2),seen={},L=[];
+     (S.cur||[]).concat(S.nxt||[]).forEach(c=>{const key=[c.room,c.day,c.time,c.start].join("|");if(seen[key]||c.end<S.today||(c.room===C0.room&&c.day===C0.day&&c.time===C0.time&&c.start===C0.start))return;seen[key]=1;L.push(c)});
+     L.sort((a,b)=>((String(b.course).replace(/\s/g,"").indexOf(kw)>=0)-(String(a.course).replace(/\s/g,"").indexOf(kw)>=0))||String(a.start).localeCompare(b.start)||String(a.room).localeCompare(b.room));
+     box.innerHTML=`<b style="font-size:14.5px">어느 반으로 옮길까요?</b><p class="stmn" style="text-align:left;margin:4px 0 6px;font-size:12.5px">반을 누르면 바로 옮겨져요. 지금: ${ES(C0.room)} ${ES(C0.day)} ${ES(tn(C0.time))}</p>`+(L.length?L.map((c,i)=>`<button type="button" class="spk" data-mv="${i}"><b>${ES(c.room)} ${ES(c.day)} ${ES(String(c.time).slice(0,11))}</b>${String(c.course).replace(/\s/g,"").indexOf(kw)>=0?'<span class="ok">같은 과정</span>':""}<small>${ES(c.course)} · ${md(c.start)}~${md(c.end)} · ${c.list.filter(y=>y.st!=="체험").length}명</small></button>`).join(""):`<p class="stmn">옮길 수 있는 반이 없어요.</p>`)+`<button type="button" class="stgo" data-ac="back" style="background:#e9e0d4;color:#2a1810">취소</button>`;
+     box._L=L;return}
+    if(b.dataset.ac==="back"){stuInfo(x,C0);return}}
+   const m=e.target.closest("[data-mv]");if(m){const c=(box._L||[])[+m.dataset.mv];if(!c)return;box.innerHTML='<p class="stmn">반을 옮기는 중…</p>';
+    try{const row=await findRow();if(!row){box.innerHTML='<p class="stmn">이 반에 배정된 과목 줄을 찾지 못했어요.</p>';return}
+     const j=await call({a:"asgdo",p:tel,r:row.r,room:c.room,day:c.day,time:c.time,start:c.start});if(j&&j.ok)done(x.n+" 학생을 "+c.room+" "+c.day+" "+tn(c.time)+" 반으로 옮겼어요");else box.innerHTML=`<p class="stmn">${ES((j&&j.msg)||"옮기지 못했어요.")}</p>`}catch(err){box.innerHTML=`<p class="stmn">${ES(err.message||"인터넷 연결을 확인해 주세요.")}</p>`}}}}
+ function stuInfo(x,C0){const el=sheet("👤 "+ES(x.n),2);BACKTO=()=>stSeatOpen(1);const tel=String(x.tel||"").replace(/\D/g,"");
   const bd=String(x.birth||"").replace(/\D/g,"");const birth=bd.length===8?bd.slice(0,4)+"."+bd.slice(4,6)+"."+bd.slice(6):bd.length===6?bd.slice(0,2)+"."+bd.slice(2,4)+"."+bd.slice(4):(x.birth||"");
   const seen={},cr=(x.crs||[]).filter(c=>{const k=c.c+"|"+c.st+"|"+c.s;if(seen[k])return false;seen[k]=1;return true}).sort((a,b)=>String(a.s).localeCompare(String(b.s)));
   const cls=s=>s==="수강 완료"?"ok":s==="수강 중"?"go":"";
   const AD=!!(SEAT&&SEAT.adm),wn=n=>n?n.toLocaleString()+"원":"-",RG=(x.reg||[]).filter(r=>r.d||r.c),TOT=RG.reduce((t,r)=>t+(Number(String(r.net||r.amt||"").replace(/[^\d]/g,""))||0),0);
   el.innerHTML=`<div class="stpi"><div class="r"><span>생년월일</span><b>${ES(birth||"-")}</b></div><div class="r"><span>연락처</span><b>${tel?`<a href="tel:${tel}" style="color:inherit">${ES(x.tel)}</a>`:"-"}</b></div>${AD?`<div class="r"><span>등록 금액</span><b>${wn(TOT)}</b></div>`:""}${x.st==="체험"?`<div class="r"><span>무료 체험</span><b>${mdw(x.tr)}</b></div>`:""}${x.memo?`<div class="r"><span>메모</span><b style="font-weight:600;text-align:right">${ES(x.memo)}</b></div>`:""}</div>
-  <div id="stCrsB"><div class="stpi"><b style="font-size:14.5px">등록 과정</b>${cr.length?cr.map(c=>`<div class="stcr"><span>${ES(c.c)}${c.s?`<br><small style="color:#8a7768">${md(c.s)}${c.e?" ~ "+md(c.e):""}</small>`:""}</span><i class="${cls(c.st)}">${ES(c.st)}</i></div>`).join(""):`<p class="stmn">등록 과정 정보가 없어요.</p>`}</div></div>${AD?admInfo(x)+admHist(x):""}<button type="button" class="stgo" style="background:#e9e0d4;color:#2a1810" onclick="history.back()">‹ 자리배정으로</button>`;
+  <div id="stCrsB"><div class="stpi"><b style="font-size:14.5px">등록 과정</b>${cr.length?cr.map(c=>`<div class="stcr"><span>${ES(c.c)}${c.s?`<br><small style="color:#8a7768">${md(c.s)}${c.e?" ~ "+md(c.e):""}</small>`:""}</span><i class="${cls(c.st)}">${ES(c.st)}</i></div>`).join(""):`<p class="stmn">등록 과정 정보가 없어요.</p>`}</div></div>${AD&&C0&&x.st!=="체험"?`<div class="stpi" id="asgBox"><b style="font-size:14.5px">이 반 배정</b><div class="r"><span>${ES(C0.room)} ${ES(C0.day)} ${ES(String(C0.time).slice(0,11))}</span><b>${md(x.s||C0.start)} ~ ${md(x.e||C0.end)}</b></div><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="stgo" data-ac="mv" style="flex:1;margin:0">🔁 배정 변경</button><button type="button" class="stgo" data-ac="cl" style="flex:1;margin:0;background:#fff;color:#b23b2b;border:1.5px solid #e8b9b0">배정 취소</button></div></div>`:""}${AD?admInfo(x)+admHist(x):""}<button type="button" class="stgo" style="background:#e9e0d4;color:#2a1810" onclick="history.back()">‹ 자리배정으로</button>`;
+  if(AD&&C0)asgEdit(el,x,C0);
   /* 원장님: 학생 화면과 같은 '과정 한눈에' 카드로 등록 과정 칸을 바꿔요 (2026-12-17) */
   if(AD&&tel.length>=10)post({a:"stcrs",k:L_("gjat"),sp:"",p:tel}).then(j=>{const h=j&&j.ok&&window.crsHTML?window.crsHTML(j,{adm:1}):"";const b=el.querySelector("#stCrsB");if(h&&b)b.innerHTML=h}).catch(()=>{})}
  window.stSeatOpen=async function(back,adm){if(!back)ADM=adm?1:0;const el=sheet(ADM?"🪑 자리배정 · 전체 강의실":"🪑 자리배정");
@@ -2531,7 +2552,7 @@ ${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>
   try{const j=await post(ADM?{a:"stseat",k:L_("gjat"),sp:""}:{a:"stseat"});if(!live())return;if(!j.ok){if(j.auth===false)try{localStorage.removeItem(LK)}catch(_){}if(!shown||j.auth===false)el.innerHTML=j.auth===false?authMsg:`<p class="stmn">불러오지 못했어요.</p>`;return}
    SEAT=j;try{localStorage.setItem(LK,JSON.stringify(j))}catch(_){}const qv=(el.querySelector("#stQ")||{}).value||"";seatDraw(el);bind(el);if(qv){const q=el.querySelector("#stQ");if(q){q.value=qv;stSearch(el,qv)}}}catch(_){try{console.error(_)}catch(__){}if(!shown&&live())el.innerHTML=`<p class="stmn">인터넷 연결을 확인해 주세요.</p>`}};
  function bind(el){el.onclick=e=>{const t=e.target.closest("[data-tb]");if(t){TAB=t.dataset.tb;seatDraw(el);return}const rm=e.target.closest("[data-rm]");if(rm){ROOM=rm.dataset.rm;seatDraw(el);return}const sr=e.target.closest("[data-sr]");if(sr){const r=SR[+sr.dataset.sr];if(r)stuInfo(r.x);return}const es=e.target.closest("[data-es]");if(es){const c=SHOWN[+es.dataset.es];if(c)seatPick(c);return}
-  const s=e.target.closest("[data-si]");if(s){const [a,b]=s.dataset.si.split(":").map(Number);const x=((SHOWN[a]||{}).list||[])[b];if(x)stuInfo(x)}}}
+  const s=e.target.closest("[data-si]");if(s){const [a,b]=s.dataset.si.split(":").map(Number);const x=((SHOWN[a]||{}).list||[])[b];if(x)stuInfo(x,SHOWN[a])}}}
  /* 월차 */
  let LV=null,PICK="";
  const nextDay=(d,day,offs)=>{let x=new Date(d+"T12:00:00");for(let i=0;i<60;i++){x.setDate(x.getDate()+1);const s=x.toLocaleDateString("sv");if(day.indexOf(W[x.getDay()])>=0&&offs.indexOf(s)<0)return s}return d};
@@ -3561,7 +3582,7 @@ function admSumWatch(){const S=[...document.querySelectorAll(".admSum[data-ids]"
 .exw.inl .exh{position:relative;top:auto;padding-top:14px;border-radius:16px 16px 0 0}
 </style>
 <script>/* #purpose: 이미 와 본 분은 목적 고르기 칸으로 바로 내려가요 (2026-12-18) */if(window.__goPur&&!document.getElementById("first"))addEventListener("load",()=>setTimeout(()=>{const e=document.getElementById("purL");if(e)e.scrollIntoView({block:"start"})},300));</script>
-<script>/* 관리자 모드: 영수증 이미지를 드라이브에 보관 (2026-12-18) */setTimeout(()=>{try{if(!(typeof nAdm==="function"&&nAdm()))return;const k=localStorage.getItem("gjat")||"";if(!k)return;const go=()=>window.rcSync&&rcSync(API,k);if(window.rcSync)go();else{const s=document.createElement("script");s.src="rcpt.js";s.onload=go;document.head.appendChild(s)}}catch(_){}},8000)</script>
+<script>/* 관리자 모드: 영수증 이미지를 드라이브에 보관 (2026-12-18) */setTimeout(()=>{try{if(!(typeof nAdm==="function"&&nAdm()))return;const k=localStorage.getItem("gjat")||"";if(!k)return;const go=()=>window.rcSync&&rcSync("https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec",k);if(window.rcSync)go();else{const s=document.createElement("script");s.src="rcpt.js";s.onload=go;document.head.appendChild(s)}}catch(_){}},8000)</script>
 <script>/* 수강료 조회 '예산 맞춤 과목'에서 과목 이름을 누르면(#crs=이름|분류) 그 목적 페이지로 가서 과목 교육과정을 바로 열어요 (2026-12-18) */
 const cvMsg=m=>{try{if(window.__cvm&&parent!==window)parent.postMessage({cv:m},"*")}catch(_){}};
 if(window.__cvm){document.addEventListener("click",e=>{const g=document.getElementById("gmSh");if(!g)return;if(e.target===g||e.target.closest(".gx")){e.stopPropagation();e.preventDefault();cvMsg("close")}},true)}

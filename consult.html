@@ -62,7 +62,6 @@ textarea{min-height:70px;resize:vertical}
 <button data-f="todo">처리할 문의</button>
 <button data-f="soon">오늘·내일 상담 및 등록</button>
 <button data-f="chk">⚠️ 꼭 확인</button>
-<button data-f="vsf">🗒 방문 상담 신청서</button>
 <button data-new="1" style="margin-left:auto;background:#f9c53a;border-color:#f9c53a;color:#2a1810">＋ 새 문의</button>
 </div>
 <div class="srch"><input id="q" placeholder="이름 또는 전화번호 뒤 4자리" inputmode="search"><button class="btn g" id="qb">찾기</button></div>
@@ -266,7 +265,7 @@ function localFind(s){const d=String(s).replace(/\D/g,""),seen={},out=[];["all",
 const AT=x=>String(x.at||""),DT=x=>x.d?String(x.d)+" "+String(x.t||"99:99"):"9999";
 function srt(l,f){return l.slice().sort((a,b)=>f==="soon"?(DT(a)<DT(b)?-1:DT(a)>DT(b)?1:AT(b).localeCompare(AT(a))):f==="chk"&&a.grp!==b.grp?(a.grp||0)-(b.grp||0):AT(b).localeCompare(AT(a)))}
 /* 다른 탭도 미리 받아 두기 → 탭을 눌러도 바로 보임 */
-function prefetch(){["todo","soon","chk","all","vsf"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,srt(j.list||[],f))}).catch(()=>{}),i*400))}
+function prefetch(){["todo","soon","chk","all"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,srt(j.list||[],f))}).catch(()=>{}),i*400))}
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,[data-f],[data-qe]");if(!t)return;
  if(t.parentElement&&t.parentElement.id==="tabs"){
@@ -322,7 +321,7 @@ setTimeout(stampTick,3e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Date.now()-LAST>(isDay()?30:60)*6e4&&!document.querySelector("form.ed.on")&&!$("nb").classList.contains("on")&&!$("q").value.trim())load(undefined,1)});
 /* 새로고침해도 보던 탭·위치 그대로 (2026-12-09) */
 (function(){let f="";try{f=(location.hash||"").slice(1)||sessionStorage.getItem("gjcs_tab")||""}catch(_){}
- if(["todo","soon","chk","all","vsf"].indexOf(f)>-1){F=f;[...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.f===f))}
+ if(["todo","soon","chk","all"].indexOf(f)>-1){F=f;[...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.f===f))}
  let y=0;try{y=+sessionStorage.getItem("gjcs_y_"+F)||0}catch(_){}
  if(y){const go=()=>{if(document.body.scrollHeight>y+innerHeight*0.5)scrollTo(0,y)};setTimeout(go,60);setTimeout(go,900);setTimeout(go,2500)}
  addEventListener("pagehide",()=>{try{sessionStorage.setItem("gjcs_y_"+F,String(scrollY))}catch(_){}})})();

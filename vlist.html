@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a2216"><meta name="robots" content="noindex">
+<title>방문 상담 신청서</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#f6f1ea;color:#2a1a10;word-break:keep-all}
+.w{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+a.back{color:#7a6555;text-decoration:none;font-size:14px}
+h1{font-size:22px;margin:10px 0 4px}.sub{color:#7a6555;font-size:13px;margin:0 0 14px;line-height:1.5}
+.new{display:block;text-align:center;background:#c0392b;color:#fff;border-radius:14px;padding:14px;font-weight:700;font-size:16px;text-decoration:none;margin-bottom:16px}
+#msg{color:#7a6555;font-size:13px;margin:0 2px 8px}
+.it{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;display:flex;gap:10px;align-items:center}
+.it .m{flex:1;min-width:0}.it b{font-size:16px}.it small{display:block;color:#7a6555;font-size:12.5px;margin-top:2px}
+.it .p{font-size:13px;margin-top:4px;color:#3a2216}
+.bd{font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px;background:#c0392b;color:#fff;white-space:nowrap}.bd.ok{background:#eee4d8;color:#7a6555}
+/* 신청서 보기 */
+#vw{display:none}#vw.on{display:block}#ls.off{display:none}
+.top{background:linear-gradient(135deg,#3a2216,#7a4a2a);color:#fff;padding:18px 18px 20px;border-radius:16px;margin-bottom:12px}
+.top small{opacity:.75;font-size:12px}.top h2{margin:4px 0 6px;font-size:20px}.top p{margin:0;font-size:13px;opacity:.9}
+.q{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.q h3{margin:0 0 8px;font-size:14.5px;line-height:1.45}.q .v{font-size:16px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1.5px solid #ece2d6;border-radius:20px;padding:6px 12px;font-size:13px;color:#b5a594}
+.chips span.on{background:#3a2216;border-color:#3a2216;color:#fff;font-weight:700}
+.s2{font-size:12px;color:#8a7766;margin:10px 0 6px}
+.acts{display:flex;gap:8px;margin-top:6px}.acts a,.acts button{flex:1;text-align:center;border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #e4d8cb;background:#fff;color:#2a1a10;cursor:pointer}
+.acts .dk{background:#3a2216;border-color:#3a2216;color:#fff}
+</style></head><body><div class="w">
+<div id="ls">
+<a class="back" href="index.html#student">‹ 관리자</a>
+<h1>🗒 방문 상담 신청서</h1>
+<p class="sub">학원에 방문하신 분이 상담 전에 작성한 신청서예요. 누르면 신청서 그대로 볼 수 있어요.</p>
+<a class="new" href="vform.html">✏️ 새로 작성하기 (방문하신 분께 건네기)</a>
+<div id="msg">불러오는 중…</div>
+<div id="list"></div>
+</div>
+<div id="vw"></div>
+</div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+const $=id=>document.getElementById(id);let TK="";try{TK=localStorage.getItem("gjat")||""}catch(_){}
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const post=o=>fetch(API,{method:"POST",body:JSON.stringify(Object.assign({k:TK},o))}).then(r=>r.json());
+/* 신청서 질문 — vform.html과 같은 순서·보기 (2026-12-20) */
+const QS=[["작성","작성하시는 분",["본인","학부모"]],["목적","수강 목적",["카페창업","취업","입시","자격증","취미"]],["알게 된 경로","저희 학원을 어떻게 알게 되셨나요?",["네이버 검색","인스타그램","유튜브","블로그","당근","지인 소개","기타"]],["경험","제과·제빵·커피를 배워 보신 적 있나요?",["처음이에요","집에서 해 봤어요","학원·수업 경험 있어요","현업 경험 있어요"]],["다른 학원 상담","다른 학원에서 상담 받아 보셨나요?",["네","아니요"]],["걱정","염려되거나 걱정되는 게 있으신가요?",["비용","시간·일정","처음이라 따라갈 수 있을지","창업 후 운영","취업·진학 결과","딱히 없어요"]],["바라는 결과","수강 후 무엇이 해결되면 ‘학원 잘 선택했다’고 느끼시겠어요?",["팔 수 있는 메뉴를 직접 만들 때","자격증을 땄을 때","원하는 대학에 합격했을 때","원하는 곳에 취업했을 때","내 가게를 열고 운영할 수 있을 때","배우는 게 즐거울 때"]]];
+const GR=["중3","고1","고2","고3","졸업생"];
+function parse(a){const o={};String(a||"").split(" / ").forEach(x=>{const i=x.indexOf(": ");if(i>0)o[x.slice(0,i).trim()]=x.slice(i+2).trim()});return o}
+function md(s){const m=String(s||"").match(/\d{4}-(\d{2})-(\d{2}) (\d{2}:\d{2})/);return m?(+m[1])+"/"+(+m[2])+" "+m[3]:s}
+let L=[];const CK="gjvsl";
+function draw(){$("msg").textContent=L.length?L.length+"건":"아직 작성된 신청서가 없어요";
+ $("list").innerHTML=L.map((x,i)=>{const o=parse(x.ans);return`<div class="it" data-i="${i}"><div class="m"><b>${esc(x.n)}</b> <span style="color:#7a6555;font-size:13px">${esc(x.tel)}</span><small>${esc(md(x.at))}${o["작성"]?" · "+esc(o["작성"]):""}</small><div class="p">${esc(o["목적"]||"")}</div></div><span class="bd${x.done?" ok":""}">${x.done?"확인":"새 신청"}</span></div>`}).join("")}
+/* 고른 답만 보여요 (2026-12-20) */
+function chips(opts,sel){const S=String(sel||"").split(/,\s*/).filter(Boolean);return S.length?`<div class="v">${S.map(esc).join(", ")}</div>`:`<div style="color:#b5a594;font-size:13px">선택 안 함</div>`}
+function view(i){const x=L[i];if(!x)return;const o=parse(x.ans),w=String(o["작성"]||"").split(" · ");
+ let h=`<a class="back" href="javascript:history.back()">‹ 목록</a><div class="top" style="margin-top:10px"><small>퍼스트바리스타제과제빵학원 광주점</small><h2>📝 방문 상담 신청서</h2><p>작성 ${esc(md(x.at))}</p></div>`;
+ h+=`<div class="q"><h3>이름</h3><div class="v">${esc(x.n)}</div></div><div class="q"><h3>연락처</h3><div class="v">${esc(x.tel)}</div></div>`;
+ QS.forEach(([k,t,op])=>{h+=`<div class="q"><h3>${esc(t)}</h3>${chips(op,k==="작성"?w[0]:o[k])}${k==="작성"&&w[1]?`<p class="s2">학년</p>${chips(GR,w[1])}`:""}</div>`});
+ h+=`<div class="q" style="font-size:13px;color:#7a6555">✓ 개인정보 수집·이용 동의</div><div class="acts"><a href="tel:${esc(x.tel)}">📞 전화</a><a class="dk" href="consult.html">상담 관리로</a></div>`;
+ $("vw").innerHTML=h;$("vw").classList.add("on");$("ls").classList.add("off");scrollTo(0,0);
+ if(!x.done){x.done="확인";try{localStorage.setItem(CK,JSON.stringify(L))}catch(_){}post({a:"vsr",r:x.r}).catch(()=>{})}}
+function back(){$("vw").classList.remove("on");$("ls").classList.remove("off");draw()}
+$("list").addEventListener("click",e=>{const t=e.target.closest(".it");if(!t)return;history.pushState({v:1},"","#r"+L[+t.dataset.i].r);view(+t.dataset.i)});
+addEventListener("popstate",()=>{const m=location.hash.match(/^#r(\d+)/);if(m){const i=L.findIndex(x=>String(x.r)===m[1]);if(i>-1)return view(i)}back()});
+async function load(){if(!TK){$("msg").textContent="홈 수강생 탭에서 관리자 모드로 들어온 뒤 열어 주세요.";return}
+ try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(c&&c.length){L=c;draw();$("msg").textContent=L.length+"건 · 새로 확인 중…"}}catch(_){}
+ try{const j=await post({a:"vsl"});if(j.auth===false){$("msg").textContent="관리자 모드로 다시 들어와 주세요.";return}if(!j.ok)throw 0;L=j.list||[];try{localStorage.setItem(CK,JSON.stringify(L))}catch(_){}
+  const m=location.hash.match(/^#r(\d+)/),i=m?L.findIndex(x=>String(x.r)===m[1]):-1;if(i>-1)view(i);else draw()}
+ catch(_){if(!L.length)$("msg").textContent="불러오지 못했어요. 잠시 뒤 다시 열어 주세요."}}
+load();
+</script></body></html>

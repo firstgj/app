@@ -87,6 +87,9 @@ var $=function(i){return document.getElementById(i)};
 var DAYS=["월","화","수","목","금","토","일"],SL=[["오전",600,780,"10~13"],["오후",840,1020,"14~17"],["저녁",1140,1320,"19~22"]];
 var ADM=false;try{ADM=/[?&]adm=1/.test(location.search)&&!!localStorage.getItem("gjat")}catch(_){}
 if(ADM){$("back").href="./#student";$("back").textContent="‹ 관리자 화면";$("apply").style.display="none"}
+/* 학부모님 화면에서 열었을 때 (2026-12-20): 원장님이 보는 화면 그대로 · 돌아가기만 학부모님 화면으로 */
+var PAR=false;try{PAR=/[?&]par=1/.test(location.search)&&localStorage.getItem("gjpar")==="1"}catch(_){}
+if(PAR&&!ADM){$("back").href="./#student";$("back").textContent="‹ 학부모님 화면";$("apply").style.display="none"}
 var GR=[["바리스타",/바리스타/],["제과",/구움과자|마카롱|타르트|케이크|제과(?!기능사)/],["제빵",/제빵(?!기능사)|블랑제/],["자격증",/기능사/],["창업·취업",/창업|취업/]];
 function grpOf(c){if(/기능사/.test(c))return"자격증";if(/창업|취업/.test(c))return"창업·취업";for(var i=0;i<GR.length;i++)if(GR[i][1].test(c))return GR[i][0];return""}
 var S={term:"t",school:"16:30",buf:"30",grp:"제과",need:"2",bos:[{n:"",d:[],s:"18:00",e:"20:00"}]};

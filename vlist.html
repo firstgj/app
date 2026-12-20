@@ -57,7 +57,7 @@ function view(i){const x=L[i];if(!x)return;const o=parse(x.ans),w=String(o["작�
  let h=`<a class="back" href="javascript:history.back()">‹ 목록</a><div class="top" style="margin-top:10px"><small>퍼스트바리스타제과제빵학원 광주점</small><h2>📝 방문 상담 신청서</h2><p>작성 ${esc(md(x.at))}</p></div>`;
  h+=`<div class="q"><h3>이름</h3><div class="v">${esc(x.n)}</div></div><div class="q"><h3>연락처</h3><div class="v">${esc(x.tel)}</div></div>`;
  QS.forEach(([k,t,op])=>{h+=`<div class="q"><h3>${esc(t)}</h3>${chips(op,k==="작성"?w[0]:o[k])}${k==="작성"&&w[1]?`<p class="s2">학년</p>${chips(GR,w[1])}`:""}</div>`});
- h+=`<div class="q" style="font-size:13px;color:#7a6555">✓ 개인정보 수집·이용 동의</div><div class="acts"><a href="tel:${esc(x.tel)}">📞 전화</a><a class="dk" href="consult.html">상담 관리로</a></div>`;
+ h+=`<div class="q" style="font-size:13px;color:#7a6555">✓ 개인정보 수집·이용 동의</div><div class="acts"><a class="dk" href="consult.html?s=${encodeURIComponent(String(x.tel).replace(/\D/g,""))}">상담 관리에서 보기 ›</a></div>`;
  $("vw").innerHTML=h;$("vw").classList.add("on");$("ls").classList.add("off");scrollTo(0,0);
  if(!x.done){x.done="확인";try{localStorage.setItem(CK,JSON.stringify(L))}catch(_){}post({a:"vsr",r:x.r}).catch(()=>{})}}
 function back(){$("vw").classList.remove("on");$("ls").classList.remove("off");draw()}

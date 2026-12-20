@@ -325,7 +325,8 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Dat
  let y=0;try{y=+sessionStorage.getItem("gjcs_y_"+F)||0}catch(_){}
  if(y){const go=()=>{if(document.body.scrollHeight>y+innerHeight*0.5)scrollTo(0,y)};setTimeout(go,60);setTimeout(go,900);setTimeout(go,2500)}
  addEventListener("pagehide",()=>{try{sessionStorage.setItem("gjcs_y_"+F,String(scrollY))}catch(_){}})})();
-load();
+/* 방문 상담 신청서에서 넘어오면 그 사람 문의를 바로 찾아 보여요 (2026-12-20) */
+(function(){let q="";try{q=new URLSearchParams(location.search).get("s")||""}catch(_){}if(q){$("q").value=q;load(q)}else load()})();
 
 /* 뒤로가기 (2026-12-17): 문자·바로 수정·정리하기 창이 열려 있으면 뒤로가기로 그 창만 닫고 상담 관리 화면에 머물러요 */
 (function(){const isOv=n=>n&&n.nodeType===1&&n.parentNode!==null&&(n.id==="gjSms"||n.classList.contains("sh"));let skip=0,fromPop=0;

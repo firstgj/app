@@ -227,7 +227,7 @@ function card(it,i){
  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none">${it.ended?`<span class="pill" style="background:#f1efe8;color:#444441">⛔ 종료</span>`:it.trial&&it.st==="무료 체험"?`<span class="pill" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험</span>`:`<span class="pill ${pc(it.st)}" data-qe="${i}" style="cursor:pointer">${esc(it.st||"-")}</span>`}${it.ended?"":`<button type="button" data-qe="${i}" style="border:1.5px solid #f3b43c;background:#fff4dc;color:#5a3d00;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">✏️ 수정</button>`}</div></div>${it.ended?`<div style="font-size:12px;color:#5f5e5a;margin-top:4px">${esc(it.ended)}</div>`:""}
  ${it.memoF?`<div class="memo"><small>${it.vsf?"방문 상담 신청서 응답":(it.fms?"FMS":"접수")+" 메모 "+esc(md(it.memoAt))}</small><br>${esc(String(it.memoF).slice(0,300))}</div>`:""}
  ${app?`<div class="memo"><small>앱에 기록한 내용</small>${app}</div>`:""}
- <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><a href="${esc(smsHref(it))}" data-sm="${i}">💬 문자</a>${it.ended?"":`<button type="button" data-tdl="${i}" style="background:#fff4dc;border-color:#f3b43c;color:#5a3d00">🎁 할인 링크</button>`}<button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>
+ <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><a href="${esc(smsHref(it))}" data-sm="${i}">💬 문자</a>${it.ended?"":`<button type="button" data-tdl="${i}" style="background:#fff4dc;border-color:#f3b43c;color:#5a3d00">🎁 할인 링크</button><button type="button" data-tde="${i}" style="background:#fdeee6;border-color:#e8a08a;color:#8a2a1a;white-space:nowrap;font-size:13px">🎉 이벤트</button>`}<button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>
  <form class="ed" data-f="${i}">
  <div class="row2"><div><label>진행상태</label><select name="st">${opt(ST,ST.indexOf(it.st)>-1?it.st:"")}</select></div><div><label>상담 날짜</label><input type="date" name="d" value="${esc(it.d||"")}"></div></div>
  <label>상담 시간</label><select name="t">${opt(TM,String(it.t||"").slice(0,5))}</select>
@@ -358,6 +358,31 @@ function tdlOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.lengt
    catch(_){b.disabled=false;b.textContent="링크 만들기";toast("인터넷 연결을 확인해 주세요")}}});
  document.body.appendChild(d)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tdl]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.tdl];if(it)tdlOpen(it)},true);
+
+/* 이벤트 최대 할인 조회 링크 (2026-12-21 원장님 지시): 상담을 못 잡았거나 고민 중인 분께 · 보낸 날 포함 +2일 · 다른 최대 할인 규칙과 완전히 별개 */
+function tdeOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.length!==11){toast("휴대폰 번호가 없어서 보낼 수 없어요");return}
+ const L=(FEEL||[]).filter(r=>(r.k==="과정"||r.k==="패키지")&&smNum(r.w)>0);if(!L.length){toast("수강료를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요");return}
+ const ps=[...new Set(L.map(r=>r.p))],key=smKey(it.subj||""),sel=new Set();
+ const d=document.createElement("div");d.className="sh";
+ d.innerHTML=`<div style="max-height:88vh;overflow:auto"><h3>${esc(it.n||"")} 님 이벤트 할인 조회</h3><p>안내할 과정을 골라 주세요. 받은 분이 링크를 열어 번호를 넣으면, 그날부터 +2일 마감일과 고른 과정의 수강료가 보여요.</p>
+ ${ps.map(p=>`<details${smKey0(p)===key?" open":""} style="margin-bottom:8px;border:1.5px solid #e6d8c6;border-radius:12px;padding:8px 10px"><summary style="font-weight:800;cursor:pointer">${esc(p)}</summary>${L.filter(r=>r.p===p).map(r=>`<label style="display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:14.5px"><input type="checkbox" data-tk="${esc(r.p+"|"+r.n)}" style="width:20px;height:20px;flex:none"><span>${esc(r.n)}${r.k==="패키지"?" <small style='color:#7a6555'>(패키지)</small>":""}</span></label>`).join("")}</details>`).join("")}
+ <div class="tder" style="display:none;margin:10px 0"><p class="tden" style="font-weight:700;color:#1d6b3a;margin:0 0 6px"></p><textarea style="width:100%;min-height:250px;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:14.5px"></textarea></div>
+ <button class="o" data-k="mk" style="text-align:center;background:#c0392b;border-color:#c0392b;color:#fff">이벤트 링크 만들기</button>
+ <button class="o" data-k="send" style="display:none;text-align:center;background:#2a1810;border-color:#2a1810;color:#fff">💬 문자 보내기</button>
+ <button class="x" data-k="x">닫기</button></div>`;
+ d.addEventListener("change",e=>{const c=e.target.closest("[data-tk]");if(c){c.checked?sel.add(c.dataset.tk):sel.delete(c.dataset.tk)}});
+ d.addEventListener("click",async e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
+  if(k==="x"){d.remove();return}
+  if(k==="send"){const ta=d.querySelector("textarea");d.remove();location.href="sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(ta.value);return}
+  if(k==="mk"){if(!sel.size){toast("과정을 하나 이상 골라 주세요");return}b.disabled=true;b.textContent="만드는 중…";
+   try{const j=await post({a:"tdem",p:tel,n:it.n||"",cs:[...sel]});if(!j||!j.ok){b.disabled=false;b.textContent="이벤트 링크 만들기";toast((j&&j.msg)||(j&&j.auth===false?"관리자 확인이 풀렸어요":"만들지 못했어요"));return}
+    const mon=new Date().getMonth()+1,dd=j.dl?j.dl.slice(5).replace("-","/"):"";
+    d.querySelector(".tden").textContent=!j.dl?"✓ 링크를 만들었어요 · 받은 분이 처음 조회한 날부터 +2일 동안 최대 할인으로 보여요":j.dl>=j.today?`✓ 링크를 만들었어요 · 이미 조회한 분이라 처음 마감일(${dd})이 그대로 적용돼요`:`⚠️ 이 번호는 이벤트 마감일(${dd})이 지나서 '이벤트 종료'로 보여요.`;
+    d.querySelector("textarea").value=(it.n?"안녕하세요, "+it.n+"님.":"안녕하세요.")+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n통화 감사합니다.\n"+mon+"월 리미티드 이벤트 최대 할인 혜택을\n아래 링크에서 휴대폰 번호로 조회해 보세요.\n\n▶ 이벤트 할인 조회\nhttps://firstgj.kr/ev.html?c="+j.c+"\n\n☎ 062-714-2605";
+    d.querySelector(".tder").style.display="block";d.querySelectorAll("details").forEach(x=>x.style.display="none");b.style.display="none";d.querySelector('[data-k="send"]').style.display="block"}
+   catch(_){b.disabled=false;b.textContent="이벤트 링크 만들기";toast("인터넷 연결을 확인해 주세요")}}});
+ document.body.appendChild(d)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tde]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.tde];if(it)tdeOpen(it)},true);
 </script>
 
 <style>

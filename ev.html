@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a2216"><meta name="robots" content="noindex">
+<title>최대 할인 혜택 조회</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#f6f1ea;color:#2a1810;word-break:keep-all}
+.w{max-width:480px;margin:0 auto;padding:22px 16px 40px}
+.lg{font-size:13px;color:#8a6a55;font-weight:700}
+h1{font-size:22px;margin:6px 0 6px;line-height:1.35}.sub{color:#7a6555;font-size:14px;margin:0 0 16px;line-height:1.6}
+.bx{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:12px}
+input{display:block;width:100%;border:1.5px solid #e4d8cb;border-radius:11px;padding:13px;font:inherit;font-size:17px;margin-bottom:10px;background:#fff;color:#2a1810}
+button{border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:16px;width:100%;cursor:pointer;background:#c0392b;color:#fff}
+button:disabled{opacity:.6}
+#msg{color:#c0392b;font-size:13.5px;min-height:18px;margin:2px 2px 0}
+.who{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#7a6555;margin:0 2px 10px}.who button{width:auto;background:none;color:#7a6555;text-decoration:underline;font-size:13.5px;font-weight:500;padding:0}
+.ok{background:#e9f6ee;color:#1d6b3a;border-radius:14px;padding:12px 14px;text-align:center;margin-bottom:12px}.ok b{display:block;font-size:18px}.ok span{font-size:14px}
+.no{background:#fdeee6;color:#9a2e1f;border-radius:14px;padding:12px 14px;text-align:center;margin-bottom:12px}.no b{display:block;font-size:18px}.no span{font-size:14px}
+.cs{background:#fff8e6;border:2px solid #f3c56b;border-radius:16px;padding:14px;margin-bottom:12px;text-align:center}
+.cs h2{margin:0 0 2px;font-size:17px}.cs .d{font-size:12.5px;color:#8a6a55;margin-bottom:10px}
+.cmp{background:#fff;border-radius:11px;padding:9px 12px;text-align:left}.cmp p{margin:0 0 4px;font-size:12.5px;color:#8a6a55}.cmp div{display:flex;justify-content:space-between;font-size:14px;color:#8a7a6e}.cmp del{color:#a8968a;font-weight:700}
+.ar{color:#c0392b;margin:4px 0}
+.mx{background:#c0392b;color:#fff;border-radius:12px;padding:10px;font-weight:700;font-size:14px}.mx b{display:block;color:#ffe08a;font-size:26px;font-weight:900;margin-top:2px}
+.cafe{display:inline-block;background:#ffe08a;color:#8a2a1a;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800;margin-top:6px}
+.pl{display:flex;justify-content:space-between;align-items:baseline;background:#fff;border-radius:10px;padding:8px 12px;margin-top:6px}.pl span{font-weight:700;font-size:14px}.pl b{font-size:19px;color:#c0392b}
+.pm{background:#fff;border:1.5px dashed #f3c56b;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#7a3d1d;text-align:center;line-height:1.6;margin:0 0 12px}
+.ok .tg{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:800;margin-bottom:4px}.ok em{font-style:normal;font-weight:900;color:#c0392b}
+.acts a{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:13px;font-weight:800;font-size:15.5px;margin-bottom:8px}.a1{background:#2a1810;color:#fff}.a2{background:#fff;color:#2a1810;border:1.5px solid #e4d8cb}
+.ft{text-align:center;font-size:13px;color:#7a6555;line-height:1.8;margin-top:18px}.ft a{color:#7a3d1d;font-weight:700;text-decoration:none}
+</style></head><body><div class="w">
+<div class="lg">퍼스트바리스타제과제빵학원 광주점</div>
+<div id="q">
+<h1>🎁 최대 할인 혜택 조회</h1>
+<p class="sub">문자를 받으신 휴대폰 번호를 넣으면<br>이벤트 마감일과 수강료를 확인할 수 있어요.</p>
+<div class="bx"><input id="p" inputmode="numeric" placeholder="휴대폰 번호" autocomplete="tel"><button id="go">조회하기</button><div id="msg"></div></div>
+</div>
+<div id="r" style="display:none"></div>
+<div class="ft">문의 <a href="tel:062-714-2605">☎ 062-714-2605</a><br><a href="https://firstgj.kr">홈페이지 firstgj.kr</a></div>
+</div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+const C=(new URLSearchParams(location.search).get("c")||"").replace(/[^0-9a-f]/g,"").slice(0,10);
+const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const won=n=>n%10000===0?(n/10000).toLocaleString()+"만 원":n.toLocaleString()+"원";
+const mask=p=>p.replace(/(\d{3})(\d{4})(\d{4})/,"$1-****-$3");
+if(C.length!==10){$("msg").textContent="링크 주소를 확인해 주세요. 받으신 문자의 링크를 다시 눌러 주세요.";$("go").disabled=true}
+const WD="일월화수목금토",md=d=>{const x=new Date(d+"T00:00:00");return (x.getMonth()+1)+"월 "+x.getDate()+"일("+WD[x.getDay()]+")"};
+function show(p,j){const ok=j.el,mon=Number(String(j.dl).slice(5,7)),until=j.dl===j.today?"오늘":md(j.dl)+"까지";
+ const h=(j.items||[]).map(it=>`<div class="cs"><h2>${esc(it.n)}</h2><div class="d">${esc(it.d)}</div>${ok&&!it.gb?`<div class="cmp"><p>최대 할인 미적용 시</p><div><span>카드</span><del>${won(it.card)}</del></div><div><span>이체</span><del>${won(it.bank)}</del></div></div><div class="ar">▼</div><div class="mx">${until} 등록 시 최대 할인가<b>${won(it.mx)}</b></div>${it.cafe?`<span class="cafe">🎁 카페 관리 앱 무료 제작</span>`:""}`:`<div class="pl"><span>카드</span><b>${won(it.card)}</b></div><div class="pl"><span>이체</span><b>${won(it.bank)}</b></div>`}</div>`).join("");
+ $("r").innerHTML=`<div class="who"><span>${mask(p)} 조회 결과</span><button type="button" id="re">다시 입력</button></div>${ok?`<div class="ok"><span class="tg">${mon}월 리미티드 이벤트</span><b>🎁 최대 할인 혜택 적용 가능</b><span><em>${md(j.dl)}</em>까지 등록하시면<br>최대 할인 혜택을 받으실 수 있습니다.</span></div>`:`<div class="no"><b>이벤트가 종료되었어요</b><span>최대 할인 혜택 기간(${md(j.dl)}까지)이 지났어요.<br>등록 가능한 금액은 아래와 같아요.</span></div>`}${h||`<div class="bx" style="text-align:center;font-size:14px">안내할 과정을 찾지 못했어요. 학원으로 연락해 주세요.</div>`}${h&&ok?`<p class="pm">🎁 ${mon}월 리미티드 이벤트 특별 할인이에요.<br>이벤트가 끝나면 위의 카드·이체 금액으로 적용돼요.</p>`:""}<div class="acts"><a class="a1" href="https://firstgj.kr/book.html">📅 방문 상담 예약하기</a><a class="a2" href="https://firstgj.kr/choose.html">▶ 3분만 보세요 · 과정 안내</a></div>`;
+ $("q").style.display="none";$("r").style.display="block";$("re").onclick=()=>{$("r").style.display="none";$("q").style.display="block";$("p").value="";$("msg").textContent=""}}
+$("go").onclick=async()=>{const p=$("p").value.replace(/\D/g,"");if(p.length!==11){$("msg").textContent="휴대폰 번호 11자리를 넣어 주세요.";return}
+ const b=$("go");b.disabled=true;b.textContent="확인 중…";$("msg").textContent="";
+ try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"tdeq",c:C,p})}).then(r=>r.json());if(j.ok)show(p,j);else $("msg").textContent=j.msg||"확인하지 못했어요. 다시 눌러 주세요."}catch(_){$("msg").textContent="인터넷 연결을 확인해 주세요."}
+ b.disabled=false;b.textContent="조회하기"};
+$("p").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+</script></body></html>

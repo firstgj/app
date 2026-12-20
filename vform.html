@@ -82,10 +82,14 @@ $("go").onclick=()=>{if(SENT)return;$("m").textContent="";document.querySelector
  if(!$("fa").checked)return bad("q-ag","개인정보 수집·이용에 동의해 주세요.");
  const g=S.who[0]+(S.gr.length?" · "+S.gr[0]:""),J=a=>a.join(", ");
  const ans=["작성: "+g,"목적: "+J(S.pur),S.hw.length?"알게 된 경로: "+S.hw[0]:"",S.ex.length?"경험: "+S.ex[0]:"",S.oc.length?"다른 학원 상담: "+S.oc[0]:"",S.wo.length?"걱정: "+J(S.wo):"",S.gl.length?"바라는 결과: "+J(S.gl):""].filter(String).join(" / ");
- SENT=true;$("go").textContent="보내는 중…";
+ SENT=true;
  const url=API+"?a=lead&k=vsf&n="+encodeURIComponent(n)+"&p="+p+"&cs="+encodeURIComponent(J(S.pur))+"&g="+encodeURIComponent(g)+"&hw="+encodeURIComponent(S.hw[0]||"")+"&ans="+encodeURIComponent(ans);
- const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;$("form").style.display="none";$("ok").classList.add("on");scrollTo(0,0)}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{SENT=false;$("go").textContent="다시 보내기";$("m").textContent="전송이 잘 안 됐어요. 한 번 더 눌러 주세요."}});
- send()};
+ /* 빠르게 (2026-12-20): 감사 화면을 바로 띄우고, 전송은 뒤에서 해요. 안 되면 이 휴대폰에 넣어 두었다가 다음에 열 때 다시 보내요 */
+ qAdd(url);$("form").style.display="none";$("ok").classList.add("on");scrollTo(0,0);qSend()};
+const QK="gjvsfq";function qGet(){try{return JSON.parse(localStorage.getItem(QK)||"[]")}catch(_){return[]}}function qPut(a){try{localStorage.setItem(QK,JSON.stringify(a))}catch(_){}}
+function qAdd(u){const a=qGet();a.push(u);qPut(a)}
+let QB=false;async function qSend(){if(QB)return;QB=true;try{for(let k=0;k<3;k++){const a=qGet();if(!a.length)break;let left=[];for(const u of a){try{const j=await fetch(u).then(r=>r.json());if(!j||!j.ok)left.push(u)}catch(_){left.push(u)}}const now=qGet().filter(u=>a.indexOf(u)<0);qPut(left.concat(now));if(!left.length)break;await new Promise(r=>setTimeout(r,2000))}}finally{QB=false}}
+qSend();
 /* 다음 방문자를 위해 모두 지워요 (2026-12-20) */
 $("again").onclick=()=>{location.replace(location.pathname+location.search)};
 </script></body></html>

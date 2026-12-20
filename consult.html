@@ -62,6 +62,7 @@ textarea{min-height:70px;resize:vertical}
 <button data-f="todo">처리할 문의</button>
 <button data-f="soon">오늘·내일 상담 및 등록</button>
 <button data-f="chk">⚠️ 꼭 확인</button>
+<button data-f="vsf">🗒 방문 상담 신청서</button>
 <button data-new="1" style="margin-left:auto;background:#f9c53a;border-color:#f9c53a;color:#2a1810">＋ 새 문의</button>
 </div>
 <div class="srch"><input id="q" placeholder="이름 또는 전화번호 뒤 4자리" inputmode="search"><button class="btn g" id="qb">찾기</button></div>
@@ -145,7 +146,7 @@ function endSheet(i){const it=L[i];if(!it)return;const d=document.createElement(
   if(k==="planok"){const dv=d.querySelector(".dt input").value,tv=d.querySelector(".dt select").value;if(!dv){toast("등록 날짜를 골라 주세요");return}o={st:"등록예정",d:dv,t:tv,memo:"정리: 등록예정"};msg="등록예정으로 옮겼어요 · 그날 다시 보여요"}
   if(!o)return;bgSave(()=>saveSt(it,o),msg,"저장하지 못했어요",x=>{x.st=o.st;if(o.d){x.d=o.d;x.t=o.t}})};
  /* 빠른 정리 (2026-12-10): 서버 저장을 기다리지 않고 화면에서 먼저 정리한 뒤, 저장은 뒤에서 해요. 실패하면 원래대로 되돌려요 */
- function bgSave(run,ok,ng,patch){d.remove();const F0=F,keep=F==="all"||$("q").value.trim(),L0=L.slice(),bak=Object.assign({},it),x=L.indexOf(it);
+ function bgSave(run,ok,ng,patch){d.remove();const F0=F,keep=F==="all"||F==="vsf"||$("q").value.trim(),L0=L.slice(),bak=Object.assign({},it),x=L.indexOf(it);
   if(keep)patch(it);else if(x>-1)L.splice(x,1);draw();toast("저장하는 중이에요 · 계속 쓰셔도 돼요");
   run().then(j=>{if(j&&j.ok){toast(ok);cClear();cSet(F,L);setTimeout(()=>{if(!isBusy())load(undefined,1)},1500)}else throw j}).catch(j=>{Object.assign(it,bak);if(F===F0){L=L0;draw()}else cClear();toast((j&&j.msg)||ng)})}
 }
@@ -225,7 +226,7 @@ function card(it,i){
  <div class="hd"><div><b>${esc(it.n)}</b>${it.priv?` <span style="background:#faeeda;color:#633806;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700">📌 시트 미반영</span>`:""} <span style="font-size:13px;color:#7a6555">${esc(tel)}</span>
  <div class="meta">${it.at?`접수 ${esc(md(it.at))} ${esc(String(it.at).slice(11))} · ${esc(it.src||it.acc||"")}`:""}${it.subj?"<br>관심: "+esc(String(it.subj).slice(0,60)):""}${it.st==="상담예정"&&it.d?"<br>📅 상담 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.st==="등록예정"&&it.d?"<br>💳 등록 예정 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.trial?`${it.at?"<br>":""}<span style="color:#5a3d00;font-weight:700">🧁 무료 체험 ${esc(md(it.trial.d))} ${esc(it.trial.time||it.t||"")}${it.trial.room?" · "+esc(it.trial.room):""}</span>${it.trial.memo?" · "+esc(String(it.trial.memo).slice(0,60)):""}`:""}${it.why?`<br><b style="color:#a32d2d">⚠️ ${esc(it.why)}</b>`:""}</div></div>
  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none">${it.ended?`<span class="pill" style="background:#f1efe8;color:#444441">⛔ 종료</span>`:it.trial&&it.st==="무료 체험"?`<span class="pill" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험</span>`:`<span class="pill ${pc(it.st)}" data-qe="${i}" style="cursor:pointer">${esc(it.st||"-")}</span>`}${it.ended?"":`<button type="button" data-qe="${i}" style="border:1.5px solid #f3b43c;background:#fff4dc;color:#5a3d00;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">✏️ 수정</button>`}</div></div>${it.ended?`<div style="font-size:12px;color:#5f5e5a;margin-top:4px">${esc(it.ended)}</div>`:""}
- ${it.memoF?`<div class="memo"><small>${it.fms?"FMS":"접수"} 메모 ${esc(md(it.memoAt))}</small><br>${esc(String(it.memoF).slice(0,300))}</div>`:""}
+ ${it.memoF?`<div class="memo"><small>${it.vsf?"방문 상담 신청서 응답":(it.fms?"FMS":"접수")+" 메모 "+esc(md(it.memoAt))}</small><br>${esc(String(it.memoF).slice(0,300))}</div>`:""}
  ${app?`<div class="memo"><small>앱에 기록한 내용</small>${app}</div>`:""}
  <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><a href="${esc(smsHref(it))}" data-sm="${i}">💬 문자</a><button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>
  <form class="ed" data-f="${i}">
@@ -236,7 +237,7 @@ function card(it,i){
  </form></div>`}
 const GRP=["","상담 날짜가 지났는데 결과 미입력","등록예정인데 날짜가 지났거나 없음","앱·폼 신청 아직 미처리","상담완료 후 등록 안 함 (3~14일)","📌 관리자 체크"];
 function draw(){let h="",g=-1;L.forEach((it,i)=>{if(F==="chk"&&it.grp!==g){g=it.grp;const n=L.filter(x=>x.grp===g).length;h+=`<div style="font-weight:800;color:#993c1d;margin:14px 2px 6px">${esc(GRP[g]||"")} · ${n}</div>`}h+=card(it,i)});$("list").innerHTML=h;
- $("msg").textContent=L.length?L.length+"건":(F==="todo"?"처리할 문의가 없어요 👍":F==="chk"?"지금 꼭 확인할 사람이 없어요 👍":"해당하는 문의가 없어요")}
+ $("msg").textContent=L.length?L.length+"건":(F==="todo"?"처리할 문의가 없어요 👍":F==="chk"?"지금 꼭 확인할 사람이 없어요 👍":F==="vsf"?"아직 작성된 방문 상담 신청서가 없어요":"해당하는 문의가 없어요")}
 /* 빠른 표시 (2026-12-08): 탭별 마지막 목록을 휴대폰에 저장해 두고 먼저 보여준 뒤, 뒤에서 새 목록으로 바꿈 */
 const CK=f=>"gjcs_"+f;
 function cGet(f){try{const c=JSON.parse(localStorage.getItem(CK(f))||"null");return c&&Array.isArray(c.l)?c:null}catch(_){return null}}
@@ -265,7 +266,7 @@ function localFind(s){const d=String(s).replace(/\D/g,""),seen={},out=[];["all",
 const AT=x=>String(x.at||""),DT=x=>x.d?String(x.d)+" "+String(x.t||"99:99"):"9999";
 function srt(l,f){return l.slice().sort((a,b)=>f==="soon"?(DT(a)<DT(b)?-1:DT(a)>DT(b)?1:AT(b).localeCompare(AT(a))):f==="chk"&&a.grp!==b.grp?(a.grp||0)-(b.grp||0):AT(b).localeCompare(AT(a)))}
 /* 다른 탭도 미리 받아 두기 → 탭을 눌러도 바로 보임 */
-function prefetch(){["todo","soon","chk","all"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,srt(j.list||[],f))}).catch(()=>{}),i*400))}
+function prefetch(){["todo","soon","chk","all","vsf"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,srt(j.list||[],f))}).catch(()=>{}),i*400))}
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,[data-f],[data-qe]");if(!t)return;
  if(t.parentElement&&t.parentElement.id==="tabs"){
@@ -321,7 +322,7 @@ setTimeout(stampTick,3e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Date.now()-LAST>(isDay()?30:60)*6e4&&!document.querySelector("form.ed.on")&&!$("nb").classList.contains("on")&&!$("q").value.trim())load(undefined,1)});
 /* 새로고침해도 보던 탭·위치 그대로 (2026-12-09) */
 (function(){let f="";try{f=(location.hash||"").slice(1)||sessionStorage.getItem("gjcs_tab")||""}catch(_){}
- if(["todo","soon","chk","all"].indexOf(f)>-1){F=f;[...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.f===f))}
+ if(["todo","soon","chk","all","vsf"].indexOf(f)>-1){F=f;[...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.f===f))}
  let y=0;try{y=+sessionStorage.getItem("gjcs_y_"+F)||0}catch(_){}
  if(y){const go=()=>{if(document.body.scrollHeight>y+innerHeight*0.5)scrollTo(0,y)};setTimeout(go,60);setTimeout(go,900);setTimeout(go,2500)}
  addEventListener("pagehide",()=>{try{sessionStorage.setItem("gjcs_y_"+F,String(scrollY))}catch(_){}})})();

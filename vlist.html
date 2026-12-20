@@ -57,9 +57,12 @@ function view(i){const x=L[i];if(!x)return;const o=parse(x.ans),w=String(o["작�
  let h=`<a class="back" href="javascript:history.back()">‹ 목록</a><div class="top" style="margin-top:10px"><small>퍼스트바리스타제과제빵학원 광주점</small><h2>📝 방문 상담 신청서</h2><p>작성 ${esc(md(x.at))}</p></div>`;
  h+=`<div class="q"><h3>이름</h3><div class="v">${esc(x.n)}</div></div><div class="q"><h3>연락처</h3><div class="v">${esc(x.tel)}</div></div>`;
  QS.forEach(([k,t,op])=>{h+=`<div class="q"><h3>${esc(t)}</h3>${chips(op,k==="작성"?w[0]:o[k])}${k==="작성"&&w[1]?`<p class="s2">학년</p>${chips(GR,w[1])}`:""}</div>`});
- h+=`<div class="q" style="font-size:13px;color:#7a6555">✓ 개인정보 수집·이용 동의</div><div class="acts"><a class="dk" href="consult.html?s=${encodeURIComponent(String(x.tel).replace(/\D/g,""))}">상담 관리에서 보기 ›</a></div>`;
+ h+=`<div class="q" style="font-size:13px;color:#7a6555">✓ 개인정보 수집·이용 동의</div><div class="acts" style="flex-wrap:wrap">${crsBtns(o["목적"])}</div>`;
  $("vw").innerHTML=h;$("vw").classList.add("on");$("ls").classList.add("off");scrollTo(0,0);
  if(!x.done){x.done="확인";try{localStorage.setItem(CK,JSON.stringify(L))}catch(_){}post({a:"vsr",r:x.r}).catch(()=>{})}}
+/* 교육 과정 보기 (2026-12-20): 고른 수강 목적의 교육 과정 화면으로 바로 가요. 목적을 여러 개 골랐으면 버튼도 여러 개 */
+const CRS={"카페창업":"startup","취업":"job","입시":"ipsi","자격증":"cert","취미":"hobby"};
+function crsBtns(p){const a=String(p||"").split(/,\s*/).filter(x=>CRS[x]);if(!a.length)return`<a class="dk" href="index.html#home">교육 과정 보기</a>`;return a.map(x=>`<a class="dk" href="index.html#${CRS[x]}" style="flex:1 1 100%">${a.length>1?esc(x)+" ":""}교육 과정 보기</a>`).join("")}
 function back(){$("vw").classList.remove("on");$("ls").classList.remove("off");draw()}
 $("list").addEventListener("click",e=>{const t=e.target.closest(".it");if(!t)return;history.pushState({v:1},"","#r"+L[+t.dataset.i].r);view(+t.dataset.i)});
 addEventListener("popstate",()=>{const m=location.hash.match(/^#r(\d+)/);if(m){const i=L.findIndex(x=>String(x.r)===m[1]);if(i>-1)return view(i)}back()});

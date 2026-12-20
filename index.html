@@ -720,6 +720,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 <style>.tdqg2{background:#e9f6ee;color:#1d6b3a;border-radius:12px;padding:10px 12px;font-size:13px;margin:4px 0 10px}.tdqn2{background:#fdeee6;color:#9a2e1f;border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.55;margin:4px 0 10px}.tdqn2 b{display:block;font-size:14.5px;margin-bottom:2px}</style>
 <style>.tdsp.tdsp2{text-align:center;padding:8px 10px}.tdv .tdsp.tdsp2 b,.tdsp.tdsp2 b{display:block!important;font-size:24px!important;margin-top:2px!important}</style>
 <style>.tdqno .tdqa{display:flex;justify-content:space-between;align-items:baseline;background:#fff;border-radius:8px;padding:6px 10px;margin-top:6px;color:#2a1810}.tdqno .tdqa span{font-weight:700;font-size:13.5px}.tdv .tdqno .tdqa b{display:inline!important;font-size:18px!important;color:#c0392b!important;margin:0!important}</style>
+<style>.tdqg2 .mxb{display:block;width:100%;margin-top:8px;border:1.5px solid #1d6b3a;background:#fff;color:#1d6b3a;border-radius:10px;padding:9px;font:inherit;font-weight:800;font-size:14px}.tdqg2 .mxb.on{background:#1d6b3a;color:#fff}.mxn{background:#e9f6ee;color:#1d6b3a;border-radius:10px;padding:9px 12px;font-size:12.5px;margin:10px 0}</style>
 </head>
 <body>
 <div class="app">
@@ -1238,25 +1239,28 @@ function rgItems(){const p=FEE_P[rgKey()];if(!stfOn())return (FEE||[]).filter(r=
 function rgYmd(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10)}
 function rgNum(v){return Number(String(v||"").replace(/[^\d.]/g,""))||0}
 function rgWon(n){return Math.round(n).toLocaleString()+"원"}
+/* 입학원서 최대 할인가 (2026-12-20): 조회와 같은 금액 — L칸 특별 할인가가 있으면 그 금액, 없으면 교육청 등록 수강료 × (100-최대%) */
+function tdMaxOf(r){const w=feeNum(r.w),spm=String(r.sp||"").split("|"),spw=feeNum(spm[1]);if(/합격보장/.test(r.n))return w;if(spm[0]&&spw)return Math.min(spw,w)||spw;const tp=Math.min(90,Math.max(1,parseInt(spm[2])||50));let o=0;if(r.k==="패키지"){const inc=String(r.inc||"").split(/[,，]/).map(x=>x.trim()).filter(Boolean),rs=inc.map(n=>(FEE||[]).find(x=>x.k==="과정"&&feeN(x.n)===feeN(n))).filter(Boolean);o=feeNum(r.o)||(rs.length===inc.length&&rs.length?rs.reduce((a,x)=>a+feeO(x),0):w)}else o=feeO(r);const v=Math.round(o*(100-tp)/100/10000)*10000;return v>0?Math.min(v,w):w}
 function rgCalc(){const it=rgItems().filter((r,i)=>RG.sel.includes(i));const base0=it.reduce((a,r)=>a+feeNum(r.w),0),orig=it.reduce((a,r)=>a+Math.max(feeNum(r.o),feeNum(r.w)),0),ST=stfOn(),SR=.2,base=ST?Math.round(base0*(1-SR)):base0;/* 강사 권한: 할인 수강료 기준 20% (2026-12-18) */if(ST)RG.today="none";
- const rt=RG.today==="card"?.1:RG.today==="bank"?.2:0,afT=Math.round(base*(1-rt));const xv=RG.tdx&&RG.tdx.el===false?0:rgNum(RG.extra),xd=RG.unit==="pct"?Math.round(afT*Math.min(xv,100)/100):Math.min(xv,afT);
+ const rt=RG.today==="card"?.1:RG.today==="bank"?.2:0,afT=Math.round(base*(1-rt));const xv=rgNum(RG.extra),xd=RG.unit==="pct"?Math.round(afT*Math.min(xv,100)/100):Math.min(xv,afT);
+ if(!ST&&RG.tdx&&RG.tdx.el&&RG.mx!==false&&it.length){const mx=it.reduce((a,r)=>a+tdMaxOf(r),0);if(mx>0&&mx<base){const d=base-mx;return {it,base,orig,disc:base0,rt:0,xd:d,xv:d,fin:mx,mx:1,f:rgWon(base)+" − 오늘 등록 최대 할인("+rgWon(d)+")"}}}
  const fin=Math.max(0,afT-xd);const f=[ST?"할인 수강료 "+rgWon(base0)+" × 80%":rgWon(base)];if(rt)f.push((rt*100)+"%("+rgWon(base*rt)+")");if(xd)f.push(RG.unit==="pct"?xv+"%("+rgWon(xd)+")":rgWon(xd));
  return {it,base,orig,disc:base0,rt,xd,xv,fin,f:f.join(" − ")}}
 function rgOpen(key){RG={key:key};const items=rgItems(),k=key,pk=(FEE||[]).filter(r=>r.p===FEE_P[k]&&r.k==="패키지"&&r.w);let pre=-1;
  const selP=pk[FEESEL[k]||0];if(selP)pre=items.indexOf(selP);if(pre<0&&items.length)pre=0;
  RG={key:key,step:1,sel:pre>=0?[pre]:[],open:false,name:"",birth:"",tel:"",guard:"",today:"none",sk:"add",pay:"card",extra:"",unit:"won",days:[],times:[],ch:"",date:rgYmd(),agree:false,res:null};try{if(TDQ){RG.name=TDQ.n;RG.tel=TDQ.p.replace(/(\d{3})(\d{4})(\d{4})/,"$1-$2-$3")}}catch(_){}rgDraw();document.getElementById("regSheet").classList.add("on")}
 async function rgTdq(){rgSave();const tel=String(RG.tel||"").replace(/\D/g,"");if(!RG.name.trim())return rgErr("이름을 적어 주세요.");if(tel.length!==11)return rgErr("휴대폰 번호 11자리를 확인해 주세요.");const b=document.querySelector('#regBx [data-rg="tdq"]');if(b){b.disabled=true;b.textContent="확인하는 중…"}
- try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"tdq",k:LS("gjat"),sp:LS("gjstaffp"),p:tel})}).then(r=>r.json());if(!j.ok)throw j;if(!RG)return;RG.tdx={el:!!j.el,p:tel};if(!j.el)RG.extra="";rgDraw()}
+ try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"tdq",k:LS("gjat"),sp:LS("gjstaffp"),p:tel})}).then(r=>r.json());if(!j.ok)throw j;if(!RG)return;RG.tdx={el:!!j.el,p:tel};rgDraw()}
  catch(e){if(b){b.disabled=false;b.textContent="확인"}rgErr(e&&e.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":(e&&e.msg)||"확인하지 못했어요. 다시 눌러 주세요.")}}
 function rgClose(){document.getElementById("regSheet").classList.remove("on");RG=null}
-function rgSave(){if(!RG||RG.step!==1)return;const g=(id,v)=>{const e=document.getElementById(id);return e?e.value:v};RG.name=g("rgName",RG.name);RG.birth=g("rgBirth",RG.birth);RG.tel=g("rgTel",RG.tel);RG.guard=g("rgGuard",RG.guard);RG.extra=g("rgExtra",RG.extra);if(RG.tdx&&RG.tdx.el===false)RG.extra=""}
+function rgSave(){if(!RG||RG.step!==1)return;const g=(id,v)=>{const e=document.getElementById(id);return e?e.value:v};RG.name=g("rgName",RG.name);RG.birth=g("rgBirth",RG.birth);RG.tel=g("rgTel",RG.tel);RG.guard=g("rgGuard",RG.guard);RG.extra=g("rgExtra",RG.extra)}
 function rgDraw(){const b=document.getElementById("regBx"),c=rgCalc(),items=rgItems(),stp=`<div class="stp"><b${RG.step===1?' class="on"':""}>① 기본 정보</b><b${RG.step===2?' class="on"':""}>② 수업 정보</b><b${RG.step===3?' class="on"':""}>③ 완료</b></div>`;
  const cname=c.it.map(r=>r.n).join(", ");
  if(RG.step===1&&!stfOn()&&!RG.tdx){/* 이름·연락처 먼저 확인 → 최대 할인 대상 여부 (2026-12-20) */b.innerHTML=`<h4>📝 입학원서</h4><p>등록생이 직접 작성해 주세요.</p>${stp}
 <label class="lb" for="rgName">이름</label><input class="in" id="rgName" value="${esc(RG.name)}" autocomplete="off">
 <label class="lb" for="rgTel">연락처</label><input class="in" id="rgTel" value="${esc(RG.tel)}" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
 <p class="err" id="rgErr"></p><button type="button" class="bb" data-rg="tdq">확인</button><p style="font-size:12.5px;color:var(--sub);margin:8px 2px 0">이름과 번호를 확인한 뒤 수강 과정과 수강료가 나와요.</p>`;return}
- if(RG.step===1){const tdN=stfOn()||!RG.tdx?"":RG.tdx.el?`<div class="tdqg2">🎁 <b>최대 할인 적용 가능</b> · 오늘 등록 기준</div>`:`<div class="tdqn2"><b>최대 할인 적용 불가</b>최대 할인은 첫 방문 상담 당일 등록 기준이라, 전산상 할인 수강료 기준으로만 등록돼요. 결제 방법에 따라 카드 10% · 이체 20% 추가 할인은 받을 수 있어요.</div>`;b.innerHTML=`<h4>📝 입학원서</h4><p>등록생이 직접 작성해 주세요.</p>${stp}${tdN}
+ if(RG.step===1){const tdN=stfOn()||!RG.tdx?"":RG.tdx.el?`<div class="tdqg2">🎁 <b>최대 할인 적용 가능</b> · 오늘 등록 기준<button type="button" class="mxb${RG.mx!==false?" on":""}" data-rg="mx">${RG.mx!==false?"✓ 오늘 등록 시 최대 할인가 적용 중":"오늘 등록 시 최대 할인가 적용하기"}</button></div>`:`<div class="tdqn2"><b>최대 할인 적용 불가</b>최대 할인 혜택 기간이 경과되었습니다.</div>`;b.innerHTML=`<h4>📝 입학원서</h4><p>등록생이 직접 작성해 주세요.</p>${stp}${tdN}
 <div class="row2"><div><label class="lb" for="rgName">이름</label><input class="in" id="rgName" value="${esc(RG.name)}" autocomplete="off"></div><div><label class="lb" for="rgBirth">생년월일</label><input class="in" id="rgBirth" value="${esc(RG.birth)}" inputmode="numeric" placeholder="예: 20090315" autocomplete="off"></div></div>
 <label class="lb" for="rgTel">연락처</label><input class="in" id="rgTel" value="${esc(RG.tel)}" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
 <label class="lb" for="rgGuard">보호자 연락처 <small style="font-weight:500;color:var(--sub)">(학생일 때)</small></label><input class="in" id="rgGuard" value="${esc(RG.guard)}" inputmode="tel" autocomplete="off">
@@ -1264,11 +1268,11 @@ function rgDraw(){const b=document.getElementById("regBx"),c=rgCalc(),items=rgIt
 ${RG.open?`<div class="cs">${items.map((r,i)=>`${stfOn()&&(!i||items[i-1].p!==r.p)?`<div class="csh">${esc(r.p||"")}</div>`:""}<button type="button" data-rgi="${i}"${RG.sel.includes(i)?' class="on"':""}><i>${RG.sel.includes(i)?"✓":""}</i><span>${esc(r.n)}${r.k==="패키지"?'<small>패키지</small>':r.d?`<small>${esc(r.d)}</small>`:""}</span><em>${feeWon(r.w)}</em></button>`).join("")}</div>`:""}
 <label class="lb">등록 금액</label><div class="pv">${stfOn()?`${c.orig>c.disc?`<p><span>교육청 등록 수강료</span><del>${rgWon(c.orig)}</del></p>`:""}<p><span>할인 수강료</span><b>${rgWon(c.disc)}</b></p><p><span>강사 권한 20%</span><b>${rgWon(c.base)}</b></p>`:`${c.orig>c.base?`<p><span>교육청 등록 수강료</span><del>${rgWon(c.orig)}</del></p>`:""}<p><span>할인 수강료</span><b>${rgWon(c.base)}</b></p>`}</div>
 <label class="lb">결제 방법</label><div class="opt2"><button type="button" data-rgp="card"${RG.pay==="card"?' class="on"':""}>카드</button><button type="button" data-rgp="bank"${RG.pay==="bank"?' class="on"':""}>이체</button></div>
-${stfOn()?`<label class="lb">강사 혜택 적용</label><div class="selbox" style="background:#fff4dc;border-color:#e7c46a;margin-top:8px"><b>✓ 강사 권한 20% 할인 (할인 수강료 기준)</b><small>담당 강사 · ${esc(stfNm())} 선생님 (자동)</small></div>`:`<label class="lb">당일 등록 적용</label><div class="opt3"><button type="button" data-rgt="none"${RG.today==="none"?' class="on"':""}>적용 안 함</button><button type="button" data-rgt="card"${RG.today==="card"?' class="on"':""}>카드<small>10% 추가 할인</small></button><button type="button" data-rgt="bank"${RG.today==="bank"?' class="on"':""}>이체<small>20% 추가 할인</small></button></div>`}
-${RG.tdx&&RG.tdx.el===false&&!stfOn()?`<input type="hidden" id="rgExtra" value="">`:`<label class="lb" for="rgExtra">추가 등록 적용${stfOn()?' <small style="font-weight:500;color:var(--sub)">(강사 추가 할인)</small>':""}</label><div class="addr"><input class="in" id="rgExtra" value="${esc(RG.extra)}" inputmode="numeric" placeholder="0" autocomplete="off"><div class="unit"><button type="button" data-rgu="pct"${RG.unit==="pct"?' class="on"':""}>%</button><button type="button" data-rgu="won"${RG.unit==="won"?' class="on"':""}>원</button></div></div>`}
-<div class="fin"><b>최종 수강료<small id="rgF">${esc(c.f)}</small></b><strong id="rgFin">${feeWon(c.fin)}</strong></div>
+${c.mx?`<div class="mxn">결제 방법과 관계없이 오늘 등록 시 최대 할인가로 등록돼요.</div>`:`${stfOn()?`<label class="lb">강사 혜택 적용</label><div class="selbox" style="background:#fff4dc;border-color:#e7c46a;margin-top:8px"><b>✓ 강사 권한 20% 할인 (할인 수강료 기준)</b><small>담당 강사 · ${esc(stfNm())} 선생님 (자동)</small></div>`:`<label class="lb">추가 할인 적용</label><div class="opt3"><button type="button" data-rgt="none"${RG.today==="none"?' class="on"':""}>적용 안 함</button><button type="button" data-rgt="card"${RG.today==="card"?' class="on"':""}>카드<small>10% 추가 할인</small></button><button type="button" data-rgt="bank"${RG.today==="bank"?' class="on"':""}>이체<small>20% 추가 할인</small></button></div>`}
+${`<label class="lb" for="rgExtra">추가 등록 적용${stfOn()?' <small style="font-weight:500;color:var(--sub)">(강사 추가 할인)</small>':""}</label><div class="addr"><input class="in" id="rgExtra" value="${esc(RG.extra)}" inputmode="numeric" placeholder="0" autocomplete="off"><div class="unit"><button type="button" data-rgu="pct"${RG.unit==="pct"?' class="on"':""}>%</button><button type="button" data-rgu="won"${RG.unit==="won"?' class="on"':""}>원</button></div></div>`}
+`}<div class="fin"><b>최종 수강료<small id="rgF">${esc(c.f)}</small></b><strong id="rgFin">${feeWon(c.fin)}</strong></div>
 <p class="err" id="rgErr"></p><button type="button" class="bb" data-rg="next">다음 (지금 여기서 작성)</button>${stfOn()?"":`<button type="button" class="bb kk" data-rg="link">📨 상담자에게 원서 링크 보내기</button>`}<button type="button" class="bb g" data-rg="close">취소</button>`;
-  ["rgExtra"].forEach(id=>document.getElementById(id).oninput=()=>{rgSave();const c2=rgCalc();document.getElementById("rgF").textContent=c2.f;document.getElementById("rgFin").textContent=feeWon(c2.fin)});
+  ["rgExtra"].forEach(id=>{const el=document.getElementById(id);if(el)el.oninput=()=>{rgSave();const c2=rgCalc();document.getElementById("rgF").textContent=c2.f;document.getElementById("rgFin").textContent=feeWon(c2.fin)}});
   return}
  if(RG.step===2){const ch=c=>RG.days.includes(c)?' class="on"':"";b.innerHTML=`<h4>📝 입학원서</h4><p>수업 정보를 골라 주세요.</p>${stp}
 <label class="lb">등록 과정</label><div class="selbox"><b>${esc(cname)}</b><small>최종 수강료 ${rgWon(c.fin)} · ${RG.pay==="card"?"카드":"이체"}${RG.today!=="none"?" 당일 등록":""}</small></div>
@@ -1467,7 +1471,7 @@ function rgSms(tel,cname,wish){const msg=`[퍼스트바리스타제과제빵학�
 /* 입학원서 링크 (2026-12-07): 과정·금액을 정해 링크를 만들고 상담자가 직접 작성 */
 async function rgLink(btn){const c=rgCalc(),t=LS("gjat");if(!t||admExpired()){rgErr("관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.");return}
  btn.disabled=true;btn.textContent="링크 만드는 중…";const inc=[];c.it.forEach(r=>String(r.inc||"").split(/\s*,\s*/).filter(Boolean).forEach(v=>inc.push(v)));
- try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"rgl",k:t,cname:c.it.map(r=>r.n).join(", "),inc:inc.join(" · "),orig:c.orig,base:c.base,todayOn:RG.today!=="none",extra:rgNum(RG.extra),unit:RG.unit,key:RG.key,m:RG.name.trim(),tel:String(RG.tel||"").replace(/\D/g,"")})}).then(r=>r.json());
+ try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"rgl",k:t,cname:c.it.map(r=>r.n).join(", "),inc:inc.join(" · "),orig:c.orig,base:c.base,todayOn:c.mx?false:RG.today!=="none",extra:c.mx?c.xd:rgNum(RG.extra),unit:c.mx?"won":RG.unit,key:RG.key,m:RG.name.trim(),tel:String(RG.tel||"").replace(/\D/g,"")})}).then(r=>r.json());
   if(!j.ok){btn.disabled=false;btn.textContent="📨 상담자에게 원서 링크 보내기";rgErr(j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":"링크를 만들지 못했어요."));return}
   const nm=RG.name.trim();RG.lurl=j.url;RG.lmsg=`[퍼스트바리스타제과제빵학원 광주점]\n\n${nm?nm+"님, ":""}상담해 주셔서 감사해요.\n아래 링크에서 입학원서를 작성해 보내 주세요.\n\n📝 ${j.url}\n\n· 결제는 계좌 이체 또는 카드(원장님 전화 결제) 중에 고를 수 있어요.\n· 링크는 7일 동안 열려요.\n\n홈페이지 https://firstgj.kr\n☎ 062-714-2605`;
   document.getElementById("regBx").innerHTML=`<h4>📨 원서 링크를 만들었어요</h4><p>상담자에게 보내 주세요. 작성해서 보내면 매출현황·수강등록에 자동으로 들어가고 알림이 와요.</p><div class="selbox"><b>${esc(c.it.map(r=>r.n).join(", "))}</b><small>${esc(nm?nm+" · ":"")}할인 수강료 ${rgWon(c.base)}${RG.today!=="none"?" · 당일 등록 할인 적용":""}</small></div><div class="selbox" style="word-break:break-all"><small>${esc(j.url)}</small></div><button type="button" class="bb kk" data-rg="lshare">💬 카톡·문자로 보내기</button><button type="button" class="bb g" data-rg="lcopy">링크만 복사</button><button type="button" class="bb g" data-rg="close">닫기</button>`}
@@ -1475,8 +1479,8 @@ async function rgLink(btn){const c=rgCalc(),t=LS("gjat");if(!t||admExpired()){rg
 function rgErr(m){const e=document.getElementById("rgErr");if(e)e.textContent=m}
 async function rgSubmit(btn){const c=rgCalc(),tel=RG.tel.replace(/\D/g,"");const ST=stfOn();const t=LS("gjat");if(!ST&&(!t||admExpired())){rgErr("관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.");return}
  btn.disabled=true;btn.textContent="입력하는 중…";
- const disc=[RG.today==="card"?"당일 카드 10%":RG.today==="bank"?"당일 이체 20%":"",c.xd?("추가 "+(RG.unit==="pct"?c.xv+"%":"−"+c.xd.toLocaleString()+"원")):"",c.orig>c.base?"교육청 등록 수강료 "+c.orig.toLocaleString():""].filter(String).join(" · ");
- const body={a:"reg",k:t,name:RG.name.trim(),birth:RG.birth,tel,guard:RG.guard,course:c.it.map(r=>r.n).join(", "),orig:c.orig,base:c.base,today:RG.today==="card"?"카드 10%":RG.today==="bank"?"이체 20%":"",extra:c.xd?(RG.unit==="pct"?c.xv+"%":c.xd+"원"):"",amt:c.fin,pay:RG.pay,days:RG.days.join("·"),times:RG.times.join("·"),wish:(RG.days.join("·")||"")+(RG.times.length?"/"+RG.times.join("·"):""),ch:RG.ch,date:RG.date,agree:1,disc};
+ const disc=[c.mx?"오늘 등록 최대 할인가":"",!c.mx&&RG.today==="card"?"당일 카드 10%":!c.mx&&RG.today==="bank"?"당일 이체 20%":"",c.xd?((c.mx?"최대 할인 ":"추가 ")+(RG.unit==="pct"&&!c.mx?c.xv+"%":"−"+c.xd.toLocaleString()+"원")):"",c.orig>c.base?"교육청 등록 수강료 "+c.orig.toLocaleString():""].filter(String).join(" · ");
+ const body={a:"reg",k:t,name:RG.name.trim(),birth:RG.birth,tel,guard:RG.guard,course:c.it.map(r=>r.n).join(", "),orig:c.orig,base:c.base,today:c.mx?"":RG.today==="card"?"카드 10%":RG.today==="bank"?"이체 20%":"",extra:c.xd?(RG.unit==="pct"&&!c.mx?c.xv+"%":c.xd+"원"):"",amt:c.fin,pay:RG.pay,days:RG.days.join("·"),times:RG.times.join("·"),wish:(RG.days.join("·")||"")+(RG.times.length?"/"+RG.times.join("·"):""),ch:RG.ch,date:RG.date,agree:1,disc};
  if(ST){body.a="streg";body.sp=LS("gjstaffp");body.xv=c.xv;body.unit=RG.unit;body.sk="add";delete body.k}
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify(body)}).then(r=>r.json());
   if(j.ok){RG.res=j;RG.step=3;rgDraw()}else{btn.disabled=false;btn.textContent="등록 완료";rgErr(j.auth===false?(ST?"강사 확인이 풀렸어요. 수강생 탭에서 강사 번호를 다시 넣어 주세요.":"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요."):(j.msg||"입력하지 못했어요. 잠시 후 다시 눌러 주세요."))}}
@@ -1498,6 +1502,7 @@ document.addEventListener("click",e=>{const t=e.target;
  else{const a=x.dataset.rg;
   if(a==="asg"){window.asgOpen(RG.tel,RG.name,RG.days,RG.times);return}/* 자리배정하기 (2026-12-17) */
   if(a==="tdq"){rgTdq();return}
+  if(a==="mx"){RG.mx=RG.mx===false?true:false;rgDraw();return}
   if(a==="tog")RG.open=!RG.open;
   else if(a==="close"){if(RG.step===1&&(RG.name||RG.tel)&&!confirm("작성 중인 입학원서를 닫을까요?"))return;rgClose();return}
   else if(a==="link"){const c=rgCalc();if(!c.it.length)return rgErr("등록 과정을 골라 주세요.");if(!(c.fin>0))return rgErr("최종 수강료를 확인해 주세요.");rgLink(x);return}
@@ -2034,7 +2039,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v387";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v391";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

@@ -175,7 +175,7 @@ function apDraw(p){const W=1080,P=72,F='"Noto Sans KR",system-ui,sans-serif',cv=
   const mw=W-2*P-260;let rest=v,first=true;while(rest){let t=rest;while(t.length>1&&x.measureText(t).width>mw)t=t.slice(0,-1);x.fillText(t,P+250,y);rest=rest.slice(t.length);if(rest){y+=46}first=false}
   y+=30;x.fillStyle="#efe6da";x.fillRect(P,y,W-2*P,2);y+=54};
  sec("학생 정보");kv("이름",String(p.name||"").trim());kv("생년월일",p.birth);kv("연락처",tf(p.tel));kv("보호자 연락처",p.guard?tf(p.guard):"");
- sec("등록 내용");kv("등록 과정",p.course);kv("등록일",p.ymd);kv("원수강료",wn(p.orig));kv("할인 수강료",wn(p.base));kv("당일 등록",p.today);kv("추가 적용",p.extra);kv("최종 수강료",wn(p.amt),true);kv("결제 방법",p.pay);
+ sec("등록 내용");kv("등록 과정",p.course);kv("등록일",p.ymd);kv("교육청 등록 수강료",wn(p.orig));kv("할인 수강료",wn(p.base));kv("당일 등록",p.today);kv("추가 적용",p.extra);kv("최종 수강료",wn(p.amt),true);kv("결제 방법",p.pay);
  sec("수업 희망");kv("희망 요일",p.days);kv("희망 시간대",p.times);
  sec("기타");kv("알게 된 경로",p.ch);kv("담당 강사",p.stf);kv("개인정보 동의",p.agree?("동의함"+(/^\d/.test(String(p.agree))?"":"")):"");
  y+=20;x.textAlign="center";fo(600,30);x.fillStyle="#1d1410";x.fillText("위와 같이 입학을 신청합니다.",W/2,y);y+=56;fo(800,34);x.fillText("신청인  "+String(p.name||"").trim(),W/2,y);x.textAlign="left";
@@ -190,7 +190,7 @@ function apView(i){const p=L[i];if(!p)return;const cv=apDraw(p),u=cv.toDataURL("
 /* 원서 취소 (2026-12-09): 확인 창 → 매출현황 등록결과 '취소' · 수강등록 과목 줄 '취소' */
 /* 입학원서 금액 수정 (2026-12-17): 학생이 금액을 바꿔 보낸 경우 원장님이 최종 수강료를 고쳐요 → 입학원서·매출현황 함께 바뀌어요 */
 function askAmt(i){const p=L[i];if(!p)return;const d=document.createElement("div"),n0=numv(p.amt);d.className="sh";
- const ref=[p.orig?"원수강료 "+won(p.orig):"",p.base?"할인 수강료 "+won(p.base):"",p.today?"당일 "+esc(p.today):"",p.extra?"추가 "+esc(p.extra):""].filter(Boolean).join(" · ");
+ const ref=[p.orig?"교육청 등록 수강료 "+won(p.orig):"",p.base?"할인 수강료 "+won(p.base):"",p.today?"당일 "+esc(p.today):"",p.extra?"추가 "+esc(p.extra):""].filter(Boolean).join(" · ");
  d.innerHTML=`<div><h3>✏️ 금액·결제 수정</h3><p><b>${esc(p.name)}</b> · ${esc(p.course)}<br>학생이 보낸 금액 <b>${esc(won(p.amt))}</b>${ref?"<br><small>"+ref+"</small>":""}</p>
  <label style="display:block;font-weight:800;font-size:14px;margin:4px 0 6px">실제 결제 금액</label><input class="amin" inputmode="numeric" value="${n0?n0.toLocaleString():""}" style="width:100%;box-sizing:border-box;border:2px solid #f3b43c;border-radius:14px;padding:13px;font:inherit;font-size:22px;font-weight:900;text-align:right">
  <p class="amh" style="margin:6px 2px 12px;font-size:13.5px;color:#7a6555"></p>

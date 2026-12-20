@@ -61,7 +61,7 @@ function appBox(){const a=D.app,on=F.app,early=a.early&&a.left>0;
  <a href="https://hakwonjang.github.io/cafe/app.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#c45a2a">앱 체험판 미리 보기 ›</a></div>`}
 function draw(){const c=calc(),ch=(a,v)=>a.includes(v)?' class="on"':"";
  $("app").innerHTML=`<div class="box crs"><h2>등록 과정</h2><b>${esc(D.cname)}</b>${D.inc?`<small>포함: ${esc(D.inc)}</small>`:""}
- <div class="pv">${D.orig>D.base?`<p><span>원수강료</span><del>${won(D.orig)}</del></p>`:""}<p><span>할인 수강료</span><b>${won(D.base)}</b></p>${c.rt?`<p><span>당일 등록 ${F.pay==="card"?"카드":"이체"} ${c.rt*100}% 할인</span><b>−${won(D.base*c.rt)}</b></p>`:""}${c.xd?`<p><span>추가 할인</span><b>−${won(c.xd)}</b></p>`:""}
+ <div class="pv">${D.orig>D.base?`<p><span>교육청 등록 수강료</span><del>${won(D.orig)}</del></p>`:""}<p><span>할인 수강료</span><b>${won(D.base)}</b></p>${c.rt?`<p><span>당일 등록 ${F.pay==="card"?"카드":"이체"} ${c.rt*100}% 할인</span><b>−${won(D.base*c.rt)}</b></p>`:""}${c.xd?`<p><span>추가 할인</span><b>−${won(c.xd)}</b></p>`:""}
  <div class="fin"><b>최종 수강료</b><strong>${won(c.fin)}</strong></div></div>
  ${D.todayOn?`<p style="font-size:12.5px;color:#7a6555;margin:6px 2px 0">당일 등록 할인은 결제 방법에 따라 달라져요. (이체 20% · 카드 10%)</p>`:""}</div>
  <div class="box"><h2>기본 정보</h2>

@@ -96,6 +96,11 @@ function fiOpts(k){const d=fiData(k),L=FI_L[k],o=[];
  if(d.pk.length>1){d.pk.forEach(p=>{const inc=String(p.inc||"").split(/[,，]/).map(x=>x.trim()).filter(Boolean),rs=inc.map(n=>d.cs.find(x=>feeN(x.n)===feeN(n))).filter(Boolean);o.push({lab:(p.rec?"🏆 ":"")+p.n,title:L+" · "+p.n,pk:[p],cs:rs,cst:rs.length?"포함 과정 ("+rs.length+"개)":"",chips:!rs.length,nt:d.nt,lk:FI_LK[k]})});if(d.cs.length)o.push({lab:"과정별 수강료",title:L+" · 과정별 수강료",pk:[],cs:d.cs,cst:"",nt:d.nt,lk:FI_LK[k]})}
  else o.push({lab:L,title:L+" 수강료 안내",pk:d.pk,cs:d.cs,cst:d.pk.length&&d.cs.length?"과정별 수강료":"",chips:true,nt:d.nt,lk:FI_LK[k]});
  return o}
+/* 당일 등록 혜택을 카드에 함께 (2026-12-20 원장님 지시): 보내는 날 기준 날짜 · 앱 수강료 화면과 같은 계산(교육청 등록 수강료 × (100-할인%) · 만 원 단위) · L칸 특별 할인 */
+function fiTd(orig,sp){const m=String(sp||"").split("|"),tp=Math.min(90,Math.max(1,parseInt(m[2])||50)),v=Math.round(orig*(100-tp)/100/10000)*10000;if(!(v>0))return null;const sw=feeNum(m[1]);return {tp,v,sn:m[0]&&sw?String(m[0]).trim():"",sw:m[0]&&sw?sw:0}}
+const FI_TDBIG=p=>p==="카페창업"||p==="취업";
+/* 카드의 '~까지'는 보내는 날 당일 (2026-12-20 원장님 지시) */
+function fiDay(){const d=new Date(Date.now()+9*3600e3);return (d.getUTCMonth()+1)+"월 "+d.getUTCDate()+"일("+"일월화수목금토"[d.getUTCDay()]+")"}
 function fiCanvas(op){const W=1080,P=40,F='"Noto Sans KR",system-ui,sans-serif',cv=document.createElement("canvas");cv.width=W;cv.height=8000;const x=cv.getContext("2d");x.textBaseline="alphabetic";
  const fo=(w,z)=>{x.font=w+" "+z+"px "+F},tw=t=>x.measureText(t).width;
  const rr=(X,Y,w,h,r,fill,stroke,lw)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke()}};
@@ -108,19 +113,22 @@ function fiCanvas(op){const W=1080,P=40,F='"Noto Sans KR",system-ui,sans-serif',
  const dd=new Date(Date.now()+9*3600e3);fo(400,26);x.fillStyle="rgba(255,255,255,.7)";x.fillText(dd.getUTCFullYear()+"년 "+(dd.getUTCMonth()+1)+"월 "+dd.getUTCDate()+"일 기준",52,222);
  let y=290;const CW=W-2*P;
  op.pk.forEach(p=>{const inc=op.chips?String(p.inc||"").split(/[,，]/).map(v=>v.trim()).filter(Boolean):[],w=feeNum(p.w),o=Math.max(feeNum(p.o),w),bx=P,by=y+(p.rec?16:0),ix=bx+36;
-  let h=36+44;fo(500,24);let cy=0,cx=0;const chipPos=[];inc.forEach(c=>{const cwid=tw(c)+32;if(cx+cwid>CW-72&&cx>0){cx=0;cy+=54}chipPos.push([cx,cy,c,cwid]);cx+=cwid+10});if(inc.length)h+=cy+54+16;h+=(o>w?34:0)+62+30;if(p.b)h+=90;
+  let h=36+44;fo(500,24);let cy=0,cx=0;const chipPos=[];inc.forEach(c=>{const cwid=tw(c)+32;if(cx+cwid>CW-72&&cx>0){cx=0;cy+=54}chipPos.push([cx,cy,c,cwid]);cx+=cwid+10});if(inc.length)h+=cy+54+16;h+=62+30;if(p.b)h+=90;
+  const incN=String(p.inc||"").split(/[,，]/).map(v=>v.trim()).filter(Boolean),incR=incN.map(n=>(FEE||[]).find(r=>r.k==="과정"&&feeN(r.n)===feeN(n))).filter(Boolean),pOrig=feeNum(p.o)||(incR.length===incN.length&&incR.length?incR.reduce((a,r)=>a+Math.max(feeNum(r.o),feeNum(r.w)),0):w),td=fiTd(pOrig,p.sp);if(td&&td.sw)h+=96+16;const w2=td&&FI_TDBIG(p.p)?Math.min(td.v,w):w;if(o>w2)h+=34;
   rr(bx,by,CW,h,36,"#fff","#f9c53a",4);
   if(p.rec){fo(800,24);const rw=tw("🏆 "+p.rec)+40;rr(bx+32,by-24,rw,48,24,"#c0392b");x.fillStyle="#fff";x.fillText("🏆 "+p.rec,bx+52,by+8)}
   let yy=by+36+40;fo(900,38);x.fillStyle="#2a1810";x.fillText(p.n,ix,yy);if(p.d){const nx=ix+tw(p.n)+14;fo(700,24);const dw=tw(p.d)+28;rr(nx,yy-32,dw,40,12,"#2a1810");x.fillStyle="#f9c53a";x.fillText(p.d,nx+14,yy-4)}
   yy+=20;if(inc.length){fo(500,24);chipPos.forEach(([cx2,cy2,c,cwid])=>{rr(ix+cx2,yy+cy2,cwid,44,16,"#f4ece1");x.fillStyle="#5a4636";x.fillText(c,ix+cx2+16,yy+cy2+30)});yy+=cy+54+16}
-  if(o>w){fo(500,28);x.fillStyle="#a8968a";del(fiWon(o),ix,yy+28);yy+=34}
-  fo(900,54);x.fillStyle="#2a1810";x.fillText(fiWon(w),ix,yy+56);
-  if(o>w){fo(800,26);const s=fiWon(o-w)+" 할인",sw=tw(s)+40;rr(bx+CW-36-sw,yy+6,sw,56,16,"#fde8e4");x.fillStyle="#c0392b";x.fillText(s,bx+CW-36-sw+20,yy+44)}
+  if(o>w2){fo(500,28);x.fillStyle="#a8968a";del(fiWon(o),ix,yy+28);yy+=34}
+  fo(900,54);x.fillStyle="#2a1810";x.fillText(fiWon(w2),ix,yy+56);
+  if(o>w2){fo(800,26);const s=fiWon(o-w2)+" 할인",sw=tw(s)+40;rr(bx+CW-36-sw,yy+6,sw,56,16,"#fde8e4");x.fillStyle="#c0392b";x.fillText(s,bx+CW-36-sw+20,yy+44)}
   yy+=62+20;if(p.b){rr(ix,yy,CW-72,70,20,"#fff8e6");fo(700,27);x.fillStyle="#7a5200";x.fillText("🎁 "+p.b,ix+24,yy+45);yy+=90}
+  if(td&&td.sw){const bh=96;rr(ix,yy,CW-72,bh,22,"#c0392b");fo(700,25);x.fillStyle="rgba(255,255,255,.9)";x.fillText("🎁 "+fiDay()+"까지 등록 시",ix+26,yy+38);fo(800,28);x.fillStyle="#fff";x.fillText(td.sn,ix+26,yy+76);x.textAlign="right";fo(900,44);x.fillStyle="#ffe08a";x.fillText(fiWon(td.sw),ix+CW-72-26,yy+74);x.textAlign="left";yy+=bh+16}
   y=by+h+28});
  if(op.cs.length){if(op.cst){fo(800,32);x.fillStyle="#2a1810";x.fillText(op.cst,P+8,y+34);y+=58}
-  const rh=96,h=op.cs.length*rh+8;rr(P,y,CW,h,32,"#fff");op.cs.forEach((r,i)=>{const ry=y+4+i*rh,w=feeNum(r.w),o=Math.max(feeNum(r.o),w);fo(800,30);x.fillStyle="#2a1810";const nm=wrap(r.n,CW-330)[0];x.fillText(nm,P+32,ry+46);if(r.d){fo(400,24);x.fillStyle="#8a7666";x.fillText(r.d,P+32,ry+80)}
+  const inPk=/포함/.test(op.cst||""),TD=op.cs.map(r=>inPk||/합격보장/.test(r.n)?null:fiTd(Math.max(feeNum(r.o),feeNum(r.w)),r.sp)),RH=TD.map(t=>96+(t&&t.sw?60:0)),RY=[];let acc=0;RH.forEach(v=>{RY.push(acc);acc+=v});const h=acc+8;rr(P,y,CW,h,32,"#fff");op.cs.forEach((r,i)=>{const rh=RH[i],ry=y+4+RY[i],t=TD[i],w0=feeNum(r.w),w=t&&FI_TDBIG(r.p)?Math.min(t.v,w0):w0,/* 큰 금액에 당일 등록 금액은 카페창업·취업만 (2026-12-20) */o=Math.max(feeNum(r.o),w0);fo(800,30);x.fillStyle="#2a1810";const nm=wrap(r.n,CW-330)[0];x.fillText(nm,P+32,ry+46);if(r.d){fo(400,24);x.fillStyle="#8a7666";x.fillText(r.d,P+32,ry+80)}
    x.textAlign="right";if(o>w){fo(500,24);x.fillStyle="#a8968a";const t=fiWon(o);x.fillText(t,P+CW-32,ry+38);x.fillRect(P+CW-32-tw(t),ry+29,tw(t),2)}fo(900,32);x.fillStyle="#2a1810";x.fillText(fiWon(w),P+CW-32,ry+(o>w?78:62));x.textAlign="left";
+   if(t&&t.sw){const bx2=P+32,bw=CW-64,by2=ry+96;rr(bx2,by2,bw,48,14,"#fdeee6");fo(700,24);x.fillStyle="#c0392b";x.fillText("🎁 "+fiDay()+"까지 등록 시 "+t.sn,bx2+18,by2+33);x.textAlign="right";fo(900,28);x.fillText(fiWon(t.sw),bx2+bw-18,by2+34);x.textAlign="left"}
    if(i<op.cs.length-1){x.fillStyle="#eee3d6";x.fillRect(P+32,ry+rh-1,CW-64,2)}});y+=h+24}
  if(op.lk){rr(P,y,CW,124,32,"#2a1810");fo(900,32);x.fillStyle="#f9c53a";x.fillText("🎁 수료 전 연계 등록 시 20% 할인",P+32,y+52);fo(400,25);x.fillStyle="rgba(255,255,255,.85)";x.fillText("지금 과정이 끝나기 전에 다음 과정을 등록하면 받을 수 있어요.",P+32,y+94);y+=148}
  op.nt.forEach(t=>{fo(500,26);x.fillStyle="#5a4636";wrap("✔ "+t,CW-16).forEach(l=>{x.fillText(l,P+8,y+30);y+=40})});

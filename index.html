@@ -2103,7 +2103,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v449";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v450";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3783,7 +3783,9 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-anpick]");
 .hmat{display:flex;align-items:center;gap:12px;padding:10px}.hmat .ph{width:74px;height:74px}.hmat em{display:inline-block;font-style:normal;background:#2a1810;color:#f9c53a;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;margin-bottom:4px}.hmat b{display:block;font-size:14.5px}.hmat small{display:block;font-size:12.5px;color:var(--sub);word-break:keep-all}
 #v-home .bell{margin-top:2px}
 #v-home .hmat+.label{margin-top:26px}
-#v-home .wrap{padding-bottom:84px}
+#v-home .wrap{padding-bottom:6px}
+.app:has(#v-home.on){padding-bottom:calc(166px + env(safe-area-inset-bottom))}
+body.hfix-on .app{padding-bottom:calc(166px + env(safe-area-inset-bottom))}
 .hfix{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));width:100%;max-width:480px;padding:10px 14px 8px;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:linear-gradient(180deg,rgba(246,241,234,0),var(--bg,#f6f1ea) 32%);z-index:9}
 .hfix a{display:flex;align-items:center;justify-content:center;border-radius:14px;padding:13px 6px;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 4px 12px -4px rgba(42,24,16,.35)}.hfix .o{background:#2a1810;color:#fff}.hfix .f{background:#f9c53a;color:#2a1810}
 body.adm-on .hfix{display:none}
@@ -3793,6 +3795,7 @@ body.adm-on .hfix{display:none}
 <script>
 /* 곧 개강해요: 공지사항의 [모집] 글 (최대 3개) */
 (function(){const E=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const hf=()=>{const v=document.getElementById("v-home");document.body.classList.toggle("hfix-on",!!(v&&v.classList.contains("on")))};addEventListener("hashchange",()=>setTimeout(hf,50));addEventListener("load",hf);setTimeout(hf,0);
  window.hOpenDraw=L=>{const b=document.getElementById("hOpen"),l=document.getElementById("hOpenL");if(!b||!l)return;if(!L||!L.length){b.hidden=true;return}
   l.innerHTML=L.map(n=>`<a class="ho" href="#notice" data-ntgo="${n.id}"><span>${E(String(n.t).replace(/^\s*\[모집\]\s*/,""))}</span><em>모집 중</em></a>`).join("");b.hidden=false};
  if(window.__hOpenL)window.hOpenDraw(window.__hOpenL);

@@ -104,7 +104,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
 .bar a.y{background:var(--butter);color:var(--ink)}
 @media(min-width:560px){.bar{left:50%;right:auto;transform:translateX(-50%);width:520px;border-radius:16px 16px 0 0}}
 .mt2l{font-size:14px;color:#7a6555;line-height:1.65;margin:0 0 16px}.mt2{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 10px rgba(42,24,16,.06)}.mt2 img{width:100%;height:190px;object-fit:cover;display:block}.mt2 .tx{padding:14px 16px 16px}.mt2 b{font-size:16.5px}.mt2 .vs{display:flex;gap:8px;margin-top:10px}.mt2 .vs div{flex:1;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45}.mt2 .vs .us{background:#fff6dd;border:1px solid #f3d39a}.mt2 .vs .them{background:#f4f1ee;color:#8a7a6c}.mt2 .vs small{display:block;font-weight:900;font-size:11px;margin-bottom:2px}.mt2 p{margin:6px 0 0;font-size:13.5px;color:#7a6555;line-height:1.6}
-</style>
+/* 2026-12-21 아래 고정 버튼 홈과 통일 */.ub{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:20;width:100%;max-width:480px;padding:12px 14px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:44px 1fr 1fr 44px;gap:8px;background:linear-gradient(180deg,transparent,var(--cream,var(--cr,#f6f1ea)) 30%)}.ub a{display:flex;align-items:center;justify-content:center;border-radius:14px;min-height:44px;padding:0 6px;font-weight:900;font-size:14px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(42,24,16,.35)}.ub .o{background:#2a1810;color:#fff}.ub .f{background:#f9c53a;color:#2a1810}.ub .ic{background:#fff;color:#2a1810;border:1.5px solid #e6d8c6;box-shadow:none}.ub .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}/* 큰 제목 26·구역 19 */h1{font-size:26px!important}h2{font-size:19px!important}</style>
 </head>
 <body>
 
@@ -207,9 +207,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;padding:10px 0 26px}
 
 <footer>퍼스트바리스타제과제빵학원 광주점<br>우리는 정확한 방향을 제시하고 성공을 돕습니다</footer>
 
-<nav class="bar">
- <a class="y" href="https://app.firstgj.kr/?from=visit">🏠 홈으로</a>
-</nav>
+<nav class="ub"><a class="ic" href="tel:0627142605" aria-label="전화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a class="o" href="ask.html?t=online&from=visit">💬 온라인 상담</a><a class="f" href="ask.html?t=fee&from=visit">💰 수강료 조회</a><a class="ic" href="https://app.firstgj.kr/?from=visit" aria-label="홈으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a></nav>
 
 <script>
 (function(){

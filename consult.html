@@ -227,7 +227,7 @@ function card(it,i){
  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none">${it.ended?`<span class="pill" style="background:#f1efe8;color:#444441">⛔ 종료</span>`:it.trial&&it.st==="무료 체험"?`<span class="pill" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험</span>`:`<span class="pill ${pc(it.st)}" data-qe="${i}" style="cursor:pointer">${esc(it.st||"-")}</span>`}${it.ended?"":`<button type="button" data-qe="${i}" style="border:1.5px solid #f3b43c;background:#fff4dc;color:#5a3d00;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">✏️ 수정</button>`}</div></div>${it.ended?`<div style="font-size:12px;color:#5f5e5a;margin-top:4px">${esc(it.ended)}</div>`:""}
  ${it.memoF?`<div class="memo"><small>${it.vsf?"방문 상담 신청서 응답":(it.fms?"FMS":"접수")+" 메모 "+esc(md(it.memoAt))}</small><br>${esc(String(it.memoF).slice(0,300))}</div>`:""}
  ${app?`<div class="memo"><small>앱에 기록한 내용</small>${app}</div>`:""}
- <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><a href="${esc(smsHref(it))}" data-sm="${i}">💬 문자</a>${it.ended?"":``}<button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>${it.ended?"":`<div class="acts" style="margin-top:6px"><button type="button" data-tdl="${i}" style="flex:1;background:#fff4dc;border-color:#f3b43c;color:#5a3d00;white-space:nowrap">📞 오늘 등록 할인</button><button type="button" data-tde="${i}" style="flex:1;background:#fdeee6;border-color:#e8a08a;color:#8a2a1a;white-space:nowrap">🤔 고민 중 이벤트</button></div>`}
+ <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><a href="${esc(smsHref(it))}" data-sm="${i}">💬 문자</a>${it.ended?"":``}<button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>${it.ended?"":`<div class="acts" style="margin-top:6px"><button type="button" data-tdl="${i}" style="flex:1;background:#fff4dc;border-color:#f3b43c;color:#5a3d00;white-space:nowrap">📞 오늘 등록 할인</button><button type="button" data-tde="${i}" style="flex:1;background:#fdeee6;border-color:#e8a08a;color:#8a2a1a;white-space:nowrap">🤔 고민 중 이벤트</button></div><div class="acts" style="margin-top:6px"><button type="button" data-vso="${i}" style="flex:1;background:#eef6ee;border-color:#9fd3b0;color:#1d6b3a;white-space:nowrap">🏫 방문 후 안내</button></div>`}
  <form class="ed" data-f="${i}">
  <div class="row2"><div><label>진행상태</label><select name="st">${opt(ST,ST.indexOf(it.st)>-1?it.st:"")}</select></div><div><label>상담 날짜</label><input type="date" name="d" value="${esc(it.d||"")}"></div></div>
  <label>상담 시간</label><select name="t">${opt(TM,String(it.t||"").slice(0,5))}</select>
@@ -390,6 +390,31 @@ function tdeOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.lengt
    catch(_){b.disabled=false;b.textContent="이벤트 링크 만들기";toast("인터넷 연결을 확인해 주세요")}}});
  document.body.appendChild(d)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tde]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.tde];if(it)tdeOpen(it)},true);
+/* 🏫 방문 후 안내 (2026-12-21 원장님 지시): 방문 상담 후 '생각해 볼게요' 하신 분께 — 오늘 등록 최대 할인 vs 내일부터 카드·이체 할인, 최소 차이 금액 자동 계산 */
+function vsoMax(r){const w=smNum(r.w),spm=String(r.sp||"").split("|"),spw=smNum(spm[1]);if(/합격보장/.test(r.n))return w;if(spm[0]&&spw)return Math.min(spw,w)||spw;const tp=Math.min(90,Math.max(1,parseInt(spm[2])||50));const fo=x=>Math.max(smNum(x.o),smNum(x.w));let o=0;if(r.k==="패키지"){const nn=x=>String(x||"").replace(/\s/g,"");const inc=String(r.inc||"").split(/[,，]/).map(x=>x.trim()).filter(Boolean),rs=inc.map(n=>(FEEL||[]).find(x=>x.k==="과정"&&nn(x.n)===nn(n))).filter(Boolean);o=smNum(r.o)||(rs.length===inc.length&&rs.length?rs.reduce((a,x)=>a+fo(x),0):w)}else o=fo(r);const v=Math.round(o*(100-tp)/100/10000)*10000;return v>0?Math.min(v,w):w}
+function vsoText(it,rows){const cafe=rows.some(r=>/카페\s*창업/.test(r.n)),today=rows.reduce((a,r)=>a+vsoMax(r),0),tm=rows.reduce((a,r)=>a+Math.round(smNum(r.w)*.8),0)+(cafe?1980000:0),df=tm-today,man=Math.floor(df/100000)*10;
+ const save=man>0?"오늘 등록하시면\n최소 "+man.toLocaleString()+"만 원 이상을 아끼실 수 있습니다.\n\n":"";
+ const head="안녕하세요, "+(it.n||"")+"님.\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n오늘 상담 오셔서 감사합니다.\n";
+ const tail="결정하신 마음이 있다면\n오늘 안에 연락 주세요.\n전화로도 등록 가능합니다.\n\n▶ 홈페이지\nhttps://firstgj.kr\n\n☎ 062-714-2605";
+ const body=cafe?"창업은 큰 결정이라 충분히 고민하시는 게 당연하죠.\n\n다만 두 가지만 꼭 챙겨 드리고 싶어요.\n\n✔ 오늘 등록 시\n· 상담 때 안내드린 최대 할인 혜택 적용\n· 카페 관리 앱 무료 지원\n\n✔ 내일부터 등록 시\n· 카드·이체 기본 할인만 적용\n· 카페 관리 앱 198만 원 별도\n\n":"충분히 고민하시는 게 당연하죠.\n\n다만 한 가지만 꼭 챙겨 드리고 싶어요.\n\n✔ 오늘 등록 시\n상담 때 안내드린 최대 할인 혜택 적용\n\n✔ 내일부터 등록 시\n카드·이체 기본 할인만 적용\n\n";
+ return {t:head+body+save+tail,today:today,tm:tm,df:df,cafe:cafe}}
+function vsoOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.length!==11){toast("휴대폰 번호가 없어서 보낼 수 없어요");return}
+ const L=(FEEL||[]).filter(r=>(r.k==="과정"||r.k==="패키지")&&smNum(r.w)>0);if(!L.length){toast("수강료를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요");return}
+ const ps=[...new Set(L.map(r=>r.p))],key=smKey(it.subj||""),sel=new Set(),W=v=>Math.round(v/10000).toLocaleString()+"만 원";
+ const d=document.createElement("div");d.className="sh";
+ d.innerHTML=`<div style="max-height:88vh;overflow:auto"><h3>🏫 방문 후 안내 · ${esc(it.n||"")} 님</h3><p style="background:#eef6ee;border-radius:10px;padding:8px 10px;font-weight:700;color:#1d6b3a">방문 상담 후 생각해 보신다는 분께 · 오늘 등록 최대 할인 vs 내일부터 카드·이체 할인</p><p>상담한 과정을 골라 주세요. 최소 차이 금액이 자동으로 들어가요.</p>
+ ${ps.map(p=>`<details${smKey0(p)===key?" open":""} style="margin-bottom:8px;border:1.5px solid #e6d8c6;border-radius:12px;padding:8px 10px"><summary style="font-weight:800;cursor:pointer">${esc(p)}</summary>${L.filter(r=>r.p===p).map(r=>`<label style="display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:14.5px"><input type="checkbox" data-tk="${esc(r.p+"|"+r.n)}" style="width:20px;height:20px;flex:none"><span>${esc(r.n)}${r.k==="패키지"?" <small style='color:#7a6555'>(패키지)</small>":""}</span></label>`).join("")}</details>`).join("")}
+ <div class="vsr" style="display:none;margin:10px 0"><p class="vsn" style="font-weight:700;color:#1d6b3a;margin:0 0 6px;font-size:13.5px;line-height:1.5"></p><textarea style="width:100%;min-height:300px;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:14.5px"></textarea></div>
+ <button class="o" data-k="send" style="display:none;text-align:center;background:#2a1810;border-color:#2a1810;color:#fff">💬 문자 보내기</button>
+ <button class="x" data-k="x">닫기</button></div>`;
+ const upd=()=>{const rows=L.filter(r=>sel.has(r.p+"|"+r.n)),box=d.querySelector(".vsr"),sb=d.querySelector('[data-k="send"]');if(!rows.length){box.style.display="none";sb.style.display="none";return}
+  const x=vsoText(it,rows);d.querySelector("textarea").value=x.t;d.querySelector(".vsn").textContent="오늘 "+W(x.today)+" · 내일부터 이체 "+W(x.tm)+(x.cafe?" (앱 198만 원 포함)":"")+" → 차이 "+W(Math.max(0,x.df));box.style.display="block";sb.style.display="block"};
+ d.addEventListener("change",e=>{const c=e.target.closest("[data-tk]");if(c){c.checked?sel.add(c.dataset.tk):sel.delete(c.dataset.tk);upd()}});
+ d.addEventListener("click",e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
+  if(k==="x"){d.remove();return}
+  if(k==="send"){const ta=d.querySelector("textarea");d.remove();location.href="sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(ta.value);return}});
+ document.body.appendChild(d)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vso]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.vso];if(it)vsoOpen(it)},true);
 </script>
 
 <style>

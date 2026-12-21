@@ -745,18 +745,18 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 
   <div class="wrap">
     <div id="stuAsk" class="stuask" hidden><a class="bell" href="#student" id="stuAskGo"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="tx"><b>수강생이세요?</b><small>수강생 탭에서 내 수업을 확인하세요!</small></span><span class="ar">›</span></a><button type="button" id="stuAskX" aria-label="닫기">✕</button></div>
-    <div class="hsec" id="purL"><h2>수강 목적별 교육 과정</h2><p>수강 목적에 따라 교육 방향이 달라집니다</p></div>
-    <div class="grid np" id="picks"></div>
-    <div class="hsec"><h2>기본 교육 과정</h2><p>수업 방향을 결정하기 위한 첫 걸음</p></div>
+    <a class="bell" href="#notice" id="bell"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><i></i></span><span class="tx"><b>학원 소식</b><small id="nLatest">공지사항 · 새 소식 알림 받기</small></span><span class="ar">›</span></a>
+    <div class="hsec" id="basL"><h2>기본 교육 과정</h2><p>수업 방향을 결정하기 위한 첫 걸음</p></div>
     <div class="hflow"><span>기초 실습</span><em>›</em><span>적성 확인</span><em>›</em><span>방향 상담</span></div>
     <div class="hfr">
       <a class="hfi" href="field.html?f=b"><span class="ph" style="background-image:url(im-cert.webp)"></span><span class="tx"><b>바리스타</b><small>커피 기초를 직접 해 보며<br>나에게 맞는 방향 찾기</small></span><i>›</i></a>
       <a class="hfi" href="field.html?f=p"><span class="ph" style="background-image:url(im-baking.webp)"></span><span class="tx"><b>제과제빵</b><small>디저트·빵 기초를 만들어 보며<br>나에게 맞는 방향 찾기</small></span><i>›</i></a>
     </div>
+    <div class="hsec" id="purL"><h2>수강 목적별 교육 과정</h2><p>수강 목적에 따라 교육 방향이 달라집니다</p></div>
+    <div class="grid np" id="picks"></div>
     <div id="hOpen" hidden><div class="hsec"><h2>🗓️ 곧 개강해요</h2><p>자리가 차면 다음 달로 넘어가요</p></div><div class="hcard" id="hOpenL"></div></div>
     <div class="hsec"><h2>퍼스트에서만 사용할 수 있는 재료</h2><p>재료가 다르면 맛과 결과가 달라요</p></div>
     <div class="hcard hmat"><span class="ph" style="background-image:url(im-pf3152e60.webp)"></span><span><em>광주 학원 유일</em><b>엘르앤비르 고메버터 · 프랑스 밀가루</b><small>일반 학원에서는 쓰지 못하는 재료로 수업해요</small></span></div>
-    <a class="bell" href="#notice" id="bell"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><i></i></span><span class="tx"><b>학원 소식</b><small id="nLatest">공지사항 · 새 소식 알림 받기</small></span><span class="ar">›</span></a>
     <div class="label"><h2>오늘의 한 장</h2><span id="tdDate"></span></div>
     <div class="tday" id="tday"></div><div class="tdots" id="tdots"></div>
     <a class="visit" href="book.html?from=gjapp">
@@ -2107,7 +2107,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v445";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v447";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3777,7 +3777,7 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-anpick]");
 <style>
 /* 홈 정리 (2026-12-21 원장님 승인 정리안) */
 .hproof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.hproof div{background:rgba(255,255,255,.13);border-radius:12px;padding:8px 4px;text-align:center;backdrop-filter:blur(2px)}.hproof b{display:block;font-size:18px;font-weight:900;color:#f9c53a}.hproof small{font-size:11.5px;opacity:.92}
-.hsec{margin:22px 2px 12px}#purL{margin-top:6px}.hsec h2{font-size:19px;margin:0 0 3px}.hsec p{margin:0;font-size:13.5px;color:var(--sub)}
+.hsec{margin:22px 2px 12px}#basL{margin-top:22px}.hsec h2{font-size:19px;margin:0 0 3px}.hsec p{margin:0;font-size:13.5px;color:var(--sub)}
 #picks.np{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}#picks.np .pick{grid-column:span 2;min-height:118px;padding:12px;border-radius:18px}#picks.np .pick:nth-child(-n+2){grid-column:span 3;min-height:140px}
 #picks.np .pick strong{font-size:18px}#picks.np .pick:nth-child(n+3) strong{font-size:16px}#picks.np .pick div span{font-size:11.5px;line-height:1.35}#picks.np .pick .go{display:none}
 .hflow{display:flex;align-items:center;gap:6px;margin:-4px 2px 12px;flex-wrap:wrap}.hflow span{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800}.hflow em{font-style:normal;color:#c8b8a8;font-weight:900}
@@ -3785,7 +3785,7 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-anpick]");
 .hfi .ph,.hmat .ph{width:84px;height:84px;border-radius:12px;flex:none;background:center/cover}.hfi .tx{flex:1;min-width:0}.hfi b{display:block;font-size:18px;font-weight:900}.hfi small{display:block;font-size:14px;line-height:1.5;color:#5a4636;margin-top:3px;word-break:keep-all}.hfi i{font-style:normal;color:#c8b8a8;font-size:20px;padding-right:4px}
 .hcard{background:var(--card);border-radius:16px;padding:6px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.hcard a.ho{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px}.hcard a.ho:first-child{border-top:0}.hcard a.ho em{font-style:normal;background:#fdeee6;color:#c0392b;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;white-space:nowrap}
 .hmat{display:flex;align-items:center;gap:12px;padding:10px}.hmat .ph{width:74px;height:74px}.hmat em{display:inline-block;font-style:normal;background:#2a1810;color:#f9c53a;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;margin-bottom:4px}.hmat b{display:block;font-size:14.5px}.hmat small{display:block;font-size:12.5px;color:var(--sub);word-break:keep-all}
-#v-home .bell{margin-top:22px}
+#v-home .bell{margin-top:2px}
 #v-home .wrap{padding-bottom:84px}
 .hfix{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));width:100%;max-width:480px;padding:10px 14px 8px;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:linear-gradient(180deg,rgba(246,241,234,0),var(--bg,#f6f1ea) 32%);z-index:9}
 .hfix a{display:flex;align-items:center;justify-content:center;border-radius:14px;padding:13px 6px;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 4px 12px -4px rgba(42,24,16,.35)}.hfix .o{background:#2a1810;color:#fff}.hfix .f{background:#f9c53a;color:#2a1810}

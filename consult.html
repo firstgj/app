@@ -407,14 +407,43 @@ function vsoOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.lengt
  ${ps.map(p=>`<details${smKey0(p)===key?" open":""} style="margin-bottom:8px;border:1.5px solid #e6d8c6;border-radius:12px;padding:8px 10px"><summary style="font-weight:800;cursor:pointer">${esc(p)}</summary>${L.filter(r=>r.p===p).map(r=>`<label style="display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:14.5px"><input type="checkbox" data-tk="${esc(r.p+"|"+r.n)}" style="width:20px;height:20px;flex:none"><span>${esc(r.n)}${r.k==="패키지"?" <small style='color:#7a6555'>(패키지)</small>":""}</span></label>`).join("")}</details>`).join("")}
  <div class="vsr" style="display:none;margin:10px 0"><p class="vsn" style="font-weight:700;color:#1d6b3a;margin:0 0 6px;font-size:13.5px;line-height:1.5"></p><textarea style="width:100%;min-height:300px;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:14.5px"></textarea></div>
  <button class="o" data-k="send" style="display:none;text-align:center;background:#2a1810;border-color:#2a1810;color:#fff">💬 문자 보내기</button>
+ <div class="vsimw" style="display:none;margin:10px 0"><img class="vsim" style="width:100%;border-radius:14px;border:1.5px solid #e6d8c6"></div>
+ <button class="o" data-k="img" style="display:none;text-align:center;background:#1d6b3a;border-color:#1d6b3a;color:#fff">🖼 비교 이미지 보내기</button>
  <button class="x" data-k="x">닫기</button></div>`;
  const upd=()=>{const rows=L.filter(r=>sel.has(r.p+"|"+r.n)),box=d.querySelector(".vsr"),sb=d.querySelector('[data-k="send"]');if(!rows.length){box.style.display="none";sb.style.display="none";return}
-  const x=vsoText(it,rows);d.querySelector("textarea").value=x.t;d.querySelector(".vsn").textContent="오늘 "+W(x.today)+" · 내일부터 이체 "+W(x.tm)+(x.cafe?" (앱 198만 원 포함)":"")+" → 차이 "+W(Math.max(0,x.df));box.style.display="block";sb.style.display="block"};
+  const x=vsoText(it,rows);d.querySelector("textarea").value=x.t;d.querySelector(".vsn").textContent="오늘 "+W(x.today)+" · 내일부터 이체 "+W(x.tm)+(x.cafe?" (앱 198만 원 포함)":"")+" → 차이 "+W(Math.max(0,x.df));box.style.display="block";sb.style.display="block";try{d._img=vsoImg(it,rows,x);d.querySelector(".vsim").src=d._img;d.querySelector(".vsimw").style.display="block";d.querySelector('[data-k="img"]').style.display="block"}catch(_){}};
  d.addEventListener("change",e=>{const c=e.target.closest("[data-tk]");if(c){c.checked?sel.add(c.dataset.tk):sel.delete(c.dataset.tk);upd()}});
  d.addEventListener("click",e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
   if(k==="x"){d.remove();return}
-  if(k==="send"){const ta=d.querySelector("textarea");d.remove();location.href="sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(ta.value);return}});
+  if(k==="img"){vsoShare(d._img,it);return}
+  if(k==="send"){const ta=d.querySelector("textarea");location.href="sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(ta.value);toast("문자를 보낸 뒤 '비교 이미지 보내기'로 이미지도 보내 주세요");return}});
  document.body.appendChild(d)}
+/* 오늘 등록 vs 내일 이후 비교 이미지 (2026-12-21 원장님 지시) */
+function vsoImg(it,rows,x){const W=720,c=document.createElement("canvas"),g=c.getContext("2d"),F='"Noto Sans KR",system-ui,sans-serif';c.width=W;c.height=1000;
+ const M=v=>Math.round(v/10000).toLocaleString()+"만 원",card=rows.reduce((a,r)=>a+Math.round(smNum(r.w)*.9),0)+(x.cafe?1980000:0),man=Math.floor(x.df/100000)*10;
+ const rr=(X,Y,w,h,r,fill,st,lw)=>{g.beginPath();g.moveTo(X+r,Y);g.arcTo(X+w,Y,X+w,Y+h,r);g.arcTo(X+w,Y+h,X,Y+h,r);g.arcTo(X,Y+h,X,Y,r);g.arcTo(X,Y,X+w,Y,r);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||3;g.stroke()}};
+ const T=(t,X,Y,sz,col,wt,al)=>{g.font=(wt||400)+" "+sz+"px "+F;g.fillStyle=col;g.textAlign=al||"left";g.fillText(t,X,Y)};
+ const fit=(t,max,sz,wt)=>{g.font=(wt||400)+" "+sz+"px "+F;while(g.measureText(t).width>max&&t.length>2)t=t.slice(0,-2)+"…";return t};
+ g.fillStyle="#f6f1ea";g.fillRect(0,0,W,1000);const gr=g.createLinearGradient(0,0,W,190);gr.addColorStop(0,"#3a2216");gr.addColorStop(1,"#7a4a2a");g.fillStyle=gr;g.fillRect(0,0,W,190);
+ T("퍼스트바리스타제과제빵학원 광주점",36,60,20,"rgba(255,255,255,.8)");T(fit((it.n||"")+"님 등록 혜택 비교",W-72,38,800),36,112,38,"#fff",800);T("오늘 등록 vs 내일 이후 등록",36,152,22,"rgba(255,255,255,.9)");
+ rr(28,214,W-56,62,20,"#fff");T(fit("상담 과정 · "+rows.map(r=>r.n).join(", "),W-100,22,700),50,254,22,"#2a1810",700);
+ const cy=298,ch=x.cafe?372:332,cw=(W-56-16)/2,lx=28,rx=28+cw+16;
+ rr(lx,cy,cw,ch,22,"#f2fbf5","#1d6b3a",4);rr(rx,cy,cw,ch,22,"#fbf8f4","#d8c6b6",3);
+ g.font="800 22px "+F;rr(lx+22,cy+22,Math.min(cw-44,g.measureText("✔ 오늘 등록 혜택").width+28),44,12,"#1d6b3a");T("✔ 오늘 등록 혜택",lx+36,cy+52,22,"#fff",800);
+ g.font="800 22px "+F;rr(rx+22,cy+22,Math.min(cw-44,g.measureText("내일 이후 등록 혜택").width+28),44,12,"#b9a493");T("내일 이후 등록 혜택",rx+36,cy+52,22,"#fff",800);
+ rr(lx+22,cy+84,cw-44,46,12,"#1d6b3a");T("🎁 최대 할인 적용 가능",lx+cw/2,cy+115,21,"#fff",800,"center");
+ rr(rx+22,cy+84,cw-44,46,12,"#fbe3df","#b23a2a",2);T("최대 할인 적용 불가",rx+cw/2,cy+115,21,"#b23a2a",800,"center");
+ let y=cy+168;T("● 최대 할인 혜택 적용",lx+24,y,20,"#1d6b3a",700);T("· 카드·이체 기본 할인만",rx+24,y,20,"#5a4030",500);
+ if(x.cafe){y+=36;T("● 카페 관리 앱 무료",lx+24,y,20,"#1d6b3a",700);T("✕ 카페 관리 앱 198만 원",rx+24,y,20,"#b23a2a",700)}
+ y+=52;T("등록 금액",lx+24,y,20,"#7a6555");T("이체 시",rx+24,y,20,"#7a6555");
+ y+=52;T(M(x.today),lx+24,y,42,"#2a1810",900);T(M(x.tm),rx+24,y,32,"#7a6555",800);
+ T("카드 시 "+M(card),rx+24,y+36,19,"#7a6555");
+ let sy=cy+ch+22;if(man>0){rr(28,sy,W-56,150,22,"#c0392b");T("오늘 등록하시면",W/2,sy+52,23,"rgba(255,255,255,.92)",500,"center");T("최소 "+man.toLocaleString()+"만 원 이상 절약",W/2,sy+112,46,"#fff",900,"center");sy+=150}
+ T("※ 상담 때 안내드린 금액 기준이에요.",W/2,sy+52,19,"#7a6555",400,"center");T("☎ 062-714-2605 · firstgj.kr",W/2,sy+84,19,"#7a6555",400,"center");
+ const H=sy+112,o=document.createElement("canvas");o.width=W;o.height=H;o.getContext("2d").drawImage(c,0,0);return o.toDataURL("image/jpeg",.92)}
+async function vsoShare(u,it){if(!u){toast("이미지를 만들지 못했어요");return}try{const b=await (await fetch(u)).blob(),f=new File([b],"등록혜택비교_"+(it.n||"")+".jpg",{type:"image/jpeg"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"등록 혜택 비교"});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=u;a.download="등록혜택비교_"+(it.n||"")+".jpg";document.body.appendChild(a);a.click();a.remove();toast("이미지를 저장했어요 · 문자나 카톡에서 첨부해 보내 주세요")}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vso]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.vso];if(it)vsoOpen(it)},true);
 </script>
 

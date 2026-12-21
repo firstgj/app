@@ -8,6 +8,9 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#f6f1ea;color:#2a1a10;word-break:keep-all}
 .w{max-width:520px;margin:0 auto}
+/* 태블릿 (2026-12-21): 화면이 넓으면 신청서 전체를 크게 */
+@media(min-width:700px){.w{max-width:720px;zoom:1.4}}
+@media(min-width:1000px){.w{max-width:760px;zoom:1.55}}
 .top{background:linear-gradient(135deg,#3a2216,#7a4a2a);color:#fff;padding:22px 20px 24px}
 .top small{opacity:.75;font-size:12px}.top h1{margin:6px 0 6px;font-size:22px}.top p{margin:0;font-size:13px;opacity:.9;line-height:1.55}
 .bk{display:inline-block;color:#fff;opacity:.8;font-size:13px;text-decoration:none;margin-bottom:8px}

@@ -723,6 +723,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 <style>.tdqg2 .mxb{display:block;width:100%;margin-top:8px;border:1.5px solid #1d6b3a;background:#fff;color:#1d6b3a;border-radius:10px;padding:9px;font:inherit;font-weight:800;font-size:14px}.tdqg2 .mxb.on{background:#1d6b3a;color:#fff}.mxn{background:#e9f6ee;color:#1d6b3a;border-radius:10px;padding:9px 12px;font-size:12.5px;margin:10px 0}</style>
 <style>.tdv .tdqc{background:#fff;border-radius:10px;padding:8px 10px;margin-bottom:4px;text-align:left}.tdv .tdqc p{margin:0 0 4px;font-size:12px;color:#8a6a55}.tdv .tdqc div{display:flex;justify-content:space-between;font-size:13px;color:#8a7a6e}.tdv .tdqc del,.fee .ls .tdv .tdqc del{color:#a8968a;font-weight:700}.tdv .tdqar{color:#c0392b;font-size:15px;margin:0 0 4px}.tdv .tdqe{display:inline-block;font-style:normal;background:#ffe08a;color:#8a2a1a;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;margin-top:4px}</style>
 <style>/* 패키지 수강료 줄 맞춤 (2026-12-20): 금액 칸 너비를 고정해 할인 표시 위치가 같게 */.tier .pr{flex-wrap:wrap}.tier .pr small{flex-basis:100%}.tier .pr>span{display:flex;align-items:baseline;justify-content:flex-end;flex-wrap:nowrap;margin-left:auto}.tier .pr strong{display:inline-block;min-width:4.7em;text-align:right;white-space:nowrap}.tier .pr del,.tier .pr .pct{white-space:nowrap}.sum p.me{align-items:center;gap:6px}.sum p.me>span:first-child{white-space:nowrap;flex-shrink:0}.sum p.me .mew{display:flex;align-items:center;gap:5px;white-space:nowrap}.sum p.me .pct{white-space:nowrap;margin:0}.sum p.me .mev{display:inline-block;text-align:right;font-weight:900;white-space:nowrap}.sum p.me{font-size:14.5px;flex-wrap:nowrap}.fee .sub .sum p.me{font-size:14px}.fee .sub .sum p.me .mew,.fee .sub .sum p.me .mev{font-size:16px!important}.sum p.me .pct{font-size:10.5px!important;padding:0 4px!important}.sum p.me .mew{margin-left:auto}</style>
+<style>/* 큰 제목 24·세부 과목 구역 제목 아이콘 (2026-12-21) */@media(max-width:699px){#v-detail .dhead h2{font-size:24px!important}.ghd h2{font-size:24px!important}.gw h3{font-size:15.5px!important}}.gw h3 .gic{display:inline-flex;width:17px;height:17px;margin-right:5px;vertical-align:-2px;color:#8a4b2a;font-style:normal}.gw h3 .gic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}</style>
 <style>/* 세부 과목 화면 아래 버튼 홈과 같게 (2026-12-21) */@media(max-width:699px){.gask{gap:10px!important;padding-left:14px!important;padding-right:14px!important;background:linear-gradient(180deg,rgba(246,241,234,0),#f6f1ea 32%)!important;backdrop-filter:none!important;border-top:0!important}.gask a{padding:11px 6px!important;font-size:14px!important;box-shadow:0 4px 12px -4px rgba(42,24,16,.35)}}</style>
 <style>/* 과정 화면 아래 버튼 홈과 같게 (2026-12-21) */@media(max-width:699px){.cask{bottom:66px!important;gap:10px!important;padding:10px 14px 8px!important;background:linear-gradient(180deg,rgba(246,241,234,0),var(--bg,#f6f1ea) 32%)!important;backdrop-filter:none!important;border-top:0!important}.cask a{padding:11px 6px!important;font-size:14px!important;box-shadow:0 4px 12px -4px rgba(42,24,16,.35)}}</style>
 <style>/* 교육 과정 화면 구역 제목·카드 제목 홈과 맞춤 (2026-12-21) */@media(max-width:699px){#v-detail .card h3{font-size:15.5px!important;gap:5px!important}#v-detail .card h3 i{width:17px!important;height:17px!important;border-radius:0!important;background:none!important;color:#8a4b2a!important}#v-detail .card.lock h3 i{color:#d9822b!important}#v-detail .card h3 i svg{width:17px!important;height:17px!important;stroke-width:2.1!important}#v-detail .cbd b{font-size:15px!important}}</style>
@@ -1675,8 +1676,8 @@ const GMI=[["흑임자 마들렌 · 황치즈 마들렌","madeleine","반죽 휴
   s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
   <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(im-ipsi.webp)"><span class="gtg">입시 · 정보 코칭</span><h2>${xe(t)}</h2><p>협약 대학 입시 설명회와 원장이 꾸준히 챙기는 입시 정보</p></div>
   <div class="gw"><div class="ginf"><div><b>6개</b>협약 대학</div><div><b>매년</b>입시 설명회</div><div><b>꾸준히</b>정보 코칭</div><div><b>연습</b>면접 준비</div></div>
-  <h3>협약 대학</h3><div class="ccu">${UN.map(x=>`<span>${xe(x)}</span>`).join("")}</div>
-  <h3>이렇게 도와드려요</h3>${HP.map(x=>`<div class="git"><div class="gph cpi">${x[0]}</div><div><b>${xe(x[1])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>협약 대학</h3><div class="ccu">${UN.map(x=>`<span>${xe(x)}</span>`).join("")}</div>
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>이렇게 도와드려요</h3>${HP.map(x=>`<div class="git"><div class="gph cpi">${x[0]}</div><div><b>${xe(x[1])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
   <div class="ccn">학교·학과 선택과 전형 결과는 각 대학 입학처와 입시 설명회에서 정확하게 안내받으실 수 있어요.</div>
   <p class="gnt">올해 입시 설명회 일정은 상담 때 안내해 드려요</p>${gAsk(t)}${A?`<button type="button" class="gsh">📤 상담용 이미지 보내기</button><a class="gsv" href="${GMC[t]}" download="${xe(t.replace(/\s/g,""))}_교육과정.jpg">이미지 저장</a>`:""}</div></div></div>`;
   s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx")){close(false);return}const b=e.target.closest(".gsh");if(b)share(t,b)});
@@ -1688,8 +1689,8 @@ const GMI=[["흑임자 마들렌 · 황치즈 마들렌","madeleine","반죽 휴
   s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
   <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(im-startup.webp)"><span class="gtg">카페 창업</span><h2>${xe(t)}</h2><p>혼자서 직접 생산하고 운영할 수 있게, 메뉴부터 매장 운영까지</p></div>
   <div class="gw"><div class="ginf"><div><b>3개월</b>기간</div><div><b>7시간</b>하루</div><div><b>종일</b>수업</div><div><b>연 4회</b>개강</div></div>
-  <h3>이렇게 배워요</h3>${ST.map(x=>`<div class="git"><div class="gph cpi">${x[0]}</div><div><b>${xe(x[1])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
-  <h3>이 과정을 마치면</h3><div class="ggt">${OK.map(x=>`<div><i>✓</i>${xe(x)}</div>`).join("")}</div>
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>이렇게 배워요</h3>${ST.map(x=>`<div class="git"><div class="gph cpi">${x[0]}</div><div><b>${xe(x[1])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i>이 과정을 마치면</h3><div class="ggt">${OK.map(x=>`<div><i>✓</i>${xe(x)}</div>`).join("")}</div>
   <p class="gnt">수강료와 개강 일정은 상담 때 안내해 드려요</p>${gAsk(t)}</div></div></div>`;
   s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx"))close(false)});
   document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
@@ -1700,8 +1701,8 @@ const GMI=[["흑임자 마들렌 · 황치즈 마들렌","madeleine","반죽 휴
   s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
   <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(im-job.webp)"><span class="gtg">취업</span><h2>${xe(t)}</h2><p>같은 품목을 시간 안에, 일정한 품질로 — 현장에서 바로 통하는 손</p></div>
   <div class="gw"><div class="ginf"><div><b>4개월</b>기간</div><div><b>3시간</b>1회</div><div><b>반복</b>실전 연습</div><div><b>264명</b>누적 취업</div></div>
-  <h3>이렇게 배워요</h3>${ST.map(x=>`<div class="git"><div class="gph cpi">${x[0]}</div><div><b>${xe(x[1])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
-  <h3>이 과정을 마치면</h3><div class="ggt">${OK.map(x=>`<div><i>✓</i>${xe(x)}</div>`).join("")}</div>
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>이렇게 배워요</h3>${ST.map(x=>`<div class="git"><div class="gph cpi">${x[0]}</div><div><b>${xe(x[1])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i>이 과정을 마치면</h3><div class="ggt">${OK.map(x=>`<div><i>✓</i>${xe(x)}</div>`).join("")}</div>
   <p class="gnt">수강료와 수업 일정은 상담 때 안내해 드려요</p>${gAsk(t)}</div></div></div>`;
   s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx"))close(false)});
   document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
@@ -1713,9 +1714,9 @@ const GMI=[["흑임자 마들렌 · 황치즈 마들렌","madeleine","반죽 휴
   s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
   <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(im-ipsi.webp)"><span class="gtg">입시 · 대회반</span><h2>${xe(t)}</h2><p>실전 중심 커리큘럼으로 수상 이력을 함께 만들어 가요</p></div>
   <div class="gw"><div class="ginf"><div><b>4개</b>대회</div><div><b>1:1</b>피드백</div><div><b>실전</b>모의 경연</div><div><b>상시</b>모집</div></div>
-  <h3>준비하는 대회</h3>${CP.map((x,i)=>`<div class="git"><div class="gph cpi">🏆</div><div><span class="gn">${xe(x[1])}</span><br><b>${xe(x[0])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
-  <h3>이렇게 준비해요</h3><div class="ggt">${PT.map(x=>`<div><i>✓</i><span><b>${xe(x[0])}</b><br><small style="color:#8a7768">${xe(x[1])}</small></span></div>`).join("")}</div>
-  <h3>대회 준비 흐름</h3><div class="cpf">${FL.map((x,i)=>`<div><b>${i+1}</b>${xe(x)}</div>`).join("")}</div>
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>준비하는 대회</h3>${CP.map((x,i)=>`<div class="git"><div class="gph cpi">🏆</div><div><span class="gn">${xe(x[1])}</span><br><b>${xe(x[0])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>이렇게 준비해요</h3><div class="ggt">${PT.map(x=>`<div><i>✓</i><span><b>${xe(x[0])}</b><br><small style="color:#8a7768">${xe(x[1])}</small></span></div>`).join("")}</div>
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>대회 준비 흐름</h3><div class="cpf">${FL.map((x,i)=>`<div><b>${i+1}</b>${xe(x)}</div>`).join("")}</div>
   <p class="gnt">참가할 대회와 수업 일정은 상담 때 함께 정해요</p>${gAsk(t)}${A?`<button type="button" class="gsh">📤 상담용 이미지 보내기</button><a class="gsv" href="${GMC[t]}" download="${xe(t.replace(/\s/g,""))}_교육과정.jpg">이미지 저장</a>`:""}</div></div></div>`;
   s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx")){close(false);return}const b=e.target.closest(".gsh");if(b)share(t,b)});
   if(!A)gmLock(s,t);document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
@@ -1724,8 +1725,8 @@ const GMI=[["흑임자 마들렌 · 황치즈 마들렌","madeleine","반죽 휴
   s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
   <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(${c.hd||"ba-hd.webp"})"><span class="gtg">${c.tg}</span><h2>${xe(t)}</h2><p>${c.sub}</p></div>
   <div class="gw"><div class="ginf">${c.inf.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("")}</div>
-  ${c.grp.map(g=>`<h3>${g[0]}</h3>${c.L.slice(g[1],g[2]).map((x,i)=>bi(x,i+g[1])).join("")}`).join("")}
-  <p class="gpn">※ 시기와 트렌드에 따라 일부 품목은 바뀔 수 있어요.</p><h3>이 과정을 마치면</h3><div class="ggt">${c.ok.map(x=>`<div><i>✓</i>${x}</div>`).join("")}</div>
+  ${c.grp.map(g=>`<h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>${g[0]}</h3>${c.L.slice(g[1],g[2]).map((x,i)=>bi(x,i+g[1])).join("")}`).join("")}
+  <p class="gpn">※ 시기와 트렌드에 따라 일부 품목은 바뀔 수 있어요.</p><h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i>이 과정을 마치면</h3><div class="ggt">${c.ok.map(x=>`<div><i>✓</i>${x}</div>`).join("")}</div>
   <p class="gnt">수강료와 수업 일정은 상담 때 안내해 드려요</p>${gAsk(t)}${A?`<button type="button" class="gsh">📤 상담용 이미지 보내기</button><a class="gsv" href="${GMC[t]}" download="${xe(t.replace(/\s/g,""))}_교육과정.jpg">이미지 저장</a>`:""}</div></div></div>`;
   s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx")){close(false);return}const b=e.target.closest(".gsh");if(b)share(t,b)});
   if(!A)gmLock(s,t);document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
@@ -1734,8 +1735,8 @@ const GMI=[["흑임자 마들렌 · 황치즈 마들렌","madeleine","반죽 휴
   s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
   <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(${HB})"><span class="gtg">베이킹 디플로마</span><h2>${xe(t)}</h2><p>${BL?"베이커리 인기 빵 8가지를 반죽부터 굽기까지 완성해요":TA?"반죽부터 필링까지, 카페 인기 타르트 8가지를 완성해요":MC?"세 가지 머랭으로 꼬끄부터 응용까지, 마카롱 기본기를 익혀요":"카페 쇼케이스의 대표 구움과자 8품목을 내 손으로 완성해요"}</p></div>
   <div class="gw"><div class="ginf"><div><b>8회</b>수업</div><div><b>1개월</b>기간</div><div><b>주 2회</b>수업</div><div><b>3시간</b>1회</div></div>
-  <h3>회차별 수업${P==="gm-"?"":" (1회 1품목 완성)"}</h3>${L.map((x,i)=>`<div class="git"><div class="gph"><img src="${P}${x[1]}.webp" alt="${x[0]}" loading="lazy"></div><div><span class="gn">${i+1}회</span><br><b>${x[0]}</b><small>${x[2]}</small></div></div>`).join("")}
-  <p class="gpn">※ 시기와 트렌드에 따라 일부 품목은 바뀔 수 있어요.</p><h3>이 과정을 마치면</h3><div class="ggt"><div><i>✓</i>${MC?"세 가지 머랭으로 꼬끄를 혼자서 만들 수 있어요":W+(P==="gm-"?" 8품목을":" 8가지를")+" 혼자서 완성할 수 있어요"}</div><div><i>✓</i>${MN} 마스터 자격증 취득이 가능해요</div><div><i>✓</i>${BL?"카페·베이커리 빵 메뉴로":"카페 디저트 메뉴로"} 바로 응용할 수 있어요</div></div>
+  <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>회차별 수업${P==="gm-"?"":" (1회 1품목 완성)"}</h3>${L.map((x,i)=>`<div class="git"><div class="gph"><img src="${P}${x[1]}.webp" alt="${x[0]}" loading="lazy"></div><div><span class="gn">${i+1}회</span><br><b>${x[0]}</b><small>${x[2]}</small></div></div>`).join("")}
+  <p class="gpn">※ 시기와 트렌드에 따라 일부 품목은 바뀔 수 있어요.</p><h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i>이 과정을 마치면</h3><div class="ggt"><div><i>✓</i>${MC?"세 가지 머랭으로 꼬끄를 혼자서 만들 수 있어요":W+(P==="gm-"?" 8품목을":" 8가지를")+" 혼자서 완성할 수 있어요"}</div><div><i>✓</i>${MN} 마스터 자격증 취득이 가능해요</div><div><i>✓</i>${BL?"카페·베이커리 빵 메뉴로":"카페 디저트 메뉴로"} 바로 응용할 수 있어요</div></div>
   <p class="gnt">수강료와 수업 일정은 상담 때 안내해 드려요</p>${gAsk(t)}${A?`<button type="button" class="gsh">📤 상담용 이미지 보내기</button><a class="gsv" href="${GMC[t]}" download="${xe(t.replace(/[()\s]/g,""))}_교육과정.jpg">이미지 저장</a>`:""}</div></div></div>`;
   s.addEventListener("click",e=>{if(e.target===s||e.target.closest(".gx")){close(false);return}const b=e.target.closest(".gsh");if(b)share(t,b)});
   if(!A)gmLock(s,t);document.body.appendChild(s);document.body.style.overflow="hidden";requestAnimationFrame(()=>s.classList.add("on"));
@@ -2106,7 +2107,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v461";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v462";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

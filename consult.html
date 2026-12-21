@@ -420,14 +420,14 @@ function vsoOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.lengt
  document.body.appendChild(d)}
 /* 오늘 등록 vs 내일 이후 비교 이미지 (2026-12-21 원장님 지시) */
 function vsoImg(it,rows,x){const W=720,c=document.createElement("canvas"),g=c.getContext("2d"),F='"Noto Sans KR",system-ui,sans-serif';c.width=W;c.height=1000;
- const M=v=>Math.round(v/10000).toLocaleString()+"만 원",card=rows.reduce((a,r)=>a+Math.round(smNum(r.w)*.9),0)+(x.cafe?1980000:0),man=Math.floor(x.df/100000)*10;
+ const M=v=>{v=Math.round(v/1000)*1000;const m=Math.floor(v/10000),k=Math.round((v%10000)/1000);return m.toLocaleString()+"만"+(k?" "+k+"천":"")+" 원"},app=x.cafe?1980000:0,card=rows.reduce((a,r)=>a+Math.round(smNum(r.w)*.9),0),bank=x.tm-app,man=Math.floor(x.df/100000)*10; /* 내일 이후 금액은 수강료만, 카페 관리 앱은 따로 표시 (2026-12-21) */
  const rr=(X,Y,w,h,r,fill,st,lw)=>{g.beginPath();g.moveTo(X+r,Y);g.arcTo(X+w,Y,X+w,Y+h,r);g.arcTo(X+w,Y+h,X,Y+h,r);g.arcTo(X,Y+h,X,Y,r);g.arcTo(X,Y,X+w,Y,r);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||3;g.stroke()}};
  const T=(t,X,Y,sz,col,wt,al)=>{g.font=(wt||400)+" "+sz+"px "+F;g.fillStyle=col;g.textAlign=al||"left";g.fillText(t,X,Y)};
  const fit=(t,max,sz,wt)=>{g.font=(wt||400)+" "+sz+"px "+F;while(g.measureText(t).width>max&&t.length>2)t=t.slice(0,-2)+"…";return t};
  g.fillStyle="#f6f1ea";g.fillRect(0,0,W,1000);const gr=g.createLinearGradient(0,0,W,190);gr.addColorStop(0,"#3a2216");gr.addColorStop(1,"#7a4a2a");g.fillStyle=gr;g.fillRect(0,0,W,190);
  T("퍼스트바리스타제과제빵학원 광주점",36,60,20,"rgba(255,255,255,.8)");T(fit((it.n||"")+"님 등록 혜택 비교",W-72,38,800),36,112,38,"#fff",800);T("오늘 등록 vs 내일 이후 등록",36,152,22,"rgba(255,255,255,.9)");
  rr(28,214,W-56,62,20,"#fff");T(fit("상담 과정 · "+rows.map(r=>r.n).join(", "),W-100,22,700),50,254,22,"#2a1810",700);
- const cy=298,ch=x.cafe?372:332,cw=(W-56-16)/2,lx=28,rx=28+cw+16;
+ const cy=298,ch=x.cafe?410:332,cw=(W-56-16)/2,lx=28,rx=28+cw+16;
  rr(lx,cy,cw,ch,22,"#f2fbf5","#1d6b3a",4);rr(rx,cy,cw,ch,22,"#fbf8f4","#d8c6b6",3);
  g.font="800 22px "+F;rr(lx+22,cy+22,Math.min(cw-44,g.measureText("✔ 오늘 등록 혜택").width+28),44,12,"#1d6b3a");T("✔ 오늘 등록 혜택",lx+36,cy+52,22,"#fff",800);
  g.font="800 22px "+F;rr(rx+22,cy+22,Math.min(cw-44,g.measureText("내일 이후 등록 혜택").width+28),44,12,"#b9a493");T("내일 이후 등록 혜택",rx+36,cy+52,22,"#fff",800);
@@ -436,8 +436,8 @@ function vsoImg(it,rows,x){const W=720,c=document.createElement("canvas"),g=c.ge
  let y=cy+168;T("● 최대 할인 혜택 적용",lx+24,y,20,"#1d6b3a",700);T("· 카드·이체 기본 할인만",rx+24,y,20,"#5a4030",500);
  if(x.cafe){y+=36;T("● 카페 관리 앱 무료",lx+24,y,20,"#1d6b3a",700);T("✕ 카페 관리 앱 198만 원",rx+24,y,20,"#b23a2a",700)}
  y+=52;T("등록 금액",lx+24,y,20,"#7a6555");T("이체 시",rx+24,y,20,"#7a6555");
- y+=52;T(M(x.today),lx+24,y,42,"#2a1810",900);T(M(x.tm),rx+24,y,32,"#7a6555",800);
- T("카드 시 "+M(card),rx+24,y+36,19,"#7a6555");
+ y+=52;T(M(x.today),lx+24,y,42,"#2a1810",900);T(M(bank),rx+24,y,32,"#7a6555",800);
+ T("카드 시 "+M(card),rx+24,y+36,19,"#7a6555");if(x.cafe){T("+ 카페 관리 앱 198만 원 별도",rx+24,y+72,19,"#b23a2a",800);T("(카페 관리 앱 무료 포함)",lx+24,y+36,19,"#1d6b3a",700)}
  let sy=cy+ch+22;if(man>0){rr(28,sy,W-56,150,22,"#c0392b");T("오늘 등록하시면",W/2,sy+52,23,"rgba(255,255,255,.92)",500,"center");T("최소 "+man.toLocaleString()+"만 원 이상 절약",W/2,sy+112,46,"#fff",900,"center");sy+=150}
  T("※ 상담 때 안내드린 금액 기준이에요.",W/2,sy+52,19,"#7a6555",400,"center");T("☎ 062-714-2605 · firstgj.kr",W/2,sy+84,19,"#7a6555",400,"center");
  const H=sy+112,o=document.createElement("canvas");o.width=W;o.height=H;o.getContext("2d").drawImage(c,0,0);return o.toDataURL("image/jpeg",.92)}

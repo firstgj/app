@@ -3763,7 +3763,7 @@ function anPick(k,only){const P=AN_PK[k];if(!P)return;let L=P[1];if(only)L=L.fil
  w.addEventListener("click",e=>{if(e.target===w||e.target.closest(".x")||e.target.closest("a.anR"))setTimeout(()=>w.remove(),0)});document.body.appendChild(w)}
 document.addEventListener("click",e=>{const p=e.target.closest("[data-anpick]");if(p){e.preventDefault();anPick(p.dataset.anpick);return}
  const b=e.target.closest(".anSum button[data-an]");if(!b||b.classList.contains("z"))return;const k=b.dataset.an;
- if(k==="cs"){if(!anNum("csn2")&&anNum("akn")){try{akList()}catch(_){}}else location.href="consult.html";return}
+ if(k==="cs"){if(!anNum("csn2")&&anNum("akn")){const x=document.querySelector("#anTodo [data-akopen]");if(x)x.click()}else location.href="consult.html";return}
  if(k==="cf"){const a=anNum("tqn"),v=anNum("vqn");if(a&&!v)location.href="card.html";else if(v&&!a)location.href="card_visit.html";else{const t=document.getElementById("anTodo");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}return}
  if(k==="ap"){location.href="inbox.html";return}
  if(k==="rq"){anPick("rq",1)}});

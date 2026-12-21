@@ -253,7 +253,7 @@ async function load(s,quiet){
  if(!quiet&&!cached){$("msg").textContent="불러오는 중...";$("list").innerHTML=""}
  try{const j=await post({a:"csl",f:f,s:s||""});
   if(my!==REQ)return;
-  if(j.auth===false){cClear();L=[];$("list").innerHTML="";$("msg").textContent="관리자 확인이 끝났어요. 홈에서 관리자 모드로 다시 들어와 주세요.";return}
+  if(j.auth===false){window.AUTHX=1;cClear();L=[];$("list").innerHTML="";$("msg").textContent="관리자 확인이 끝났어요. 홈에서 관리자 모드로 다시 들어와 주세요.";return}
   if(!j.ok){$("msg").textContent=j.msg||"불러오지 못했어요.";return}
   const nl=srt(j.list||[],s?"":f);if(!s)cSet(f,nl);
   if((cached||quiet)&&isBusy()){$("msg").textContent=L.length+"건";return}
@@ -287,7 +287,7 @@ document.addEventListener("submit",async e=>{
  if(f.id==="nb"){
   const o={a:"csn",priv:fd.get("priv")?1:0,n:fd.get("n"),tel:fd.get("tel"),subj:fd.get("subj"),st:fd.get("st"),d:fd.get("d"),t:fd.get("t"),memo:fd.get("memo"),src:(f.querySelector(".chips .on")||{}).textContent||"전화"};
   b.disabled=true;b.textContent="등록 중...";
-  try{const j=await post(o);if(j.ok){toast(o.priv?"📌 관리자 체크로 등록했어요 (시트 미반영)":"새 문의를 등록했어요");f.reset();f.classList.remove("on");load()}else toast(j.msg||"등록하지 못했어요")}catch(_){toast("등록하지 못했어요")}
+  try{const j=await post(o);if(j.ok){toast(o.priv?"📌 관리자 체크로 등록했어요 (시트 미반영)":"새 문의를 등록했어요");f.reset();f.classList.remove("on");load()}else toast(j.auth===false?"관리자 확인이 풀렸어요 · 홈에서 관리자 모드로 다시 들어와 주세요":(j.msg||"등록하지 못했어요"))}catch(_){toast("인터넷 연결을 확인한 뒤 다시 눌러 주세요")}
   b.disabled=false;b.textContent="등록";return}
  const it=L[+f.dataset.f];if(!it)return;
  const o={a:"css",id:it.id,st:fd.get("st"),d:fd.get("d"),t:fd.get("t"),memo:fd.get("memo")};
@@ -326,7 +326,11 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Dat
  if(y){const go=()=>{if(document.body.scrollHeight>y+innerHeight*0.5)scrollTo(0,y)};setTimeout(go,60);setTimeout(go,900);setTimeout(go,2500)}
  addEventListener("pagehide",()=>{try{sessionStorage.setItem("gjcs_y_"+F,String(scrollY))}catch(_){}})})();
 /* 방문 상담 신청서에서 넘어오면 그 사람 문의를 바로 찾아 보여요 (2026-12-20) */
-(function(){let q="";try{q=new URLSearchParams(location.search).get("s")||""}catch(_){}if(q){{const d0=q.replace(/\D/g,"");if(/^82\d{9,10}$/.test(d0))q="0"+d0.slice(2);else if(/^0\d{9,10}$/.test(d0))q=d0}$("q").value=q;const r=load(q);/* 통화 끝나면 자동으로 열기 (2026-12-21): 번호로 찾았는데 기록이 없으면 새 문의 등록 칸을 그 번호로 열어 둬요 */const d=q.replace(/\D/g,"");if(d.length>=10&&r&&r.then)r.then(()=>{if(L.length){/* 기록이 있는 번호 (2026-12-21): 메모가 먼저 보이게 카드 맨 위를 보여 주고, 아래 기록하기 칸도 열어 둬요 */const f0=document.querySelector('form.ed[data-f="0"]');if(f0)f0.classList.add("on");const c0=document.querySelector('.it[data-i="0"]');if(c0)setTimeout(()=>c0.scrollIntoView({block:"start"}),50);return}const f=$("nb");if(!f)return;f.classList.add("on");const t=f.querySelector("[name=tel]");if(t)t.value=d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3");const n=f.querySelector("[name=n]");if(n)n.focus();toast("처음 연락 온 번호예요 · 새 문의로 등록해 주세요")})}else load()})();
+(function(){let q="";try{q=new URLSearchParams(location.search).get("s")||""}catch(_){}if(q){{const d0=q.replace(/\D/g,"");if(/^82\d{9,10}$/.test(d0))q="0"+d0.slice(2);else if(/^0\d{9,10}$/.test(d0))q=d0}$("q").value=q;const r=load(q);/* 통화 끝나면 자동으로 열기 (2026-12-21): 번호로 찾았는데 기록이 없으면 새 문의 등록 칸을 그 번호로 열어 둬요 */const d=q.replace(/\D/g,"");if(d.length>=10&&r&&r.then)r.then(()=>{if(L.length){/* 기록이 있는 번호 (2026-12-21): 메모가 먼저 보이게 카드 맨 위를 보여 주고, 아래 기록하기 칸도 열어 둬요 */const f0=document.querySelector('form.ed[data-f="0"]');if(f0)f0.classList.add("on");const c0=document.querySelector('.it[data-i="0"]');if(c0)setTimeout(()=>c0.scrollIntoView({block:"start"}),50);return}if(window.AUTHX){toast("관리자 확인이 풀렸어요 · 홈에서 관리자 모드로 다시 들어와 주세요");return}
+ /* 상담 기록이 없으면 수강생 번호인지 먼저 확인해요 (2026-12-21): 수강생이면 새 문의 칸 대신 수강 과정을 보여 줘요 */
+ post({a:"stcrs",p:d}).then(j=>{const sl=(j&&j.ok&&j.list)||[];if(sl.length){const tf=d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3"),W=s=>String(s||"").slice(5).replace("-","/");
+  $("msg").textContent="수강생 번호예요";$("list").innerHTML=`<div class="it" style="border:2px solid #9fd3b0;background:#f2fbf5"><div style="font-weight:900;font-size:16px">🎓 수강생 · ${esc(tf)}</div><div style="font-size:13px;color:#5a4030;margin:4px 0 8px">상담 기록은 없고 수강 중이거나 수강했던 번호예요.</div>${sl.map(x=>`<div style="padding:6px 0;border-top:1px solid #dcefe2;font-size:14px"><b>${esc(x.c)}</b> <span style="font-size:12px;font-weight:800;color:${x.st==="수강 중"?"#1d6b3a":"#7a6555"}">${esc(x.st)}</span><div style="font-size:12.5px;color:#7a6555">${esc([x.day,x.time].filter(String).join(" "))}${x.s?" · "+W(x.s)+"~"+W(x.e):""}${x.room?" · "+esc(x.room):""}</div></div>`).join("")}<div style="margin-top:8px"><a href="tel:${esc(d)}" style="color:#7a3d1d;font-weight:800;text-decoration:none">📞 전화</a></div></div>`;return}
+  const f=$("nb");if(!f)return;f.classList.add("on");const t=f.querySelector("[name=tel]");if(t)t.value=d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3");const n=f.querySelector("[name=n]");if(n)n.focus();toast("처음 연락 온 번호예요 · 새 문의로 등록해 주세요")}).catch(()=>{})})}else load()})();
 
 /* 뒤로가기 (2026-12-17): 문자·바로 수정·정리하기 창이 열려 있으면 뒤로가기로 그 창만 닫고 상담 관리 화면에 머물러요 */
 (function(){const isOv=n=>n&&n.nodeType===1&&n.parentNode!==null&&(n.id==="gjSms"||n.classList.contains("sh"));let skip=0,fromPop=0;

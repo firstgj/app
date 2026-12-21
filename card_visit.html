@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 문자 인사: 이름이 '제과제빵1234'처럼 숫자 4자리로 끝나면 이름 없이 (2026-12-21) */window.HIN=n=>{n=String(n==null?"":n).trim();return !!n&&!/\d{4}$/.test(n)};window.HI=n=>HIN(n)?"안녕하세요, "+String(n).trim()+"님.":"안녕하세요.";</script>
+
 <script src="demo.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -130,7 +132,7 @@ function linkUrl(){const iso=$('d').value,tv=$('t').value;let q=[];if(iso){const
 function mkSms(){const name=$('n').value.trim()||'고객',iso=$('d').value,tv=$('t').value;let date='',time='';
  if(iso){const d=new Date(iso+'T00:00:00');date=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'}
  if(tv){const [hh,mm]=tv.split(':').map(Number);time=(hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'')}
- $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님,\n방문 상담 예약이 확정됐어요.\n\n📅 '+(date||'날짜 확인 중')+' '+time+'\n📍 광주 서구 상무중앙로 43\n     BYC빌딩 6층\n\n상담 전에 3분만 봐 주세요.\n상담 때 받아 가실 것들을\n먼저 보여 드려요.\n\n👉 '+linkUrl()+'\n\n시간이 안 맞으면\n취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 062-714-2605\nhttps://firstgj.kr';
+ $('sms').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+(HIN(name)?name+'님,\n':'')+'방문 상담 예약이 확정됐어요.\n\n📅 '+(date||'날짜 확인 중')+' '+time+'\n📍 광주 서구 상무중앙로 43\n     BYC빌딩 6층\n\n상담 전에 3분만 봐 주세요.\n상담 때 받아 가실 것들을\n먼저 보여 드려요.\n\n👉 '+linkUrl()+'\n\n시간이 안 맞으면\n취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 062-714-2605\nhttps://firstgj.kr';
  $('pv').href=linkUrl();
  const fm=x=>{x=(x+1440)%1440;const hh=Math.floor(x/60),mm=x%60;return (hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'')};let alt='';if(tv){const [a1,a2]=tv.split(':').map(Number),b0=a1*60+a2;const x1=fm(b0-30),x2=fm(b0+30);alt=x1+(/분$/.test(x1)?'이나 ':'나 ')+x2+(/분$/.test(x2)?'으로':'로')}
  $('sms2').value='[퍼스트바리스타제과제빵학원 광주점]\n\n'+name+'님, 방문 상담을 예약해 주셔서 감사합니다.\n\n예약하신 일정\n📅 '+(date||'날짜 확인 중')+(time?' '+time:'')+'\n\n이 시간에 먼저 예약해 주신 분이 계셔서\n조금 기다리실 수 있어요.\n\n앞뒤 30분 정도 조정이 가능하시면\n'+(alt?alt+'\n':'')+'변경해 드려도 괜찮으실까요?\n편한 시간을 답장으로 알려 주세요.\n\n조정이 어려우시면 그대로 오셔도 괜찮아요.\n\n☎ 062-714-2605\nhttps://firstgj.kr'}

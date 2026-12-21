@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 문자 인사: 이름이 '제과제빵1234'처럼 숫자 4자리로 끝나면 이름 없이 (2026-12-21) */window.HIN=n=>{n=String(n==null?"":n).trim();return !!n&&!/\d{4}$/.test(n)};window.HI=n=>HIN(n)?"안녕하세요, "+String(n).trim()+"님.":"안녕하세요.";</script>
+
 <script src="demo.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -101,7 +103,7 @@ const WD="일월화수목금토";
 function smsHref(it){const tel=String(it.tel||"").replace(/[^\d]/g,"");if(F!=="soon"||!it.d)return"sms:"+tel;
  const d=new Date(String(it.trial&&it.trial.d||it.d).slice(0,10)+"T00:00:00");const tm=it.trial?String(it.trial.time||it.t||"").slice(0,5):String(it.t||"").slice(0,5);
  const kind=it.trial&&it.st==="무료 체험"?"무료 체험":it.st==="등록예정"?"등록 방문":"방문 상담";
- const body="[퍼스트바리스타제과제빵학원 광주점]\n\n"+it.n+"님,\n"+(d.getMonth()+1)+"월 "+d.getDate()+"일("+WD[d.getDay()]+")"+(tm?" "+tm:"")+"\n"+kind+" 일정이 취소되었어요.\n\n다시 날짜를 잡고 싶으시면\n이 문자로 편하게 답장 주세요.\n\n☎ 062-714-2605\n홈페이지 https://firstgj.kr";
+ const body="[퍼스트바리스타제과제빵학원 광주점]\n\n"+(HIN(it.n)?it.n+"님,\n":"")+(d.getMonth()+1)+"월 "+d.getDate()+"일("+WD[d.getDay()]+")"+(tm?" "+tm:"")+"\n"+kind+" 일정이 취소되었어요.\n\n다시 날짜를 잡고 싶으시면\n이 문자로 편하게 답장 주세요.\n\n☎ 062-714-2605\n홈페이지 https://firstgj.kr";
  return"sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body)}
 /* 종료 = 등록완료 · 등록예정 · 재연락 · 취소 중 고르기 (2026-12-09) */
 async function saveSt(it,o){const q=Object.assign({a:"css",id:it.id,d:"",t:"",memo:""},o);if(it.noRec)Object.assign(q,{a:"csn",priv:0,n:it.n,tel:it.tel,subj:"무료 체험",src:"무료 체험"});return post(q)}
@@ -180,10 +182,10 @@ function smFee(sj){if(!FEEL||!sj)return null;const nm=x=>String(x||"").replace(/
 function smDt(d,t){if(!d)return"(날짜·시간)";const x=new Date(String(d).slice(0,10)+"T00:00:00");if(isNaN(x))return d+(t?" "+t:"");return(x.getMonth()+1)+"월 "+x.getDate()+"일("+WD[x.getDay()]+")"+(t?" "+String(t).slice(0,5):"")}
 /* 이벤트 혜택 기한 (2026-12-19 원장님 지시): 문자를 보내는 날은 빼고 무조건 +2일까지 최대 50% — 상담 때도 "내일모레까지"로 안내 */
 function evDl(){const b=new Date(Date.now()+9*36e5);b.setUTCDate(b.getUTCDate()+2);return{lab:(b.getUTCMonth()+1)+"월 "+b.getUTCDate()+"일("+"일월화수목금토"[b.getUTCDay()]+")"}}
-function smBody(k,it){/* 문자 창에서 고른 상담 과정을 모든 문자에 똑같이 써요 (2026-12-17) */if(it._ck&&k!=="visited"&&it._ck!==smKey(it.subj))it=Object.assign({},it,{subj:SMKN[it._ck]});const sj=it.subj?String(it.subj).split(/[,\n]/)[0].replace(/^\[[^\]]*\]/,"").trim().slice(0,20).replace(/\s*과정$/,"")+" 과정":"과정",hi="안녕하세요, "+it.n+"님.\n퍼스트바리스타제과제빵학원 광주점입니다.\n\n",sch=(()=>{const d=new Date(Date.now()+9*36e5),m1=d.getUTCMonth()+1,m2=m1%12+1;return "\n\n▶ "+m1+"월~"+m2+"월 개강 일정·남은 자리\nhttps://firstgj.kr/?from=sms#schedule"})()/* 2026-12-18: 개강 일정 공지로 바로 가는 링크 */,end=(c=>c?"\n\n▶ "+SMKN[c]+" 과정 안내 보기\nhttps://firstgj.kr/#"+c+"\n":"\n\n▶ 과정 안내 보기\nhttps://firstgj.kr\n")(smKey(it.subj))+"\n☎ 062-714-2605",endP="\n\n▶ 목적별 과정 안내\nhttps://firstgj.kr/#purpose\n\n☎ 062-714-2605",adr="광주 서구 상무중앙로 43 BYC빌딩 6층",tri="\n\n▶ 무료 체험 수업 신청\nhttps://firstgj.kr/trial.html?from=sms";const min3="\n\n▶ 3분만 보세요\nhttps://firstgj.kr/choose.html";/* 부재중·재연락은 3분 안내 링크 (2026-12-17) */
+function smBody(k,it){/* 문자 창에서 고른 상담 과정을 모든 문자에 똑같이 써요 (2026-12-17) */if(it._ck&&k!=="visited"&&it._ck!==smKey(it.subj))it=Object.assign({},it,{subj:SMKN[it._ck]});const sj=it.subj?String(it.subj).split(/[,\n]/)[0].replace(/^\[[^\]]*\]/,"").trim().slice(0,20).replace(/\s*과정$/,"")+" 과정":"과정",hi=HI(it.n)+"\n퍼스트바리스타제과제빵학원 광주점입니다.\n\n",sch=(()=>{const d=new Date(Date.now()+9*36e5),m1=d.getUTCMonth()+1,m2=m1%12+1;return "\n\n▶ "+m1+"월~"+m2+"월 개강 일정·남은 자리\nhttps://firstgj.kr/?from=sms#schedule"})()/* 2026-12-18: 개강 일정 공지로 바로 가는 링크 */,end=(c=>c?"\n\n▶ "+SMKN[c]+" 과정 안내 보기\nhttps://firstgj.kr/#"+c+"\n":"\n\n▶ 과정 안내 보기\nhttps://firstgj.kr\n")(smKey(it.subj))+"\n☎ 062-714-2605",endP="\n\n▶ 목적별 과정 안내\nhttps://firstgj.kr/#purpose\n\n☎ 062-714-2605",adr="광주 서구 상무중앙로 43 BYC빌딩 6층",tri="\n\n▶ 무료 체험 수업 신청\nhttps://firstgj.kr/trial.html?from=sms";const min3="\n\n▶ 3분만 보세요\nhttps://firstgj.kr/choose.html";/* 부재중·재연락은 3분 안내 링크 (2026-12-17) */
  const ev=evDl(),evW=ev.lab+"까지 등록하시면",evN="(이벤트 기간 "+ev.lab+"까지만 적용돼요)";const evT=f=>"🎁 이벤트 혜택 ("+ev.lab+"까지)\n"+(f?f.n+" 교육청 등록 수강료 "+smWon(f.o)+"에서\n최대 50% 할인된 "+smWon(Math.round(f.o/2/10000)*10000)+"!":"수강료 최대 50% 할인!");const evB=f=>"🎁 이벤트 혜택 ("+ev.lab+"까지)\n"+(f?f.n+" 교육청 등록 수강료 "+smWon(f.o)+"에서\n최대 50% 할인된 "+smWon(Math.round(f.o/2/10000)*10000)+"!":"수강료 최대 50% 할인!")+"\n\n이벤트 기간이라 "+ev.lab+"까지 등록 시 적용돼요.\n할인 혜택은 등록 시스템에서 자동으로 적용돼서\n"+ev.lab+" 밤 10시가 지나면 혜택이 자동으로 마감돼요.\n이후 등록 시 20% 할인은 가능합니다.";const isT=!!(it.trial&&it.st==="무료 체험"),when=isT?smDt(it.trial.d||it.d,it.trial.time||it.t):smDt(it.d,it.t),kind=isT?"무료 체험":it.st==="등록예정"?"등록 방문":"방문 상담";
  /* 상황별 문자 정리 (2026-12-19 원장님 지시): 1번 '첫 문의 안내'처럼 간결하게 — 인사(김종윤 원장) → 상황 2~3줄 → 혜택 2줄 → 링크 → 답장 안내 → 과정 안내·전화 */
- const H="안녕하세요, "+it.n+"님.\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n",LK=(t,u)=>"▶ "+t+"\n"+u+"\n\n",C3=LK("3분만 보세요","https://firstgj.kr/choose.html"),SC=sch.replace(/^\n\n/,"")+"\n\n",BK=LK("방문 상담 예약","https://firstgj.kr/book.html?from=sms"),TRL=LK("무료 체험 수업 신청","https://firstgj.kr/trial.html?from=sms"),RP="더 궁금하신 점이 있으시면\n이 문자로 편하게 답장 주세요.\n\n",EN=end.replace(/^\n\n/,""),E2=f=>evT(f)+"\n\n",d1=(()=>{const x=new Date(Date.now()+9*36e5+864e5);return (x.getUTCMonth()+1)+"월 "+x.getUTCDate()+"일("+"일월화수목금토"[x.getUTCDay()]+")"})()/* 체험 혜택 기한: 체험 날 +1일 (2026-12-19) */,tdt=smDt(it.trial&&it.trial.d||it.d,it.trial&&it.trial.time||it.t),sjs=it.subj?sj+" ":"";
+ const H=HI(it.n)+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n",LK=(t,u)=>"▶ "+t+"\n"+u+"\n\n",C3=LK("3분만 보세요","https://firstgj.kr/choose.html"),SC=sch.replace(/^\n\n/,"")+"\n\n",BK=LK("방문 상담 예약","https://firstgj.kr/book.html?from=sms"),TRL=LK("무료 체험 수업 신청","https://firstgj.kr/trial.html?from=sms"),RP="더 궁금하신 점이 있으시면\n이 문자로 편하게 답장 주세요.\n\n",EN=end.replace(/^\n\n/,""),E2=f=>evT(f)+"\n\n",d1=(()=>{const x=new Date(Date.now()+9*36e5+864e5);return (x.getUTCMonth()+1)+"월 "+x.getUTCDate()+"일("+"일월화수목금토"[x.getUTCDay()]+")"})()/* 체험 혜택 기한: 체험 날 +1일 (2026-12-19) */,tdt=smDt(it.trial&&it.trial.d||it.d,it.trial&&it.trial.time||it.t),sjs=it.subj?sj+" ":"";
  return{first:H+"방금 통화 감사합니다.\n말씀드린 "+sjs+"내용을\n다시 보실 수 있도록 안내를 보내 드려요.\n\n"+E2(smVis(it))+C3+SC+RP+EN,
  absent:H+"문의 주신 "+sj+" 안내로 전화드렸는데\n연결이 되지 않았어요.\n편하신 시간을 답장으로 알려 주세요.\n\n"+C3+SC+EN,
  recall:H+"지난번 말씀 주신 대로 다시 연락드려요.\n"+sj+" 상담이 편하신 시간을\n답장으로 알려 주세요.\n\n"+C3+SC+EN,
@@ -366,7 +368,7 @@ function tdlOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.lengt
    try{const j=await post({a:"tdlm",p:tel,n:it.n,cs:[...sel]});if(!j||!j.ok){b.disabled=false;b.textContent="링크 만들기";toast((j&&j.msg)||(j&&j.auth===false?"관리자 확인이 풀렸어요":"만들지 못했어요"));return}
     const td=j.today,dl=j.dl,when=dl===td?"오늘":dl>td?"내일":"";
     d.querySelector(".tdln").textContent=when?`✓ 링크를 만들었어요 · ${when}(${dl.slice(5).replace("-","/")})까지 최대 할인으로 보여요`:`⚠️ 이 번호는 전에 보낸 링크의 마감일(${dl.slice(5).replace("-","/")})이 지나서 '적용 불가'로 보여요. 열어 주려면 '최대 할인 예외 해제'를 해 주세요.`;
-    d.querySelector("textarea").value="안녕하세요, "+it.n+"님.\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n통화로 안내드린 등록 최대 할인 금액을\n아래 링크에서 휴대폰 번호로 확인하실 수 있어요."+(when?"\n("+(new Date().getMonth()+1)+"월 리미티드 프로모션 · 적용 기한은 조회 시 확인)":"")+"\n\nhttps://firstgj.kr/td.html?c="+j.c+"\n\n☎ 062-714-2605";
+    d.querySelector("textarea").value=HI(it.n)+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n통화로 안내드린 등록 최대 할인 금액을\n아래 링크에서 휴대폰 번호로 확인하실 수 있어요."+(when?"\n("+(new Date().getMonth()+1)+"월 리미티드 프로모션 · 적용 기한은 조회 시 확인)":"")+"\n\nhttps://firstgj.kr/td.html?c="+j.c+"\n\n☎ 062-714-2605";
     d.querySelector(".tdlr").style.display="block";d.querySelectorAll("details").forEach(x=>x.style.display="none");b.style.display="none";d.querySelector('[data-k="send"]').style.display="block"}
    catch(_){b.disabled=false;b.textContent="링크 만들기";toast("인터넷 연결을 확인해 주세요")}}});
  document.body.appendChild(d)}
@@ -402,7 +404,7 @@ function tdeOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.lengt
    try{const j=await post({a:"tdem",p:tel,n:it.n||"",cs:G[g].cs});if(!j||!j.ok){b.disabled=false;b.textContent="이벤트 링크 만들기";toast((j&&j.msg)||(j&&j.auth===false?"관리자 확인이 풀렸어요":"만들지 못했어요"));return}
     const mon=new Date().getMonth()+1,dd=j.dl?j.dl.slice(5).replace("-","/"):"",t=G[g].t;
     d.querySelector(".tden").textContent=!j.dl?"✓ 링크를 만들었어요 · 받은 분이 번호를 넣은 날부터 +2일 동안 최대 할인이에요":j.dl>=j.today?`✓ 링크를 만들었어요 · 이미 조회한 분이라 처음 마감일(${dd})이 그대로 적용돼요`:`⚠️ 이 번호는 이벤트 마감일(${dd})이 지나서 '이벤트 종료'로 보여요.`;
-    d.querySelector("textarea").value=(it.n&&!/^(무명|제과제빵|바리스타|제빵|제고제빵|원데이)\d*$/.test(it.n)?"안녕하세요, "+it.n+"님.":"안녕하세요.")+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n"+(called?t+" 문의 주셔서 다시 연락드려요.":"지난번 "+t+" 문의 주셨는데 연락이 닿지 않아 다시 연락드려요.")+"\n\n지금 "+mon+"월 리미티드 이벤트로\n최대 할인 혜택 적용 기간이에요.\n\n아래 링크에 휴대폰 번호를 입력하시면\n최대 할인 혜택 조회하실 수 있습니다.\n기간 안에 등록하시면 다른 과정도\n똑같이 최대 할인이 적용돼요.\n\n▶ 이벤트 할인 조회\nhttps://firstgj.kr/ev.html?c="+j.c+"\n\n☎ 062-714-2605";
+    d.querySelector("textarea").value=(it.n&&!/^(무명|제과제빵|바리스타|제빵|제고제빵|원데이)\d*$/.test(it.n)?HI(it.n)+"":"안녕하세요.")+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n"+(called?t+" 문의 주셔서 다시 연락드려요.":"지난번 "+t+" 문의 주셨는데 연락이 닿지 않아 다시 연락드려요.")+"\n\n지금 "+mon+"월 리미티드 이벤트로\n최대 할인 혜택 적용 기간이에요.\n\n아래 링크에 휴대폰 번호를 입력하시면\n최대 할인 혜택 조회하실 수 있습니다.\n기간 안에 등록하시면 다른 과정도\n똑같이 최대 할인이 적용돼요.\n\n▶ 이벤트 할인 조회\nhttps://firstgj.kr/ev.html?c="+j.c+"\n\n☎ 062-714-2605";
     d.querySelector(".tder").style.display="block";["tdg","tdc","tdl"].forEach(c=>d.querySelector("."+c).style.display="none");d.querySelectorAll("p").forEach(p=>{if(/^(문의 과정|통화 여부)$/.test(p.textContent))p.style.display="none"});b.style.display="none";d.querySelector('[data-k="send"]').style.display="block"}
    catch(_){b.disabled=false;b.textContent="이벤트 링크 만들기";toast("인터넷 연결을 확인해 주세요")}}});
  document.body.appendChild(d)}

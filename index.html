@@ -1213,16 +1213,48 @@ function feeO(r){const o=feeNum(r.o),w=feeNum(r.w);return o>w?o:w}
 /* 당일 등록 혜택 (2026-12-18 원장님 지시): 원수강료의 50%를 만 원 단위로 — 방문 상담 감사 문자와 같은 기준. 누르면 금액이 보여요 */
 function feeTd(orig,sm,sp,bw,nm){const spm=String(sp||"").split("|"),tp=Math.min(90,Math.max(1,parseInt(spm[2])||50)),v=Math.round(orig*(100-tp)/100/10000)*10000;if(!(v>0))return "";const spw=feeNum(spm[1]),cafe=/카페\s*창업/.test(String(nm||""))?`<em class="tdqe">🎁 카페 관리 앱 무료 제작</em>`:"",spH=spm[0]&&spw?`<span class="tdsp tdsp2">오늘 등록 시 최대 할인가<b>${feeWon(spw)}</b>${cafe}</span>`:"";/* 문구 고정 (2026-12-20 원장님 지시) */
  /* 당일 등록 최대 할인 '조회식' (2026-12-20 원장님 지시): 이름·연락처로 조회해서 대상일 때만 금액이 보여요 · 기간은 안 보여요 */
- return `<button type="button" class="tdb${sm?" sm":""}" onclick="event.preventDefault();event.stopPropagation();this.nextElementSibling.classList.toggle('on')">🎁 당일 등록 혜택</button><div class="tdv" onclick="event.stopPropagation()"><div class="tdqf"><span class="tdh">🎁 당일 등록 최대 할인 조회</span><small>휴대폰 번호를 넣으면 최대 할인 적용 대상인지 확인해요.</small><input class="tdqi tdqp" inputmode="numeric" placeholder="휴대폰 번호" autocomplete="off"><button type="button" class="tdqb" onclick="tdqGo(this)">조회하기</button><em class="tdqm"></em></div><div class="tdqr"><span class="tdqw">${tdqWho()}</span><button type="button" onclick="tdqReset()">다른 분 조회</button></div><div class="tdqok"><div class="tdqg"><b>🎁 최대 할인 적용 가능</b>오늘 등록하시면 아래 금액으로 등록할 수 있어요.</div>${bw>0?`<div class="tdqc"><p>최대 할인 미적용 시</p><div><span>카드</span><del>${feeWon(Math.round(bw*.9))}</del></div><div><span>이체</span><del>${feeWon(Math.round(bw*.8))}</del></div></div><div class="tdqar">▼</div>`:""}${spH?spH:`<span class="tdsp tdsp2">오늘 등록 시 최대 할인가<b>${feeWon(v)}</b>${cafe}</span>`}</div><div class="tdqno"><b>최대 할인 적용 불가</b>최대 할인 혜택 기간이 경과되었습니다.${bw>0?`<br>등록 가능한 금액은<span class="tdqa"><span>카드</span><b>${feeWon(Math.round(bw*.9))}</b></span><span class="tdqa"><span>이체</span><b>${feeWon(Math.round(bw*.8))}</b></span>`:""}</div></div>`}
+ return `<button type="button" class="tdb${sm?" sm":""}" onclick="event.preventDefault();event.stopPropagation();this.nextElementSibling.classList.toggle('on')">🎁 당일 등록 혜택</button><div class="tdv" onclick="event.stopPropagation()"><div class="tdqf"><span class="tdh">🎁 당일 등록 최대 할인 조회</span><small>휴대폰 번호를 넣으면 최대 할인 적용 대상인지 확인해요.</small><input class="tdqi tdqp" inputmode="numeric" placeholder="휴대폰 번호" autocomplete="off"><button type="button" class="tdqb" onclick="tdqGo(this)">조회하기</button><em class="tdqm"></em></div><div class="tdqr"><span class="tdqw">${tdqWho()}</span><button type="button" onclick="tdqReset()">다른 분 조회</button></div><div class="tdqok"><div class="tdqg"><b>🎁 최대 할인 적용 가능</b>오늘 등록하시면 아래 금액으로 등록할 수 있어요.</div>${bw>0?`<div class="tdqc"><p>최대 할인 미적용 시</p><div><span>카드</span><del>${feeWon(Math.round(bw*.9))}</del></div><div><span>이체</span><del>${feeWon(Math.round(bw*.8))}</del></div></div><div class="tdqar">▼</div>`:""}${spH?spH:`<span class="tdsp tdsp2">오늘 등록 시 최대 할인가<b>${feeWon(v)}</b>${cafe}</span>`}${bw>0?`<div class="tdcmp" data-t="${spm[0]&&spw?Math.min(spw,bw)||spw:v}" data-b="${bw}" data-n="${esc(String(nm||""))}"></div>`:""}</div><div class="tdqno"><b>최대 할인 적용 불가</b>최대 할인 혜택 기간이 경과되었습니다.${bw>0?`<br>등록 가능한 금액은<span class="tdqa"><span>카드</span><b>${feeWon(Math.round(bw*.9))}</b></span><span class="tdqa"><span>이체</span><b>${feeWon(Math.round(bw*.8))}</b></span>`:""}</div></div>`}
+/* 오늘(내일까지) 등록 vs 이후 등록 비교 이미지 — 수강료 화면과 같은 모양 (2026-12-21) */
+function cmpImg(o){const W=720,c=document.createElement("canvas"),g=c.getContext("2d"),F='"Noto Sans KR",system-ui,sans-serif';c.width=W;c.height=1100;
+ const M=v=>{v=Math.round(v/1000)*1000;const m=Math.floor(v/10000),k=Math.round((v%10000)/1000);return m.toLocaleString()+"만"+(k?" "+k+"천":"")+" 원"},app=o.cafe?1980000:0,df=o.bank+app-o.today,man=Math.floor(df/100000)*10;
+ const A=o.late?"내일까지 등록":"오늘 등록",B=o.late?"모레 이후 등록":"내일 이후 등록";
+ const rr=(X,Y,w,h,r,fill,st,lw)=>{g.beginPath();g.moveTo(X+r,Y);g.arcTo(X+w,Y,X+w,Y+h,r);g.arcTo(X+w,Y+h,X,Y+h,r);g.arcTo(X,Y+h,X,Y,r);g.arcTo(X,Y,X+w,Y,r);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||3;g.stroke()}};
+ const T=(t,X,Y,sz,col,wt,al)=>{g.font=(wt||400)+" "+sz+"px "+F;g.fillStyle=col;g.textAlign=al||"left";g.fillText(t,X,Y)};
+ const fit=(t,max,sz,wt)=>{g.font=(wt||400)+" "+sz+"px "+F;while(g.measureText(t).width>max&&t.length>2)t=t.slice(0,-2)+"…";return t};
+ g.fillStyle="#f6f1ea";g.fillRect(0,0,W,1100);const gr=g.createLinearGradient(0,0,W,190);gr.addColorStop(0,"#3a2216");gr.addColorStop(1,"#7a4a2a");g.fillStyle=gr;g.fillRect(0,0,W,190);
+ T("퍼스트바리스타제과제빵학원 광주점",36,60,20,"rgba(255,255,255,.8)");T(fit((o.who||"")+"등록 혜택 비교",W-72,38,800),36,112,38,"#fff",800);T(A+" vs "+B,36,152,22,"rgba(255,255,255,.9)");
+ rr(28,214,W-56,62,20,"#fff");T(fit("상담 과정 · "+o.course,W-100,22,700),50,254,22,"#2a1810",700);
+ const cy=298,ch=o.cafe?410:332,cw=(W-56-16)/2,lx=28,rx=28+cw+16;
+ rr(lx,cy,cw,ch,22,"#f2fbf5","#1d6b3a",4);rr(rx,cy,cw,ch,22,"#fbf8f4","#d8c6b6",3);
+ const ta="✔ "+A+" 혜택",tb=B+" 혜택";g.font="800 22px "+F;rr(lx+22,cy+22,Math.min(cw-44,g.measureText(ta).width+28),44,12,"#1d6b3a");T(ta,lx+36,cy+52,22,"#fff",800);
+ g.font="800 22px "+F;rr(rx+22,cy+22,Math.min(cw-44,g.measureText(tb).width+28),44,12,"#b9a493");T(tb,rx+36,cy+52,22,"#fff",800);
+ rr(lx+22,cy+84,cw-44,46,12,"#1d6b3a");T("🎁 최대 할인 적용 가능",lx+cw/2,cy+115,21,"#fff",800,"center");
+ rr(rx+22,cy+84,cw-44,46,12,"#fbe3df","#b23a2a",2);T("최대 할인 적용 불가",rx+cw/2,cy+115,21,"#b23a2a",800,"center");
+ let y=cy+168;T("● 최대 할인 혜택 적용",lx+24,y,20,"#1d6b3a",700);T("· 카드·이체 기본 할인만",rx+24,y,20,"#5a4030",500);
+ if(o.cafe){y+=36;T("● 카페 관리 앱 무료",lx+24,y,20,"#1d6b3a",700);T("✕ 카페 관리 앱 198만 원",rx+24,y,20,"#b23a2a",700)}
+ y+=52;T("등록 금액",lx+24,y,20,"#7a6555");T("이체 시",rx+24,y,20,"#7a6555");
+ y+=52;T(M(o.today),lx+24,y,42,"#2a1810",900);T(M(o.bank),rx+24,y,32,"#7a6555",800);
+ T("카드 시 "+M(o.card),rx+24,y+36,19,"#7a6555");if(o.cafe){T("+ 카페 관리 앱 198만 원 별도",rx+24,y+72,19,"#b23a2a",800);T("(카페 관리 앱 무료 포함)",lx+24,y+36,19,"#1d6b3a",700)}
+ let sy=cy+ch+22;if(man>0){rr(28,sy,W-56,150,22,"#c0392b");T(A+"하시면",W/2,sy+52,23,"rgba(255,255,255,.92)",500,"center");T("최소 "+man.toLocaleString()+"만 원 이상 절약",W/2,sy+112,46,"#fff",900,"center");sy+=150}
+ T("※ 상담 때 안내드린 금액 기준이에요.",W/2,sy+52,19,"#7a6555",400,"center");T("☎ 062-714-2605 · firstgj.kr",W/2,sy+84,19,"#7a6555",400,"center");
+ const H=sy+112,q=document.createElement("canvas");q.width=W;q.height=H;q.getContext("2d").drawImage(c,0,0);return q.toDataURL("image/jpeg",.92)}
+/* 수강료 당일 등록 혜택: 조회 결과 '가능'이면 오늘(내일까지) 등록 vs 이후 등록 비교 카드 (2026-12-21 원장님 지시) */
+function tdcFill(){if(!(TDQ&&TDQ.el))return;document.querySelectorAll(".tdv.on .tdcmp:not([data-d])").forEach(el=>{try{const t=+el.dataset.t,bw=+el.dataset.b,n=el.dataset.n||"",late=!!TDQ.tm,A=late?"내일까지 등록":"오늘 등록",B=late?"모레 이후 등록":"내일 이후 등록";
+ const u=cmpImg({who:"",course:n,today:t,bank:Math.round(bw*.8),card:Math.round(bw*.9),cafe:/카페\s*창업/.test(n),late});el.dataset.d=1;
+ el.innerHTML=`<div style="font-weight:900;font-size:15px;color:#2a1810;margin:14px 2px 8px;text-align:left">📊 ${A} 혜택 vs ${B} 혜택</div><img src="${u}" style="width:100%;border-radius:14px;border:1.5px solid #e6d8c6;display:block"><button type="button" style="display:block;width:100%;margin-top:8px;border:0;border-radius:12px;background:#1d6b3a;color:#fff;font:inherit;font-weight:800;padding:12px;font-size:15px;cursor:pointer">🖼 비교 이미지 보내기</button>`;
+ el.querySelector("button").onclick=e=>{e.preventDefault();e.stopPropagation();tdcShare(u)}}catch(e){try{console.log("tdc",e&&e.message)}catch(_){}}})}
+async function tdcShare(u){try{const b=await (await fetch(u)).blob(),f=new File([b],"등록혜택비교.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"등록 혜택 비교"});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=u;a.download="등록혜택비교.jpg";document.body.appendChild(a);a.click();a.remove();try{toast("이미지를 저장했어요 · 문자나 카톡에서 첨부해 보내 주세요")}catch(_){}}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".tdb"))setTimeout(()=>{try{tdcFill()}catch(_){}},30)});
 let TDQ=null;try{const t=JSON.parse(sessionStorage.getItem("gjtdq")||"null");if(t&&Date.now()-t.at<3*3600e3)TDQ=t}catch(_){}
 function tdqWho(){try{return TDQ?tdqMask(TDQ.p)+" 조회 결과":""}catch(_){return ""}}
 function tdqMask(p){return p.replace(/(\d{3})(\d{4})(\d{4})/,"$1-****-$3")}
-function tdqApply(){const b=document.body;b.classList.toggle("tdq-ok",!!(TDQ&&TDQ.el));b.classList.toggle("tdq-no",!!(TDQ&&!TDQ.el));document.querySelectorAll(".tdqw").forEach(e=>e.textContent=tdqWho())}
+function tdqApply(){try{tdcFill()}catch(_){}const b=document.body;b.classList.toggle("tdq-ok",!!(TDQ&&TDQ.el));b.classList.toggle("tdq-no",!!(TDQ&&!TDQ.el));document.querySelectorAll(".tdqw").forEach(e=>e.textContent=tdqWho())}
 window.tdqReset=function(){TDQ=null;try{sessionStorage.removeItem("gjtdq")}catch(_){}tdqApply()};
 window.tdqGo=async function(btn){const w=btn.closest(".tdqf"),n="",p=w.querySelector(".tdqp").value.replace(/\D/g,""),m=w.querySelector(".tdqm");m.textContent="";
  if(p.length!==11)return m.textContent="휴대폰 번호 11자리를 넣어 주세요.";
  btn.disabled=true;btn.textContent="조회하는 중…";
- try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"tdq",k:LS("gjat"),sp:LS("gjstaffp"),p})}).then(r=>r.json());if(!j.ok)throw j;TDQ={n,p,el:!!j.el,at:Date.now()};try{sessionStorage.setItem("gjtdq",JSON.stringify(TDQ))}catch(_){}tdqApply()}
+ try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"tdq",k:LS("gjat"),sp:LS("gjstaffp"),p})}).then(r=>r.json());if(!j.ok)throw j;TDQ={n,p,el:!!j.el,tm:!!j.tm,at:Date.now()};try{sessionStorage.setItem("gjtdq",JSON.stringify(TDQ))}catch(_){}tdqApply()}
  catch(e){m.textContent=e&&e.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":(e&&e.msg)||"조회하지 못했어요. 다시 눌러 주세요."}
  finally{btn.disabled=false;btn.textContent="조회하기"}};
 document.addEventListener("DOMContentLoaded",()=>{try{tdqApply()}catch(_){}});setTimeout(()=>{try{tdqApply()}catch(_){}},0);
@@ -2041,7 +2073,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v421";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v422";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

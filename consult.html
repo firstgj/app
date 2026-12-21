@@ -159,7 +159,7 @@ function smPick(it){if(it.trial&&it.st==="무료 체험"&&!it.ended){/* 체험 �
 /* 방문 상담 감사 문자용 (2026-12-17): 상담 과정 → 홈 과정 화면, 수강료 시트의 원수강료 */
 const SMKN={startup:"카페창업",job:"취업",ipsi:"입시",cert:"자격증",hobby:"취미"};
 function smKey(t){const k=smKey0(t);if(k||!FEEL)return k;const n=String(t||"").replace(/[\s()·]/g,"");const r=FEEL.find(x=>x.n&&n.indexOf(String(x.n).replace(/[\s()·]/g,""))>-1&&smKey0(x.p));return r?smKey0(r.p):""}
-function smKey0(t){t=String(t||"");return /창업/.test(t)?"startup":/취업/.test(t)?"job":/입시|마스터 ?클래스|대회|진로/.test(t)?"ipsi":/기능사|자격증|2급/.test(t)?"cert":/취미|원데이|디저트류|제빵류|프리패스/.test(t)?"hobby":""}
+function smKey0(t){t=String(t||"");return /창업/.test(t)?"startup":/취업/.test(t)?"job":/입시|마스터 ?클래스|대회|진로/.test(t)?"ipsi":/기능사|자격증|2급/.test(t)?"cert":/취미|원데이|디저트류|제빵류|케이크류|프리패스/.test(t)?"hobby":""}
 let FEEL=null;try{FEEL=JSON.parse(localStorage.getItem("gjfeel")||"null")}catch(_){}
 setTimeout(()=>{post({a:"fee"}).then(j=>{if(j&&j.ok&&j.list){FEEL=j.list;try{localStorage.setItem("gjfeel",JSON.stringify(j.list))}catch(_){}}}).catch(()=>{})},1200);
 function smNum(x){return Number(String(x||"").replace(/[^\d]/g,""))||0}

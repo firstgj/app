@@ -395,7 +395,8 @@ function vsoMax(r){const w=smNum(r.w),spm=String(r.sp||"").split("|"),spw=smNum(
 function vsoText(it,rows){const cafe=rows.some(r=>/카페\s*창업/.test(r.n)),today=rows.reduce((a,r)=>a+vsoMax(r),0),tm=rows.reduce((a,r)=>a+Math.round(smNum(r.w)*.8),0)+(cafe?1980000:0),df=tm-today,man=Math.floor(df/100000)*10;
  const save=man>0?"오늘 등록하시면\n최소 "+man.toLocaleString()+"만 원 이상을 아끼실 수 있습니다.\n\n":"";
  const head="안녕하세요, "+(it.n||"")+"님.\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n오늘 상담 오셔서 감사합니다.\n";
- const tail="결정하신 마음이 있다면\n오늘 안에 연락 주세요.\n전화로도 등록 가능합니다.\n\n▶ 홈페이지\nhttps://firstgj.kr\n\n☎ 062-714-2605";
+ const pk=smKey0((rows[0]||{}).p||""),PN={startup:"카페창업",job:"취업",ipsi:"입시",cert:"자격증",hobby:"취미"};
+ const tail="결정하신 마음이 있다면\n오늘 안에 연락 주세요.\n전화로도 등록 가능합니다.\n\n▶ 3분만 보세요\nhttps://firstgj.kr/choose.html\n\n▶ "+(PN[pk]?PN[pk]+" ":"")+"과정 보기\nhttps://firstgj.kr/"+(PN[pk]?"#"+pk:"")+"\n\n☎ 062-714-2605";
  const body=cafe?"창업은 큰 결정이라 충분히 고민하시는 게 당연하죠.\n\n다만 두 가지만 꼭 챙겨 드리고 싶어요.\n\n✔ 오늘 등록 시\n· 상담 때 안내드린 최대 할인 혜택 적용\n· 카페 관리 앱 무료 지원\n\n✔ 내일부터 등록 시\n· 카드·이체 기본 할인만 적용\n· 카페 관리 앱 198만 원 별도\n\n":"충분히 고민하시는 게 당연하죠.\n\n다만 한 가지만 꼭 챙겨 드리고 싶어요.\n\n✔ 오늘 등록 시\n상담 때 안내드린 최대 할인 혜택 적용\n\n✔ 내일부터 등록 시\n카드·이체 기본 할인만 적용\n\n";
  return {t:head+body+save+tail,today:today,tm:tm,df:df,cafe:cafe}}
 function vsoOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.length!==11){toast("휴대폰 번호가 없어서 보낼 수 없어요");return}

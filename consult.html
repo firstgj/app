@@ -244,8 +244,14 @@ function cSet(f,l){try{localStorage.setItem(CK(f),JSON.stringify({at:Date.now(),
 function cClear(){try{["todo","soon","chk","all"].forEach(f=>localStorage.removeItem(CK(f)))}catch(_){}}
 const isBusy=()=>document.querySelector("form.ed.on")||$("nb").classList.contains("on");
 let REQ=0;
+/* 이 화면에서 바로 관리자 번호 넣기 (2026-12-21): 통화 후 다른 브라우저로 열려도 홈까지 안 가도 돼요 */
+function admBox(why){const m=$("msg");m.innerHTML=`<div style="background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:14px;margin-top:6px"><b style="display:block;font-size:15px;margin-bottom:4px">🔐 관리자 번호를 넣어 주세요</b><span style="font-size:13px;color:#7a6555">${esc(why)} 여기서 넣으면 이 브라우저에서 30일 동안 유지돼요.</span><div style="display:flex;gap:8px;margin-top:10px"><input id="admC" type="password" inputmode="numeric" autocomplete="off" placeholder="관리자 번호" style="flex:1;border:1.5px solid #e6d8c6;border-radius:10px;padding:11px;font:inherit;font-size:16px"><button type="button" id="admG" style="border:0;border-radius:10px;padding:0 16px;background:#2a1810;color:#fff;font:inherit;font-weight:800">확인</button></div><p id="admM" style="margin:8px 0 0;font-size:13px;color:#c0392b"></p></div>`;
+ const go=async()=>{const v=$("admC").value.trim();if(!v){$("admM").textContent="번호를 넣어 주세요.";return}$("admG").disabled=true;$("admM").textContent="확인하는 중이에요…";
+  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"adm",c:v})}).then(r=>r.json());if(j.ok&&j.t&&!j.guest){try{localStorage.setItem("gjat",j.t);localStorage.setItem("gjatT",String(Date.now()));localStorage.setItem("gjadm","1")}catch(_){}TK=j.t;window.AUTHX=0;$("msg").textContent="";toast("관리자 확인됐어요");load()}else{$("admG").disabled=false;$("admM").textContent="번호가 맞지 않아요."}}
+  catch(_){$("admG").disabled=false;$("admM").textContent="인터넷 연결을 확인해 주세요."}};
+ $("admG").onclick=go;$("admC").addEventListener("keydown",e=>{if(e.key==="Enter")go()});setTimeout(()=>{try{$("admC").focus()}catch(_){}},100)}
 async function load(s,quiet){
- if(!TK){$("msg").textContent="홈 수강생 탭에서 관리자 모드로 들어온 뒤 이 화면을 열어 주세요.";return}
+ if(!TK){admBox("이 브라우저에는 관리자 확인이 없어요.");return}
  const my=++REQ,f=F;let cached=false;
  if(!s&&!quiet){const c=cGet(f);if(c){L=srt(c.l,f);draw();$("msg").textContent=(L.length?L.length+"건 · ":"")+"새로 확인 중...";cached=true}}
  /* 검색은 휴대폰에 저장된 목록에서 먼저 바로 찾아 보여 주고, 서버 결과로 채워요 (2026-12-17) */
@@ -253,7 +259,7 @@ async function load(s,quiet){
  if(!quiet&&!cached){$("msg").textContent="불러오는 중...";$("list").innerHTML=""}
  try{const j=await post({a:"csl",f:f,s:s||""});
   if(my!==REQ)return;
-  if(j.auth===false){window.AUTHX=1;cClear();L=[];$("list").innerHTML="";$("msg").textContent="관리자 확인이 끝났어요. 홈에서 관리자 모드로 다시 들어와 주세요.";return}
+  if(j.auth===false){window.AUTHX=1;cClear();L=[];$("list").innerHTML="";admBox("관리자 확인이 끝났어요.");return}
   if(!j.ok){$("msg").textContent=j.msg||"불러오지 못했어요.";return}
   const nl=srt(j.list||[],s?"":f);if(!s)cSet(f,nl);
   if((cached||quiet)&&isBusy()){$("msg").textContent=L.length+"건";return}

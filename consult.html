@@ -368,25 +368,36 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 /* 이벤트 최대 할인 조회 링크 (2026-12-21 원장님 지시): 상담을 못 잡았거나 고민 중인 분께 · 보낸 날 포함 +2일 · 다른 최대 할인 규칙과 완전히 별개 */
 function tdeOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.length!==11){toast("휴대폰 번호가 없어서 보낼 수 없어요");return}
+ /* 2026-12-21 원장님 지시: 제과제빵 과정(취미·자격증) / 바리스타 과정(2급·실무) 두 가지로 통일 · 번호 입력한 날 +2일 · 기간 안에 등록하면 다른 과정도 같은 최대 할인 */
  const L=(FEEL||[]).filter(r=>(r.k==="과정"||r.k==="패키지")&&smNum(r.w)>0);if(!L.length){toast("수강료를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요");return}
- const ps=[...new Set(L.map(r=>r.p))],key=smKey(it.subj||""),sel=new Set();
+ const G={bake:{t:"제과제빵 과정",e:"🥐",cs:L.filter(r=>(r.p==="취미"&&r.n==="제빵류")||(r.p==="자격증 제과제빵"&&r.n==="제과제빵기능사")).map(r=>r.p+"|"+r.n)}/* 2026-12-21: 제빵류·제과제빵기능사만 */,
+  bar:{t:"바리스타 과정",e:"☕",cs:L.filter(r=>(r.p==="자격증 바리스타")||(r.p==="취업 바리스타"&&/바리스타 실무/.test(r.n))).map(r=>r.p+"|"+r.n)}};
+ if(!G.bar.cs.some(x=>/실무/.test(x))){const r=L.find(z=>/바리스타 실무/.test(z.n));if(r)G.bar.cs.push(r.p+"|"+r.n)}
+ const lastM=String(((it.app||[]).slice(-1)[0]||{}).memo||it.memoF||"").trim(),memo=[it.subj,it.memoF,(it.app||[]).map(h=>h.memo||"").join(" ")].filter(Boolean).join(" ");
+ let g=/바리스타|커피|라떼/.test(memo)?"bar":"bake",called=!/부재|미연결/.test(lastM)&&!/^\s*(카톡|문자|아이폰|문자 발송|문자 추가 발송)?\s*$/.test(lastM);
+ const nm=x=>G[x].cs.map(k=>k.split("|")[1]).join(", ");
  const d=document.createElement("div");d.className="sh";
- d.innerHTML=`<div style="max-height:88vh;overflow:auto"><h3>🤔 고민 중 이벤트 · ${esc(it.n||"")} 님</h3><p style="background:#fdeee6;border-radius:10px;padding:8px 10px;font-weight:700;color:#8a2a1a">결정 못 하고 끊은 분께 · 받은 분이 처음 조회한 날부터 <span style="white-space:nowrap">+2일</span></p><p>안내할 과정을 골라 주세요. 받은 분이 링크를 열어 번호를 넣으면, 그날부터 +2일 마감일과 고른 과정의 수강료가 보여요.</p>
- ${ps.map(p=>`<details${smKey0(p)===key?" open":""} style="margin-bottom:8px;border:1.5px solid #e6d8c6;border-radius:12px;padding:8px 10px"><summary style="font-weight:800;cursor:pointer">${esc(p)}</summary>${L.filter(r=>r.p===p).map(r=>`<label style="display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:14.5px"><input type="checkbox" data-tk="${esc(r.p+"|"+r.n)}" style="width:20px;height:20px;flex:none"><span>${esc(r.n)}${r.k==="패키지"?" <small style='color:#7a6555'>(패키지)</small>":""}</span></label>`).join("")}</details>`).join("")}
- <div class="tder" style="display:none;margin:10px 0"><p class="tden" style="font-weight:700;color:#1d6b3a;margin:0 0 6px"></p><textarea style="width:100%;min-height:250px;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:14.5px"></textarea></div>
- <button class="o" data-k="mk" style="text-align:center;background:#c0392b;border-color:#c0392b;color:#fff">이벤트 링크 만들기</button>
+ const pill=(k,v,on,lab)=>`<button type="button" data-${k}="${v}" style="flex:1;border:1.5px solid ${on?"#2a1810":"#e6d8c6"};background:${on?"#2a1810":"#fff"};color:${on?"#fff":"#2a1810"};border-radius:12px;padding:11px 6px;font:inherit;font-weight:800;font-size:15px">${lab}</button>`;
+ const draw=()=>{d.querySelector(".tdg").innerHTML=pill("g","bake",g==="bake","🥐 제과제빵 과정")+pill("g","bar",g==="bar","☕ 바리스타 과정");d.querySelector(".tdc").innerHTML=pill("c","1",called,"📞 통화한 분")+pill("c","0",!called,"📵 통화 못 한 분");d.querySelector(".tdl").textContent="안내 수강료: "+(nm(g)||"없음")};
+ d.innerHTML=`<div style="max-height:88vh;overflow:auto"><h3>🤔 고민 중 이벤트 · ${esc(it.n||"")} 님</h3><p style="background:#fdeee6;border-radius:10px;padding:8px 10px;font-weight:700;color:#8a2a1a">받은 분이 번호를 넣은 날부터 <span style="white-space:nowrap">+2일</span> · 기간 안에 등록하면 다른 과정도 같은 최대 할인</p>
+ <p style="margin:10px 0 6px;font-weight:700">문의 과정</p><div class="tdg" style="display:flex;gap:8px"></div><p class="tdl" style="font-size:13px;color:#7a6555;margin:6px 2px 0"></p>
+ <p style="margin:12px 0 6px;font-weight:700">통화 여부</p><div class="tdc" style="display:flex;gap:8px"></div>
+ <div class="tder" style="display:none;margin:10px 0"><p class="tden" style="font-weight:700;color:#1d6b3a;margin:0 0 6px"></p><textarea style="width:100%;min-height:300px;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:14.5px"></textarea></div>
+ <button class="o" data-k="mk" style="text-align:center;background:#c0392b;border-color:#c0392b;color:#fff;margin-top:12px">이벤트 링크 만들기</button>
  <button class="o" data-k="send" style="display:none;text-align:center;background:#2a1810;border-color:#2a1810;color:#fff">💬 문자 보내기</button>
  <button class="x" data-k="x">닫기</button></div>`;
- d.addEventListener("change",e=>{const c=e.target.closest("[data-tk]");if(c){c.checked?sel.add(c.dataset.tk):sel.delete(c.dataset.tk)}});
- d.addEventListener("click",async e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
+ draw();
+ d.addEventListener("click",async e=>{if(e.target===d){d.remove();return}
+  const gb=e.target.closest("[data-g]");if(gb){g=gb.dataset.g;draw();return}const cb=e.target.closest("[data-c]");if(cb){called=cb.dataset.c==="1";draw();return}
+  const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
   if(k==="x"){d.remove();return}
   if(k==="send"){const ta=d.querySelector("textarea");d.remove();location.href="sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(ta.value);return}
-  if(k==="mk"){if(!sel.size){toast("과정을 하나 이상 골라 주세요");return}b.disabled=true;b.textContent="만드는 중…";
-   try{const j=await post({a:"tdem",p:tel,n:it.n||"",cs:[...sel]});if(!j||!j.ok){b.disabled=false;b.textContent="이벤트 링크 만들기";toast((j&&j.msg)||(j&&j.auth===false?"관리자 확인이 풀렸어요":"만들지 못했어요"));return}
-    const mon=new Date().getMonth()+1,dd=j.dl?j.dl.slice(5).replace("-","/"):"";
-    d.querySelector(".tden").textContent=!j.dl?"✓ 링크를 만들었어요 · 받은 분이 처음 조회한 날부터 +2일 동안 최대 할인으로 보여요":j.dl>=j.today?`✓ 링크를 만들었어요 · 이미 조회한 분이라 처음 마감일(${dd})이 그대로 적용돼요`:`⚠️ 이 번호는 이벤트 마감일(${dd})이 지나서 '이벤트 종료'로 보여요.`;
-    d.querySelector("textarea").value=(it.n?"안녕하세요, "+it.n+"님.":"안녕하세요.")+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n통화 감사합니다.\n"+mon+"월 리미티드 이벤트 최대 할인 혜택을\n아래 링크에서 휴대폰 번호로 조회해 보세요.\n\n▶ 이벤트 할인 조회\nhttps://firstgj.kr/ev.html?c="+j.c+"\n\n☎ 062-714-2605";
-    d.querySelector(".tder").style.display="block";d.querySelectorAll("details").forEach(x=>x.style.display="none");b.style.display="none";d.querySelector('[data-k="send"]').style.display="block"}
+  if(k==="mk"){if(!G[g].cs.length){toast("수강료 탭에서 과정을 찾지 못했어요");return}b.disabled=true;b.textContent="만드는 중…";
+   try{const j=await post({a:"tdem",p:tel,n:it.n||"",cs:G[g].cs});if(!j||!j.ok){b.disabled=false;b.textContent="이벤트 링크 만들기";toast((j&&j.msg)||(j&&j.auth===false?"관리자 확인이 풀렸어요":"만들지 못했어요"));return}
+    const mon=new Date().getMonth()+1,dd=j.dl?j.dl.slice(5).replace("-","/"):"",t=G[g].t;
+    d.querySelector(".tden").textContent=!j.dl?"✓ 링크를 만들었어요 · 받은 분이 번호를 넣은 날부터 +2일 동안 최대 할인이에요":j.dl>=j.today?`✓ 링크를 만들었어요 · 이미 조회한 분이라 처음 마감일(${dd})이 그대로 적용돼요`:`⚠️ 이 번호는 이벤트 마감일(${dd})이 지나서 '이벤트 종료'로 보여요.`;
+    d.querySelector("textarea").value=(it.n&&!/^(무명|제과제빵|바리스타|제빵|제고제빵|원데이)\d*$/.test(it.n)?"안녕하세요, "+it.n+"님.":"안녕하세요.")+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n"+(called?t+" 문의 주셔서 다시 연락드려요.":"지난번 "+t+" 문의 주셨는데 연락이 닿지 않아 다시 연락드려요.")+"\n\n지금 "+mon+"월 리미티드 이벤트로\n최대 할인 혜택 적용 기간이에요.\n\n아래 링크에 휴대폰 번호를 입력하시면\n최대 할인 혜택 조회하실 수 있습니다.\n기간 안에 등록하시면 다른 과정도\n똑같이 최대 할인이 적용돼요.\n\n▶ 이벤트 할인 조회\nhttps://firstgj.kr/ev.html?c="+j.c+"\n\n☎ 062-714-2605";
+    d.querySelector(".tder").style.display="block";["tdg","tdc","tdl"].forEach(c=>d.querySelector("."+c).style.display="none");d.querySelectorAll("p").forEach(p=>{if(/^(문의 과정|통화 여부)$/.test(p.textContent))p.style.display="none"});b.style.display="none";d.querySelector('[data-k="send"]').style.display="block"}
    catch(_){b.disabled=false;b.textContent="이벤트 링크 만들기";toast("인터넷 연결을 확인해 주세요")}}});
  document.body.appendChild(d)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tde]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.tde];if(it)tdeOpen(it)},true);

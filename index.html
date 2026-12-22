@@ -765,6 +765,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
     <div id="hOpen" hidden><div class="hsec"><h2><i class="hic" style="color:#2e7d5b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>곧 개강해요</h2><p>자리가 차면 다음 달로 넘어가요</p></div><div class="hcard" id="hOpenL"></div></div>
     <div class="hsec"><h2><i class="hic" style="color:#b8860b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2 0-3.5-1.5-3.5-4 2 0 3.5 1.5 3.5 4zM12 9c2 0 3.5-1.5 3.5-4-2 0-3.5 1.5-3.5 4z"/></svg></i>퍼스트에서만 사용할 수 있는 재료</h2><p>재료가 다르면 맛과 결과가 달라요</p></div>
     <div class="hcard hmat"><span class="ph" style="background-image:url(im-pf3152e60.webp)"></span><span><em>광주 학원 유일</em><b>바닐라빈 · 엘르앤비르 고메버터<br>프랑스 밀가루</b><small>일반 학원에서는 쓰지 못하는 재료로 수업해요</small></span></div>
+    <div id="hRv" hidden><div class="hsec"><h2><i class="hic" style="color:#a8552a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>수강생 이야기</h2><p>수강생이 직접 남긴 후기예요</p></div><div class="hrv" id="hRvL"></div></div>
     <div class="hsec htd"><h2><span class="hicw"><i class="hic" style="color:#d9822b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></i>오늘의 한 장</span><span id="tdDate"></span></h2><p>창업·취업·입시에 도움 되는 한 마디</p></div>
     <div class="tday" id="tday"></div><div class="tdots" id="tdots"></div>
   </div>
@@ -2012,7 +2013,7 @@ function hkP(){return document.getElementById("code").value.replace(/\D/g,"")}
 function devQ(){let q="";try{let id=localStorage.getItem("gjd");if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("gjd",id)}q="&dv="+encodeURIComponent(id);if(localStorage.getItem("gjpar")==="1"&&localStorage.getItem("gjparp"))q+="&pg="+localStorage.getItem("gjparp");const k=localStorage.getItem("gjat");if(k)q+="&k="+encodeURIComponent(k)}catch(_){}return q}
 function hkOpenS(html){document.getElementById("hkBx").innerHTML=html;document.getElementById("hkSheet").classList.add("on")}
 function hkClose(){document.getElementById("hkSheet").classList.remove("on")}
-async function hkReload(){try{const d=await fetch(API+"?p="+hkP()+devQ()).then(r=>r.json());if(d.ok&&d.list&&d.list.length){window.HK=d.hk||null;window.ABS=d.abs||[];showMine(d.name||MINE.name,d.list)}}catch(_){}}
+async function hkReload(){try{const d=await fetch(API+"?p="+hkP()+devQ()).then(r=>r.json());if(d.ok&&d.list&&d.list.length){window.HK=d.hk||null;window.ABS=d.abs||[];if(d.rv)window.RV=d.rv;showMine(d.name||MINE.name,d.list)}}catch(_){}}
 async function hkSend(q,okMsg,btn){if(btn){btn.disabled=true;btn.textContent="보내는 중…"}
  try{const j=await fetch(API+"?p="+hkP()+"&"+q).then(r=>r.json());hkClose();if(j.ok){toast(okMsg);await hkReload()}else toast(j.msg||"신청하지 못했어요. 잠시 후 다시 시도해 주세요.")}
  catch(_){hkClose();toast("잠시 후 다시 시도해 주세요. 인터넷 연결을 확인해 주세요.")}}
@@ -2048,8 +2049,8 @@ window.showMine=function(name,list){
  const dd=e=>{const t=new Date(e+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);const d=Math.round((t-n)/864e5);return d>=0?`종료까지 D-${d}`:"수강 종료"};
  const today=new Date();today.setHours(0,0,0,0);
  const isDone=c=>c.st!=="휴학"&&(c.st==="종료"||(c.end&&new Date(c.end+"T00:00:00")<today));
- const all=list;const done=all.filter(isDone);list=all.filter(c=>!isDone(c));
- box.innerHTML=all.length?`<p class="hi">${esc(name)}님의 수업<small>수업 시간이 바뀌면 이 화면도 자동으로 바뀌어요.</small></p>`+list.map((c,i)=>`<div class="cls" data-hkk="${esc(c.k||"")}"${c.day&&c.time&&c.start&&c.end?' data-hkok="1"':""}><div class="tp"><div><b>${esc(c.room)}</b><span class="badge${c.st==="수강"?"":" off"}" style="margin:4px 0 0">${esc(c.st)}</span></div>${c.course?`<div class="crs">${esc(c.course)}</div>`:""}</div><div class="rows"><div><span>요일</span><b>${esc(c.day)}</b></div><div><span>시간</span><b>${esc(c.time)}</b></div><div><span>수강 기간</span><b>${esc(c.start)} ~ ${esc(c.end)}<br><span class="dday">${dd(c.end)}</span></b></div></div>${absRow(c,i)}${gift(c,name)}</div>`).join(""):"";
+ if(typeof rvReset==="function")rvReset();const all=list;const done=all.filter(isDone);list=all.filter(c=>!isDone(c));
+ box.innerHTML=all.length?`<p class="hi">${esc(name)}님의 수업<small>수업 시간이 바뀌면 이 화면도 자동으로 바뀌어요.</small></p>`+list.map((c,i)=>`<div class="cls" data-hkk="${esc(c.k||"")}"${c.day&&c.time&&c.start&&c.end?' data-hkok="1"':""}><div class="tp"><div><b>${esc(c.room)}</b><span class="badge${c.st==="수강"?"":" off"}" style="margin:4px 0 0">${esc(c.st)}</span></div>${c.course?`<div class="crs">${esc(c.course)}</div>`:""}</div><div class="rows"><div><span>요일</span><b>${esc(c.day)}</b></div><div><span>시간</span><b>${esc(c.time)}</b></div><div><span>수강 기간</span><b>${esc(c.start)} ~ ${esc(c.end)}<br><span class="dday">${dd(c.end)}</span></b></div></div>${absRow(c,i)}${gift(c,name)}${typeof rvBtn==="function"?rvBtn(c):""}</div>`).join(""):"";
  if(all.length)hkDecorate(box);
  if(done.length){box.insertAdjacentHTML("beforeend",`<p class="donehd">수강 종료 <small style="font-weight:500;color:var(--sub);font-size:13.5px">${done.length}개 과정</small></p><div class="donewrap" id="dw">`+done.map(c=>`<div class="done"><div><b>${esc(c.course||c.room)}</b><small>${esc(c.room)} · ${esc(c.day)} ${esc(c.time)}<br>${esc(c.start)} ~ ${esc(c.end)}</small>${(()=>{const al=absOf(c);return `<small class="absd">결석 ${al.length}회${al.length?" · "+al.map(x=>absMd(x.date)).join(" · "):""}</small>`})()}</div><span class="tag2">수강 완료</span></div>`).join("")+`</div>`+(done.length>1?`<div class="donenav"><button type="button" id="dwP" aria-label="이전">‹</button><span id="dwN">1 / ${done.length}</span><button type="button" id="dwX" aria-label="다음">›</button></div>`:""));
   const dw=document.getElementById("dw"),n=done.length;
@@ -2064,7 +2065,7 @@ window.showMine=function(name,list){
  if(all.length&&!window.STU_ACTIVE){try{localStorage.setItem("gjs","0")}catch(_){}
   box.insertAdjacentHTML("afterbegin",`<div class="endcard" style="grid-column:1/-1;background:#fff8ec;border:1.5px solid #f3c56b;border-radius:18px;padding:18px 16px;margin:4px 0 14px"><b style="display:block;font-size:18px;color:#3a210f;margin-bottom:6px">🔒 수강 기간이 끝났어요</b><p style="margin:0 0 12px;font-size:14.5px;line-height:1.55;color:#5b4636">${esc(name)}님, 그동안 수고 많으셨어요.<br>문제 은행 · 시험 준비 · 창업 준비 관리 같은 <b>수강생 전용 혜택</b>은 다시 등록하시면 바로 열려요.</p><a class="btn" href="book.html?from=gjapp" style="margin:0 0 8px">재등록 상담 신청하기 ›</a><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn ghost" href="https://open.kakao.com/o/s1q7R1Yi" style="margin:0">카톡 상담</a><a class="btn ghost" href="tel:0627142605" style="margin:0">📞 전화하기</a></div></div>`);box.insertAdjacentHTML("beforeend",(window.MC?`<div style="grid-column:1/-1">${mcCard()}</div>`:"")+referHTML(name));const rb2=document.getElementById("refBtn");if(rb2)rb2.onclick=()=>refShare(name)}
  else if(all.length){box.insertAdjacentHTML("beforeend",guideHTML()+stuBlock(window.CRS)+referHTML(name));bindGuide();ccCalc();}
- MINE={name,list};
+ MINE={name,list};window.MINE_=MINE;
 };
 let certTab="baking",certLastK="";
 function render(){
@@ -2109,7 +2110,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v468";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v469";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2139,7 +2140,7 @@ document.getElementById("codeForm").addEventListener("submit",async e=>{e.preven
  /* 같은 기기에서 다시 조회하면 저장해 둔 내 수업을 바로 보여 주고, 최신 내용은 뒤에서 받아 바꿔요 (2026-12-09 속도 개선) */
  let mc=null;try{mc=JSON.parse(localStorage.getItem("gjmc")||"null")}catch(_){}
  const fast=!!(mc&&mc.p===v&&mc.d&&mc.d.ok&&mc.d.list&&mc.d.list.length&&Date.now()-(mc.t||0)<30*864e5);
- const mineSet=(d)=>{window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";window.HK=d.hk||null;showMine(d.name||"수강생",d.list)};
+ const mineSet=(d)=>{window.RV=d.rv||null;window.REG=d.reg||[];window.ABS=d.abs||[];window.MC=d.mc||"";window.HK=d.hk||null;showMine(d.name||"수강생",d.list)};
  const bt0=btn.textContent,ldOff=()=>{btn.disabled=false;btn.textContent=bt0;const b=document.getElementById("ldbar");if(b)b.remove()};
  if(fast){msg.textContent="";mineSet(mc.d)}else{msg.textContent="수업 정보를 찾고 있어요. 처음 한 번은 3~5초 걸려요.";btn.disabled=true;btn.innerHTML='<span class="gjspin"></span>찾는 중…';const b=document.createElement("div");b.id="ldbar";b.className="ldbar";b.innerHTML="<i></i>";msg.after(b)}
  try{const r=await fetch(API+"?p="+v+devQ());const d=await r.json();
@@ -2195,7 +2196,7 @@ document.addEventListener("click",async e=>{const c=e.target.closest("[data-gcp]
   d.disabled=true;try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"gstx",k:LS("gjat"),c:g.c})}).then(r=>r.json());toast(j.ok?"임시 번호를 삭제했어요. 바로 막혀요.":"삭제하지 못했어요.")}catch(_){toast("인터넷 연결을 확인해 주세요.")}gstLoad()}});
 {const _sa=showAdmin;showAdmin=function(){_sa.apply(this,arguments);try{gstDecor()}catch(_){}}}
 function showAdmin(){LS("gjadm","1");try{tagPush()}catch(_){}const m=document.getElementById("mine");XM="";document.getElementById("perk").style.display="none";
- m.innerHTML=`<div class="adm admN" style="grid-column:1/-1"><div class="anTop"><b>관리자 홈</b><button type="button" onclick="admOut()">관리자 나가기</button></div><div class="anSum"><button type="button" data-an="cs"><em id="anS1">0</em><small>새 문의</small></button><button type="button" data-an="cf"><em id="anS2">0</em><small>확정 대기</small></button><button type="button" data-an="ap"><em id="anS3">0</em><small>원서·결제</small></button><button type="button" data-an="rq"><em id="anS4">0</em><small>요청·승인</small></button></div><div class="anSec admTodo" id="anTodo"><div class="anH">🔔 오늘 처리할 일<small>있을 때만 보여요</small></div><a class="anR td" href="card.html"><span class="anI y">🧁</span><span class="anT"><b>체험 확정 대기</b><small>날짜·시간 확정 문자 보내기</small></span><span class="anB" id="tqn"></span><i class="anC">›</i></a><a class="anR td" href="card_visit.html"><span class="anI y">📍</span><span class="anT"><b>방문 예약 확정 대기</b><small>방문 상담 확정 카드 보내기</small></span><span class="anB" id="vqn"></span><i class="anC">›</i></a><a class="anR td" href="inbox.html"><span class="anI y">📝</span><span class="anT"><b>도착한 원서</b><small>원서 확인 · 결제선생 청구</small></span><span class="anB" id="apn"></span><i class="anC">›</i></a><a class="anR td" href="javascript:void(0)" data-akopen="1"><span class="anI y">💬</span><span class="anT"><b>상담 신청서</b><small>앱으로 들어온 상담 신청</small></span><span class="anB" id="akn"></span><i class="anC">›</i></a><a class="anR td" href="hk.html"><span class="anI y">⏸</span><span class="anT"><b>휴학·복학</b><small>신청 확인·처리</small></span><span class="anB" id="hkn"></span><i class="anC">›</i></a><a class="anR td" href="parent.html"><span class="anI y">👨‍👩‍👧</span><span class="anT"><b>학부모 요청</b><small>요청 확인·답변</small></span><span class="anB" id="prn"></span><i class="anC">›</i></a><a class="anR td" href="leave.html"><span class="anI y">🌴</span><span class="anT"><b>월차 승인</b><small>강사 월차 승인</small></span><span class="anB" id="lvn"></span><i class="anC">›</i></a><p class="anE">지금 처리할 일이 없어요 👍</p></div><div class="upc anUp"><details class="upd"><summary><span>🗓️ 앞으로 예정된 일</span><small id="upsm">불러오는 중…</small></summary><ul class="upn" id="upn"><li class="ld">불러오는 중…</li></ul></details></div><div class="anSec"><div class="anH">📞 상담</div><a class="anR" href="consult.html"><span class="anI g">📋</span><span class="anT"><b>상담 관리</b><small>문의·통화 · 📨 문자·카드 보내기</small></span><b class="anB g" id="csn2"></b><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" data-anpick="ak"><span class="anI g">💬</span><span class="anT"><b>상담 신청서 · 방문 상담 신청서</b><small>앱으로 들어온 신청</small></span><i class="anC">›</i></a><a class="anR" href="evs.html"><span class="anI g">🤔</span><span class="anT"><b>고민 중 이벤트 현황</b><small>이벤트 링크 조회·마감 확인</small></span><i class="anC">›</i></a></div><div class="anSec"><div class="anH">💳 등록·결제</div><a class="anR" href="inbox.html"><span class="anI b">📝</span><span class="anT"><b>원서함</b><small>원서 확인 · 결제선생 청구 · 결제 완료</small></span><i class="anC">›</i></a><a class="anR" href="inbox.html#st"><span class="anI b">👩‍🏫</span><span class="anT"><b>강사별 등록 현황</b><small>등록·담당 강사</small></span><b class="anB g" id="stn"></b><i class="anC">›</i></a><a class="anR" href="tdov.html"><span class="anI b">🔓</span><span class="anT"><b>최대 할인 예외 해제</b><small>특별한 경우 원장님만</small></span><i class="anC">›</i></a><a class="anR" href="cardin.html"><span class="anI b">💳</span><span class="anT"><b>카드 입금 내역</b><small>카드사 입금 확인</small></span><i class="anC">›</i></a></div><div class="anSec"><div class="anH">🎓 수업·수강생</div><a class="anR" href="trials.html"><span class="anI p">🧁</span><span class="anT"><b>무료 체험 관리</b><small>오늘·내일 체험, 체험 후 등록</small></span><b class="anB g" id="trn"></b><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" onclick="stSeatOpen(0,1)"><span class="anI p">🪑</span><span class="anT"><b>자리배정</b><small>반별 자리·빈자리</small></span><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" data-anpick="rq"><span class="anI p">⏸</span><span class="anT"><b>휴학·복학 · 월차 · 학부모 요청</b><small>요청 확인·승인</small></span><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" data-anpick="ex"><span class="anI p">📖</span><span class="anT"><b>시험 준비·응원 · 구인·지원</b><small>자격증 시험, 취업 연결</small></span><i class="anC">›</i></a></div><div class="anSec"><div class="anH">📊 매출·운영</div><a class="anR" href="sales.html"><span class="anI v">📈</span><span class="anT"><b>매출 분석</b><small>월별·과정별 매출</small></span><i class="anC">›</i></a><a class="anR" href="pay.html"><span class="anI v">💰</span><span class="anT"><b>강사 급여</b><small>급여 계산·기록</small></span><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" onclick="adPushTest()"><span class="anI v">🔔</span><span class="anT"><b>알림 연결 · 시험 보내기</b><small>관리자 푸시 알림</small><small id="adps"></small></span><i class="anC">›</i></a></div><details class="anMore"><summary>🧰 기타 도구 · 상담용 화면</summary><div class="anML"><a href="tourmk.html">통화 후 문자 (미리 보기)</a><a href="card_visit.html">상담 예약 확정 카드</a><a href="card.html">체험 확정 카드</a><a href="curr.html">교육과정 보내기</a><a href="fit.html?adm=1">보습학원 시간 맞추기</a><a href="javascript:void(0)" data-dmopen="1">다른 원장님 체험 링크</a><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a><a href="javascript:void(0)" onclick="(e=>{e.closest('details').open=true;return e})(document.getElementById('stu-startup')).scrollIntoView({behavior:'smooth'})">창업 준비</a><a href="javascript:void(0)" onclick="(e=>{e.closest('details').open=true;return e})(document.getElementById('stu-ipsi')).scrollIntoView({behavior:'smooth'})">입시 준비</a><a href="javascript:void(0)" onclick="exDemo()">내신 준비</a></div></details></div><details class="admS admB" style="grid-column:1/-1"><summary class="admH2">📘 합격 가이드 · 제과·제빵 모두 열람</summary><div class="admBi">`+guideHTML(true)+`</div></details><details class="admS admB" style="grid-column:1/-1"><summary class="admH2">☕ 창업에 필요한 모든 것</summary><div id="stu-startup">${startupCards(1)}</div></details><details class="admS admB" style="grid-column:1/-1"><summary class="admH2">🎓 합격까지 필요한 모든 것</summary><div id="stu-ipsi">${ipsiCards()}</div></details>`;try{admPreApl()}catch(_){}try{admSumWatch()}catch(_){}try{anWatch()}catch(_){}
+ m.innerHTML=`<div class="adm admN" style="grid-column:1/-1"><div class="anTop"><b>관리자 홈</b><button type="button" onclick="admOut()">관리자 나가기</button></div><div class="anSum"><button type="button" data-an="cs"><em id="anS1">0</em><small>새 문의</small></button><button type="button" data-an="cf"><em id="anS2">0</em><small>확정 대기</small></button><button type="button" data-an="ap"><em id="anS3">0</em><small>원서·결제</small></button><button type="button" data-an="rq"><em id="anS4">0</em><small>요청·승인</small></button></div><div class="anSec admTodo" id="anTodo"><div class="anH">🔔 오늘 처리할 일<small>있을 때만 보여요</small></div><a class="anR td" href="card.html"><span class="anI y">🧁</span><span class="anT"><b>체험 확정 대기</b><small>날짜·시간 확정 문자 보내기</small></span><span class="anB" id="tqn"></span><i class="anC">›</i></a><a class="anR td" href="card_visit.html"><span class="anI y">📍</span><span class="anT"><b>방문 예약 확정 대기</b><small>방문 상담 확정 카드 보내기</small></span><span class="anB" id="vqn"></span><i class="anC">›</i></a><a class="anR td" href="inbox.html"><span class="anI y">📝</span><span class="anT"><b>도착한 원서</b><small>원서 확인 · 결제선생 청구</small></span><span class="anB" id="apn"></span><i class="anC">›</i></a><a class="anR td" href="javascript:void(0)" data-akopen="1"><span class="anI y">💬</span><span class="anT"><b>상담 신청서</b><small>앱으로 들어온 상담 신청</small></span><span class="anB" id="akn"></span><i class="anC">›</i></a><a class="anR td" href="hk.html"><span class="anI y">⏸</span><span class="anT"><b>휴학·복학</b><small>신청 확인·처리</small></span><span class="anB" id="hkn"></span><i class="anC">›</i></a><a class="anR td" href="parent.html"><span class="anI y">👨‍👩‍👧</span><span class="anT"><b>학부모 요청</b><small>요청 확인·답변</small></span><span class="anB" id="prn"></span><i class="anC">›</i></a><a class="anR td" href="leave.html"><span class="anI y">🌴</span><span class="anT"><b>월차 승인</b><small>강사 월차 승인</small></span><span class="anB" id="lvn"></span><i class="anC">›</i></a><p class="anE">지금 처리할 일이 없어요 👍</p></div><div class="upc anUp"><details class="upd"><summary><span>🗓️ 앞으로 예정된 일</span><small id="upsm">불러오는 중…</small></summary><ul class="upn" id="upn"><li class="ld">불러오는 중…</li></ul></details></div><div class="anSec"><div class="anH">📞 상담</div><a class="anR" href="consult.html"><span class="anI g">📋</span><span class="anT"><b>상담 관리</b><small>문의·통화 · 📨 문자·카드 보내기</small></span><b class="anB g" id="csn2"></b><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" data-anpick="ak"><span class="anI g">💬</span><span class="anT"><b>상담 신청서 · 방문 상담 신청서</b><small>앱으로 들어온 신청</small></span><i class="anC">›</i></a><a class="anR" href="evs.html"><span class="anI g">🤔</span><span class="anT"><b>고민 중 이벤트 현황</b><small>이벤트 링크 조회·마감 확인</small></span><i class="anC">›</i></a></div><div class="anSec"><div class="anH">💳 등록·결제</div><a class="anR" href="inbox.html"><span class="anI b">📝</span><span class="anT"><b>원서함</b><small>원서 확인 · 결제선생 청구 · 결제 완료</small></span><i class="anC">›</i></a><a class="anR" href="inbox.html#st"><span class="anI b">👩‍🏫</span><span class="anT"><b>강사별 등록 현황</b><small>등록·담당 강사</small></span><b class="anB g" id="stn"></b><i class="anC">›</i></a><a class="anR" href="tdov.html"><span class="anI b">🔓</span><span class="anT"><b>최대 할인 예외 해제</b><small>특별한 경우 원장님만</small></span><i class="anC">›</i></a><a class="anR" href="cardin.html"><span class="anI b">💳</span><span class="anT"><b>카드 입금 내역</b><small>카드사 입금 확인</small></span><i class="anC">›</i></a></div><div class="anSec"><div class="anH">🎓 수업·수강생</div><a class="anR" href="trials.html"><span class="anI p">🧁</span><span class="anT"><b>무료 체험 관리</b><small>오늘·내일 체험, 체험 후 등록</small></span><b class="anB g" id="trn"></b><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" onclick="stSeatOpen(0,1)"><span class="anI p">🪑</span><span class="anT"><b>자리배정</b><small>반별 자리·빈자리</small></span><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" data-anpick="rq"><span class="anI p">⏸</span><span class="anT"><b>휴학·복학 · 월차 · 학부모 요청</b><small>요청 확인·승인</small></span><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" data-anpick="ex"><span class="anI p">📖</span><span class="anT"><b>시험 준비·응원 · 구인·지원</b><small>자격증 시험, 취업 연결</small></span><i class="anC">›</i></a></div><div class="anSec"><div class="anH">📊 매출·운영</div><a class="anR" href="sales.html"><span class="anI v">📈</span><span class="anT"><b>매출 분석</b><small>월별·과정별 매출</small></span><i class="anC">›</i></a><a class="anR" href="pay.html"><span class="anI v">💰</span><span class="anT"><b>강사 급여</b><small>급여 계산·기록</small></span><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" data-rvadm="1"><span class="anI v">✍️</span><span class="anT"><b>수강생 후기</b><small>확인 후 홈에 공개</small></span><i class="anC">›</i></a><a class="anR" href="javascript:void(0)" onclick="adPushTest()"><span class="anI v">🔔</span><span class="anT"><b>알림 연결 · 시험 보내기</b><small>관리자 푸시 알림</small><small id="adps"></small></span><i class="anC">›</i></a></div><details class="anMore"><summary>🧰 기타 도구 · 상담용 화면</summary><div class="anML"><a href="tourmk.html">통화 후 문자 (미리 보기)</a><a href="card_visit.html">상담 예약 확정 카드</a><a href="card.html">체험 확정 카드</a><a href="curr.html">교육과정 보내기</a><a href="fit.html?adm=1">보습학원 시간 맞추기</a><a href="javascript:void(0)" data-dmopen="1">다른 원장님 체험 링크</a><a href="#notice">학원 소식</a><a href="#cert">자격증 안내</a><a href="https://firstgj.github.io/ipsimap/">입시맵</a><a href="https://firstgj.github.io/jinromap/">진로맵</a><a href="javascript:void(0)" onclick="(e=>{e.closest('details').open=true;return e})(document.getElementById('stu-startup')).scrollIntoView({behavior:'smooth'})">창업 준비</a><a href="javascript:void(0)" onclick="(e=>{e.closest('details').open=true;return e})(document.getElementById('stu-ipsi')).scrollIntoView({behavior:'smooth'})">입시 준비</a><a href="javascript:void(0)" onclick="exDemo()">내신 준비</a></div></details></div><details class="admS admB" style="grid-column:1/-1"><summary class="admH2">📘 합격 가이드 · 제과·제빵 모두 열람</summary><div class="admBi">`+guideHTML(true)+`</div></details><details class="admS admB" style="grid-column:1/-1"><summary class="admH2">☕ 창업에 필요한 모든 것</summary><div id="stu-startup">${startupCards(1)}</div></details><details class="admS admB" style="grid-column:1/-1"><summary class="admH2">🎓 합격까지 필요한 모든 것</summary><div id="stu-ipsi">${ipsiCards()}</div></details>`;try{admPreApl()}catch(_){}try{admSumWatch()}catch(_){}try{anWatch()}catch(_){}
  bindGuide();ccCalc();admHlWatch();tqCount();hkCount();try{prCount()}catch(_){}try{upNext()}catch(_){}try{apCount()}catch(_){}try{akCount()}catch(_){}try{csCount()}catch(_){}try{if(localStorage.getItem("gjcert")!=="1"){localStorage.setItem("gjcert","1");tagPush()}}catch(_){}}
 /* 공지 · 알림 · 통계 */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}};
@@ -3805,6 +3806,158 @@ body.adm-on .hfix{display:none}
   l.innerHTML=L.map(n=>`<a class="ho" href="#notice" data-ntgo="${n.id}"><span>${E(String(n.t).replace(/^\s*\[모집\]\s*/,""))}</span><em>모집 중</em></a>`).join("");b.hidden=false};
  if(window.__hOpenL)window.hOpenDraw(window.__hOpenL);
  document.addEventListener("click",e=>{const a=e.target.closest("#hOpenL a[data-ntgo]");if(a&&window.ntGoSet)ntGoSet(+a.dataset.ntgo)},true)})();
+</script>
+<style>/* 수강생 후기 (2026-12-22) */
+.rvb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:10px 0 0;padding:11px 10px;border:1.5px solid #e2b48f;border-radius:12px;background:#fff6ee;color:#8a4b2a;font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;cursor:pointer}
+.rvb.dn{border-color:#d9e7dc;background:#f2f8f3;color:#2e7d5b;cursor:default;font-weight:600}
+.rvb em{font-style:normal;background:#8a4b2a;color:#fff;border-radius:6px;padding:2px 6px;font-size:12px}
+.rvb.dn em{background:#2e7d5b}
+#rvW{position:fixed;inset:0;z-index:9990;background:rgba(20,12,8,.5);display:none;align-items:flex-end;justify-content:center}
+#rvW.on{display:flex}
+#rvW .sh{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box}
+#rvW .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+#rvW .hd b{display:block;font-size:19px;color:#2a1810}
+#rvW .hd small{display:block;font-size:12.5px;color:#8a7768;margin-top:3px}
+#rvW .x{border:0;background:#f3eee9;border-radius:50%;width:32px;height:32px;font-size:15px;color:#5b4636;flex:none;cursor:pointer}
+#rvW label{display:block;font-size:13.5px;font-weight:700;color:#3a210f;margin:12px 0 6px}
+#rvW label i{font-style:normal;font-weight:500;color:#a08c7d;font-size:12px;margin-left:4px}
+#rvW label i.req{color:#c0392b}
+#rvW input[type=text],#rvW textarea{letter-spacing:0;width:100%;box-sizing:border-box;border:1.5px solid #e6dcd3;border-radius:12px;padding:11px 12px;font-size:15px;line-height:1.5;font-family:inherit;color:#2a1810;background:#fffdfb}
+#rvW textarea{min-height:92px;resize:vertical}
+#rvW .cnt{text-align:right;font-size:11.5px;color:#a08c7d;margin-top:3px}
+#rvW .ph{display:flex;align-items:center;gap:10px}
+#rvW .ph .pb{border:1.5px dashed #d6c6b8;border-radius:12px;background:#fffaf5;color:#8a4b2a;font-weight:600;font-size:13.5px;font-family:inherit;padding:12px 14px;cursor:pointer}
+#rvW .ph img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+#rvW .ph .rm{border:0;background:none;color:#a08c7d;font-size:12.5px;text-decoration:underline;cursor:pointer}
+#rvW .go{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:#2a1810;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+#rvW .go:disabled{opacity:.5}
+#rvW .go.gg{background:#1a73e8}
+#rvW .go.lt{background:#f3eee9;color:#5b4636;margin-top:8px}
+#rvW .msg{font-size:13px;color:#c0392b;margin-top:8px;min-height:1em}
+#rvW .ty{text-align:center;padding:6px 0 0}
+#rvW .ty .em{font-size:40px}
+#rvW .ty b{display:block;font-size:19px;color:#2a1810;margin:6px 0 4px}
+#rvW .ty p{font-size:13.5px;line-height:1.6;color:#5b4636;margin:0}
+#rvW .gbox{margin-top:16px;border:1.5px solid #d2e3fc;background:#f4f8ff;border-radius:14px;padding:14px;text-align:left}
+#rvW .gbox b{font-size:15px;color:#1a3d7a;margin:0 0 4px}
+#rvW .gbox p{font-size:12.5px;color:#4a5b7a}
+#rvW .ai{border:1px solid #eee4dc;border-radius:14px;padding:12px;margin:0 0 10px}
+#rvW .ai .t{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#8a7768}
+#rvW .ai .t b{font-size:14px;color:#2a1810}
+#rvW .ai .st{border-radius:6px;padding:2px 7px;font-weight:700;font-size:11.5px;background:#fff1d6;color:#9a6a00}
+#rvW .ai .st.p{background:#e3f3e8;color:#2e7d5b}#rvW .ai .st.h{background:#eee;color:#777}
+#rvW .ai .o{font-weight:700;font-size:14.5px;color:#2a1810;margin:7px 0 3px}
+#rvW .ai .bd{font-size:13px;line-height:1.55;color:#5b4636;white-space:pre-wrap}
+#rvW .ai .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#rvW .ai .bt button{border:0;border-radius:10px;padding:10px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;background:#f3eee9;color:#5b4636}
+#rvW .ai .bt button.pub{background:#2e7d5b;color:#fff}
+#rvW .ai .pv{border:0;background:none;color:#8a4b2a;font-size:12.5px;text-decoration:underline;padding:0;margin-top:6px;cursor:pointer}
+#rvW .ai img{display:block;max-width:100%;border-radius:10px;margin-top:8px}
+#hRv[hidden]{display:none}
+.hrv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:0 0 6px;-webkit-overflow-scrolling:touch}
+.hrv::-webkit-scrollbar{display:none}
+.hrv .rc{flex:0 0 82%;max-width:330px;scroll-snap-align:start;background:#fff;border:1px solid #efe4da;border-radius:16px;padding:14px;box-sizing:border-box;box-shadow:0 2px 10px rgba(60,30,10,.05)}
+.hrv .rc .tg{display:inline-block;font-size:11.5px;font-weight:700;color:#8a4b2a;background:#fff1e6;border-radius:6px;padding:2px 7px}
+.hrv .rc .o{font-size:15px;font-weight:700;color:#2a1810;line-height:1.45;margin:8px 0 4px}
+.hrv .rc .bd{font-size:13px;line-height:1.55;color:#5b4636;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hrv .rc.op .bd{-webkit-line-clamp:unset;display:block}
+.hrv .rc img{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;margin-top:9px;background:#f3eee9}
+.hrv .rc .wh{font-size:12px;color:#a08c7d;margin-top:8px}
+</style>
+<div id="rvW" aria-hidden="true"><div class="sh" id="rvS"></div></div>
+<script>/* 수강생 후기 (2026-12-22 원장님 지시): 듣고 있는 과정에서만, 과정명으로, 한 과정에 한 번만 · 원장님이 공개한 후기만 홈에 */
+(function(){
+const GURL="https://search.google.com/local/writereview?placeid=ChIJr99vYl-JcTUR7uiK0TrF4_8";
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+const L=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}};
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const W=()=>document.getElementById("rvW"),S=()=>document.getElementById("rvS");
+const open=h=>{S().innerHTML=h;W().classList.add("on");W().setAttribute("aria-hidden","false")};
+const close=()=>{W().classList.remove("on");W().setAttribute("aria-hidden","true")};
+let shown={};
+/* 수업 카드 버튼: 같은 과정은 첫 카드에만 */
+window.rvReset=()=>{shown={}};
+window.rvBtn=function(c){
+ try{
+  const R=window.RV;if(!R||!R.m||L("gjguest")==="1"||L("gjpar")==="1")return "";
+  if(c.st!=="수강"&&c.st!=="휴학")return "";
+  const g=R.m[c.k];if(!g||shown[g])return "";shown[g]=1;
+  if(R.done&&R.done[g])return `<div class="rvb dn">✓ 후기 남김</div>`;
+  return `<button type="button" class="rvb" data-rvg="${E(g)}">✍️ 후기 남기기</button>`;
+ }catch(_){return ""}
+};
+let IMG="",ONE="",BODY="";
+function form(g){
+ IMG="";
+ open(`<div class="hd"><div><b>${E(g)} 후기</b><small>과정마다 한 번만 남길 수 있어요</small></div><button type="button" class="x" data-rvx>✕</button></div>
+ <label>한 줄 소감 <i class="req">필수</i></label><input type="text" id="rvO" maxlength="60" placeholder="예) 기초부터 차근차근 알려 주셔서 자신감이 생겼어요">
+ <label>자세한 후기 <i>짧게 써도 괜찮아요</i></label><textarea id="rvB" maxlength="500" placeholder="수업에서 좋았던 점을 편하게 적어 주세요"></textarea><div class="cnt"><span id="rvBn">0</span> / 500</div>
+ <label>수업 사진 <i>선택</i></label><div class="ph" id="rvP"><button type="button" class="pb" data-rvpick>📷 사진 고르기</button></div><input type="file" id="rvF" accept="image/*" hidden>
+ <div class="msg" id="rvM"></div>
+ <button type="button" class="go" id="rvGo" data-rvsend="${E(g)}">후기 보내기</button>`);
+ const b=document.getElementById("rvB");b.addEventListener("input",()=>{document.getElementById("rvBn").textContent=b.value.length});
+ document.getElementById("rvF").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const m=document.getElementById("rvM");m.textContent="사진 준비 중…";try{IMG=await shrink(f);m.textContent="";document.getElementById("rvP").innerHTML=`<img src="${IMG}" alt=""><button type="button" class="rm" data-rvrm>사진 빼기</button>`}catch(_){IMG="";m.textContent="이 사진은 쓸 수 없어요. 다른 사진을 골라 주세요."}});
+}
+async function shrink(f){
+ let bm;try{bm=await createImageBitmap(f,{imageOrientation:"from-image"})}catch(_){bm=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}
+ const w0=bm.width,h0=bm.height;
+ for(const mx of [760,640,520,420,340])for(const q of [.72,.6,.5]){const s=Math.min(1,mx/Math.max(w0,h0)),c=document.createElement("canvas");c.width=Math.round(w0*s);c.height=Math.round(h0*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",q);if(d.length<=48000)return d}
+ throw new Error("big");
+}
+async function send(g,btn){
+ const m=document.getElementById("rvM"),one=document.getElementById("rvO").value.trim(),body=document.getElementById("rvB").value.trim();
+ if(!one){m.textContent="한 줄 소감을 적어 주세요.";document.getElementById("rvO").focus();return}
+ if(L("gjguest")==="1"){m.textContent="보기 전용 화면이라 보내지지 않아요.";return}
+ btn.disabled=true;btn.textContent="보내는 중…";m.textContent="";
+ try{
+  const p=(document.getElementById("code")||{}).value?document.getElementById("code").value.replace(/\D/g,""):"";
+  const d=await fetch(API,{method:"POST",body:JSON.stringify({a:"rvadd",p:p,dv:L("gjd"),k:L("gjat"),g:g,one:one,body:body,img:IMG})}).then(r=>r.json());
+  if(!d.ok){if(d.dup)mark(g);m.textContent=d.msg||"보내지 못했어요. 잠시 뒤 다시 눌러 주세요.";btn.disabled=false;btn.textContent="후기 보내기";return}
+  ONE=one;BODY=body;mark(g);thanks();
+ }catch(_){m.textContent="보내지 못했어요. 잠시 뒤 다시 눌러 주세요.";btn.disabled=false;btn.textContent="후기 보내기"}
+}
+function mark(g){try{window.RV.done=window.RV.done||{};window.RV.done[g]=1;const M=window.MINE_;if(M)showMine(M.name,M.list)}catch(_){}}
+function thanks(){
+ open(`<div class="hd"><div></div><button type="button" class="x" data-rvx>✕</button></div><div class="ty"><div class="em">🙏</div><b>소중한 후기 고마워요!</b><p>원장님이 확인한 뒤 홈 '수강생 이야기'에 소개돼요.<br>이름은 김○○처럼 가려서 보여요.</p></div>
+ <div class="gbox"><b>구글 후기에도 남겨 주실래요?</b><p>버튼을 누르면 방금 쓴 후기가 복사되고 학원 구글 후기 창이 열려요. 붙여 넣고 별만 눌러 주세요.</p></div>
+ <button type="button" class="go gg" data-rvgg>⭐ 구글 후기 남기러 가기</button><button type="button" class="go lt" data-rvx>다음에 할게요</button>`);
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();return true}catch(__){return false}}}
+/* 관리자: 후기 확인 · 홈에 공개 / 숨기기 */
+async function adm(){
+ open(`<div class="hd"><div><b>수강생 후기</b><small>'홈에 공개'를 누른 후기만 홈에 나와요</small></div><button type="button" class="x" data-rvx>✕</button></div><div id="rvAL" style="font-size:13.5px;color:#8a7768">불러오는 중…</div>`);
+ try{const d=await fetch(API,{method:"POST",body:JSON.stringify({a:"rvl",k:L("gjat")})}).then(r=>r.json());const el=document.getElementById("rvAL");if(!el)return;
+  if(!d.ok){el.textContent="관리자 확인이 필요해요.";return}
+  if(!d.list.length){el.textContent="아직 들어온 후기가 없어요.";return}
+  el.innerHTML=d.list.map(x=>`<div class="ai" data-id="${x.id}"><div class="t"><span class="st${x.st==="공개"?" p":x.st==="숨김"?" h":""}">${E(x.st==="공개"?"홈에 공개 중":x.st)}</span><b>${E(x.n)}</b> · ${E(x.g)} · ${E(String(x.at).slice(5,16))}</div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}${x.ph?`<button type="button" class="pv" data-rvpv="${x.id}">📷 사진 보기</button>`:""}<div class="bt"><button type="button" data-rvst="숨김">숨기기</button><button type="button" class="pub" data-rvst="공개">홈에 공개</button></div></div>`).join("");
+ }catch(_){const el=document.getElementById("rvAL");if(el)el.textContent="불러오지 못했어요. 다시 열어 주세요."}
+}
+async function setSt(box,st,btn){btn.disabled=true;try{const d=await fetch(API,{method:"POST",body:JSON.stringify({a:"rvset",k:L("gjat"),id:+box.dataset.id,st:st})}).then(r=>r.json());if(d.ok){const s=box.querySelector(".st");s.className="st"+(st==="공개"?" p":" h");s.textContent=st==="공개"?"홈에 공개 중":"숨김";homeLoad(true)}}catch(_){}btn.disabled=false}
+document.addEventListener("click",e=>{const t=e.target;
+ const b=t.closest("[data-rvg]");if(b){e.preventDefault();form(b.dataset.rvg);return}
+ const ad=t.closest("[data-rvadm]");if(ad){e.preventDefault();adm();return}
+ if(!t.closest("#rvW"))return;
+ if(t.id==="rvW"||t.closest("[data-rvx]")){close();return}
+ if(t.closest("[data-rvpick]")){document.getElementById("rvF").click();return}
+ if(t.closest("[data-rvrm]")){IMG="";document.getElementById("rvP").innerHTML=`<button type="button" class="pb" data-rvpick>📷 사진 고르기</button>`;document.getElementById("rvF").value="";return}
+ const sd=t.closest("[data-rvsend]");if(sd){send(sd.dataset.rvsend,sd);return}
+ if(t.closest("[data-rvgg]")){copy(ONE+(BODY?"\n"+BODY:""));window.open(GURL,"_blank","noopener");return}
+ const st=t.closest("[data-rvst]");if(st){setSt(st.closest(".ai"),st.dataset.rvst,st);return}
+ const pv=t.closest("[data-rvpv]");if(pv){pv.textContent="불러오는 중…";fetch(API+"?a=rvimg&id="+pv.dataset.rvpv+"&k="+encodeURIComponent(L("gjat"))).then(r=>r.json()).then(d=>{if(d.ok&&d.img){const i=document.createElement("img");i.src=d.img;pv.replaceWith(i)}else pv.textContent="사진을 불러오지 못했어요"}).catch(()=>{pv.textContent="사진을 불러오지 못했어요"});return}
+});
+/* 홈 '수강생 이야기' */
+async function homeLoad(fresh){
+ const box=document.getElementById("hRv"),l=document.getElementById("hRvL");if(!box||!l)return;
+ try{const d=await fetch(API+"?a=rv"+(fresh?"&t="+Date.now():"")).then(r=>r.json());const L2=(d&&d.ok&&d.list)||[];
+  if(!L2.length){box.hidden=true;return}
+  l.innerHTML=L2.map(x=>`<div class="rc"><span class="tg">${E(x.g)}</span><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}${x.ph?`<img data-rvi="${x.id}" alt="수업 사진" loading="lazy">`:""}<div class="wh">${E(x.n)} 님 · ${E(x.m)}</div></div>`).join("");
+  box.hidden=false;
+  l.querySelectorAll("img[data-rvi]").forEach(i=>fetch(API+"?a=rvimg&id="+i.dataset.rvi).then(r=>r.json()).then(d=>{if(d.ok&&d.img)i.src=d.img;else i.remove()}).catch(()=>i.remove()));
+ }catch(_){}
+}
+document.addEventListener("click",e=>{const c=e.target.closest(".hrv .rc");if(c)c.classList.toggle("op")});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>homeLoad());else homeLoad();
+})();
 </script>
 </body>
 </html>

@@ -2113,7 +2113,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v480";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v481";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4090,5 +4090,188 @@ document.addEventListener("click",async e=>{const t=e.target;
 });
 })();
 </script>
+<!-- 홈 '퍼스트 쇼츠' (2026-12-23 원장님): 홈 첫 화면에 최근 쇼츠 3:4 카드 줄, 앞 카드 하나만 소리 없이 미리 재생, 누르면 9:16 세로 보기 -->
+<style>
+#shS{margin:4px 0 18px}
+#shS[hidden]{display:none}
+#shS .hd{display:flex;align-items:flex-end;justify-content:space-between;margin:0 2px 10px}
+#shS .hd b{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:900;color:#2a1d14;letter-spacing:-.3px}
+#shS .hd small{display:block;font-size:12.5px;color:#8a7a6c;font-weight:500;margin-top:2px}
+#shS .hd button{border:0;background:none;padding:4px 0;font:inherit;font-size:12.5px;color:#c8621e;font-weight:700}
+#shS .row{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -2px;padding:0 2px 2px}
+#shS .row::-webkit-scrollbar{display:none}
+#shS .cd{position:relative;flex:0 0 112px;height:150px;border:0;padding:0;border-radius:12px;overflow:hidden;background:#2a2a2a;box-shadow:0 2px 8px rgba(0,0,0,.12);scroll-snap-align:start;cursor:pointer}
+#shS .cd img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+#shS .cd iframe{position:absolute;left:0;top:-12px;width:100%;height:200px;border:0;pointer-events:none;opacity:0;transition:opacity .4s}
+#shS .cd iframe.on{opacity:1}
+#shS .cd:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(0,0,0,.7));pointer-events:none}
+#shS .cd .c{position:absolute;left:6px;bottom:6px;z-index:2;max-width:calc(100% - 12px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:rgba(0,0,0,.38);color:#ffd27a;font-size:10px;font-weight:700;padding:1px 7px;border-radius:8px}
+#shS .cd .pl{position:absolute;right:6px;top:6px;z-index:2;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+#shS .cd .nw{position:absolute;left:6px;top:6px;z-index:2;background:#e8702a;color:#fff;font-size:10px;font-weight:800;padding:1px 7px;border-radius:9px}
+#shS .ai{font-size:11px;color:#a49686;margin:7px 2px 0}
+#shV{position:fixed;inset:0;z-index:2147483000;background:#000;display:none;color:#fff}
+#shV.on{display:block}
+#shV .ls{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#shV .ls::-webkit-scrollbar{display:none}
+#shV .sl{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+#shV .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#shV .sl .fr{position:absolute;inset:0;pointer-events:none}
+#shV .sl .fr iframe{width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}
+#shV .sl .fr iframe.on{opacity:1}
+#shV .tp{position:absolute;left:0;right:0;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 14px 30px;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}
+#shV .tp b{font-size:16px;font-weight:800;flex:1}
+#shV .ib{pointer-events:auto;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font:inherit;font-size:18px;padding:0}
+#shV .sd{position:absolute;right:12px;bottom:200px;display:flex;flex-direction:column;gap:16px;align-items:center;font-size:11px;font-weight:600;z-index:3}
+#shV .sd label{display:flex;flex-direction:column;align-items:center;gap:4px}
+#shV .bt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:46px 16px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 42%)}
+#shV .ch{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;margin-bottom:8px}
+#shV .ti{font-size:17px;font-weight:800;line-height:1.4;letter-spacing:-.3px;margin-bottom:12px;padding-right:60px;word-break:keep-all}
+#shV .go{display:inline-flex;align-items:center;gap:4px;border:0;background:#fff;color:#2a1d14;font:inherit;font-size:13.5px;font-weight:800;padding:9px 14px;border-radius:20px}
+#shV .pg{height:3px;background:rgba(255,255,255,.3);border-radius:2px;margin-top:14px;overflow:hidden}
+#shV .pg i{display:block;width:0;height:100%;background:#fff;transition:width .25s linear}
+#shV .ft{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:rgba(255,255,255,.65)}
+#shV .ps{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;pointer-events:none}
+#shV .sl.paused .ps{display:flex}
+#shV .hint{position:absolute;left:50%;top:42%;transform:translateX(-50%);z-index:6;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:18px;font-size:13px;font-weight:700;pointer-events:none;transition:opacity .4s}
+#shV .gd{position:absolute;inset:0;z-index:8;background:#111;overflow-y:auto;display:none;padding:calc(14px + env(safe-area-inset-top)) 12px 24px}
+#shV .gd.on{display:block}
+#shV .gd .gh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#shV .gd .gh b{font-size:16px;font-weight:800}
+#shV .gd .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#shV .gd .gi{position:relative;border:0;padding:0;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#333}
+#shV .gd .gi img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+#shV .gd .gi span{position:absolute;left:5px;right:5px;bottom:5px;font-size:10.5px;font-weight:700;color:#fff;text-align:left;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#shV .gd .gi:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.75))}
+#shV .gd .gi span{z-index:2}
+</style>
+<script>
+(function(){
+ const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+ const LSg=k=>{try{return localStorage.getItem(k)}catch(_){return null}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const ADM=()=>LSg("gjadm")==="1"||LSg("gjstaff")==="1";
+ let L=[];try{L=JSON.parse(LSg("gjsh")||"[]")||[]}catch(_){L=[]}
+ const today=()=>{const n=new Date(Date.now()+9*36e5);return n.toISOString().slice(0,10)};
+ /* 분야 → 과정 화면 */
+ const GO=c=>/창업/.test(c)?["startup","카페창업 과정 보기"]:/취업/.test(c)?["job","취업 과정 보기"]:/입시|성적|진로/.test(c)?["ipsi","입시 과정 보기"]:/바리스타|자격/.test(c)?["cert","자격증 과정 보기"]:["hobby","취미 과정 보기"];
+ const CAT=c=>/창업/.test(c)?"카페 창업":/입시/.test(c)?"제과제빵 입시":/성적|진로/.test(c)?"성적 관리·진로":/취업/.test(c)?"취업":/바리스타/.test(c)?"바리스타":/재료/.test(c)?"재료 이야기":(c||"퍼스트 쇼츠");
+ const TH=(y,hq)=>"https://i.ytimg.com/vi/"+y+"/"+(hq?"hqdefault":"oardefault")+".jpg";
+ const SRC=(y,mute,api)=>"https://www.youtube-nocookie.com/embed/"+y+"?autoplay=1&mute="+(mute?1:0)+"&playsinline=1&controls=0&loop=1&playlist="+y+"&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0"+(api?"&enablejsapi=1&origin="+encodeURIComponent(location.origin):"");
+ const log=(e,it)=>{if(ADM()||!it)return;try{fetch(API+"?a=shlog&e="+e+"&y="+encodeURIComponent(it.y)+"&c="+encodeURIComponent(CAT(it.c))+"&s="+(LSg("gjs")==="1"?1:0))}catch(_){}};
+ const imgErr='onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(\'oardefault\',\'hqdefault\')}"';
+
+ /* ── 홈 줄 ── */
+ function mount(){
+  if(document.getElementById("shS"))return document.getElementById("shS");
+  const w=document.querySelector("#v-home .wrap");if(!w)return null;
+  const d=document.createElement("div");d.id="shS";d.hidden=true;
+  d.innerHTML=`<div class="hd"><div><b><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c8621e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>퍼스트 쇼츠</b><small>매일 새로 올라오는 1분 정보</small></div><button type="button" data-shall>전체 보기 ›</button></div><div class="row" id="shRow"></div><p class="ai">인공지능 나레이션이 포함된 영상이에요</p>`;
+  w.insertBefore(d,w.firstChild);
+  d.addEventListener("click",e=>{const a=e.target.closest("[data-shall]");if(a){openV(0,true);return}const c=e.target.closest(".cd");if(c)openV(+c.dataset.i)});
+  const row=d.querySelector("#shRow");let t=0;row.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(pv,220)},{passive:true});
+  try{new IntersectionObserver(es=>{VIS=es[0].isIntersecting;pv()},{threshold:.35}).observe(row)}catch(_){VIS=true}
+  return d;
+ }
+ function draw(){
+  const d=mount();if(!d)return;if(!L.length){d.hidden=true;return}
+  const td=today(),row=d.querySelector("#shRow");
+  row.innerHTML=L.slice(0,10).map((it,i)=>`<button type="button" class="cd" data-i="${i}" aria-label="${esc(it.t)}"><img src="${TH(it.y)}" alt="" loading="lazy" ${imgErr}>${i===0&&it.d===td?'<span class="nw">오늘</span>':""}<span class="pl"><svg width="9" height="9" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></span><span class="c">${esc(CAT(it.c))}</span></button>`).join("");
+  d.hidden=false;PVY="";setTimeout(pv,400);
+ }
+ /* 앞에 보이는 카드 하나만 소리 없이 미리 재생 (플레이어 하나를 옮겨 써요) */
+ let VIS=false,PVY="",PVF=null;
+ function pvStop(){if(PVF){PVF.remove();PVF=null}PVY=""}
+ function pv(){
+  const d=document.getElementById("shS");
+  const home=document.getElementById("v-home"),ok=d&&!d.hidden&&VIS&&home&&home.classList.contains("on")&&!document.hidden&&!document.getElementById("shV")?.classList.contains("on");
+  let sd=false;try{sd=!!(navigator.connection&&navigator.connection.saveData)}catch(_){}
+  if(!ok||sd){pvStop();return}
+  const row=d.querySelector("#shRow"),cs=[...row.querySelectorAll(".cd")];if(!cs.length)return;
+  const rl=row.getBoundingClientRect().left;let best=cs[0],bd=1e9;for(const c of cs){const x=Math.abs(c.getBoundingClientRect().left-rl);if(x<bd){bd=x;best=c}}
+  const it=L[+best.dataset.i];if(!it||PVY===it.y)return;
+  pvStop();PVY=it.y;const f=document.createElement("iframe");f.allow="autoplay; encrypted-media";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.src=SRC(it.y,true,false);
+  f.onload=()=>setTimeout(()=>f.classList.add("on"),700);best.appendChild(f);PVF=f;
+ }
+ document.addEventListener("visibilitychange",pv);addEventListener("hashchange",()=>setTimeout(pv,300));
+
+ /* ── 세로 보기 ── */
+ let V=null,CUR=-1,SOUND=false,FR=null,TMR=0,SEEN={};
+ function view(){
+  if(V)return V;V=document.createElement("div");V.id="shV";V.setAttribute("role","dialog");V.setAttribute("aria-label","퍼스트 쇼츠");
+  V.innerHTML=`<div class="ls" id="shLs"></div><div class="tp"><button type="button" class="ib" data-shx aria-label="닫기">✕</button><b>퍼스트 쇼츠</b><button type="button" class="ib" data-shs aria-label="소리">🔇</button></div><div class="gd" id="shGd"></div>`;
+  document.body.appendChild(V);
+  const ls=V.querySelector("#shLs");let t=0;
+  ls.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(ls.scrollTop/ls.clientHeight);if(i!==CUR)act(i)},120)},{passive:true});
+  V.addEventListener("click",e=>{
+   if(e.target.closest("[data-shx]")){close();return}
+   if(e.target.closest("[data-shs]")){SOUND=!SOUND;snd();cmd(SOUND?"unMute":"mute");if(SOUND)cmd("playVideo");return}
+   if(e.target.closest("[data-shl]")){grid(true);return}
+   if(e.target.closest("[data-shgx]")){grid(false);return}
+   const gi=e.target.closest(".gi");if(gi){grid(false);jump(+gi.dataset.i);return}
+   const sh=e.target.closest("[data-shr]");if(sh){share(L[CUR]);return}
+   const g=e.target.closest("[data-shgo]");if(g){const it=L[CUR];log("g",it);const k=g.dataset.shgo;close();setTimeout(()=>{location.hash="#"+k},60);return}
+   const sl=e.target.closest(".sl");if(sl&&!e.target.closest("button")){const p=sl.classList.toggle("paused");cmd(p?"pauseVideo":"playVideo")}
+  });
+  addEventListener("message",e=>{if(!FR||e.source!==FR.contentWindow)return;let d=e.data;try{if(typeof d==="string")d=JSON.parse(d)}catch(_){return}
+   const inf=d&&d.info;if(inf&&inf.duration>0&&typeof inf.currentTime==="number"){const b=V.querySelector(`.sl[data-i="${CUR}"] .pg i`);if(b)b.style.width=Math.min(100,inf.currentTime/inf.duration*100)+"%"}
+   if(d&&d.event==="onReady"){if(SOUND)cmd("unMute");cmd("playVideo")}});
+  addEventListener("popstate",()=>{if(V&&V.classList.contains("on"))close(true)});
+  return V;
+ }
+ const snd=()=>{const b=V.querySelector("[data-shs]");if(b)b.textContent=SOUND?"🔊":"🔇"};
+ function cmd(f){try{FR&&FR.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:[]}),"*")}catch(_){}}
+ function slides(){
+  const ls=V.querySelector("#shLs"),n=L.length;
+  ls.innerHTML=L.map((it,i)=>{const g=GO(it.c),dd=it.d?(+it.d.slice(5,7))+"월 "+(+it.d.slice(8,10))+"일":"";
+   return `<section class="sl" data-i="${i}"><img src="${TH(it.y)}" alt="" loading="lazy" ${imgErr}><div class="fr"></div><div class="ps"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>
+   <div class="sd"><label><button type="button" class="ib" data-shr aria-label="보내기">↗</button>보내기</label><label><button type="button" class="ib" data-shl aria-label="목록">☰</button>목록</label></div>
+   <div class="bt"><span class="ch">${esc(CAT(it.c))}</span><div class="ti">${esc(it.t)}</div><button type="button" class="go" data-shgo="${g[0]}">${g[1]} ›</button><div class="pg"><i></i></div><div class="ft"><span>${i+1} / ${n}${dd?" · "+dd:""}</span><span>${i<n-1?"위로 넘기면 다음 영상 ↑":"마지막 영상이에요"}</span></div></div></section>`}).join("");
+ }
+ function act(i){
+  if(i<0||i>=L.length)return;CUR=i;
+  if(FR){FR.remove();FR=null}clearInterval(TMR);
+  V.querySelectorAll(".sl.paused").forEach(s=>s.classList.remove("paused"));
+  const sl=V.querySelector(`.sl[data-i="${i}"]`),it=L[i];if(!sl||!it)return;
+  const f=document.createElement("iframe");f.allow="autoplay; encrypted-media";f.src=SRC(it.y,!SOUND,true);
+  f.onload=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"sh"+i}),"*")}catch(_){}setTimeout(()=>f.classList.add("on"),500)};
+  sl.querySelector(".fr").appendChild(f);FR=f;
+  TMR=setInterval(()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"sh"+i}),"*")}catch(_){}},1000);
+  if(!SEEN[it.y]){SEEN[it.y]=1;if(Object.keys(SEEN).length>1)log("v",it)}
+ }
+ function jump(i){const ls=V.querySelector("#shLs");ls.scrollTo({top:i*ls.clientHeight,behavior:"instant"});act(i)}
+ function openV(i,list){
+  if(!L.length)return;view();pvStop();slides();SEEN={};SEEN[L[i].y]=1;log("o",L[i]);
+  V.classList.add("on");document.documentElement.style.overflow="hidden";snd();
+  try{history.pushState({shv:1},"")}catch(_){}
+  requestAnimationFrame(()=>{jump(i);if(list)grid(true)});
+  if(LSg("gjshh")!=="1"&&L.length>1){LSs("gjshh","1");const h=document.createElement("div");h.className="hint";h.textContent="위로 넘기면 다음 영상이 나와요 ↑";V.appendChild(h);setTimeout(()=>{h.style.opacity="0";setTimeout(()=>h.remove(),500)},2600)}
+ }
+ function close(fromPop){
+  if(!V||!V.classList.contains("on"))return;
+  if(FR){FR.remove();FR=null}clearInterval(TMR);CUR=-1;grid(false);
+  V.classList.remove("on");document.documentElement.style.overflow="";
+  if(!fromPop){try{if(history.state&&history.state.shv)history.back()}catch(_){}}
+  setTimeout(pv,300);
+ }
+ function grid(on){const g=V&&V.querySelector("#shGd");if(!g)return;if(!on){g.classList.remove("on");return}
+  g.innerHTML=`<div class="gh"><b>퍼스트 쇼츠 ${L.length}편</b><button type="button" class="ib" data-shgx aria-label="닫기">✕</button></div><div class="gg">${L.map((it,i)=>`<button type="button" class="gi" data-i="${i}"><img src="${TH(it.y)}" alt="" loading="lazy" ${imgErr}><span>${esc(it.t)}</span></button>`).join("")}</div>`;
+  g.classList.add("on");g.scrollTop=0;
+ }
+ function share(it){if(!it)return;const u="https://firstgj.kr/?sh="+encodeURIComponent(it.y);
+  try{if(navigator.share){navigator.share({title:it.t,text:it.t+" — 퍼스트바리스타제과제빵학원",url:u}).catch(()=>{});return}}catch(_){}
+  try{navigator.clipboard.writeText(u);if(window.toast)toast("링크를 복사했어요")}catch(_){}
+ }
+
+ /* 시작: 저장해 둔 목록으로 먼저 그리고, 새 목록을 받아 다시 그려요. 문자·카톡으로 받은 ?sh= 링크면 그 영상부터 열어요 */
+ function start(){
+  draw();
+  fetch(API+"?a=shorts").then(r=>r.json()).then(j=>{if(!j||!j.ok||!Array.isArray(j.list))return;const s=JSON.stringify(j.list);if(s!==JSON.stringify(L)){L=j.list;LSs("gjsh",s);draw()}
+   try{const y=new URLSearchParams(location.search).get("sh");if(y&&!window.__shOpened){window.__shOpened=1;const i=L.findIndex(x=>x.y===y);if(i>=0)openV(i)}}catch(_){}}).catch(()=>{});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+ window.shOpen=openV;
+})();
+</script>
+
 </body>
 </html>

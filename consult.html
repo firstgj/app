@@ -207,7 +207,7 @@ function smBody(k,it){/* 문자 창에서 고른 상담 과정을 모든 문자�
  talk:H+sjs+"상담 주셔서 감사합니다.\n함께 상의하실 수 있도록\n안내를 보내 드려요.\n\n"+E2(smVis(it))+C3+SC+RP+EN,
  reg:H+sj+" 등록해 주셔서 감사합니다.\n첫 수업에서 반갑게 뵙겠습니다.\n\n홈페이지에서 휴대폰 번호를 넣으면\n수업 일정·자리 확인, 결석 알리기를 할 수 있어요.\n\n"+LK("내 수업 확인하기","https://firstgj.kr/#student")+"☎ 062-714-2605"}[k]}
 (function(){const st=document.createElement("style");st.textContent='#gjSms{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}#gjSms>div{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;color:#2a1d14}#gjSms h4{margin:0 0 2px;font-size:17px}#gjSms .sb{font-size:12.5px;color:#8a7768;margin:0 0 10px}#gjSms .au{background:#fff6dc;border-radius:12px;padding:9px 12px;font-size:12.5px;color:#7a5a10;margin-bottom:10px}#gjSms .au b{color:#2a1810}#gjSms .gt{display:flex;background:#f3ebe1;border-radius:12px;padding:3px;gap:3px;margin-bottom:8px}#gjSms .gt button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font:inherit;font-weight:800;font-size:13.5px;color:#8a7768;cursor:pointer}#gjSms .gt button.on{background:#fff;color:#2a1810;box-shadow:0 1px 3px rgba(0,0,0,.12)}#gjSms .cp{display:flex;flex-wrap:wrap;align-items:center;gap:5px;background:#fff6dc;border-radius:12px;padding:8px 10px;margin-bottom:10px}#gjSms .cp span{font-size:12px;font-weight:800;color:#7a5a10;margin-right:2px}#gjSms .cp button{border:1.5px solid #ecd9a8;background:#fff;border-radius:16px;padding:6px 10px;font:inherit;font-weight:700;font-size:12.5px;color:#2a1d14;cursor:pointer}#gjSms .cp button.on{background:#f9c53a;border-color:#f9c53a}#gjSms .cf{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:-4px 0 10px;padding:0 2px}#gjSms .cf span{font-size:12px;font-weight:800;color:#8a7768;width:100%}#gjSms .cf button{border:1.5px solid #e6dacb;background:#fff;border-radius:16px;padding:6px 10px;font:inherit;font-weight:700;font-size:12px;color:#2a1d14;cursor:pointer}#gjSms .cf button.on{background:#2a1810;color:#fff;border-color:#2a1810}#gjSms .ch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#gjSms .ch button{border:1.5px solid #e6dacb;background:#faf6f1;border-radius:20px;padding:8px 11px;font:inherit;font-weight:700;font-size:12.5px;color:#2a1d14;cursor:pointer}#gjSms .ch button.on{background:#2a1810;color:#fff;border-color:#2a1810}#gjSms textarea{width:100%;min-height:250px;border:1.5px solid #e6dacb;border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.6;background:#fdfbf8;color:#2a1d14;resize:vertical;box-sizing:border-box}#gjSms .ht{font-size:11.5px;color:#a08f80;margin:6px 2px 12px}#gjSms .go{display:flex;gap:6px}#gjSms .go button{flex:1;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;font-size:14.5px;background:#f3ebe1;color:#2a1d14;cursor:pointer}#gjSms .go button.p{background:#f9c53a;flex:2}';document.head.appendChild(st)})();
-function smOpen(it){const old=document.getElementById("gjSms");if(old)old.remove();const tel=String(it.tel||"").replace(/[^\d]/g,"");let k=smPick(it);const s=document.createElement("div");s.id="gjSms";
+function smOpen(it,k0){const old=document.getElementById("gjSms");if(old)old.remove();const tel=String(it.tel||"").replace(/[^\d]/g,"");let k=k0||smPick(it);const s=document.createElement("div");s.id="gjSms";
  s.innerHTML='<div><h4></h4><p class="sb"></p><div class="au">지금 상태 <b></b>에 맞는 문자를 골라 놨어요</div><div class="gt">'+SMG.map((g,i)=>'<button type="button" data-gg="'+i+'">'+g[0]+'</button>').join("")+'</div><div class="ch">'+SMK.map(x=>'<button type="button" data-gk="'+x[0]+'" data-gi="'+SMG.findIndex(g=>g[1].includes(x[0]))+'">'+x[1]+'</button>').join("")+'</div><div class="cp"><span>상담 과정</span>'+Object.keys(SMKN).map(c=>'<button type="button" data-gc="'+c+'">'+SMKN[c]+'</button>').join("")+'</div><div class="cf"></div><textarea aria-label="문자 내용"></textarea><p class="ht">이름·과정·일정·홈페이지 주소가 자동으로 들어갔어요. 보내기 전에 고칠 수 있어요.</p><div class="go"><button type="button" data-gx="1">닫기</button><button type="button" class="p" data-gs="1">문자 앱으로 보내기</button></div></div>';
  s.querySelector("h4").textContent=it.n+"님께 문자";s.querySelector(".sb").textContent=[it.tel,it.subj&&String(it.subj).slice(0,30)].filter(Boolean).join(" · ");s.querySelector(".au b").textContent="'"+(it.ended?"종료":(it.trial&&it.st==="무료 체험"?"무료 체험":it.st)||"문의")+"'";
  const ta=s.querySelector("textarea"),gsB=s.querySelector("[data-gs]");const shG=i=>{s.querySelectorAll("[data-gg]").forEach(b=>b.classList.toggle("on",+b.dataset.gg===i));s.querySelectorAll("[data-gk]").forEach(b=>b.style.display=+b.dataset.gi===i?"":"none")};const set=x=>{k=x;ta.value=smBody(x,it);s.querySelectorAll("[data-gk]").forEach(b=>b.classList.toggle("on",b.dataset.gk===x));shG(SMG.findIndex(g=>g[1].includes(x)));const cp=s.querySelector(".cp");const ck=it._ck||smKey(it.subj);cp.querySelectorAll("[data-gc]").forEach(b=>b.classList.toggle("on",b.dataset.gc===ck));const cf=s.querySelector(".cf"),rs=(x==="visited"||x==="waitd")?smRows(ck):[],fv=(x==="visited"||x==="waitd")?smVis(it):null;cf.style.display=rs.length?"":"none";cf.innerHTML=rs.length?'<span>금액 기준 과정</span>'+rs.map(r=>'<button type="button" data-gf="'+esc(r.n)+'"'+(fv&&fv.n===r.n?' class="on"':"")+'>'+esc(r.n)+'</button>').join(""):"";gsB.disabled=false;
@@ -229,7 +229,7 @@ function card(it,i){
  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none">${it.ended?`<span class="pill" style="background:#f1efe8;color:#444441">⛔ 종료</span>`:it.trial&&it.st==="무료 체험"?`<span class="pill" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험</span>`:`<span class="pill ${pc(it.st)}" data-qe="${i}" style="cursor:pointer">${esc(it.st||"-")}</span>`}${it.ended?"":`<button type="button" data-qe="${i}" style="border:1.5px solid #f3b43c;background:#fff4dc;color:#5a3d00;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">✏️ 수정</button>`}</div></div>${it.ended?`<div style="font-size:12px;color:#5f5e5a;margin-top:4px">${esc(it.ended)}</div>`:""}
  ${it.memoF?`<div class="memo"><small>${it.vsf?"방문 상담 신청서 응답":(it.fms?"FMS":"접수")+" 메모 "+esc(md(it.memoAt))}</small><br>${esc(String(it.memoF).slice(0,300))}</div>`:""}
  ${app?`<div class="memo"><small>앱에 기록한 내용</small>${app}</div>`:""}
- <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><a href="${esc(smsHref(it))}" data-sm="${i}">💬 문자</a>${it.ended?"":``}<button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>${it.ended?"":`<div class="acts" style="margin-top:6px"><button type="button" data-tdl="${i}" style="flex:1;background:#fff4dc;border-color:#f3b43c;color:#5a3d00;white-space:nowrap">📞 오늘 등록 할인</button><button type="button" data-tde="${i}" style="flex:1;background:#fdeee6;border-color:#e8a08a;color:#8a2a1a;white-space:nowrap">🤔 고민 중 이벤트</button></div><div class="acts" style="margin-top:6px"><button type="button" data-vso="${i}" style="flex:1;background:#eef6ee;border-color:#9fd3b0;color:#1d6b3a;white-space:nowrap">🏫 방문 후 안내</button></div>`}
+ <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><button type="button" data-snd="${i}" style="background:#2a1810;border-color:#2a1810;color:#fff">📨 보내기</button>${it.ended?"":``}<button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>${it.ended?"":``}
  <form class="ed" data-f="${i}">
  <div class="row2"><div><label>진행상태</label><select name="st">${opt(ST,ST.indexOf(it.st)>-1?it.st:"")}</select></div><div><label>상담 날짜</label><input type="date" name="d" value="${esc(it.d||"")}"></div></div>
  <label>상담 시간</label><select name="t">${opt(TM,String(it.t||"").slice(0,5))}</select>
@@ -486,5 +486,54 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  .stmb,.rqs>div,.rfx>div,.dmin,.jbm>div,.sheet .bx,.sheet .bx.rgx,.sh>div,.sh form,#gjSms>div{zoom:1.25;width:calc(min(86vw,1000px) / 1.25)!important;max-width:calc(min(86vw,1000px) / 1.25)!important;max-height:calc(90vh / 1.25)!important}
 }
 </style>
+<style>
+#gjSnd{position:fixed;inset:0;z-index:99998;background:rgba(42,24,16,.45);display:flex;align-items:flex-end}
+#gjSnd>div{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;color:#2a1810}
+#gjSnd h4{margin:0;font-size:17px;font-weight:900}#gjSnd .wh{font-size:13px;color:#7a6a5c;margin:3px 0 12px}
+#gjSnd .stp{display:flex;gap:4px;margin-bottom:12px}#gjSnd .stp span{flex:1;text-align:center;font-size:11.5px;font-weight:800;padding:6px 0;border-radius:8px;background:#f3ece2;color:#9a8a7c}#gjSnd .stp span.dn{background:#efe3d2;color:#8a4b2a}#gjSnd .stp span.on{background:#f9c53a;color:#2a1810}
+#gjSnd .si{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1.5px solid #eadccb;border-radius:14px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+#gjSnd .si.rec{border-color:#f3b43c;background:#fff9ea}#gjSnd .si>i{font-style:normal;font-size:20px;width:28px;text-align:center;flex:none}#gjSnd .si div{flex:1;min-width:0}#gjSnd .si b{font-size:15px;display:block}#gjSnd .si small{font-size:12.5px;color:#7a6a5c}
+#gjSnd .si em{font-style:normal;font-size:11px;font-weight:900;background:#f9c53a;border-radius:8px;padding:2px 6px;margin-left:4px;vertical-align:1px}#gjSnd .ok{color:#2e7d5b;font-weight:800}
+#gjSnd .mo{display:block;width:100%;border:0;background:none;font:inherit;font-size:13.5px;color:#8a4b2a;font-weight:800;padding:8px 0}#gjSnd .cl{display:block;width:100%;border:1.5px solid #e6d8c6;background:#fff;border-radius:12px;padding:11px;font:inherit;font-weight:800;margin-top:6px}
+</style>
+<script>
+/* 상담 관리 '📨 보내기' 한곳 정리 (2026-12-22): 사람 카드 하나에서 그 단계에 맞는 문자·카드·링크를 고름 */
+(function(){
+const LK="gjsent";let SENT={};try{SENT=JSON.parse(localStorage.getItem(LK)||"{}")}catch(_){}
+const tk=it=>String(it.tel||"").replace(/\D/g,"");
+const mark=(it,key)=>{const t=tk(it);if(!t)return;(SENT[t]=SENT[t]||{})[key]=new Date().toLocaleDateString("sv");try{localStorage.setItem(LK,JSON.stringify(SENT))}catch(_){}};
+const was=(it,key)=>{const d=(SENT[tk(it)]||{})[key];return d?d.slice(5).replace("-","/"):""};
+const KN=k=>(SMK.find(x=>x[0]===k)||[,"문자"])[1];
+const STG=["문의","상담 예약","체험","방문 후","등록"];
+function stage(it,k){if(/^reg$/.test(k))return 4;if(it.trial&&!it.ended&&/trial|tstart|tstud|tday|noshow|tcancel/.test(k))return 2;if(/after|visited|waitd|today|think|visit|talk/.test(k))return 3;if(/confirm|cancel/.test(k)||/상담예정|등록예정/.test(String(it.st||"")))return 1;return 0}
+const q=o=>Object.entries(o).filter(([,v])=>v).map(([k,v])=>k+"="+encodeURIComponent(v)).join("&");
+function items(it,k,sg){const tr=it.trial||{},sj=String(it.subj||"").split(/[,\n]/)[0],pk=smKey(it.subj)||"",A=[];
+ const msg=(key,sub)=>({key:"m_"+key,ic:"💬",t:KN(key)+" 문자",s:sub||"이름·과정·일정이 들어간 문자",go:()=>smOpen(it,key)});
+ const vcard={key:"vcard",ic:"📍",t:"방문 상담 확정 카드",s:it.d?"상담 "+md(it.d)+(it.t?" "+it.t:""):"날짜·시간을 정한 뒤",go:()=>location.href="card_visit.html?"+q({n:it.n,p:tk(it),d:it.d,t:it.t,s:sj})};
+ const tcard={key:"tcard",ic:"🧁",t:"체험 확정 카드",s:tr.d?"체험 "+md(tr.d)+(tr.time?" "+tr.time:""):"체험 날짜를 정한 뒤",go:()=>location.href="card.html?"+q({n:it.n,tel:tk(it),d:tr.d||it.d,t:tr.time||it.t,s:tr.subj||sj})};
+ const curr={key:"curr",ic:"📚",t:"교육과정 카드",s:(SMKN[pk]||"과정")+" 과정 이미지",go:()=>location.href="curr.html?"+q({n:it.n,tel:tk(it),p:pk||"ipsi"})};
+ const tdl={key:"tdl",ic:"📞",t:"오늘 등록 할인 조회 링크",s:"통화 후 · 번호로 조회하는 링크",go:()=>tdlOpen(it)};
+ const tde={key:"tde",ic:"🤔",t:"고민 중 이벤트 링크",s:"생각해 본다는 분께",go:()=>tdeOpen(it)};
+ const vso={key:"vso",ic:"🏫",t:"방문 후 안내 문자",s:"최대 할인 조회 링크 포함",go:()=>vsoOpen(it)};
+ if(sg===0){A.push(msg(k),tdl,curr,tde)}
+ else if(sg===1){A.push(vcard,msg(k),curr)}
+ else if(sg===2){A.push(tr.d&&!was(it,"tcard")?tcard:msg(k),tr.d&&!was(it,"tcard")?msg(k):tcard,curr)}
+ else if(sg===3){A.push(vso,msg(k),tdl,tde,curr)}
+ else {A.push(msg("reg","등록을 축하하는 안내"))}
+ return A}
+function open(it){const k=smPick(it),sg=stage(it,k),L2=items(it,k,sg),o=document.getElementById("gjSnd");if(o)o.remove();
+ const s=document.createElement("div");s.id="gjSnd";
+ s.innerHTML='<div><h4></h4><div class="wh"></div><div class="stp">'+STG.map((x,i)=>'<span class="'+(i<sg?"dn":i===sg?"on":"")+'">'+x+'</span>').join("")+'</div>'+L2.map((x,i)=>{const w=was(it,x.key);return '<button type="button" class="si'+(i===0?" rec":"")+'" data-si="'+i+'"><i>'+x.ic+'</i><div><b>'+esc(x.t)+(i===0?' <em>추천</em>':"")+'</b><small'+(w?' class="ok">✓ '+w+' 보냄':'>'+esc(x.s))+'</small></div></button>'}).join("")+'<button type="button" class="mo" data-all="1">다른 문자 모두 보기 ›</button><button type="button" class="cl" data-x="1">닫기</button></div>';
+ s.querySelector("h4").textContent="📨 "+(typeof HIN==="function"&&!HIN(it.n)?"":it.n+"님께 ")+"보내기";
+ s.querySelector(".wh").textContent=[it.subj&&String(it.subj).slice(0,24),STG[sg]+" 단계"].filter(Boolean).join(" · ");
+ s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(e.target===s||b.dataset.x){s.remove();return}
+  if(b.dataset.all){s.remove();smOpen(it);return}
+  if(b.dataset.si!=null){const x=L2[+b.dataset.si];mark(it,x.key);s.remove();x.go()}});
+ s.addEventListener("click",e=>{if(e.target===s)s.remove()});
+ document.body.appendChild(s)}
+window.sndOpen=open;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-snd]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.snd];if(it)open(it)},true);
+})();
+</script>
 </body>
 </html>

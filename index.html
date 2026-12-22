@@ -2130,7 +2130,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v490";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v491";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4326,7 +4326,7 @@ document.addEventListener("click",async e=>{const t=e.target;
 
 <!-- 교육과정 안 수강후기 (2026-12-23 원장님): '이 과정의 핵심' 바로 아래에 그 과정 후기만 자동으로 넘겨 보여요. 후기가 없는 과정은 아무것도 안 보여요 -->
 <style>
-.crv{margin:0 0 24px}.crv .hsec{margin:24px 2px 12px!important}.crv .hsec h2{font-size:17px!important;font-weight:900;letter-spacing:-.34px;margin:0 0 3px}.crv .hsec p{font-size:12.5px!important}.crv .hsec h2{display:flex;align-items:center;justify-content:flex-start;color:#1d130d}.crv .hic{display:inline-flex;width:18.5px;height:18.5px;margin-right:5px;font-style:normal}.crv .hic svg{width:18.5px;height:18.5px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.crv .hd{margin:0 2px 8px}.crv .hd b{display:block;font-size:15.5px;font-weight:900;color:#2a1810;letter-spacing:-.3px}.crv .hd small{font-size:12.5px;color:#8a7a6c}
+.crv{margin:4px 0 16px}.crv .hsec{margin:24px 2px 12px!important}.crv .hsec h2{font-size:17px!important;font-weight:900;letter-spacing:-.34px;margin:0 0 3px}.crv .hsec p{font-size:12.5px!important}.crv .hsec h2{display:flex;align-items:center;justify-content:flex-start;color:#1d130d}.crv .hic{display:inline-flex;width:18.5px;height:18.5px;margin-right:5px;font-style:normal}.crv .hic svg{width:18.5px;height:18.5px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.crv .hd{margin:0 2px 8px}.crv .hd b{display:block;font-size:15.5px;font-weight:900;color:#2a1810;letter-spacing:-.3px}.crv .hd small{font-size:12.5px;color:#8a7a6c}
 .crv .hrv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}.crv .hrv::-webkit-scrollbar{display:none}
 </style>
 <script>

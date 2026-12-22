@@ -2113,7 +2113,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v482";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v483";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4110,6 +4110,10 @@ document.addEventListener("click",async e=>{const t=e.target;
 #shS .cd .nw{position:absolute;left:6px;top:6px;z-index:2;background:#e8702a;color:#fff;font-size:10px;font-weight:800;padding:1px 7px;border-radius:9px}
 #shS .cd img.hq,#shV .gd .gi img.hq{position:absolute;left:50%;top:-6%;width:237%;max-width:none;height:auto;transform:translateX(-50%);object-fit:fill}
 #shV .sl img.hq{object-fit:cover}
+#shS .cd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:0;transition:opacity .4s;pointer-events:none}
+#shS .cd video.on{opacity:1}
+#shV .sl .fr video{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s;background:transparent}
+#shV .sl .fr video.on{opacity:1}
 #shS .ai{font-size:11px;color:#a49686;margin:7px 2px 0}
 #shV{position:fixed;inset:0;z-index:2147483000;background:#000;display:none;color:#fff}
 #shV.on{display:block}
@@ -4157,7 +4161,11 @@ document.addEventListener("click",async e=>{const t=e.target;
  /* 분야 → 과정 화면 */
  const GO=c=>/창업/.test(c)?["startup","카페창업 과정 보기"]:/취업/.test(c)?["job","취업 과정 보기"]:/입시|성적|진로/.test(c)?["ipsi","입시 과정 보기"]:/바리스타|자격/.test(c)?["cert","자격증 과정 보기"]:["hobby","취미 과정 보기"];
  const CAT=c=>/창업/.test(c)?"카페 창업":/입시/.test(c)?"제과제빵 입시":/성적|진로/.test(c)?"성적 관리·진로":/취업/.test(c)?"취업":/바리스타/.test(c)?"바리스타":/재료/.test(c)?"재료 이야기":(c||"퍼스트 쇼츠");
- const TH=(y,hq)=>"https://i.ytimg.com/vi/"+y+"/"+(hq?"hqdefault":"oardefault")+".jpg";
+ /* 학원 저장소에 올린 영상(sh/영상ID.mp4)이 있으면 유튜브 대신 직접 재생 — 유튜브 표시(AI·Shorts·좋아요)가 안 떠요 (2026-12-23) */
+ let LOC={};try{(JSON.parse(LSg("gjshv")||"[]")||[]).forEach(y=>LOC[y]=1)}catch(_){}
+ const has=y=>!!LOC[y];
+ const TH=(y,hq)=>has(y)?"sh/"+y+".jpg":"https://i.ytimg.com/vi/"+y+"/"+(hq?"hqdefault":"oardefault")+".jpg";
+ const VID=(y,mute)=>{const v=document.createElement("video");v.muted=mute;v.defaultMuted=mute;if(mute)v.setAttribute("muted","");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.loop=true;v.preload="auto";v.disablePictureInPicture=true;v.setAttribute("controlslist","nodownload noplaybackrate");v.src="sh/"+y+".mp4";return v};
  const SRC=(y,mute,api)=>"https://www.youtube-nocookie.com/embed/"+y+"?autoplay=1&mute="+(mute?1:0)+"&playsinline=1&controls=0&loop=1&playlist="+y+"&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0"+(api?"&enablejsapi=1&origin="+encodeURIComponent(location.origin):"");
  const log=(e,it)=>{if(ADM()||!it)return;try{fetch(API+"?a=shlog&e="+e+"&y="+encodeURIComponent(it.y)+"&c="+encodeURIComponent(CAT(it.c))+"&s="+(LSg("gjs")==="1"?1:0))}catch(_){}};
  /* 세로 표지(oardefault)가 없는 영상은 유튜브가 작은 회색 그림을 주므로, 그럴 땐 기본 표지(hqdefault)로 바꾸고 양옆 검은 띠를 잘라 보여 줘요 */
@@ -4184,7 +4192,7 @@ document.addEventListener("click",async e=>{const t=e.target;
  }
  /* 앞에 보이는 카드 하나만 소리 없이 미리 재생 (플레이어 하나를 옮겨 써요) */
  let VIS=false,PVY="",PVF=null;
- function pvStop(){if(PVF){PVF.remove();PVF=null}PVY=""}
+ function pvStop(){if(PVF){try{PVF.pause&&PVF.pause()}catch(_){}PVF.remove();PVF=null}PVY=""}
  function pv(){
   const d=document.getElementById("shS");
   const home=document.getElementById("v-home"),ok=d&&!d.hidden&&VIS&&home&&home.classList.contains("on")&&!document.hidden&&!document.getElementById("shV")?.classList.contains("on");
@@ -4193,7 +4201,9 @@ document.addEventListener("click",async e=>{const t=e.target;
   const row=d.querySelector("#shRow"),cs=[...row.querySelectorAll(".cd")];if(!cs.length)return;
   const rl=row.getBoundingClientRect().left;let best=cs[0],bd=1e9;for(const c of cs){const x=Math.abs(c.getBoundingClientRect().left-rl);if(x<bd){bd=x;best=c}}
   const it=L[+best.dataset.i];if(!it||PVY===it.y)return;
-  pvStop();PVY=it.y;const f=document.createElement("iframe");f.allow="autoplay; encrypted-media";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.src=SRC(it.y,true,false);
+  pvStop();PVY=it.y;
+  if(has(it.y)){const v=VID(it.y,true);v.tabIndex=-1;v.setAttribute("aria-hidden","true");v.addEventListener("playing",()=>v.classList.add("on"),{once:true});best.appendChild(v);PVF=v;const pp=v.play();if(pp&&pp.catch)pp.catch(()=>{});return}
+  const f=document.createElement("iframe");f.allow="autoplay; encrypted-media";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.src=SRC(it.y,true,false);
   f.onload=()=>setTimeout(()=>f.classList.add("on"),700);best.appendChild(f);PVF=f;
  }
  document.addEventListener("visibilitychange",pv);addEventListener("hashchange",()=>setTimeout(pv,300));
@@ -4223,7 +4233,8 @@ document.addEventListener("click",async e=>{const t=e.target;
   return V;
  }
  const snd=()=>{const b=V.querySelector("[data-shs]");if(b)b.textContent=SOUND?"🔊":"🔇"};
- function cmd(f){try{FR&&FR.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:[]}),"*")}catch(_){}}
+ function cmd(f){if(FR&&FR.tagName==="VIDEO"){try{if(f==="playVideo"){const pp=FR.play();if(pp&&pp.catch)pp.catch(()=>{})}else if(f==="pauseVideo")FR.pause();else if(f==="mute")FR.muted=true;else if(f==="unMute")FR.muted=false}catch(_){}return}
+  try{FR&&FR.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:[]}),"*")}catch(_){}}
  function slides(){
   const ls=V.querySelector("#shLs"),n=L.length;
   ls.innerHTML=L.map((it,i)=>{const g=GO(it.c),dd=it.d?(+it.d.slice(5,7))+"월 "+(+it.d.slice(8,10))+"일":"";
@@ -4233,9 +4244,16 @@ document.addEventListener("click",async e=>{const t=e.target;
  }
  function act(i){
   if(i<0||i>=L.length)return;CUR=i;
-  if(FR){FR.remove();FR=null}clearInterval(TMR);
+  if(FR){try{FR.pause&&FR.pause()}catch(_){}FR.remove();FR=null}clearInterval(TMR);
   V.querySelectorAll(".sl.paused").forEach(s=>s.classList.remove("paused"));
   const sl=V.querySelector(`.sl[data-i="${i}"]`),it=L[i];if(!sl||!it)return;
+  if(has(it.y)){const v=VID(it.y,!SOUND);const b=sl.querySelector(".pg i");
+   v.addEventListener("playing",()=>v.classList.add("on"),{once:true});
+   v.addEventListener("timeupdate",()=>{if(b&&v.duration>0)b.style.width=Math.min(100,v.currentTime/v.duration*100)+"%"});
+   sl.querySelector(".fr").appendChild(v);FR=v;const pp=v.play();
+   if(pp&&pp.catch)pp.catch(()=>{v.muted=true;SOUND=false;snd();v.play().catch(()=>sl.classList.add("paused"))});
+   if(!SEEN[it.y]){SEEN[it.y]=1;if(Object.keys(SEEN).length>1)log("v",it)}
+   return}
   const f=document.createElement("iframe");f.allow="autoplay; encrypted-media";f.src=SRC(it.y,!SOUND,true);
   f.onload=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"sh"+i}),"*")}catch(_){}setTimeout(()=>f.classList.add("on"),500)};
   sl.querySelector(".fr").appendChild(f);FR=f;
@@ -4252,7 +4270,7 @@ document.addEventListener("click",async e=>{const t=e.target;
  }
  function close(fromPop){
   if(!V||!V.classList.contains("on"))return;
-  if(FR){FR.remove();FR=null}clearInterval(TMR);CUR=-1;grid(false);
+  if(FR){try{FR.pause&&FR.pause()}catch(_){}FR.remove();FR=null}clearInterval(TMR);CUR=-1;grid(false);
   V.classList.remove("on");document.documentElement.style.overflow="";
   if(!fromPop){try{if(history.state&&history.state.shv)history.back()}catch(_){}}
   setTimeout(pv,300);
@@ -4269,6 +4287,7 @@ document.addEventListener("click",async e=>{const t=e.target;
  /* 시작: 저장해 둔 목록으로 먼저 그리고, 새 목록을 받아 다시 그려요. 문자·카톡으로 받은 ?sh= 링크면 그 영상부터 열어요 */
  function start(){
   draw();
+  fetch("sh/v.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.ids))return;const s2=JSON.stringify(j.ids);if(s2===LSg("gjshv"))return;LSs("gjshv",s2);LOC={};j.ids.forEach(y=>LOC[y]=1);PVY="";draw()}).catch(()=>{});
   fetch(API+"?a=shorts").then(r=>r.json()).then(j=>{if(!j||!j.ok||!Array.isArray(j.list))return;const s=JSON.stringify(j.list);if(s!==JSON.stringify(L)){L=j.list;LSs("gjsh",s);draw()}
    try{const y=new URLSearchParams(location.search).get("sh");if(y&&!window.__shOpened){window.__shOpened=1;const i=L.findIndex(x=>x.y===y);if(i>=0)openV(i)}}catch(_){}}).catch(()=>{});
  }

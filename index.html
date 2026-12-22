@@ -2130,7 +2130,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v487";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v488";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4315,7 +4315,7 @@ document.addEventListener("click",async e=>{const t=e.target;
 
 <!-- 교육과정 안 수강후기 (2026-12-23 원장님): '이 과정의 핵심' 바로 아래에 그 과정 후기만 자동으로 넘겨 보여요. 후기가 없는 과정은 아무것도 안 보여요 -->
 <style>
-.crv{margin:4px 0 16px}.crv .hsec{margin:6px 2px 10px!important}.crv .hsec h2{font-size:17px!important;font-weight:900;letter-spacing:-.34px;margin:0 0 3px}.crv .hsec p{font-size:12.5px!important}.crv .hsec h2{display:flex;align-items:center;justify-content:flex-start;color:#1d130d}.crv .hic{display:inline-flex;width:18.5px;height:18.5px;margin-right:5px;font-style:normal}.crv .hic svg{width:18.5px;height:18.5px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.crv .hd{margin:0 2px 8px}.crv .hd b{display:block;font-size:15.5px;font-weight:900;color:#2a1810;letter-spacing:-.3px}.crv .hd small{font-size:12.5px;color:#8a7a6c}
+.crv{margin:4px 0 16px}.crv .hsec{margin:24px 2px 12px!important}.crv .hsec h2{font-size:17px!important;font-weight:900;letter-spacing:-.34px;margin:0 0 3px}.crv .hsec p{font-size:12.5px!important}.crv .hsec h2{display:flex;align-items:center;justify-content:flex-start;color:#1d130d}.crv .hic{display:inline-flex;width:18.5px;height:18.5px;margin-right:5px;font-style:normal}.crv .hic svg{width:18.5px;height:18.5px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.crv .hd{margin:0 2px 8px}.crv .hd b{display:block;font-size:15.5px;font-weight:900;color:#2a1810;letter-spacing:-.3px}.crv .hd small{font-size:12.5px;color:#8a7a6c}
 .crv .hrv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}.crv .hrv::-webkit-scrollbar{display:none}
 </style>
 <script>
@@ -4323,8 +4323,12 @@ document.addEventListener("click",async e=>{const t=e.target;
  const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
  const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const PICK={ipsi:/입시/,startup:/창업/,cert:/자격증|기능사|바리스타/,job:/취업/,hobby:/취미/};
- let LIST=null,AT=null,HOLD=0;
- const get=()=>LIST?Promise.resolve(LIST):fetch(API+"?a=rv").then(r=>r.json()).then(d=>LIST=(d&&d.ok&&d.list)||[]).catch(()=>[]);
+ /* 바로 뜨게 (2026-12-23): 휴대폰에 저장해 둔 후기로 먼저 그리고, 앱을 열 때 미리 새 후기를 받아 둬요 */
+ let LIST=null,AT=null,HOLD=0,NET=null;
+ try{const c=JSON.parse(localStorage.getItem("gjcrv")||"null");if(Array.isArray(c))LIST=c}catch(_){}
+ const fresh=()=>NET||(NET=fetch(API+"?a=rv").then(r=>r.json()).then(d=>{const l=(d&&d.ok&&d.list)||[];LIST=l;try{localStorage.setItem("gjcrv",JSON.stringify(l))}catch(_){}return l}).catch(()=>LIST||[]));
+ const get=()=>LIST?Promise.resolve(LIST):fresh();
+ setTimeout(fresh,300);
  function auto(l){if(AT)clearInterval(AT);const hold=()=>{HOLD=Date.now()};["touchstart","pointerdown","wheel"].forEach(ev=>l.addEventListener(ev,hold,{passive:true}));
   AT=setInterval(()=>{if(!document.body.contains(l)){clearInterval(AT);return}if(document.hidden||Date.now()-HOLD<6000||!l.offsetParent)return;const r=l.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const c=l.querySelector(".rc");if(!c)return;l.scrollBy({left:c.offsetWidth+10,behavior:"smooth"})},2500);
   let t=0;l.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const cs=l.querySelectorAll(".rc"),n=cs.length/2;if(n<1||n%1)return;const half=cs[n].offsetLeft-cs[0].offsetLeft;if(half>0&&l.scrollLeft>=half-4){const sn=l.style.scrollSnapType;l.style.scrollSnapType="none";l.scrollLeft-=half;l.style.scrollSnapType=sn}},120)},{passive:true})}

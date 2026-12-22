@@ -765,7 +765,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
     <div id="hOpen" hidden><div class="hsec"><h2><i class="hic" style="color:#2e7d5b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>곧 개강해요</h2><p>자리가 차면 다음 달로 넘어가요</p></div><div class="hcard" id="hOpenL"></div></div>
     <div class="hsec"><h2><i class="hic" style="color:#b8860b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2 0-3.5-1.5-3.5-4 2 0 3.5 1.5 3.5 4zM12 9c2 0 3.5-1.5 3.5-4-2 0-3.5 1.5-3.5 4z"/></svg></i>퍼스트에서만 사용할 수 있는 재료</h2><p>재료가 다르면 맛과 결과가 달라요</p></div>
     <div class="hcard hmat"><span class="ph" style="background-image:url(im-pf3152e60.webp)"></span><span><em>광주 학원 유일</em><b>바닐라빈 · 엘르앤비르 고메버터<br>프랑스 밀가루</b><small>일반 학원에서는 쓰지 못하는 재료로 수업해요</small></span></div>
-    <div id="hRv" hidden><div class="hsec"><h2><i class="hic" style="color:#a8552a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>수강생 이야기</h2><p>수강생이 직접 남긴 후기예요</p></div><div class="hrv" id="hRvL"></div></div>
+    <div id="hRv" hidden><div class="hsec"><h2><i class="hic" style="color:#a8552a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>퍼스트를 선택한 이유</h2><p>수강생이 직접 남긴 솔직한 후기예요</p></div><div class="hrv" id="hRvL"></div></div>
     <div class="hsec htd"><h2><span class="hicw"><i class="hic" style="color:#d9822b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></i>오늘의 한 장</span><span id="tdDate"></span></h2><p>창업·취업·입시에 도움 되는 한 마디</p></div>
     <div class="tday" id="tday"></div><div class="tdots" id="tdots"></div>
   </div>
@@ -2110,7 +2110,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v469";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v470";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3918,7 +3918,7 @@ async function send(g,btn){
 }
 function mark(g){try{window.RV.done=window.RV.done||{};window.RV.done[g]=1;const M=window.MINE_;if(M)showMine(M.name,M.list)}catch(_){}}
 function thanks(){
- open(`<div class="hd"><div></div><button type="button" class="x" data-rvx>✕</button></div><div class="ty"><div class="em">🙏</div><b>소중한 후기 고마워요!</b><p>원장님이 확인한 뒤 홈 '수강생 이야기'에 소개돼요.<br>이름은 김○○처럼 가려서 보여요.</p></div>
+ open(`<div class="hd"><div></div><button type="button" class="x" data-rvx>✕</button></div><div class="ty"><div class="em">🙏</div><b>소중한 후기 고마워요!</b><p>원장님이 확인한 뒤 홈에 소개돼요.<br>이름은 김○○처럼 가려서 보여요.</p></div>
  <div class="gbox"><b>구글 후기에도 남겨 주실래요?</b><p>버튼을 누르면 방금 쓴 후기가 복사되고 학원 구글 후기 창이 열려요. 붙여 넣고 별만 눌러 주세요.</p></div>
  <button type="button" class="go gg" data-rvgg>⭐ 구글 후기 남기러 가기</button><button type="button" class="go lt" data-rvx>다음에 할게요</button>`);
 }

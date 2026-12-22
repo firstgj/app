@@ -2112,7 +2112,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v476";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v477";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3843,6 +3843,7 @@ body.adm-on .hfix{display:none}
 #rvW .gbox{margin-top:16px;border:1.5px solid #d2e3fc;background:#f4f8ff;border-radius:14px;padding:14px;text-align:left}
 #rvW .gbox b{font-size:15px;color:#1a3d7a;margin:0 0 4px}
 #rvW .gbox p{font-size:12.5px;color:#4a5b7a}
+#rvW .rvtb{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f3eee9;border-radius:12px;padding:4px;margin:0 0 12px}#rvW .rvtb button{border:0;border-radius:9px;padding:10px 6px;background:transparent;color:#7a6555;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}#rvW .rvtb button.on{background:#fff;color:#2a1810;box-shadow:0 1px 4px rgba(0,0,0,.08)}#rvW .rvtb em{font-style:normal;background:#a8552a;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px;margin-left:3px}#rvW .ai .bt button:disabled{opacity:.6}
 #rvW .ai{border:1px solid #eee4dc;border-radius:14px;padding:12px;margin:0 0 10px}
 #rvW .ai .t{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#8a7768}
 #rvW .ai .t b{font-size:14px;color:#2a1810}
@@ -3927,15 +3928,22 @@ function thanks(){
 }
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();return true}catch(__){return false}}}
 /* 관리자: 후기 확인 · 홈에 공개 / 숨기기 */
+/* 관리자 후기: '신규·보류'와 '공개 중'을 나눠 보기 (2026-12-22) */
+let RVL=[],RVT="new";
+const stLb=st=>st==="공개"?"홈에 공개 중":st==="숨김"?"보류":"신규";
+function admDraw(){const el=document.getElementById("rvAL");if(!el)return;
+ const nw=RVL.filter(x=>x.st!=="공개"),pb=RVL.filter(x=>x.st==="공개"),L2=RVT==="pub"?pb:nw;
+ el.innerHTML=`<div class="rvtb"><button type="button" data-rvtab="new" class="${RVT==="new"?"on":""}">신규·보류 <em>${nw.length}</em></button><button type="button" data-rvtab="pub" class="${RVT==="pub"?"on":""}">공개 중 <em>${pb.length}</em></button></div>`+(L2.length?L2.map(x=>`<div class="ai" data-id="${x.id}"><div class="t"><span class="st${x.st==="공개"?" p":x.st==="숨김"?" h":""}">${E(stLb(x.st))}</span><b>${E(x.n)}</b> · ${E(x.g)} · ${E(String(x.at).slice(5,16))}</div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}${x.ph?`<button type="button" class="pv" data-rvpv="${x.id}">📷 사진 보기</button>`:""}<div class="bt">${x.st==="공개"?`<button type="button" data-rvst="숨김" style="grid-column:1/-1">홈에서 내리기 (보류)</button>`:`<button type="button" data-rvst="숨김"${x.st==="숨김"?" disabled":""}>${x.st==="숨김"?"보류 중":"보류"}</button><button type="button" class="pub" data-rvst="공개">홈에 공개</button>`}</div></div>`).join(""):`<p style="color:#8a7768;font-size:13.5px;margin:14px 2px">${RVT==="pub"?"홈에 공개 중인 후기가 없어요.":"새로 들어온 후기나 보류한 후기가 없어요."}</p>`);
+}
 async function adm(){
  open(`<div class="hd"><div><b>수강생 후기</b><small>'홈에 공개'를 누른 후기만 홈에 나와요</small></div><button type="button" class="x" data-rvx>✕</button></div><div id="rvAL" style="font-size:13.5px;color:#8a7768">불러오는 중…</div>`);
  try{const d=await fetch(API,{method:"POST",body:JSON.stringify({a:"rvl",k:L("gjat")})}).then(r=>r.json());const el=document.getElementById("rvAL");if(!el)return;
   if(!d.ok){el.textContent="관리자 확인이 필요해요.";return}
   if(!d.list.length){el.textContent="아직 들어온 후기가 없어요.";return}
-  el.innerHTML=d.list.map(x=>`<div class="ai" data-id="${x.id}"><div class="t"><span class="st${x.st==="공개"?" p":x.st==="숨김"?" h":""}">${E(x.st==="공개"?"홈에 공개 중":x.st)}</span><b>${E(x.n)}</b> · ${E(x.g)} · ${E(String(x.at).slice(5,16))}</div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}${x.ph?`<button type="button" class="pv" data-rvpv="${x.id}">📷 사진 보기</button>`:""}<div class="bt"><button type="button" data-rvst="숨김">숨기기</button><button type="button" class="pub" data-rvst="공개">홈에 공개</button></div></div>`).join("");
+  RVL=d.list;RVT=RVL.some(x=>x.st==="확인 전")?"new":"pub";admDraw();
  }catch(_){const el=document.getElementById("rvAL");if(el)el.textContent="불러오지 못했어요. 다시 열어 주세요."}
 }
-async function setSt(box,st,btn){btn.disabled=true;try{const d=await fetch(API,{method:"POST",body:JSON.stringify({a:"rvset",k:L("gjat"),id:+box.dataset.id,st:st})}).then(r=>r.json());if(d.ok){const s=box.querySelector(".st");s.className="st"+(st==="공개"?" p":" h");s.textContent=st==="공개"?"홈에 공개 중":"숨김";homeLoad(true)}}catch(_){}btn.disabled=false}
+async function setSt(box,st,btn){btn.disabled=true;try{const d=await fetch(API,{method:"POST",body:JSON.stringify({a:"rvset",k:L("gjat"),id:+box.dataset.id,st:st})}).then(r=>r.json());if(d.ok){const x=RVL.find(r=>r.id===+box.dataset.id);if(x)x.st=st;admDraw();homeLoad(true);return}}catch(_){}btn.disabled=false}
 document.addEventListener("click",e=>{const t=e.target;
  const b=t.closest("[data-rvg]");if(b){e.preventDefault();form(b.dataset.rvg);return}
  const ad=t.closest("[data-rvadm]");if(ad){e.preventDefault();adm();return}
@@ -3945,7 +3953,7 @@ document.addEventListener("click",e=>{const t=e.target;
  if(t.closest("[data-rvrm]")){IMG="";document.getElementById("rvP").innerHTML=`<button type="button" class="pb" data-rvpick>📷 사진 고르기</button>`;document.getElementById("rvF").value="";return}
  const sd=t.closest("[data-rvsend]");if(sd){send(sd.dataset.rvsend,sd);return}
  if(t.closest("[data-rvgg]")){copy(ONE+(BODY?"\n"+BODY:""));window.open(GURL,"_blank","noopener");return}
- const st=t.closest("[data-rvst]");if(st){setSt(st.closest(".ai"),st.dataset.rvst,st);return}
+ const tb=t.closest("[data-rvtab]");if(tb){RVT=tb.dataset.rvtab;admDraw();return}const st=t.closest("[data-rvst]");if(st){setSt(st.closest(".ai"),st.dataset.rvst,st);return}
  const pv=t.closest("[data-rvpv]");if(pv){pv.textContent="불러오는 중…";fetch(API+"?a=rvimg&id="+pv.dataset.rvpv+"&k="+encodeURIComponent(L("gjat"))).then(r=>r.json()).then(d=>{if(d.ok&&d.img){const i=document.createElement("img");i.src=d.img;pv.replaceWith(i)}else pv.textContent="사진을 불러오지 못했어요"}).catch(()=>{pv.textContent="사진을 불러오지 못했어요"});return}
 });
 /* 홈 후기: 2.5초마다 다음 후기로 자동으로 넘어가요 · 손으로 넘기거나 누르면 잠깐 멈춤 (2026-12-22) */

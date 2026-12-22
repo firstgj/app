@@ -732,6 +732,22 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 <style>/* 홈 글씨 크기 결제선생 기준 맞춤 (2026-12-21) */@media(max-width:699px){#v-home .hsec h2{font-size:15.5px!important}#v-home .hsec p{font-size:12.5px!important}#v-home .hfi b{font-size:15px!important;font-weight:700!important}#v-home .hfi small{font-size:13px!important}#v-home .hflow span{font-size:12px!important}#v-home .np .pick strong{font-size:17px!important}#v-home .np .pick div span{font-size:11px!important}#v-home .hero h1{font-size:24px!important}#v-home .hero p.lead{font-size:13px!important}#v-home .hero p.eye{font-size:12.5px!important}#v-home .hproof b{font-size:16px!important}#v-home .hproof small{font-size:11px!important}#v-home .bell b{font-size:15px!important}#v-home .bell small{font-size:13px!important}#v-home .ho{font-size:14px!important}#v-home .hmat b{font-size:14.5px!important}#v-home .hmat small{font-size:12.5px!important}#v-home .tc h3{font-size:15px!important;font-weight:700!important}#v-home .tc p{font-size:13.5px!important}#v-home .tc small{font-size:11.5px!important}#v-home .tc a.go{font-size:12.5px!important}#v-home .hfix a{font-size:14px!important;padding:11px 6px!important}}</style>
 <style>/* 구역 제목 17·아이콘 18.5 (2026-12-22) */#v-home .hsec h2{font-size:17px!important}#v-detail .card h3{font-size:17px!important}.gw h3{font-size:17px!important}#v-home .hsec h2 .hic,.gw h3 .gic,#v-detail .card h3 i{width:18.5px!important;height:18.5px!important}#v-home .hsec h2 .hic svg,.gw h3 .gic svg,#v-detail .card h3 i svg{width:18.5px!important;height:18.5px!important}</style>
 <style>/* 오늘의 한 장 수강생 화면으로 (2026-12-22) */#tdW{grid-column:1/-1;margin-top:6px}#tdW .hsec{margin:22px 2px 12px}#tdW .hsec h2{font-size:17px!important;display:flex;align-items:center;justify-content:space-between;gap:6px}#tdW .htd h2 .hicw{display:flex;align-items:center;gap:5px;font-size:inherit;font-weight:inherit;color:inherit}#tdW .hic{display:inline-flex;width:18.5px;height:18.5px;font-style:normal}#tdW .hic svg{width:18.5px;height:18.5px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}#tdW .hsec p{font-size:12.5px!important}#tdW .tc h3{font-size:15px!important;font-weight:700!important}#tdW .tc p{font-size:13.5px!important}#tdW .tc small{font-size:11.5px!important}</style>
+<style>/* 맨 위 사진 영역 줄이기 (2026-12-23 원장님: 쓸데없이 큼) — 홈·교육과정 모두, 문구는 그대로 */
+#v-home .top .bar a.stu{display:none!important}
+#v-home .top{min-height:0!important;padding:14px 18px 18px!important;border-radius:0 0 22px 22px}
+#v-home .hero{padding-top:20px!important}
+#v-home .hero p.eye{margin:0 0 4px!important}
+#v-home .hero h1{font-size:21px!important;line-height:1.25}
+#v-home .hero p.lead{margin-top:6px!important;font-size:12.5px!important}
+#v-home .hproof{margin-top:12px!important;gap:6px!important}
+#v-home .hproof div{padding:6px 4px!important;border-radius:10px!important}
+#v-home .hproof b{font-size:15px!important}
+#v-home .hproof small{font-size:10.5px!important}
+.dhead{padding:12px 18px 16px!important;border-radius:0 0 22px 22px!important}
+.dhead h2{margin-top:14px!important;font-size:21px!important;line-height:1.25}
+.dhead p{margin-top:5px!important;font-size:12.5px!important}
+.dhead .tag{font-size:11.5px}
+</style>
 </head>
 <body>
 <div class="app">
@@ -2113,7 +2129,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v483";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v484";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

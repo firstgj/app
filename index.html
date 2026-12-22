@@ -2130,7 +2130,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v493";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v494";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4205,7 +4205,7 @@ document.addEventListener("click",async e=>{const t=e.target;
   if(document.getElementById("shS"))return document.getElementById("shS");
   const w=document.querySelector("#v-home .wrap");if(!w)return null;
   const d=document.createElement("div");d.id="shS";d.hidden=true;
-  d.innerHTML=`<div class="hd"><div><b><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c8621e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>퍼스트 쇼츠</b><small>학원을 알아볼 수 있는 1분 정보</small></div><button type="button" data-shall>전체 보기 ›</button></div><div class="row" id="shRow"></div><p class="ai">인공지능 나레이션이 포함된 영상이에요</p>`;
+  d.innerHTML=`<div class="hd"><div><b><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c8621e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>퍼스트 쇼츠</b><small>배우기 전에 미리 보는 1분 정보</small></div><button type="button" data-shall>전체 보기 ›</button></div><div class="row" id="shRow"></div><p class="ai">인공지능 나레이션이 포함된 영상이에요</p>`;
   w.insertBefore(d,w.firstChild);
   d.addEventListener("click",e=>{const a=e.target.closest("[data-shall]");if(a){openV(0,true);return}const c=e.target.closest(".cd");if(c)openV(+c.dataset.i)});
   const row=d.querySelector("#shRow");let t=0;row.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(pv,220)},{passive:true});

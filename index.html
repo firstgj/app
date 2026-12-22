@@ -2135,7 +2135,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v498";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v499";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4147,6 +4147,7 @@ document.addEventListener("click",async e=>{const t=e.target;
 #shS .cd video.on{opacity:1}
 #shV .sl .fr video{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s;background:transparent}
 #shV .sl .fr video.on{opacity:1}
+#shS .dt{display:flex;justify-content:center;gap:5px;margin:10px 0 0}#shS .dt i{width:6px;height:6px;border-radius:3px;background:#dccfc2;transition:width .2s,background .2s}#shS .dt i.on{width:16px;background:#c8621e}
 #shS .ai{font-size:11px;color:#a49686;margin:7px 2px 0}
 #shV{position:fixed;inset:0;z-index:2147483000;background:#000;display:none;color:#fff}
 #shV.on{display:block}
@@ -4210,10 +4211,10 @@ document.addEventListener("click",async e=>{const t=e.target;
   if(document.getElementById("shS"))return document.getElementById("shS");
   const w=document.querySelector("#v-home .wrap");if(!w)return null;
   const d=document.createElement("div");d.id="shS";d.hidden=true;
-  d.innerHTML=`<div class="hd"><div><b><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c8621e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>퍼스트 쇼츠</b><small>배우기 전에 미리 보는 1분 정보</small></div><button type="button" data-shall>전체 보기 ›</button></div><div class="row" id="shRow"></div>`;
+  d.innerHTML=`<div class="hd"><div><b><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c8621e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>퍼스트 쇼츠</b><small>배우기 전에 미리 보는 1분 정보</small></div><button type="button" data-shall>전체 보기 ›</button></div><div class="row" id="shRow"></div><div class="dt" id="shDt" aria-hidden="true"></div>`;
   w.insertBefore(d,w.firstChild);
   d.addEventListener("click",e=>{const a=e.target.closest("[data-shall]");if(a){openV(0,true);return}const c=e.target.closest(".cd");if(c)openV(+c.dataset.i)});
-  const row=d.querySelector("#shRow");let t=0;row.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(pv,220)},{passive:true});
+  const row=d.querySelector("#shRow");let t=0;row.addEventListener("scroll",()=>{dot();clearTimeout(t);t=setTimeout(pv,220)},{passive:true});
   try{new IntersectionObserver(es=>{VIS=es[0].isIntersecting;pv()},{threshold:.35}).observe(row)}catch(_){VIS=true}
   return d;
  }
@@ -4221,8 +4222,13 @@ document.addEventListener("click",async e=>{const t=e.target;
   const d=mount();if(!d)return;if(!L.length){d.hidden=true;return}
   const td=today(),row=d.querySelector("#shRow");
   row.innerHTML=L.slice(0,10).map((it,i)=>`<button type="button" class="cd" data-i="${i}" aria-label="${esc(it.t)}"><img src="${TH(it.y)}" alt="" loading="lazy" ${imgErr}>${i===0&&it.d===td?'<span class="nw">오늘</span>':""}<span class="pl"><svg width="9" height="9" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></span><span class="c">${esc(CAT(it.c))}</span></button>`).join("");
+  const dt=d.querySelector("#shDt");if(dt)dt.innerHTML=L.slice(0,10).length>1?L.slice(0,10).map((_,i)=>`<i${i?"":' class="on"'}></i>`).join(""):"";
   d.hidden=false;PVY="";setTimeout(pv,400);
  }
+ /* 쇼츠 아래 점: 지금 앞에 있는 카드 표시 (2026-12-23) */
+ function dot(){const d=document.getElementById("shS");if(!d)return;const row=d.querySelector("#shRow"),is=d.querySelectorAll("#shDt i"),cs=row.querySelectorAll(".cd");if(!is.length||!cs.length)return;
+  const max=row.scrollWidth-row.clientWidth;let k=0;if(max>0&&row.scrollLeft>=max-4)k=cs.length-1;else{const rl=row.getBoundingClientRect().left;let bd=1e9;cs.forEach((c,i)=>{const x=Math.abs(c.getBoundingClientRect().left-rl);if(x<bd){bd=x;k=i}})}
+  is.forEach((e,i)=>e.classList.toggle("on",i===k))}
  /* 앞에 보이는 카드 하나만 소리 없이 미리 재생 (플레이어 하나를 옮겨 써요) */
  let VIS=false,PVY="",PVF=null;
  function pvStop(){if(PVF){try{PVF.pause&&PVF.pause()}catch(_){}PVF.remove();PVF=null}PVY=""}

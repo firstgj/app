@@ -731,6 +731,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 <style>/* 홈 구역 제목 아이콘 (2026-12-21) */#v-home .hic{display:inline-flex;width:17px;height:17px;margin-right:5px;vertical-align:-2px;font-style:normal}#v-home .hic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}#v-home .htd h2 .hicw{display:block;font-size:inherit;font-weight:inherit;color:inherit}</style>
 <style>/* 홈 글씨 크기 결제선생 기준 맞춤 (2026-12-21) */@media(max-width:699px){#v-home .hsec h2{font-size:15.5px!important}#v-home .hsec p{font-size:12.5px!important}#v-home .hfi b{font-size:15px!important;font-weight:700!important}#v-home .hfi small{font-size:13px!important}#v-home .hflow span{font-size:12px!important}#v-home .np .pick strong{font-size:17px!important}#v-home .np .pick div span{font-size:11px!important}#v-home .hero h1{font-size:24px!important}#v-home .hero p.lead{font-size:13px!important}#v-home .hero p.eye{font-size:12.5px!important}#v-home .hproof b{font-size:16px!important}#v-home .hproof small{font-size:11px!important}#v-home .bell b{font-size:15px!important}#v-home .bell small{font-size:13px!important}#v-home .ho{font-size:14px!important}#v-home .hmat b{font-size:14.5px!important}#v-home .hmat small{font-size:12.5px!important}#v-home .tc h3{font-size:15px!important;font-weight:700!important}#v-home .tc p{font-size:13.5px!important}#v-home .tc small{font-size:11.5px!important}#v-home .tc a.go{font-size:12.5px!important}#v-home .hfix a{font-size:14px!important;padding:11px 6px!important}}</style>
 <style>/* 구역 제목 17·아이콘 18.5 (2026-12-22) */#v-home .hsec h2{font-size:17px!important}#v-detail .card h3{font-size:17px!important}.gw h3{font-size:17px!important}#v-home .hsec h2 .hic,.gw h3 .gic,#v-detail .card h3 i{width:18.5px!important;height:18.5px!important}#v-home .hsec h2 .hic svg,.gw h3 .gic svg,#v-detail .card h3 i svg{width:18.5px!important;height:18.5px!important}</style>
+<style>/* 오늘의 한 장 수강생 화면으로 (2026-12-22) */#tdW{grid-column:1/-1;margin-top:6px}#tdW .hsec{margin:22px 2px 12px}#tdW .hsec h2{font-size:17px!important;display:flex;align-items:center;justify-content:space-between;gap:6px}#tdW .htd h2 .hicw{display:flex;align-items:center;gap:5px;font-size:inherit;font-weight:inherit;color:inherit}#tdW .hic{display:inline-flex;width:18.5px;height:18.5px;font-style:normal}#tdW .hic svg{width:18.5px;height:18.5px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}#tdW .hsec p{font-size:12.5px!important}#tdW .tc h3{font-size:15px!important;font-weight:700!important}#tdW .tc p{font-size:13.5px!important}#tdW .tc small{font-size:11.5px!important}</style>
 </head>
 <body>
 <div class="app">
@@ -766,8 +767,6 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
     <div class="hsec"><h2><i class="hic" style="color:#b8860b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2 0-3.5-1.5-3.5-4 2 0 3.5 1.5 3.5 4zM12 9c2 0 3.5-1.5 3.5-4-2 0-3.5 1.5-3.5 4z"/></svg></i>퍼스트에서만 사용할 수 있는 재료</h2><p>재료가 다르면 맛과 결과가 달라요</p></div>
     <div class="hcard hmat"><span class="ph" style="background-image:url(im-pf3152e60.webp)"></span><span><em>광주 학원 유일</em><b>바닐라빈 · 엘르앤비르 고메버터<br>프랑스 밀가루</b><small>일반 학원에서는 쓰지 못하는 재료로 수업해요</small></span></div>
     <div id="hRv" hidden><div class="hsec"><h2><i class="hic" style="color:#a8552a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>퍼스트를 선택한 이유</h2><p>수강생이 직접 남긴 솔직한 후기예요</p></div><div class="hrv" id="hRvL"></div></div>
-    <div class="hsec htd"><h2><span class="hicw"><i class="hic" style="color:#d9822b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></i>오늘의 한 장</span><span id="tdDate"></span></h2><p>창업·취업·입시에 도움 되는 한 마디</p></div>
-    <div class="tday" id="tday"></div><div class="tdots" id="tdots"></div>
   </div>
   <div class="hfix" id="homeFix"><a class="o" href="ask.html?t=online">💬 온라인 상담</a><a class="f" href="ask.html?t=fee">💰 수강료 조회</a></div>
 </section>
@@ -791,6 +790,8 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
       <p class="msg" id="codeMsg">번호로 조회가 안 되면 원장님 카톡이나 전화로 문의해 주세요.</p>
     </form>
     <div class="mine" id="mine"></div>
+    <div id="tdW" hidden><div class="hsec htd"><h2><span class="hicw"><i class="hic" style="color:#d9822b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></i>오늘의 한 장</span><span id="tdDate"></span></h2><p>수강생을 위한 오늘의 실무 한 마디</p></div>
+<div class="tday" id="tday"></div><div class="tdots" id="tdots"></div></div>
     <div id="stfBox"></div>
     <div class="perk" id="perk">
       <div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c45a2a" stroke-width="2.2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i><span><b>내 수업 일정</b><small>요일 · 시간 · 수강 기간</small></span></div>
@@ -2049,7 +2050,7 @@ window.showMine=function(name,list){
  const dd=e=>{const t=new Date(e+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);const d=Math.round((t-n)/864e5);return d>=0?`종료까지 D-${d}`:"수강 종료"};
  const today=new Date();today.setHours(0,0,0,0);
  const isDone=c=>c.st!=="휴학"&&(c.st==="종료"||(c.end&&new Date(c.end+"T00:00:00")<today));
- if(typeof rvReset==="function")rvReset();const all=list;const done=all.filter(isDone);list=all.filter(c=>!isDone(c));
+ const tdw=window.TDW||(window.TDW=document.getElementById("tdW"));if(tdw){box.after(tdw);tdw.hidden=true}if(typeof rvReset==="function")rvReset();const all=list;const done=all.filter(isDone);list=all.filter(c=>!isDone(c));
  box.innerHTML=all.length?`<p class="hi">${esc(name)}님의 수업<small>수업 시간이 바뀌면 이 화면도 자동으로 바뀌어요.</small></p>`+list.map((c,i)=>`<div class="cls" data-hkk="${esc(c.k||"")}"${c.day&&c.time&&c.start&&c.end?' data-hkok="1"':""}><div class="tp"><div><b>${esc(c.room)}</b><span class="badge${c.st==="수강"?"":" off"}" style="margin:4px 0 0">${esc(c.st)}</span></div>${c.course?`<div class="crs">${esc(c.course)}</div>`:""}</div><div class="rows"><div><span>요일</span><b>${esc(c.day)}</b></div><div><span>시간</span><b>${esc(c.time)}</b></div><div><span>수강 기간</span><b>${esc(c.start)} ~ ${esc(c.end)}<br><span class="dday">${dd(c.end)}</span></b></div></div>${absRow(c,i)}${gift(c,name)}${typeof rvBtn==="function"?rvBtn(c):""}</div>`).join(""):"";
  if(all.length)hkDecorate(box);
  if(done.length){box.insertAdjacentHTML("beforeend",`<p class="donehd">수강 종료 <small style="font-weight:500;color:var(--sub);font-size:13.5px">${done.length}개 과정</small></p><div class="donewrap" id="dw">`+done.map(c=>`<div class="done"><div><b>${esc(c.course||c.room)}</b><small>${esc(c.room)} · ${esc(c.day)} ${esc(c.time)}<br>${esc(c.start)} ~ ${esc(c.end)}</small>${(()=>{const al=absOf(c);return `<small class="absd">결석 ${al.length}회${al.length?" · "+al.map(x=>absMd(x.date)).join(" · "):""}</small>`})()}</div><span class="tag2">수강 완료</span></div>`).join("")+`</div>`+(done.length>1?`<div class="donenav"><button type="button" id="dwP" aria-label="이전">‹</button><span id="dwN">1 / ${done.length}</span><button type="button" id="dwX" aria-label="다음">›</button></div>`:""));
@@ -2066,6 +2067,7 @@ window.showMine=function(name,list){
   box.insertAdjacentHTML("afterbegin",`<div class="endcard" style="grid-column:1/-1;background:#fff8ec;border:1.5px solid #f3c56b;border-radius:18px;padding:18px 16px;margin:4px 0 14px"><b style="display:block;font-size:18px;color:#3a210f;margin-bottom:6px">🔒 수강 기간이 끝났어요</b><p style="margin:0 0 12px;font-size:14.5px;line-height:1.55;color:#5b4636">${esc(name)}님, 그동안 수고 많으셨어요.<br>문제 은행 · 시험 준비 · 창업 준비 관리 같은 <b>수강생 전용 혜택</b>은 다시 등록하시면 바로 열려요.</p><a class="btn" href="book.html?from=gjapp" style="margin:0 0 8px">재등록 상담 신청하기 ›</a><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn ghost" href="https://open.kakao.com/o/s1q7R1Yi" style="margin:0">카톡 상담</a><a class="btn ghost" href="tel:0627142605" style="margin:0">📞 전화하기</a></div></div>`);box.insertAdjacentHTML("beforeend",(window.MC?`<div style="grid-column:1/-1">${mcCard()}</div>`:"")+referHTML(name));const rb2=document.getElementById("refBtn");if(rb2)rb2.onclick=()=>refShare(name)}
  else if(all.length){box.insertAdjacentHTML("beforeend",guideHTML()+stuBlock(window.CRS)+referHTML(name));bindGuide();ccCalc();}
  MINE={name,list};window.MINE_=MINE;
+ /* 오늘의 한 장: 수강생 화면 수업 카드 아래 (2026-12-22) */if(tdw&&all.length){const cl=box.querySelectorAll(".cls"),ref=cl.length?cl[cl.length-1]:box.querySelector(".hi");if(ref){ref.after(tdw);tdw.hidden=false;try{drawToday()}catch(_){}}}
 };
 let certTab="baking",certLastK="";
 function render(){
@@ -2110,7 +2112,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v473";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v474";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2338,10 +2340,10 @@ function tdQuiz(){const pool=QZ.map((q,i)=>i).filter(i=>QZ[i][5]);const i=pool[(
 function drawToday(){const box=document.getElementById("tday");if(!box)return;const n=tdDay();
  const d=new Date();document.getElementById("tdDate").textContent=(d.getMonth()+1)+"월 "+d.getDate()+"일";
  box.innerHTML=tdOrder().map(k=>{const [nm,col]=TDM[k];
-  if(k==="cert"){const [i,q]=tdQuiz();return `<div class="tc" style="background:${col}"><small>${nm} · 오늘의 필기 1문제</small><h3>${q[0]}</h3><div class="op">${q[1].map((o,j)=>`<button type="button" data-i="${j}">${j+1}. ${o}</button>`).join("")}</div><div class="ex" hidden>${q[3]}</div><a class="go" href="#cert">자격증 과정 보기 ›</a></div>`}
+  if(k==="cert"){const [i,q]=tdQuiz();return `<div class="tc" style="background:${col}"><small>${nm} · 오늘의 필기 1문제</small><h3>${q[0]}</h3><div class="op">${q[1].map((o,j)=>`<button type="button" data-i="${j}">${j+1}. ${o}</button>`).join("")}</div><div class="ex" hidden>${q[3]}</div></div>`}
   let c=null;try{const sv=JSON.parse(localStorage.getItem("gjtd")||"null");if(sv&&sv.date===tdDate()&&sv.cards&&sv.cards[k])c=sv.cards[k]}catch(_){}
   if(!c){const a=TD[k];if(!a||!a.length)return "";c=a[((n-20788)%a.length+a.length)%a.length]}
-  return `<div class="tc" style="background:${col}"><small>${nm}</small><h3>${c[0]}</h3><p>${c[1]}</p><a class="go" href="#${k}">${nm} 과정 보기 ›</a></div>`}).join("");
+  return `<div class="tc" style="background:${col}"><small>${nm}</small><h3>${c[0]}</h3><p>${c[1]}</p></div>`}).join("");
  const cards=[...box.children];document.getElementById("tdots").innerHTML=cards.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
  box.onscroll=()=>{const w=cards[0].offsetWidth+10,i=Math.round(box.scrollLeft/w);[...document.getElementById("tdots").children].forEach((e,j)=>e.classList.toggle("on",j===i))};
  const qc=box.querySelector(".op");if(qc){const [i,q]=tdQuiz();qc.onclick=e=>{const b=e.target.closest("button");if(!b||qc.dataset.done)return;qc.dataset.done=1;
@@ -2350,7 +2352,7 @@ function tdDate(){const d=new Date();return d.getFullYear()+"-"+String(d.getMont
 function tdFetch(){try{fetch(window.XAPI+"?a=today").then(r=>r.json()).then(j=>{if(j&&j.ok&&j.cards&&j.date===tdDate()){const old=localStorage.getItem("gjtd"),nw=JSON.stringify({date:j.date,cards:j.cards});if(old!==nw){localStorage.setItem("gjtd",nw);drawToday()}}}).catch(()=>{})}catch(_){}}
 drawToday();tdFetch();
 addEventListener("hashchange",()=>{const k=(location.hash||"").slice(1);if(TDM[k])try{localStorage.setItem("gjlast",k)}catch(_){}});
-addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElementById("tday").dataset.day!=tdDay()){drawToday();tdFetch();document.getElementById("tday").dataset.day=tdDay()}});
+addEventListener("visibilitychange",()=>{const tdb=document.getElementById("tday");if(tdb&&!document.hidden&&tdb.dataset.day!=tdDay()){drawToday();tdFetch();document.getElementById("tday").dataset.day=tdDay()}});
 </script>
 <script>
 /* ===== 설치 안내 팝업 (설치한 앱에서는 안 보임) ===== */

@@ -2110,7 +2110,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v472";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v473";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3808,8 +3808,8 @@ body.adm-on .hfix{display:none}
  document.addEventListener("click",e=>{const a=e.target.closest("#hOpenL a[data-ntgo]");if(a&&window.ntGoSet)ntGoSet(+a.dataset.ntgo)},true)})();
 </script>
 <style>/* 수강생 후기 (2026-12-22) */
-.rvb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:10px 0 0;padding:11px 10px;border:1.5px solid #e2b48f;border-radius:12px;background:#fff6ee;color:#8a4b2a;font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;cursor:pointer}
-.rvb.dn{border-color:#d9e7dc;background:#f2f8f3;color:#2e7d5b;cursor:default;font-weight:600}
+.rvb{display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;min-width:60%;min-height:50px;margin:12px auto 14px;padding:0 26px;border:0;border-radius:14px;background:#a8552a;color:#fff;font-weight:900;font-size:16.5px;line-height:1.2;font-family:inherit;cursor:pointer;box-shadow:0 3px 10px rgba(168,85,42,.25)}
+.rvb.dn{border:2px solid #cfe3d5;background:#f2f8f3;color:#2e7d5b;cursor:default;box-shadow:none}
 .rvb em{font-style:normal;background:#8a4b2a;color:#fff;border-radius:6px;padding:2px 6px;font-size:12px}
 .rvb.dn em{background:#2e7d5b}
 #rvW{position:fixed;inset:0;z-index:9990;background:rgba(20,12,8,.5);display:none;align-items:flex-end;justify-content:center}

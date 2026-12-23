@@ -1195,7 +1195,7 @@ ipsi:{name:"입시",line:"제과제빵 학과 진학",
  lead:"실기 실력만으로는 부족합니다. 자격증, 실기, 진로, 면접까지 대학이 보는 모든 것을 1년 이상 준비합니다.",
  course:"입시 전문 과정",facts:[["기간","12개월+"],["수업","주 2회"],["반","월화·목금·토일"]],
  learn:[["제과·제빵기능사","국가자격증 취득"],["베이킹 디플로마 과정","구움과자 · 타르트 · 마카롱 · 블랑제 · 케이크"],["대회 준비","작품 구성과 실전 연습"],["진로·면접 코칭","학과 선택부터 면접 답변까지"]],
- who:"제과제빵 진로를 꿈꾸는 학생",result:"제과제빵 자격증 7개 + 바리스타 자격증, 대학에서 통하는 제과제빵 실력 향상, 진로·면접 코칭",
+ who:"제과제빵 진로를 꿈꾸는 학생",result:"제과제빵 자격증 7개 + 바리스타 자격증, 대학에서 통하는 제과제빵 실력 향상,<br>진로·면접 코칭",
  point:"<span style=\"display:flex;gap:6px;margin-bottom:12px\"><span style=\"flex:1;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 2px\"><b style=\"display:block;font-size:1.3em;color:#f9c53a\">100명+</b><span style=\"font-size:.72em;opacity:.85\">누적 대학 합격</span></span><span style=\"flex:1;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 2px\"><b style=\"display:block;font-size:1.3em;color:#f9c53a\">20명+</b><span style=\"font-size:.72em;opacity:.85\">27학년도 대비</span></span><span style=\"flex:1;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 2px\"><b style=\"display:block;font-size:1.3em;color:#f9c53a\">95%</b><span style=\"font-size:.72em;opacity:.85\">1~3지망 합격률</span></span></span><span style=\"white-space:nowrap;font-size:min(1em,calc((100vw - 72px) / 19))\">갈 수 있는 대학이 아니라 <b style=\"color:#f9c53a\">가고 싶은 대학</b>으로,</span><br>학생마다 목표 대학에 맞춘 준비를<br>함께 설계합니다.",
  field:{t:"제과제빵 입시, 이렇게 준비해요",chips:["호텔제과제빵과","제과제빵학과","호텔조리·외식조리 계열","4년제 · 전문대"],
   steps:["<b>전형 구조</b><br><small style=\"color:var(--sub);font-size:13.5px\">학생부교과(내신 중심), 학생부종합(학생부 서류 + 면접), 면접 중심 전형으로 나뉘어요. 실기 시험은 없어요</small>","<b>대학이 보는 것</b><br><small style=\"color:var(--sub);font-size:13.5px\">전공 적합성(자격증·대회·실습 기록), 진로 동기와 준비 과정, 성실성(출결·내신 흐름)을 봐요</small>","<b>입시 일정</b><br><small style=\"color:var(--sub);font-size:13.5px\">고3 9월 수시 원서 접수 → 10~11월 면접 → 12월 합격 발표. 전문대는 11월 수시 2차와 1월 정시도 있어요</small>"],
@@ -2208,7 +2208,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v515";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v516";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

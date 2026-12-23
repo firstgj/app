@@ -766,6 +766,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 body.hfix-on .app{padding-bottom:calc(144px + env(safe-area-inset-bottom))!important}
 </style>
 <!-- 글자 길게 눌러 선택·복사 막기, 입력칸은 그대로 (2026-12-23 원장님) --><style id="nosel">html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
+<style id="clsbtn">/* 수업 카드 버튼 가운데 정렬 (2026-12-23 원장님) */.cls .abs{justify-content:center;margin:0 14px 10px}.cls .abs button{flex:1;justify-content:center}.cls>div:has(>.rqb){display:flex;gap:8px;margin:0 14px 10px;justify-content:center}.cls .rqb{flex:1;justify-content:center;margin:0;padding:11px 8px;font-size:13.5px}.cls .rvb{width:calc(100% - 28px);min-width:0;margin:4px 14px 14px;padding:0 16px;box-sizing:border-box}</style>
 </head>
 <body>
 <div class="app">
@@ -2245,7 +2246,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v521";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v522";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4532,7 +4533,10 @@ document.addEventListener("click",async e=>{const t=e.target;
    pb.innerHTML=h;const ref=box.querySelector(":scope>.refer");if(ref)ref.before(pb);else box.appendChild(pb);
    try{if(PV==="cert"&&typeof bindGuide==="function")bindGuide();if(PV==="startup"&&typeof ccCalc==="function")ccCalc()}catch(_){}}
   let n=box.querySelector(":scope>.pvnote");if(PV){if(!n){n=document.createElement("p");n.className="pvnote";bar.after(n)}if(n.textContent!==NOTE[PV])n.textContent=NOTE[PV]}else if(n)n.remove()}
- const _sm=window.showMine;window.showMine=function(a,b){const r=_sm.apply(this,arguments);try{apply()}catch(_){}return r};
+ const _sm=window.showMine;window.showMine=function(a,b){
+  /* 원장님 번호 수업 카드에 비어 있는 요일·시간·수강 기간은 예시 값으로 채워 보여요 (화면에서만) */
+  try{if(own()&&Array.isArray(b))b=arguments[1]=b.map(c=>{if(!c||c.fx)return c;const d=new Date(),z=n=>String(n).padStart(2,"0"),f=x=>x.getFullYear()+"-"+z(x.getMonth()+1)+"-"+z(x.getDate());const s0=new Date(d.getFullYear(),d.getMonth(),1),e0=new Date(d.getFullYear(),d.getMonth()+3,0);return Object.assign({},c,{day:c.day||"화·목",time:c.time||"19:00-22:00",start:c.start||f(s0),end:c.end||f(e0)})})}catch(_){}
+  const r=_sm.apply(this,arguments);try{apply()}catch(_){}return r};
  let tm=0;const mo=new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{apply()}catch(_){}},30)});
  const bx=document.getElementById("mine");if(bx)mo.observe(bx,{childList:true});
 })();</script>

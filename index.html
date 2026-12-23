@@ -2207,7 +2207,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v511";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v512";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2968,7 +2968,7 @@ ${(()=>{const W=(EX&&EX.weak||[]).filter(x=>d.weak&&d.weak[x]);return W.length?`
 ${(()=>{if(!(EX&&EX.weak&&EX.weak.length))return "";const G=["암기","서술형","계산 실수","수행평가","집중력"].filter(x=>!EX.weak.includes(x)&&d.good&&d.good[x]);return G.length?`<div class="sx gd"><b>💪 잘하는 부분은 이렇게 살려요 <small>${G.map(exE).join(" · ")}</small></b><ul>${G.map(x=>`<li><b class="wt gt">${exE(x)}</b>${exE(d.good[x])}</li>`).join("")}</ul></div>`:""})()}
 ${d.goal&&d.goal.length?`<div class="sx gl"><b>🏁 2등급을 위한 목표선</b><ul>${li(d.goal)}</ul></div>`:""}
 ${d.miss&&d.miss.length?`<div class="sx ms"><b>⚠️ 자주 하는 실수</b><ul>${li(d.miss)}</ul></div>`:""}
-<p class="sf">학교 평가계획의 성취기준을 바탕으로, 5등급제 기준 2등급(중상위권)을 목표로 정리했어요. 수업 시간에 선생님이 강조한 내용을 가장 먼저 챙겨주세요.</p>`:`<div class="sw"><i class="spspin"></i>공부 방향을 정리하는 중이에요…</div>`}<button type="button" class="sc" onclick="spDirClose()">닫기</button>`}
+<p class="sf">학교 평가계획의 성취기준을 바탕으로, 5등급제 기준 1~2등급(중상위권)을 목표로 정리했어요. 수업 시간에 선생님이 강조한 내용을 가장 먼저 챙겨주세요.</p>`:`<div class="sw"><i class="spspin"></i>공부 방향을 정리하는 중이에요…</div>`}<button type="button" class="sc" onclick="spDirClose()">닫기</button>`}
 function spDirClose(){const w=document.getElementById("spdW");if(w)w.classList.remove("on")}
 async function spDirOpen(v){const [k,sub,it]=String(v).split("|");let w=document.getElementById("spdW");if(!w){w=document.createElement("div");w.id="spdW";w.className="spdw";w.innerHTML='<div class="spdb" role="dialog"></div>';w.addEventListener("click",e=>{if(e.target===w)spDirClose()});document.body.appendChild(w)}
  const b=w.querySelector(".spdb"),ck=(sub||k)+"|"+it+"|"+(EX&&EX.school&&EX.school.kind||"")+(EX&&EX.grade||"");w.classList.add("on");b.scrollTop=0;

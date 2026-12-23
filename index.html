@@ -665,6 +665,12 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .qzr b{display:block;font-size:19px;font-weight:900;margin:4px 0 6px}
 .qzr p{margin:0;font-size:14.5px;opacity:.92}
 .qzs{font-size:13.5px;font-weight:700;color:var(--sub);margin:14px 0 8px}
+.qzst{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.qzst div{background:var(--soft);border-radius:12px;padding:9px 6px;text-align:center}.qzst div.w{grid-column:1/-1}.qzst span{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.qzt{display:inline-block;font-style:normal;font-size:12px;font-weight:800;border-radius:7px;padding:2px 8px;line-height:1.5}.qzt.ok{background:#e4f2e7;color:#256b3a}.qzt.go{background:#fff1d6;color:#9a6a00}.qzt.no{background:#f6e3e3;color:#a33a3a}.qzt.nx{background:var(--soft);color:var(--sub)}.qzt.op{background:#f1e4ec;color:#94385f}
+.qzm{list-style:none;margin:0;padding:0;display:grid;gap:0}.qzm li{display:grid;grid-template-columns:30px 1fr;gap:10px;position:relative;padding-bottom:14px}.qzm li:not(:last-child)::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
+.qzm li>i{width:30px;height:30px;border-radius:50%;border:2px solid;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px;background:var(--card)}.qzm li.q-done>i{background:#256b3a;border-color:#256b3a;color:#fff}
+.qzm b{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15.5px;font-weight:800;margin-top:3px}.qzm p{margin:3px 0 0;font-size:13.5px;color:var(--sub);line-height:1.5}.qzm li.q-next b,.qzm li.q-opt b{color:var(--sub)}
+
 .lock label{color:#fff}
 .lock input{background:#fff;color:#1d130d;border-color:transparent}
 .lock .agree{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13px;color:#d9c6b3;margin:2px 0 14px;line-height:1.5}
@@ -884,7 +890,7 @@ body.hfix-on .app{padding-bottom:calc(144px + env(safe-area-inset-bottom))!impor
 window.XAPI="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
 window.QS={ipsi:{s:0,a:[]},startup:{s:0,a:[]}};
 window.QD={
-ipsi:{t:"무료 진학 진단",q:[["현재 학년이 어떻게 되나요?",["중2","중3","고1","고2","고3"]],["목표하는 학교는 어디인가요?",["4년제 대학","전문대학","아직 모르겠어요"]],["제과·제빵 자격증이 있나요?",["없어요","1개 있어요","2개 이상 있어요"]],["대회에 나가 본 적 있나요?",["없어요","있어요"]]]},
+ipsi:{t:"무료 진학 진단",q:[["현재 학년이 어떻게 되나요?",["중2","중3","고1","고2","고3"]],["목표하는 학교는 어디인가요?",["4년제 대학","전문대학","아직 모르겠어요"]],["제과·제빵 자격증이 있나요?",["없어요","1개 있어요","2개 이상 있어요"]],["제과·제빵 실습 경험이 있나요?",["없어요","학교·취미 수업 정도","학원 정규 수업을 들었어요"]],["대회에 나가 본 적 있나요?",["없어요","있어요"]]]},
 startup:{t:"나에게 맞는 카페 유형 진단",q:[["가장 자신 있게 팔고 싶은 건?",["맛있는 커피","예쁜 디저트","갓 구운 빵"]],["생각하는 매장 크기는?",["작게, 테이크아웃 위주","아담하게, 앉아서 즐기는 곳","넉넉하게, 진열대 있는 곳"]],["나에게 맞는 하루는?",["주문 즉시 빠르게 만들기","전날 미리 만들어 진열하기","아침 일찍부터 굽기"]],["주로 오길 바라는 손님은?",["출근길 직장인","SNS 보고 찾아오는 손님","동네 가족 손님"]]]}
 };
 window.XI={
@@ -906,16 +912,8 @@ function qzHTML(k){const st=QS[k],d=QD[k],n=d.q.length,a=XA[k];
  if(st.s<n){const q=d.q[st.s];
   return `${xh(a,"quiz",d.t)}<div class="qzp"><span style="color:${a}">${st.s+1} / ${n}</span><i><b style="width:${(st.s+1)/n*100}%;background:${a}"></b></i></div><p class="qzq">${q[0]}</p><div class="qzo">${q[1].map((o,i)=>`<button type="button" onclick="qzPick('${k}',${i})">${o}</button>`).join("")}</div>`}
  const r=st.a;let h,b,todo=[];
- if(k==="ipsi"){
-  if(r[0]===4){h="지금 바로 전략이 필요한 시기예요";b="원서·실기·면접을 한꺼번에 준비해야 해요. 지원할 전형을 좁혀서 집중하는 게 중요합니다."}
-  else if(r[0]===3){h="실적을 쌓기 가장 좋은 때예요";b="1년 안에 자격증과 대회 경험을 갖추면 고3 때 지원할 수 있는 전형이 넓어져요."}
-  else{h="준비 시간이 충분해요";b="기초 실기와 자격증부터 차근차근 시작하면 목표 학교에 맞춰 준비할 수 있어요."}
-  if(r[1]===2)todo.push("목표 학교 정하기 (4년제 / 전문대)");
-  if(r[2]===0)todo.push("제과·제빵기능사 취득");if(r[2]===1)todo.push("나머지 자격증 취득");
-  if(r[3]===0)todo.push("대회 출전 경험 만들기");
-  if(r[0]>=3)todo.push("자기소개서·면접 준비");
-  if(!todo.length)todo.push("심화 실기와 포트폴리오 완성");
- }else{
+ if(k==="ipsi")return xh(a,"quiz",d.t)+qzIpsiR(r,a); /* 2026-12-23 진단 결과를 학년별 리포트로 */
+ if(false){ }else{
   const c=[0,0,0];r.forEach(i=>c[i]++);const w=c.indexOf(Math.max(...c));
   const R=[["커피 전문 카페","좁은 공간에서도 회전율로 승부하는 타입이에요. 커피 맛과 빠른 손이 가장 큰 무기입니다.",["바리스타 실무","원두 고르기","시그니처 음료 개발"]],
    ["디저트 카페","눈에 띄는 메뉴로 손님이 찾아오게 만드는 타입이에요. 사진 찍고 싶은 디저트가 핵심입니다.",["구움과자·케이크 메뉴","진열과 포장","커피와 디저트 조합"]],
@@ -927,6 +925,49 @@ function qzHTML(k){const st=QS[k],d=QD[k],n=d.q.length,a=XA[k];
  ${k==="ipsi"?`<p class="note">정확한 지원 가능 대학은 성적과 실기를 함께 보고 상담에서 안내해 드려요.</p>`:""}
  <a class="btn" href="book.html?from=gjapp" style="margin-top:16px;background:#2a1810;color:#fff">결과 들고 상담 신청하기</a>
  <button type="button" class="btn ghost" style="margin-top:8px" onclick="qzReset('${k}')">다시 하기</button>`;
+}
+/* 무료 진학 진단 결과 리포트 (2026-12-23 원장님): 중2~고1은 국가 자격증 → 베이킹 디플로마 → 대회 순서로 차근차근,
+   고2는 디플로마 포함 전략 준비, 고3은 가진 것으로 전략 집중. 관리자 화면에서는 상담 신청 버튼을 숨겨요 */
+function qzIpsiR(r,a){
+ const G=["중2","중3","고1","고2","고3"][r[0]],T=["4년제","전문대","목표 미정"][r[1]],C=["자격증 없음","자격증 1개","자격증 2개 이상"][r[2]],K=["실습 경험 없음","기초 수업 경험","학원 정규 수업 수강"][r[3]],V=["대회 경험 없음","대회 경험 있음"][r[4]];
+ const st=(t,c)=>`<em class="qzt ${c}">${t}</em>`;
+ const lic=r[2]===2?st("완료","ok"):st("필요","no");
+ const goal=r[1]===2?st("미정","no"):st(T,"ok"),car=r[3]===2?st("완료","ok"):st("필요","no"),con=r[4]===1?st("완료","ok"):st("필요","no");
+ let h,b,S=[];
+ if(r[0]<=2){h="실력과 실적을 차근차근 쌓을 수 있는 시기예요";
+  b="준비 시간이 충분해요. 국가 자격증으로 기본 요건을 갖추고, 베이킹 디플로마로 실력의 폭을 넓힌 뒤, 대회 출전까지 순서대로 갖출 수 있어요.";
+  S=[["국가 자격증 취득","제과·제빵기능사 2종으로 기본 요건을 갖춰요",r[2]===2?"done":"now"],
+   ["베이킹 디플로마 과정","구움과자·타르트·마카롱·블랑제·케이크 5과목으로 실력을 넓히고, 과목별 자격증도 함께 준비해요",r[2]===2?"now":"next"],
+   ["대회 출전 경험","쌓은 실력으로 대회에 나가 수상 경력을 만들어요",r[4]===1?"done":"next"]];
+  if(r[1]===2)S.push(["목표 대학 방향 잡기","4년제·전문대 중 방향을 정해 두면 준비 순서가 분명해져요","next"]);
+ }else if(r[0]===3){h="지금부터 1년, 전략적으로 준비해야 할 때예요";
+  b="고3 원서 접수까지 남은 시간이 길지 않아요. 목표 대학과 전형을 먼저 정하고, 거기에 맞춰 자격증·디플로마·대회 실적을 채워야 원하는 결과를 만들 수 있어요.";
+  S=[["목표 대학·전형 정하기","목표에 따라 채워야 할 실적과 순서가 달라져요",r[1]===2?"now":"done"],
+   ["국가 자격증 마무리","제과·제빵기능사 2종을 고3 전에 끝내 두어요",r[2]===2?"done":"now"],
+   ["베이킹 디플로마로 실력 향상","5과목 실습으로 실기 완성도를 높이고, 학생부에 남길 실습 기록과 자격증을 함께 만들어요","now"],
+   ["대회 입상 실적","목표 전형에 도움이 되는 대회를 골라 입상을 노려요",r[4]===1?"now":"next"],
+   ["학생부·면접 준비 시작","전공을 택한 이유와 준비 과정을 내 말로 정리해 두어요","next"]];
+ }else{h="지금부터 전략적으로 집중할 때예요";
+  b="고3에 시작하는 학생도 많아요. 목표 전형을 먼저 정하고, 국가 자격증과 베이킹 디플로마로 기본 요건과 실기를 빠르게 갖춘 뒤, 학생부·면접까지 한 흐름으로 준비하면 원하는 결과를 만들 수 있어요.";
+  S=[["목표 대학·전형 정하기","목표에 따라 채워야 할 실적과 순서가 달라져요",r[1]===2?"now":"done"],
+   ["국가 자격증 마무리","원서 접수 전까지 제과·제빵기능사로 기본 요건을 갖춰요",r[2]===2?"done":"now"],
+   ["베이킹 디플로마로 실력 향상","5과목 실습으로 실기 완성도를 높이고, 학생부에 남길 실습 기록과 자격증을 함께 만들어요","now"],
+   ["대회 입상 실적","시간이 된다면 목표 전형에 도움이 되는 대회에 도전해요",r[4]===1?"done":"opt"],
+   ["지원 대학·전형 좁히기","내 준비 상태에 맞는 전형을 골라 집중해요","next"],
+   ["준비한 것 정리하기","자격증·실습·대회 경험을 학생부와 면접의 근거로 정리해요","next"],
+   ["면접 대비","지원 동기, 전공 이해, 실습 경험을 내 말로 답할 수 있게 연습해요","next"],
+   ["원서 일정 관리","대학별 접수 일정과 제출 서류를 빠짐없이 챙겨요","next"]];
+ }
+ const LB={done:"완료",now:"지금 할 일",next:"다음 단계",opt:"선택"};
+ try{const key=r.join("");if(window.__qzLogged!==key&&!(typeof bAdm==="function"&&bAdm())&&localStorage.getItem("gjstaff")!=="1"){window.__qzLogged=key;fetch(XAPI+"?a=qzlog&g="+encodeURIComponent(G)+"&t="+encodeURIComponent(T)+"&c="+encodeURIComponent(C)+"&k="+encodeURIComponent(K)+"&v="+encodeURIComponent(V)+"&s="+(localStorage.getItem("gjs")==="1"?1:0))}}catch(_){}
+ return `<div class="qzr" style="background:${a}"><small>진단 결과 · ${G}</small><b>${h}</b><p>${b}</p></div>
+ <p class="qzs">현재 준비 상태</p>
+ <div class="qzst"><div><span>목표 학교</span>${goal}</div><div><span>자격증</span>${lic}</div><div><span>커리어</span>${car}</div><div><span>대회 경험</span>${con}</div>${r[0]===4?`<div class="w"><span>면접 준비</span>${st("필요","no")}</div>`:""}</div>
+ <p class="qzs">합격까지 준비 순서</p>
+ <ol class="qzm">${S.map((x,i)=>`<li class="q-${x[2]}"><i style="${x[2]==="done"?"":"border-color:"+a+";color:"+a}">${x[2]==="done"?"✓":i+1}</i><div><b>${x[0]}<em class="qzt ${x[2]==="done"?"ok":x[2]==="now"?"go":x[2]==="opt"?"op":"nx"}">${LB[x[2]]}</em></b><p>${x[1]}</p></div></li>`).join("")}</ol>
+ <p class="note">학생마다 성적과 실기 수준이 달라 준비 순서도 조금씩 달라져요. 상담에서 진단 결과를 바탕으로 함께 짚어 드려요.</p>
+ ${typeof bAdm==="function"&&bAdm()?"":`<a class="btn" href="book.html?from=gjapp_qz&qz=${encodeURIComponent([G,T,C,K,V].join(" · "))}" style="margin-top:16px;background:#2a1810;color:#fff">진단 결과로 상담 신청하기</a>`}
+ <button type="button" class="btn ghost" style="margin-top:8px" onclick="qzReset('ipsi')">다시 하기</button>`;
 }
 function qzPick(k,i){QS[k].a.push(i);QS[k].s++;document.getElementById("qz-"+k).innerHTML=qzHTML(k)}
 function qzReset(k){QS[k]={s:0,a:[]};document.getElementById("qz-"+k).innerHTML=qzHTML(k)}
@@ -2135,7 +2176,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v499";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v500";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

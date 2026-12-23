@@ -3,7 +3,7 @@
 <head>
 <script src="rt.js"></script>
 <script>/* 2026-12-18: 문자 속 개강 일정 링크(#schedule) → 공지사항의 [모집] 공지를 바로 펼쳐요 */try{if(location.hash==="#schedule"){window.__ntRec=1;history.replaceState(null,"",location.pathname+location.search+"#notice")}}catch(_){}
-/* 2026-12-18: 문자 속 #purpose 링크 → 바리스타·제과제빵 고르기 없이 목적별 과정 고르기로 바로 */try{const cv=new URLSearchParams(location.search).get("cv");if(cv){window.__cv=cv;window.__crs=cv+"|"+(new URLSearchParams(location.search).get("c")||"");window.__cvm=1;document.documentElement.classList.add("cvm");history.pushState=function(){};document.write("<style>html.cvm body>*:not(#gmSh){display:none!important}html.cvm,html.cvm body{background:#2a1810}</style>")}}catch(_){}
+/* 후기 바로가기 링크 firstgj.kr/?rv (2026-12-23 원장님): 수강생 로그인 → 후기 작성 창 자동 열기 */try{if(new URLSearchParams(location.search).has("rv")){window.__rv=1;history.replaceState(null,"",location.pathname+"#student")}}catch(_){}/* 2026-12-18: 문자 속 #purpose 링크 → 바리스타·제과제빵 고르기 없이 목적별 과정 고르기로 바로 */try{const cv=new URLSearchParams(location.search).get("cv");if(cv){window.__cv=cv;window.__crs=cv+"|"+(new URLSearchParams(location.search).get("c")||"");window.__cvm=1;document.documentElement.classList.add("cvm");history.pushState=function(){};document.write("<style>html.cvm body>*:not(#gmSh){display:none!important}html.cvm,html.cvm body{background:#2a1810}</style>")}}catch(_){}
 try{if(/^#crs=/.test(location.hash)){window.__crs=decodeURIComponent(location.hash.slice(5));history.replaceState(null,"",location.pathname+location.search+"#home")}}catch(_){}
 try{if(location.hash==="#purpose"){window.__goPur=1;history.replaceState(null,"",location.pathname+location.search+"#home")}}catch(_){}</script>
 <meta charset="utf-8">
@@ -2246,7 +2246,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v527";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v528";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4540,5 +4540,14 @@ document.addEventListener("click",async e=>{const t=e.target;
  let tm=0;const mo=new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{apply()}catch(_){}},30)});
  const bx=document.getElementById("mine");if(bx)mo.observe(bx,{childList:true});
 })();</script>
+<script id="rvlink">/* 후기 바로가기 (?rv) — 로그인 전엔 안내 한 줄, 로그인 후 후기 창 자동 열기 (2026-12-23) */
+(function(){if(!window.__rv)return;let n=0,done=false;
+ function tick(){if(done||++n>240)return;
+  try{const c=document.getElementById("code");if(c&&!document.getElementById("rvHint")){const h=document.createElement("p");h.id="rvHint";h.textContent="✍️ 휴대폰 번호로 로그인하면 후기 작성 창이 바로 열려요";h.style.cssText="margin:12px 16px 4px;padding:10px 12px;border-radius:12px;background:#fff4dc;color:#7a4a10;font-size:13.5px;font-weight:700;text-align:center";const box=c.closest("div")||c.parentNode;box.parentNode.insertBefore(h,box)}
+   const v=document.getElementById("v-student");const b=v&&v.querySelector("button[data-rvg]");
+   if(b&&b.offsetParent){done=true;const h=document.getElementById("rvHint");if(h)h.remove();b.scrollIntoView({block:"center"});setTimeout(()=>b.click(),350);return}
+   if(v&&v.querySelector(".rvb.dn")){done=true;const h=document.getElementById("rvHint");if(h)h.remove();try{toast("이미 후기를 남겨 주셨어요. 고맙습니다!")}catch(_){}return}
+  }catch(_){}setTimeout(tick,500)}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tick);else tick()})();</script>
 </body>
 </html>

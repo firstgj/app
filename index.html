@@ -2244,7 +2244,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v518";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v519";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4520,6 +4520,16 @@ document.addEventListener("click",async e=>{const t=e.target;
    bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;PV=b.dataset.pv;apply();try{box.scrollIntoView({block:"start",behavior:"smooth"})}catch(_){}})}
   bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.pv===PV));
   if(PV)box.setAttribute("data-pv",PV);else box.removeAttribute("data-pv");
+  /* 원장님 번호에는 대상별 카드가 없어서, 탭을 누르면 그 대상 수강생이 보는 카드를 미리 보기로 붙여 줘요 */
+  let pb=box.querySelector(":scope>.pvbox");const has={startup:"#stu-startup:not(.pvx)",job:"#stu-job:not(.pvx)",ipsi:"#stu-ipsi:not(.pvx)",cert:".guide:not(.pvx)"}[PV];
+  const need=PV&&PV!=="hobby"&&!(has&&box.querySelector(":scope>"+has));
+  if(!need){if(pb)pb.remove()}else if(!pb||pb.dataset.k!==PV){if(pb)pb.remove();pb=document.createElement("div");pb.className="pvbox";pb.dataset.k=PV;pb.style.cssText="display:contents";let h="";
+   try{if(PV==="startup")h=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 창업 준비</p><div id="stu-startup" class="pvx" style="grid-column:1/-1">${startupCards()}</div>`;
+    else if(PV==="job")h=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 취업</p><div id="stu-job" class="pvx" style="grid-column:1/-1">${jobStuHTML()}</div>`;
+    else if(PV==="ipsi"){window.XM="";h=`<p class="hi" style="grid-column:1/-1;margin-top:8px">내 입시</p><div id="stu-ipsi" class="pvx" style="grid-column:1/-1">${typeof mcCard==="function"?mcCard():""}${ipsiCards()}</div>`}
+    else if(PV==="cert")h=guideHTML(true).replace('class="guide"','class="guide pvx"')}catch(_){h=""}
+   pb.innerHTML=h;const ref=box.querySelector(":scope>.refer");if(ref)ref.before(pb);else box.appendChild(pb);
+   try{if(PV==="cert"&&typeof bindGuide==="function")bindGuide();if(PV==="startup"&&typeof ccCalc==="function")ccCalc()}catch(_){}}
   let n=box.querySelector(":scope>.pvnote");if(PV){if(!n){n=document.createElement("p");n.className="pvnote";bar.after(n)}if(n.textContent!==NOTE[PV])n.textContent=NOTE[PV]}else if(n)n.remove()}
  const _sm=window.showMine;window.showMine=function(a,b){const r=_sm.apply(this,arguments);try{apply()}catch(_){}return r};
  let tm=0;const mo=new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{apply()}catch(_){}},30)});

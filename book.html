@@ -179,7 +179,7 @@ function apply(){const m=document.getElementById('fm'),n=document.getElementById
  if(!d){m.textContent='희망 날짜를 골라 주세요.';return}
  if(!pick('tm')){m.textContent='희망 시간을 골라 주세요.';return}
  if(!document.getElementById('fa').checked){m.textContent='개인정보 수집·이용에 동의해 주세요.';return}
- SENT=true;const dd=(+d.slice(5,7))+'/'+(+d.slice(8,10)),tm=pick('tm'),sub=pick('fld')+' · '+pick('pur')+(QZ?' · 진학 진단: '+QZ:'');
+ SENT=true;const dd=(+d.slice(5,7))+'/'+(+d.slice(8,10)),tm=pick('tm'),sub=pick('fld')+' · '+pick('pur');
  const url=API+'?a=lead&k=visit&n='+encodeURIComponent(n)+'&p='+p+'&s='+encodeURIComponent(sub)+'&t='+encodeURIComponent(tm)+'&d='+encodeURIComponent(dd)+'&f='+encodeURIComponent(FROM)+"&trk="+encodeURIComponent(window.gjRT?gjRT():"");
  // 화면은 바로 완료로 바꾸고, 접수는 뒤에서 보내요 (2026-12-13)
  const dt=new Date(d+'T00:00:00'),W='일월화수목금토',[hh,mm]=tm.split(':').map(Number),$=id=>document.getElementById(id);
@@ -188,12 +188,6 @@ function apply(){const m=document.getElementById('fm'),n=document.getElementById
  const fail=()=>{const e=$('oer');e.hidden=false;e.innerHTML='접수가 잘 전달되지 않았어요.<br><a href="tel:0627142605" style="color:inherit">062-714-2605</a>로 전화 주시거나 <a href="#" id="retry" style="color:inherit">다시 보내기</a>를 눌러 주세요.';$('retry').onclick=e=>{e.preventDefault();$('oer').hidden=true;send()}};
  const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else fail()});
  send()}
-</script>
-<script>/* 무료 진학 진단 결과를 들고 오면 (2026-12-23): 제과제빵·입시를 미리 고르고, 진단 결과를 예약에 함께 보내요 */
-var QZ="";try{const u=new URL(location.href),q=u.searchParams.get("qz");if(q){QZ=q.replace(/[<>]/g,"").slice(0,80);sessionStorage.setItem("bqz",QZ)}else QZ=sessionStorage.getItem("bqz")||""}catch(_){}
-if(QZ){try{[["fld","제과제빵"],["pur","입시"]].forEach(([g,v])=>{const e=document.querySelector('.chips[data-g="'+g+'"]');if(e)[].forEach.call(e.querySelectorAll("button"),x=>x.classList.toggle("on",x.textContent.trim()===v))});
- const ap=document.getElementById("apply"),bx=document.createElement("div");bx.style.cssText="margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#f6e9ef;color:#6e2a48;font-size:14px;line-height:1.55";
- bx.innerHTML='<b style="display:block;font-size:14.5px;margin-bottom:2px">진학 진단 결과가 함께 전달돼요</b>'+QZ.replace(/&/g,"&amp;");const k=ap&&ap.querySelector(".pgt");if(k)k.after(bx)}catch(_){}}
 </script>
 <script>/* 미리 보기에서 넘어오면 과정을 미리 골라 둬요 (2026-12-14) */try{const pu=new URL(location.href).searchParams.get("pur");if(pu){const g=document.querySelector('.chips[data-g="pur"]');if(g)[].forEach.call(g.querySelectorAll("button"),x=>x.classList.toggle("on",x.textContent.trim()===pu))}}catch(_){}</script>
 </body>

@@ -2244,7 +2244,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v517";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v518";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4503,5 +4503,27 @@ document.addEventListener("click",async e=>{const t=e.target;
 })();
 </script>
 
+<script>/* 원장님 번호로 수강생 로그인하면 대상별(창업·취업·입시·자격증·취미) 수강생 화면을 탭으로 나눠 봐요 (2026-12-23) */
+(function(){
+ const st=document.createElement("style");st.textContent=`.pvtb{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto;margin:2px 0 12px;padding-bottom:2px;scrollbar-width:none}.pvtb::-webkit-scrollbar{display:none}.pvtb button{flex:1 0 auto;border:1px solid #e3d6c4;background:#fff;border-radius:999px;padding:8px 6px;font:inherit;font-size:12.5px;font-weight:800;color:#5e4d40;cursor:pointer}.pvtb button.on{background:#2a1810;border-color:#2a1810;color:#fff}.pvnote{grid-column:1/-1;font-size:12.5px;color:#8a7a6c;margin:-4px 2px 10px}#mine[data-pv] [data-pp]{display:none!important}#mine[data-pv="startup"] [data-pp~="startup"],#mine[data-pv="job"] [data-pp~="job"],#mine[data-pv="ipsi"] [data-pp~="ipsi"],#mine[data-pv="cert"] [data-pp~="cert"]{display:block!important}`;document.head.appendChild(st);
+ const T=[["","수강 현황"],["startup","창업"],["job","취업"],["ipsi","입시"],["cert","자격증"],["hobby","취미"]];
+ const NOTE={startup:"창업 과정 수강생에게 보이는 화면이에요. 수업 카드 아래에 '내 창업 준비'가 더해져요.",job:"취업 과정 수강생에게 보이는 화면이에요. 수업 카드 아래에 '내 취업'이 더해져요.",ipsi:"입시 과정 수강생에게 보이는 화면이에요. 수업 카드 아래에 '내 입시'(입시 로드맵·입시맵)가 더해져요.",cert:"제과·제빵기능사 수강생에게 보이는 화면이에요. 합격 가이드(필기 문제 은행·실기합격Tip)가 더해져요.",hobby:"취미 수강생에게 보이는 화면이에요. 수업 카드와 오늘의 한 장, 친구 추천만 보여요."};
+ let PV="";
+ function own(){try{return typeof exConsult==="function"&&exConsult()&&localStorage.getItem("gjpar")!=="1"}catch(_){return false}}
+ function tag(box){const set=(el,v)=>{if(el&&el.getAttribute("data-pp")!==v)el.setAttribute("data-pp",v)};
+  [["stu-ipsi","ipsi"],["stu-startup","startup"],["stu-job","job"]].forEach(([id,v])=>{const e=box.querySelector("#"+id);if(e){set(e,v);const h=e.previousElementSibling;if(h&&h.classList.contains("hi"))set(h,v)}});
+  box.querySelectorAll(":scope>.guide").forEach(e=>set(e,"cert"))}
+ function apply(){const box=document.getElementById("mine");if(!box)return;
+  if(!own()||!box.querySelector(":scope>.hi")){box.removeAttribute("data-pv");const o=box.querySelector(":scope>.pvtb");if(o)o.remove();const n=box.querySelector(":scope>.pvnote");if(n)n.remove();return}
+  tag(box);let bar=box.querySelector(":scope>.pvtb");
+  if(!bar){bar=document.createElement("div");bar.className="pvtb";bar.innerHTML=T.map(([k,l])=>`<button type="button" data-pv="${k}">${l}</button>`).join("");box.querySelector(":scope>.hi").after(bar);
+   bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;PV=b.dataset.pv;apply();try{box.scrollIntoView({block:"start",behavior:"smooth"})}catch(_){}})}
+  bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.pv===PV));
+  if(PV)box.setAttribute("data-pv",PV);else box.removeAttribute("data-pv");
+  let n=box.querySelector(":scope>.pvnote");if(PV){if(!n){n=document.createElement("p");n.className="pvnote";bar.after(n)}if(n.textContent!==NOTE[PV])n.textContent=NOTE[PV]}else if(n)n.remove()}
+ const _sm=window.showMine;window.showMine=function(a,b){const r=_sm.apply(this,arguments);try{apply()}catch(_){}return r};
+ let tm=0;const mo=new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{apply()}catch(_){}},30)});
+ const bx=document.getElementById("mine");if(bx)mo.observe(bx,{childList:true});
+})();</script>
 </body>
 </html>

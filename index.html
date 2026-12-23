@@ -670,6 +670,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .qzr p{margin:0;font-size:14.5px;opacity:.92}
 .qzs{font-size:13.5px;font-weight:700;color:var(--sub);margin:14px 0 8px}
 .qzf{display:none;margin-top:16px;padding:18px 16px;border-radius:16px;background:#fff;border:1px solid #eadfce}.qzf.on{display:block}.qzf b{font-size:15.5px;font-weight:800;color:#2a1810}.qzf p{margin:4px 0 12px;font-size:13px;color:#8a7768}.qzf input[type=text],.qzf input[type=tel]{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:13px 14px;border:1px solid #e3d6c4;border-radius:12px;font-size:15px;background:#fffdf9}.qzag{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#6e5c4f;margin:4px 0 6px;line-height:1.45}.qzag input{width:18px!important;height:18px!important;min-height:0!important;max-height:18px!important;min-width:0!important;flex:0 0 18px;margin:1px 0 0!important;padding:0!important;outline:none!important;box-shadow:none!important;accent-color:#2a1810}.qzag{font-weight:500!important;display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:8px!important;margin:4px 0 0!important;padding:0!important}.qzag input{margin-top:1px!important}.qzm2{min-height:0!important;margin:8px 0!important}.qzm2{min-height:16px;font-size:12.5px;color:#c0392b;margin:2px 0 8px}.qzok{display:none;margin-top:16px;padding:18px 16px;border-radius:16px;background:#eef7ec;text-align:center}.qzok.on{display:block}.qzok b{font-size:15.5px;color:#2e6b34}.qzok p{margin:4px 0 0;font-size:13px;color:#4b6b4e}
+.qzgo{margin:14px 0 4px;padding:14px 15px;border-radius:14px;background:#fff;border:1.5px solid}.qzgo small{display:block;font-size:12px;font-weight:800;margin-bottom:4px}.qzgo b{display:block;font-size:15.5px;font-weight:900;color:#2b1810;line-height:1.4}.qzgo p{margin:5px 0 0;font-size:13.5px;color:#5e4d40;line-height:1.55}.qzdr>div{padding:11px 2px;border-bottom:1px solid #eee3d6}.qzdr>div:last-child{border-bottom:0}.qzdr b{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#2b1810}.qzdr p{margin:4px 0 0;font-size:13.5px;color:#5e4d40;line-height:1.55}
 .qzst{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.qzst div{background:var(--soft);border-radius:12px;padding:9px 6px;text-align:center}.qzst div.w{grid-column:1/-1}.qzst span{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
 .qzt{display:inline-block;font-style:normal;font-size:12px;font-weight:800;border-radius:7px;padding:2px 8px;line-height:1.5}.qzt.ok{background:#e4f2e7;color:#256b3a}.qzt.go{background:#fff1d6;color:#9a6a00}.qzt.no{background:#f6e3e3;color:#a33a3a}.qzt.nx{background:var(--soft);color:var(--sub)}.qzt.op{background:#f1e4ec;color:#94385f}
 .qzm{list-style:none;margin:0;padding:0;display:grid;gap:0}.qzm li{display:grid;grid-template-columns:30px 1fr;gap:10px;position:relative;padding-bottom:14px}.qzm li:not(:last-child)::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
@@ -897,7 +898,7 @@ window.XAPI="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8
 window.QS={ipsi:{s:0,a:[]},startup:{s:0,a:[]}};
 window.QD={
 ipsi:{t:"무료 진학 진단",q:[["현재 학년이 어떻게 되나요?",["중2","중3","고1","고2","고3"]],["목표하는 학교는 어디인가요?",["4년제 대학","전문대학","아직 모르겠어요"]],["제과·제빵 자격증이 있나요?",["없어요","1개 있어요","2개 이상 있어요"]],["제과·제빵 실습 경험이 있나요?",["없어요","학교·취미 수업 정도","학원 정규 수업을 들었어요"]],["대회에 나가 본 적 있나요?",["없어요","있어요"]]]},
-startup:{t:"나에게 맞는 카페 유형 진단",q:[["가장 자신 있게 팔고 싶은 건?",["맛있는 커피","예쁜 디저트","갓 구운 빵"]],["생각하는 매장 크기는?",["작게, 테이크아웃 위주","아담하게, 앉아서 즐기는 곳","넉넉하게, 진열대 있는 곳"]],["나에게 맞는 하루는?",["주문 즉시 빠르게 만들기","전날 미리 만들어 진열하기","아침 일찍부터 굽기"]],["주로 오길 바라는 손님은?",["출근길 직장인","SNS 보고 찾아오는 손님","동네 가족 손님"]]]}
+startup:{t:"무료 창업 진단",q:[["창업은 언제쯤 생각하고 있나요?",["3개월 안","6개월 안","1년 안","아직 정하지 않았어요"]],["지금 준비는 어디까지 했나요?",["아이디어만 있어요","상권·점포를 알아보는 중이에요","점포 계약을 마쳤어요"]],["음료·베이킹 경험이 있나요?",["처음이에요","취미·독학으로 해 봤어요","카페·베이커리에서 일해 봤어요"]],["주력 메뉴는 어떻게 생각하나요?",["커피·음료 중심","커피 + 디저트(구움과자·케이크)","커피 + 직접 굽는 빵"]],["매장은 어떤 형태인가요?",["테이크아웃 소형(10평 이하)","좌석 있는 매장(10~20평)","중대형 매장(20평 이상)"]],["운영은 누구와 하나요?",["혼자 운영해요","가족·동업자와 함께해요","직원을 두고 운영해요"]]]}
 };
 window.XI={
 quiz:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
@@ -918,7 +919,8 @@ function qzHTML(k){const st=QS[k],d=QD[k],n=d.q.length,a=XA[k];
  if(st.s<n){const q=d.q[st.s];
   return `${xh(a,"quiz",d.t)}<div class="qzp"><span style="color:${a}">${st.s+1} / ${n}</span><i><b style="width:${(st.s+1)/n*100}%;background:${a}"></b></i></div><p class="qzq">${q[0]}</p><div class="qzo">${q[1].map((o,i)=>`<button type="button" onclick="qzPick('${k}',${i})">${o}</button>`).join("")}</div>`}
  const r=st.a;let h,b,todo=[];
- if(k==="ipsi")return xh(a,"quiz",d.t)+qzIpsiR(r,a); /* 2026-12-23 진단 결과를 학년별 리포트로 */
+ if(k==="ipsi")return xh(a,"quiz",d.t)+qzIpsiR(r,a);
+ if(k==="startup")return xh(a,"quiz",d.t)+qzStartR(r,a); /* 2026-12-23 무료 창업 진단 리포트 */ /* 2026-12-23 진단 결과를 학년별 리포트로 */
  if(false){ }else{
   const c=[0,0,0];r.forEach(i=>c[i]++);const w=c.indexOf(Math.max(...c));
   const R=[["커피 전문 카페","좁은 공간에서도 회전율로 승부하는 타입이에요. 커피 맛과 빠른 손이 가장 큰 무기입니다.",["바리스타 실무","원두 고르기","시그니처 음료 개발"]],
@@ -940,9 +942,48 @@ function qzAskGo(){const $=i=>document.getElementById(i),m=$("qzM"),n=$("qzN").v
  if(!/^010\d{8}$/.test(p)||/^(\d)\1{7}$/.test(p.slice(3))){m.textContent="연락 가능한 휴대폰 번호를 입력해 주세요.";return}
  if(!$("qzA").checked){m.textContent="개인정보 수집·이용에 동의해 주세요.";return}
  const g=$("qzGo");if(g.dataset.s)return;g.dataset.s=1;g.textContent="보내는 중…";
- const u=XAPI+"?a=lead&k=qz&n="+encodeURIComponent(n)+"&p="+p+"&d="+encodeURIComponent($("qzF").dataset.d||"")+"&f=gjapp_qz";
+ const u=XAPI+"?a=lead&k="+($("qzF").dataset.k||"qz")+"&n="+encodeURIComponent(n)+"&p="+p+"&d="+encodeURIComponent($("qzF").dataset.d||"")+"&f=gjapp_"+($("qzF").dataset.k||"qz");
  const ok=()=>{$("qzF").classList.remove("on");$("qzOk").classList.add("on")};
  const send=k=>fetch(u).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;ok()}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{delete g.dataset.s;g.textContent="다시 보내기";m.textContent="전송이 안 됐어요. 잠시 후 다시 눌러 주세요."}});send(0)}
+function qzForm(lb,k,D){if(typeof bAdm==="function"&&bAdm())return "";return `<button type="button" class="btn" id="qzAskB" style="margin-top:16px;background:#2a1810;color:#fff" onclick="qzAskOpen()">${lb}</button>
+<div class="qzf" id="qzF" data-k="${k}" data-d="${D.join(" · ").replace(/"/g,"")}"><b>이름과 연락처만 남겨 주세요</b><p>진단 결과와 함께 전달돼요. 확인 후 원장님이 직접 연락드려요.</p>
+<input id="qzN" type="text" maxlength="20" placeholder="이름" autocomplete="name"><input id="qzP" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (010)" autocomplete="tel">
+<label class="qzag"><input type="checkbox" id="qzA"> 상담 연락을 위한 개인정보(이름·연락처) 수집·이용에 동의해요</label>
+<div class="qzm2" id="qzM"></div><button type="button" class="btn" id="qzGo" style="background:#2a1810;color:#fff" onclick="qzAskGo()">보내기</button></div>
+<div class="qzok" id="qzOk"><b>상담 신청이 접수됐어요</b><p>진단 결과를 확인하고 연락드릴게요.</p></div>`}
+/* 무료 창업 진단 결과 리포트 (2026-12-23 원장님): 시기·준비 단계·경험·메뉴·매장·운영 인원 6문항으로 추천 카페 모델, 준비 상태, 오픈까지 순서, 추천 교육 과정 */
+function qzStartR(r,a){
+ const M=r[3],Z=r[4];
+ const TY=[["테이크아웃 커피 전문점","커피 전문 카페","대형 커피 라운지"],["디저트 테이크아웃 매장","디저트 카페","대형 디저트 카페"],["소형 베이커리 카페","베이커리 카페","대형 베이커리 카페"]][M][Z];
+ const jb=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28>0},EUL=TY+(jb(TY)?"을":"를"),IGA=TY+(jb(TY)?"이":"가");
+ const KP=[["빠른 제조와 회전율이 매출을 만들어요","에스프레소 품질과 시그니처 음료로 단골을 만들어요"],["디저트가 객단가를 올리고 손님을 찾아오게 만들어요","사진 찍고 싶은 메뉴와 매일 생산량 관리가 핵심이에요"],["아침 시간대 빵 매출과 동네 단골이 매장을 받쳐요","생산 계획과 폐기율 관리, 오븐 같은 장비 투자가 핵심이에요"]][M];
+ const st=(t,c)=>`<em class="qzt ${c}">${t}</em>`;
+ const tim=[st("빠듯해요","no"),st("적정","ok"),st("여유 있음","ok"),st("미정","no")][r[0]];
+ const skl=r[2]===2?st("경험 있음","ok"):st("필요","no");
+ const plc=r[1]===2?st("완료","ok"):r[1]===1?st("진행 중","go"):st("필요","no");
+ const ops=st(["혼자","함께","직원 고용"][r[5]],"ok");
+ let h,b;
+ if(r[0]===0&&r[2]<2){h="시간이 빠듯해요. 메뉴 실력부터 집중해야 해요";b=`3개월 안에 ${EUL} 열려면 메뉴 실력과 점포·인허가 준비를 동시에 진행해야 해요. 가장 오래 걸리는 메뉴 실력부터 바로 시작하는 게 좋아요.`}
+ else if(r[0]===0){h="경험이 있어 오픈 준비를 빠르게 진행할 수 있어요";b=`${TY} 기준으로 메뉴를 다듬고, 점포·원가·인허가를 한 번에 정리하면 일정 안에 충분히 열 수 있어요.`}
+ else if(r[0]===3){h="방향부터 잡으면 준비가 훨씬 쉬워져요";b=`지금 고른 조건이면 ${IGA} 잘 맞아요. 창업 시기를 정하고 메뉴 실력부터 쌓아 두면, 점포를 구할 때 판단이 빨라져요.`}
+ else{h="지금부터 순서대로 준비하면 충분한 시기예요";b=`${EUL} 목표로 메뉴 실력 → 점포 → 원가·인허가 → 장비 순서로 준비하면 실패 확률을 크게 줄일 수 있어요.`}
+ const MN=["커피·음료","디저트","빵"][M];
+ const DR=[["창업 시기",tim,["3개월은 빠듯해요. 메뉴 연습과 점포 찾기를 동시에 진행하고, 인허가는 점포 계약 직후 바로 넣어요","적정한 기간이에요. 앞 3개월은 메뉴 실력, 뒤 3개월은 점포·인허가·장비에 쓰면 무리 없이 열 수 있어요","여유가 있어요. 메뉴를 충분히 익히고 여러 상권을 비교하면서 실패 확률을 줄여요","시기를 정해야 준비 속도가 정해져요. 메뉴 실력부터 쌓으면서 6개월~1년 안으로 목표를 잡아요"][r[0]]],
+  ["메뉴 실력",skl,[`${TY} 매출은 ${MN} 맛이 결정해요. 판매할 수 있는 수준까지 메뉴를 익히는 게 첫 번째예요`,`취미와 판매는 달라요. 같은 맛을 매일, 정해진 시간 안에 낼 수 있게 ${MN} 메뉴를 다듬어요`,"경험이 있으니 새로 배우기보다 내 매장 시그니처 메뉴와 메뉴별 원가 계산에 집중해요"][r[2]]],
+  ["상권·점포",plc,["메뉴와 매장 규모를 먼저 정한 뒤 상권을 보세요. 계약 전에 영업신고가 가능한 건물인지 꼭 확인해요","유동 인구보다 내 손님이 지나가는 시간대를 확인해요. 계약 전에 영업신고가 가능한 건물인지 꼭 확인해요","점포가 정해졌으니 그 자리 손님에 맞게 메뉴와 가격을 맞추고, 인허가와 장비 준비를 바로 시작해요"][r[1]]],
+  ["운영 인원",ops,["혼자 운영은 메뉴 수와 동선이 승부예요. 미리 만들어 둘 수 있는 메뉴 위주로 구성해요","함께 운영하면 역할 분담과 정산 기준을 오픈 전에 정해 두는 게 가장 중요해요","직원을 두면 레시피 표준화가 먼저예요. 누가 만들어도 같은 맛이 나도록 정리해요"][r[5]]]];
+ const SH=[["3개월 안","6개월 안","1년 안","시기 미정"],["아이디어 단계","상권·점포 알아보는 중","점포 계약 완료"],["경험 없음","취미·독학 경험","카페·베이커리 근무 경험"],["커피 중심","커피+디저트","커피+베이커리"],["테이크아웃 소형","좌석 매장(10~20평)","중대형 매장"],["혼자 운영","가족·동업","직원 고용"]],D=r.map((v,i)=>SH[i][v]);
+ try{const key="s"+r.join("");if(window.__qzLogged!==key&&!(typeof bAdm==="function"&&bAdm())&&localStorage.getItem("gjstaff")!=="1"){window.__qzLogged=key;fetch(XAPI+"?a=czlog&d="+encodeURIComponent(JSON.stringify(D))+"&ty="+encodeURIComponent(TY)+"&s="+(localStorage.getItem("gjs")==="1"?1:0))}}catch(_){}
+ return `<div class="qzr" style="background:${a}"><small>진단 결과 · 추천 카페 모델</small><b>${TY}</b><p>${KP[0]}. ${KP[1]}</p></div>
+ <p class="qzs">현재 준비 상태</p>
+ <div class="qzst"><div><span>창업 시기</span>${tim}</div><div><span>메뉴 실력</span>${skl}</div><div><span>상권·점포</span>${plc}</div><div><span>운영 인원</span>${ops}</div></div>
+ <div class="qzgo" style="border-color:${a}"><small style="color:${a}">🧭 이렇게 시작하세요</small><b>${h}</b><p>${b}</p></div>
+ <p class="qzs">준비 상태별 방향</p>
+ <div class="qzdr">${DR.map(x=>`<div><b>${x[0]}${x[1]}</b><p>${x[2]}</p></div>`).join("")}</div>
+ <p class="note">상권과 매장 조건에 따라 준비 순서와 필요한 메뉴가 달라져요. 상담에서 진단 결과를 바탕으로 함께 짚어 드려요.</p>
+ ${qzForm("무료 창업 상담 신청","cz",[TY].concat(D))}
+ <button type="button" class="btn ghost" style="margin-top:8px" onclick="qzReset('startup')">다시 하기</button>`;
+}
 function qzIpsiR(r,a){
  const G=["중2","중3","고1","고2","고3"][r[0]],T=["4년제","전문대","목표 미정"][r[1]],C=["자격증 없음","자격증 1개","자격증 2개 이상"][r[2]],K=["실습 경험 없음","기초 수업 경험","학원 정규 수업 수강"][r[3]],V=["대회 경험 없음","대회 경험 있음"][r[4]];
  const st=(t,c)=>`<em class="qzt ${c}">${t}</em>`;
@@ -981,12 +1022,7 @@ function qzIpsiR(r,a){
  <p class="qzs">합격까지 준비 순서</p>
  <ol class="qzm">${S.map((x,i)=>`<li class="q-${x[2]}"><i style="${x[2]==="done"?"":"border-color:"+a+";color:"+a}">${x[2]==="done"?"✓":i+1}</i><div><b>${x[0]}<em class="qzt ${x[2]==="done"?"ok":x[2]==="now"?"go":x[2]==="opt"?"op":"nx"}">${LB[x[2]]}</em></b><p>${x[1]}</p></div></li>`).join("")}</ol>
  <p class="note">학생마다 성적과 실기 수준이 달라 준비 순서도 조금씩 달라져요. 상담에서 진단 결과를 바탕으로 함께 짚어 드려요.</p>
- ${typeof bAdm==="function"&&bAdm()?"":`<button type="button" class="btn" id="qzAskB" style="margin-top:16px;background:#2a1810;color:#fff" onclick="qzAskOpen()">무료 진로 상담 신청</button>
-<div class="qzf" id="qzF" data-d="${[G,T,C,K,V].join(" · ").replace(/"/g,"")}"><b>이름과 연락처만 남겨 주세요</b><p>진단 결과와 함께 전달돼요. 확인 후 원장님이 직접 연락드려요.</p>
-<input id="qzN" type="text" maxlength="20" placeholder="이름" autocomplete="name"><input id="qzP" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (010)" autocomplete="tel">
-<label class="qzag"><input type="checkbox" id="qzA"> 상담 연락을 위한 개인정보(이름·연락처) 수집·이용에 동의해요</label>
-<div class="qzm2" id="qzM"></div><button type="button" class="btn" id="qzGo" style="background:#2a1810;color:#fff" onclick="qzAskGo()">보내기</button></div>
-<div class="qzok" id="qzOk"><b>상담 신청이 접수됐어요</b><p>진단 결과를 확인하고 연락드릴게요.</p></div>`}
+ ${qzForm("무료 진로 상담 신청","qz",[G,T,C,K,V])}
  <button type="button" class="btn ghost" style="margin-top:8px" onclick="qzReset('ipsi')">다시 하기</button>`;
 }
 function qzPick(k,i){QS[k].a.push(i);QS[k].s++;document.getElementById("qz-"+k).innerHTML=qzHTML(k)}
@@ -1852,7 +1888,7 @@ function baristaRoad(a){const S=[["바리스타 실무","2급 자격증부터 �
  <ul class="dots"><li>디저트·제빵까지 할 줄 알면 베이커리 카페에서 더 환영받아요</li><li>바리스타 실무는 2개월, 주 2회 수업이에요</li></ul></div>`}
 /* 관리자 모드 입시 과정은 상담 순서로 (2026-12-23 원장님): 진로 지도 → 학년별 준비 → 진학 진단 → 준비 방법 → 입시 전문 과정 → 교육 과정 → 후기 → 직접 보고 결정 → 입시맵·합격까지·내신 성적. 손님 화면은 그대로 */
 /* 관리자 모드 창업·취업·취미·자격증도 상담 순서로 (2026-12-23 원장님): 목표·상황 확인 → 준비 방법 → 과정 → 실적·후기. 나머지 구역은 원래 순서대로 맨 뒤에 */
-const ADM_ORD={startup:["카페 유형 진단","이 순서로 준비해요","창업 전문 과정",".curs",".resc"],job:["어디로 취업할 수 있나요","채용","바리스타 취업 로드맵","취업 전문 과정",".curs",".resc"],hobby:["이렇게 즐겨요","취미 과정",".curs"],cert:["자격증 시험 안내","시험 일정","자격증 과정",".curs"]};
+const ADM_ORD={startup:["무료 창업 진단","이 순서로 준비해요","창업 전문 과정",".curs",".resc"],job:["어디로 취업할 수 있나요","채용","바리스타 취업 로드맵","취업 전문 과정",".curs",".resc"],hobby:["이렇게 즐겨요","취미 과정",".curs"],cert:["자격증 시험 안내","시험 일정","자격증 과정",".curs"]};
 function admConsultOrd(k){const L=ADM_ORD[k],w=document.querySelector("#v-detail .wrap");if(!L||!w)return;const cs=[...w.children],q=w.querySelector(":scope>.card.quote");
  const f=x=>x[0]==="."?w.querySelector(":scope>.card"+x):cs.find(e=>{const h=e.querySelector("h3");return h&&h.textContent.indexOf(x)>=0});
  const O=[q,...L.map(f)].filter(Boolean),rest=cs.filter(e=>O.indexOf(e)<0);O.forEach(e=>w.appendChild(e));rest.forEach(e=>w.appendChild(e));
@@ -2208,7 +2244,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v516";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v517";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

@@ -2083,7 +2083,7 @@ function absOf(c){const inP=x=>{const d=String(x.date||"").slice(0,10),s=String(
 function absMd(d){const m=String(d).match(/(\d{4})-(\d{2})-(\d{2})/);if(!m)return esc(d);const t=new Date(+m[1],m[2]-1,+m[3]);return (+m[2])+"/"+(+m[3])+"("+"일월화수목금토"[t.getDay()]+")"}
 function absRow(c,i){
  const al=absOf(c),md=absMd;
- const hist=al.length?`<div class="absh"><b>이 수업 결석 ${al.length}회</b><span>${al.map(x=>`<span class="ad">${md(x.date)}<i class="ok">접수 완료</i></span>`).join(" ")}</span></div>`:`<div class="absh"><b>이 수업 결석 0회</b><span>결석 알림을 보낸 날이 여기에 모여요. 빠진 수업은 원장님과 보강 일정을 잡아요.</span></div>`;
+ const hist=al.length?`<div class="absh"><b>이 수업 결석 ${al.length}회</b><span>${al.map(x=>`<span class="ad">${md(x.date)}<i class="ok">접수 완료</i></span>`).join(" ")}</span></div>`:`<div class="absh"><b>이 수업 결석 0회</b><span>결석 알림을 보낸 날이 여기에 모여요. 빠진 수업은 보강 일정을 잡아 드려요.</span></div>`;
  return `${hist}<div class="abs"><button data-abs="${i}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M10 14l4 4M14 14l-4 4"/></svg>결석 알리기</button>${al.length?`<span class="st ok">최근 결석 ${md(al[al.length-1].date)}</span>`:""}</div>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-abs]");if(!b||!MINE)return;
@@ -2107,9 +2107,9 @@ document.getElementById("absGo").onclick=async()=>{const c=window._absC,date=doc
  let absOk=await absSend();if(!absOk)absOk=await absSend();
  const kk=()=>{try{navigator.clipboard.writeText(txt)}catch(_){}location.href="https://open.kakao.com/o/s1q7R1Yi"};
  if(absOk){window.ABS=(window.ABS||[]).concat([{room:c.room,day:c.day,time:c.time,date,ok:false}]);showMine(MINE.name,MINE.list);
-  bx.innerHTML=`<h4>✅ 결석이 접수됐어요</h4><p class="big">${dmd} · ${esc(c.course||c.room)}</p><p>원장님께 결석이 전달됐어요. 수업 카드의 결석 기록에서 <b>접수 완료</b>로 언제든 확인할 수 있어요.</p><button class="btn" id="absKk" style="margin-top:14px">카톡으로 원장님께도 알리기</button><button class="btn ghost" id="absOk2" style="margin-top:8px">닫기</button>`}
- else bx.innerHTML=`<h4>⚠️ 결석이 저장되지 않았어요</h4><p class="big">${dmd} · ${esc(c.course||c.room)}</p><p>인터넷 연결을 확인하고 다시 보내 주세요. 계속 안 되면 카톡으로 원장님께 알려 주세요.</p><button class="btn" id="absRe" style="margin-top:14px">다시 보내기</button><button class="btn ghost" id="absKk" style="margin-top:8px">카톡으로 원장님께 알리기</button><button class="btn ghost" id="absOk2" style="margin-top:8px">닫기</button>`;
- const g=id=>document.getElementById(id);g("absKk").onclick=kk;g("absOk2").onclick=()=>dn.classList.remove("on");
+  bx.innerHTML=`<h4>✅ 결석이 접수됐어요</h4><p class="big">${dmd} · ${esc(c.course||c.room)}</p><p>결석이 학원에 전달됐어요. 수업 카드의 결석 기록에서 <b>접수 완료</b>로 언제든 확인할 수 있어요.</p><button class="btn ghost" id="absOk2" style="margin-top:14px">닫기</button>`}
+ else bx.innerHTML=`<h4>⚠️ 결석이 저장되지 않았어요</h4><p class="big">${dmd} · ${esc(c.course||c.room)}</p><p>인터넷 연결을 확인하고 다시 보내 주세요. 계속 안 되면 카톡으로 학원에 알려 주세요.</p><button class="btn" id="absRe" style="margin-top:14px">다시 보내기</button><button class="btn ghost" id="absKk" style="margin-top:8px">카톡으로 학원에 알리기</button><button class="btn ghost" id="absOk2" style="margin-top:8px">닫기</button>`;
+ const g=id=>document.getElementById(id);if(g("absKk"))g("absKk").onclick=kk;g("absOk2").onclick=()=>dn.classList.remove("on");
  if(g("absRe"))g("absRe").onclick=()=>{dn.classList.remove("on");document.getElementById("absSheet").classList.add("on")};
 };
 /* 휴학 · 복학 (2026-12-05) */
@@ -2246,7 +2246,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v525";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v526";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

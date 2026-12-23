@@ -665,6 +665,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--butter)
 .qzr b{display:block;font-size:19px;font-weight:900;margin:4px 0 6px}
 .qzr p{margin:0;font-size:14.5px;opacity:.92}
 .qzs{font-size:13.5px;font-weight:700;color:var(--sub);margin:14px 0 8px}
+.qzf{display:none;margin-top:16px;padding:18px 16px;border-radius:16px;background:#fff;border:1px solid #eadfce}.qzf.on{display:block}.qzf b{font-size:15.5px;font-weight:800;color:#2a1810}.qzf p{margin:4px 0 12px;font-size:13px;color:#8a7768}.qzf input[type=text],.qzf input[type=tel]{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:13px 14px;border:1px solid #e3d6c4;border-radius:12px;font-size:15px;background:#fffdf9}.qzag{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#6e5c4f;margin:4px 0 6px;line-height:1.45}.qzag input{width:18px!important;height:18px!important;min-height:0!important;max-height:18px!important;min-width:0!important;flex:0 0 18px;margin:1px 0 0!important;padding:0!important;outline:none!important;box-shadow:none!important;accent-color:#2a1810}.qzag{font-weight:500!important;display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:8px!important;margin:4px 0 0!important;padding:0!important}.qzag input{margin-top:1px!important}.qzm2{min-height:0!important;margin:8px 0!important}.qzm2{min-height:16px;font-size:12.5px;color:#c0392b;margin:2px 0 8px}.qzok{display:none;margin-top:16px;padding:18px 16px;border-radius:16px;background:#eef7ec;text-align:center}.qzok.on{display:block}.qzok b{font-size:15.5px;color:#2e6b34}.qzok p{margin:4px 0 0;font-size:13px;color:#4b6b4e}
 .qzst{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.qzst div{background:var(--soft);border-radius:12px;padding:9px 6px;text-align:center}.qzst div.w{grid-column:1/-1}.qzst span{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
 .qzt{display:inline-block;font-style:normal;font-size:12px;font-weight:800;border-radius:7px;padding:2px 8px;line-height:1.5}.qzt.ok{background:#e4f2e7;color:#256b3a}.qzt.go{background:#fff1d6;color:#9a6a00}.qzt.no{background:#f6e3e3;color:#a33a3a}.qzt.nx{background:var(--soft);color:var(--sub)}.qzt.op{background:#f1e4ec;color:#94385f}
 .qzm{list-style:none;margin:0;padding:0;display:grid;gap:0}.qzm li{display:grid;grid-template-columns:30px 1fr;gap:10px;position:relative;padding-bottom:14px}.qzm li:not(:last-child)::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
@@ -928,6 +929,15 @@ function qzHTML(k){const st=QS[k],d=QD[k],n=d.q.length,a=XA[k];
 }
 /* 무료 진학 진단 결과 리포트 (2026-12-23 원장님): 중2~고1은 국가 자격증 → 베이킹 디플로마 → 대회 순서로 차근차근,
    고2는 디플로마 포함 전략 준비, 고3은 가진 것으로 전략 집중. 관리자 화면에서는 상담 신청 버튼을 숨겨요 */
+function qzAskOpen(){const f=document.getElementById("qzF");if(!f)return;f.classList.add("on");document.getElementById("qzAskB").style.display="none";setTimeout(()=>{f.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("qzN").focus({preventScroll:true})},60)}
+function qzAskGo(){const $=i=>document.getElementById(i),m=$("qzM"),n=$("qzN").value.trim().replace(/\s+/g," "),p=$("qzP").value.replace(/\D/g,"");m.textContent="";
+ if(!/^[가-힣]{2,5}$/.test(n)&&!/^[A-Za-z]+(?:[ .'-][A-Za-z]+)*$/.test(n)){m.textContent="이름을 정확히 입력해 주세요.";return}
+ if(!/^010\d{8}$/.test(p)||/^(\d)\1{7}$/.test(p.slice(3))){m.textContent="연락 가능한 휴대폰 번호를 입력해 주세요.";return}
+ if(!$("qzA").checked){m.textContent="개인정보 수집·이용에 동의해 주세요.";return}
+ const g=$("qzGo");if(g.dataset.s)return;g.dataset.s=1;g.textContent="보내는 중…";
+ const u=XAPI+"?a=lead&k=qz&n="+encodeURIComponent(n)+"&p="+p+"&d="+encodeURIComponent($("qzF").dataset.d||"")+"&f=gjapp_qz";
+ const ok=()=>{$("qzF").classList.remove("on");$("qzOk").classList.add("on")};
+ const send=k=>fetch(u).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;ok()}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{delete g.dataset.s;g.textContent="다시 보내기";m.textContent="전송이 안 됐어요. 잠시 후 다시 눌러 주세요."}});send(0)}
 function qzIpsiR(r,a){
  const G=["중2","중3","고1","고2","고3"][r[0]],T=["4년제","전문대","목표 미정"][r[1]],C=["자격증 없음","자격증 1개","자격증 2개 이상"][r[2]],K=["실습 경험 없음","기초 수업 경험","학원 정규 수업 수강"][r[3]],V=["대회 경험 없음","대회 경험 있음"][r[4]];
  const st=(t,c)=>`<em class="qzt ${c}">${t}</em>`;
@@ -966,7 +976,12 @@ function qzIpsiR(r,a){
  <p class="qzs">합격까지 준비 순서</p>
  <ol class="qzm">${S.map((x,i)=>`<li class="q-${x[2]}"><i style="${x[2]==="done"?"":"border-color:"+a+";color:"+a}">${x[2]==="done"?"✓":i+1}</i><div><b>${x[0]}<em class="qzt ${x[2]==="done"?"ok":x[2]==="now"?"go":x[2]==="opt"?"op":"nx"}">${LB[x[2]]}</em></b><p>${x[1]}</p></div></li>`).join("")}</ol>
  <p class="note">학생마다 성적과 실기 수준이 달라 준비 순서도 조금씩 달라져요. 상담에서 진단 결과를 바탕으로 함께 짚어 드려요.</p>
- ${typeof bAdm==="function"&&bAdm()?"":`<a class="btn" href="ask.html?t=online&c=${encodeURIComponent("입시 과정")}&from=gjapp_qz" style="margin-top:16px;background:#2a1810;color:#fff">진단 결과로 상담 신청하기</a>`}
+ ${typeof bAdm==="function"&&bAdm()?"":`<button type="button" class="btn" id="qzAskB" style="margin-top:16px;background:#2a1810;color:#fff" onclick="qzAskOpen()">무료 진로 상담 신청</button>
+<div class="qzf" id="qzF" data-d="${[G,T,C,K,V].join(" · ").replace(/"/g,"")}"><b>이름과 연락처만 남겨 주세요</b><p>진단 결과와 함께 전달돼요. 확인 후 원장님이 직접 연락드려요.</p>
+<input id="qzN" type="text" maxlength="20" placeholder="이름" autocomplete="name"><input id="qzP" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (010)" autocomplete="tel">
+<label class="qzag"><input type="checkbox" id="qzA"> 상담 연락을 위한 개인정보(이름·연락처) 수집·이용에 동의해요</label>
+<div class="qzm2" id="qzM"></div><button type="button" class="btn" id="qzGo" style="background:#2a1810;color:#fff" onclick="qzAskGo()">보내기</button></div>
+<div class="qzok" id="qzOk"><b>상담 신청이 접수됐어요</b><p>진단 결과를 확인하고 연락드릴게요.</p></div>`}
  <button type="button" class="btn ghost" style="margin-top:8px" onclick="qzReset('ipsi')">다시 하기</button>`;
 }
 function qzPick(k,i){QS[k].a.push(i);QS[k].s++;document.getElementById("qz-"+k).innerHTML=qzHTML(k)}
@@ -2176,7 +2191,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v502";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v503";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

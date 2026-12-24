@@ -796,6 +796,7 @@ body.hfix-on .app{padding-bottom:calc(144px + env(safe-area-inset-bottom))!impor
       <a class="hfi" href="field.html?f=b"><span class="ph" style="background-image:url(im-cert.webp)"></span><span class="tx"><b>바리스타</b><small>커피 기초를 직접 해 보며<br>나에게 맞는 방향 찾기</small></span><i>›</i></a>
       <a class="hfi" href="field.html?f=p"><span class="ph" style="background-image:url(im-baking.webp)"></span><span class="tx"><b>제과제빵</b><small>디저트·빵 기초를 만들어 보며<br>나에게 맞는 방향 찾기</small></span><i>›</i></a>
     </div>
+    <div id="hHg" hidden><div class="hsec"><h2><i class="hic" style="color:#c48a12">🎓</i>2027학년도 대학 합격 후기</h2><p>퍼스트에서 준비해 수시에 합격한 학생들의 이야기예요</p></div><div class="hrv hgv" id="hHgL"></div></div>
     <div class="hsec" id="purL"><h2><i class="hic" style="color:#8a4a9a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></i>수강 목적별 교육 과정</h2><p>수강 목적에 따라 교육 방향이 달라집니다</p></div>
     <div class="grid np" id="picks"></div>
     <div id="hOpen" hidden><div class="hsec"><h2><i class="hic" style="color:#2e7d5b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>곧 개강해요</h2><p>자리가 차면 다음 달로 넘어가요</p></div><div class="hcard" id="hOpenL"></div></div>
@@ -2246,7 +2247,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v530";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v531";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4014,7 +4015,12 @@ body.adm-on .hfix{display:none}
 #rvW .ai .bt button.pub{background:#2e7d5b;color:#fff}
 #rvW .ai .pv{border:0;background:none;color:#8a4b2a;font-size:12.5px;text-decoration:underline;padding:0;margin-top:6px;cursor:pointer}
 #rvW .ai img{display:block;max-width:100%;border-radius:10px;margin-top:8px}
-#hRv[hidden]{display:none}
+#hRv[hidden],#hHg[hidden]{display:none}
+.hgv .rc{background:linear-gradient(160deg,#fffaf0,#fff);border-color:#f0dcae}
+.hgv .rc .tg{background:#2a1810;color:#f9c53a}
+.hgv .rc .un{font-size:15.5px;font-weight:900;color:#2a1810;margin-top:9px;line-height:1.35}
+.hgv .rc .un small{display:block;font-size:13px;font-weight:700;color:#8a4b2a;margin-top:1px}
+.hgv .rc .o{font-size:14px;margin:7px 0 4px}
 .hrv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:0 0 6px;-webkit-overflow-scrolling:touch}
 .hrv::-webkit-scrollbar{display:none}
 .hrv .rc{flex:0 0 82%;max-width:330px;scroll-snap-align:start;background:#fff;border:1px solid #efe4da;border-radius:16px;padding:14px;box-sizing:border-box;box-shadow:0 2px 10px rgba(60,30,10,.05)}
@@ -4137,15 +4143,22 @@ async function homeLoad(fresh){
  const box=document.getElementById("hRv"),l=document.getElementById("hRvL");if(!box||!l)return;
  if(!fresh){try{const c=JSON.parse(localStorage.getItem("gjcrv")||"null");if(Array.isArray(c)&&c.length)homePaint(c)}catch(_){}}
  try{const d=await fetch(API+"?a=rv"+(fresh?"&t="+Date.now():"")).then(r=>r.json());const L2=(d&&d.ok&&d.list)||[];
-  if(d&&d.ok){try{localStorage.setItem("gjcrv",JSON.stringify(L2))}catch(_){}}
+  if(d&&d.ok){try{localStorage.setItem("gjcrv",JSON.stringify(L2));localStorage.setItem("gjchg",JSON.stringify(d.hgl||[]))}catch(_){}hgPaint(d.hgl||[])}
   homePaint(L2);
  }catch(_){}
 }
+/* 대학 합격 후기 (2026-12-24 원장님): 2월 말까지 홈 위쪽 '합격 후기' 칸, 3월부터는 일반 후기에 함께 */
+let HHGK="";function hgPaint(H){const b=document.getElementById("hHg"),l=document.getElementById("hHgL");if(!b||!l)return;const k=JSON.stringify(H||[]);if(k===HHGK)return;HHGK=k;if(!H||!H.length){b.hidden=true;return}
+ const sp=x=>{const t=String(x.hg||"").replace(/^수시 합격 · /,"").trim(),i=t.indexOf(" ");return i>0?[t.slice(0,i),t.slice(i+1)]:[t,""]};
+ const one=x=>{const u=sp(x);return `<div class="rc"><div class="tp"><span class="tg">🎓 수시 합격</span><span class="nm">${E(x.n)} 님</span></div><div class="un">${E(u[0])}${u[1]?`<small>${E(u[1])}</small>`:""}</div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}${x.ph?`<img data-rvi="${x.id}" alt="사진" loading="lazy">`:""}</div>`};
+ l.innerHTML=H.map(one).join("")+(H.length>1?H.map(one).join("").replace(/<div class="rc">/g,'<div class="rc" aria-hidden="true">'):"");b.hidden=false;try{auto(l)}catch(_){}
+ const ids={};l.querySelectorAll("img[data-rvi]").forEach(i=>{(ids[i.dataset.rvi]=ids[i.dataset.rvi]||[]).push(i)});Object.keys(ids).forEach(id=>fetch(API+"?a=rvimg&id="+id).then(r=>r.json()).then(d=>{ids[id].forEach(i=>{if(d.ok&&d.img)i.src=d.img;else i.remove()})}).catch(()=>ids[id].forEach(i=>i.remove())))}
+try{const c=JSON.parse(localStorage.getItem("gjchg")||"null");if(Array.isArray(c))setTimeout(()=>hgPaint(c),0)}catch(_){}
 function homePaint(L2){
  const box=document.getElementById("hRv"),l=document.getElementById("hRvL");
  if(!homeDraw(L2))return;
  {
-  const one=x=>`<div class="rc"><div class="tp"><span class="tg">${E(x.g)}</span><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}${x.ph?`<img data-rvi="${x.id}" alt="수업 사진" loading="lazy">`:""}</div>`;
+  const one=x=>`<div class="rc"><div class="tp"><span class="tg">${E(x.hg?x.hg.replace(/^수시 합격 · /,"🎓 "):x.g)}</span><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}${x.ph?`<img data-rvi="${x.id}" alt="수업 사진" loading="lazy">`:""}</div>`;
   /* 끝까지 가면 거꾸로 돌지 않고 처음 후기로 이어지게: 같은 후기를 한 번 더 붙여 두고 몰래 앞으로 옮겨요 (2026-12-22) */
   l.innerHTML=L2.map(one).join("")+(L2.length>1?L2.map(one).join("").replace(/<div class="rc">/g,'<div class="rc" aria-hidden="true">'):"");
   box.hidden=false;auto(l);
@@ -4494,7 +4507,7 @@ document.addEventListener("click",async e=>{const t=e.target;
   const q=document.querySelector("#v-detail .card.quote");if(!q||q.parentElement.querySelector(":scope>.crv"))return;
   const L=(await get()).filter(x=>PICK[k].test(x.g||""));if(!L.length)return;
   if((location.hash||"").slice(1)!==k||!document.body.contains(q)||q.parentElement.querySelector(":scope>.crv"))return;
-  const one=x=>`<div class="rc"><div class="tp"><span class="tg">${E(x.g)}</span><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}</div>`;
+  const one=x=>`<div class="rc"><div class="tp"><span class="tg">${E(x.hg?x.hg.replace(/^수시 합격 · /,"🎓 "):x.g)}</span><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}</div>`;
   const w=document.createElement("div");w.className="crv";
   w.innerHTML=`<div class="hsec"><h2><i class="hic" style="color:#a8552a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>퍼스트를 선택한 이유</h2><p>수강생이 직접 남긴 솔직한 후기예요</p></div><div class="hrv">${L.map(one).join("")}${L.length>1?L.map(one).join("").replace(/<div class="rc">/g,'<div class="rc" aria-hidden="true">'):""}</div>`;
   const wr=q.parentElement,ky=wr&&wr.dataset.ord&&wr.dataset.crva,an=ky?(ky[0]==="."?wr.querySelector(":scope>.card"+ky):[...wr.children].find(e=>{const h=e.querySelector("h3");return h&&h.textContent.indexOf(ky)>=0})):null;if(an)an.after(w);else q.after(w);auto(w.querySelector(".hrv"));

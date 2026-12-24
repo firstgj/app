@@ -2247,7 +2247,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v534";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v535";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4018,7 +4018,7 @@ body.adm-on .hfix{display:none}
 #hRv[hidden],#hHg[hidden]{display:none}
 .hgv .rc{background:linear-gradient(160deg,#fffaf0,#fff);border-color:#f0dcae}
 .hgv .rc .tg{background:#2a1810;color:#f9c53a}
-.hgv .rc .un{display:flex;align-items:center;gap:8px;margin:-14px -14px 12px;padding:14px 16px;border-radius:16px 16px 0 0;background:linear-gradient(135deg,#2a1810,#5a3216);color:#f9c53a;font-size:18px;font-weight:900;line-height:1.3;letter-spacing:-.3px}.hgv .rc .un i{font-style:normal;font-size:22px}.hgv .rc .un em{font-style:normal;margin-left:auto;background:#f9c53a;color:#2a1810;font-size:12.5px;font-weight:900;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.hgv{align-items:flex-start}.hgv .rc{padding:12px 14px 12px}.hgv .rc .un{display:flex;align-items:center;gap:7px;margin:-12px -14px 9px;padding:10px 14px;border-radius:16px 16px 0 0;background:linear-gradient(135deg,#2a1810,#5a3216);color:#f9c53a;font-size:17px;font-weight:900;line-height:1.3;letter-spacing:-.3px}.hgv .rc .un i{font-style:normal;font-size:19px}.hgv .rc .tp .nm{font-size:11.5px}.hgv .rc .o{margin:4px 0 3px}.hrv.hgv .rc .bd{-webkit-line-clamp:2;font-size:12.5px}.hrv.hgv .rc.op .bd{-webkit-line-clamp:unset}.hrv.hgv .rc .o{font-size:14.5px}.hgv .rc img{height:110px}.hgv .rc .un em{font-style:normal;margin-left:auto;background:#f9c53a;color:#2a1810;font-size:12.5px;font-weight:900;border-radius:99px;padding:4px 10px;white-space:nowrap}
 .hgv .rc .un small{display:block;font-size:13px;font-weight:700;color:#8a4b2a;margin-top:1px}
 .hgv .rc .o{font-size:14px;margin:7px 0 4px}
 .hrv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:0 0 6px;-webkit-overflow-scrolling:touch}

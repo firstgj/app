@@ -2247,7 +2247,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v535";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v536";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4150,17 +4150,17 @@ async function homeLoad(fresh){
 /* 대학 합격 후기 (2026-12-24 원장님): 2월 말까지 홈 위쪽 '합격 후기' 칸, 3월부터는 일반 후기에 함께 */
 let HHGK="";function hgPaint(H){const b=document.getElementById("hHg"),l=document.getElementById("hHgL");if(!b||!l)return;const k=JSON.stringify(H||[]);if(k===HHGK)return;HHGK=k;if(!H||!H.length){b.hidden=true;return}
  const sp=x=>{const t=String(x.hg||"").replace(/^수시 합격 · /,"").trim(),i=t.indexOf(" ");return i>0?[t.slice(0,i),t.slice(i+1)]:[t,""]};
- const one=x=>{const u=sp(x);return `<div class="rc"><div class="un"><i>🎓</i>${E(u[0])}<em>수시 합격</em></div><div class="tp"><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}${x.ph?`<img data-rvi="${x.id}" alt="사진" loading="lazy">`:""}</div>`};
- l.innerHTML=H.map(one).join("")+(H.length>1?H.map(one).join("").replace(/<div class="rc">/g,'<div class="rc" aria-hidden="true">'):"");b.hidden=false;try{auto(l)}catch(_){}
+ const one=x=>{const u=sp(x);return `<div class="rc"${x.ph?` data-rvp="${x.id}"`:""}><div class="un"><i>🎓</i>${E(u[0])}<em>수시 합격</em></div><div class="tp"><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}</div>`};
+ l.innerHTML=H.map(one).join("")+(H.length>1?H.map(one).join("").replace(/<div class="rc"/g,'<div aria-hidden="true" class="rc"'):"");b.hidden=false;try{auto(l)}catch(_){}
  const ids={};l.querySelectorAll("img[data-rvi]").forEach(i=>{(ids[i.dataset.rvi]=ids[i.dataset.rvi]||[]).push(i)});Object.keys(ids).forEach(id=>fetch(API+"?a=rvimg&id="+id).then(r=>r.json()).then(d=>{ids[id].forEach(i=>{if(d.ok&&d.img)i.src=d.img;else i.remove()})}).catch(()=>ids[id].forEach(i=>i.remove())))}
 try{const c=JSON.parse(localStorage.getItem("gjchg")||"null");if(Array.isArray(c))setTimeout(()=>hgPaint(c),0)}catch(_){}
 function homePaint(L2){
  const box=document.getElementById("hRv"),l=document.getElementById("hRvL");
  if(!homeDraw(L2))return;
  {
-  const one=x=>`<div class="rc"><div class="tp"><span class="tg">${E(x.hg?"🎓 "+String(x.hg).replace(/^수시 합격 · /,"").trim().split(" ")[0]+" 수시 합격":x.g)}</span><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}${x.ph?`<img data-rvi="${x.id}" alt="수업 사진" loading="lazy">`:""}</div>`;
+  const one=x=>`<div class="rc"${x.ph?` data-rvp="${x.id}"`:""}><div class="tp"><span class="tg">${E(x.hg?"🎓 "+String(x.hg).replace(/^수시 합격 · /,"").trim().split(" ")[0]+" 수시 합격":x.g)}</span><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}</div>`;
   /* 끝까지 가면 거꾸로 돌지 않고 처음 후기로 이어지게: 같은 후기를 한 번 더 붙여 두고 몰래 앞으로 옮겨요 (2026-12-22) */
-  l.innerHTML=L2.map(one).join("")+(L2.length>1?L2.map(one).join("").replace(/<div class="rc">/g,'<div class="rc" aria-hidden="true">'):"");
+  l.innerHTML=L2.map(one).join("")+(L2.length>1?L2.map(one).join("").replace(/<div class="rc"/g,'<div aria-hidden="true" class="rc"'):"");
   box.hidden=false;auto(l);
   const ids={};l.querySelectorAll("img[data-rvi]").forEach(i=>{(ids[i.dataset.rvi]=ids[i.dataset.rvi]||[]).push(i)});
   Object.keys(ids).forEach(id=>fetch(API+"?a=rvimg&id="+id).then(r=>r.json()).then(d=>{ids[id].forEach(i=>{if(d.ok&&d.img)i.src=d.img;else i.remove()})}).catch(()=>ids[id].forEach(i=>i.remove())));
@@ -4496,21 +4496,26 @@ document.addEventListener("click",async e=>{const t=e.target;
  /* 바로 뜨게 (2026-12-23): 휴대폰에 저장해 둔 후기로 먼저 그리고, 앱을 열 때 미리 새 후기를 받아 둬요 */
  let LIST=null,AT=null,HOLD=0,NET=null;
  try{const c=JSON.parse(localStorage.getItem("gjcrv")||"null");if(Array.isArray(c))LIST=c}catch(_){}
- const fresh=()=>NET||(NET=fetch(API+"?a=rv").then(r=>r.json()).then(d=>{const l=(d&&d.ok&&d.list)||[];LIST=l;try{localStorage.setItem("gjcrv",JSON.stringify(l))}catch(_){}return l}).catch(()=>LIST||[]));
+ let HG=null;try{const c=JSON.parse(localStorage.getItem("gjchg")||"null");if(Array.isArray(c))HG=c}catch(_){}
+ const fresh=()=>NET||(NET=fetch(API+"?a=rv").then(r=>r.json()).then(d=>{const l=(d&&d.ok&&d.list)||[];LIST=l;if(d&&d.ok)HG=d.hgl||[];try{localStorage.setItem("gjcrv",JSON.stringify(l));if(d&&d.ok)localStorage.setItem("gjchg",JSON.stringify(HG))}catch(_){}return l}).catch(()=>LIST||[]));
  const get=()=>LIST?Promise.resolve(LIST):fresh();
  setTimeout(fresh,300);
- function auto(l){if(AT)clearInterval(AT);const hold=()=>{HOLD=Date.now()};["touchstart","pointerdown","wheel"].forEach(ev=>l.addEventListener(ev,hold,{passive:true}));
-  AT=setInterval(()=>{if(!document.body.contains(l)){clearInterval(AT);return}if(document.hidden||Date.now()-HOLD<6000||!l.offsetParent)return;const r=l.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const c=l.querySelector(".rc");if(!c)return;l.scrollBy({left:c.offsetWidth+10,behavior:"smooth"})},2500);
+ function auto(l){if(l._at)clearInterval(l._at);const hold=()=>{HOLD=Date.now()};["touchstart","pointerdown","wheel"].forEach(ev=>l.addEventListener(ev,hold,{passive:true}));
+  l._at=setInterval(()=>{if(!document.body.contains(l)){clearInterval(l._at);return}if(document.hidden||Date.now()-HOLD<6000||!l.offsetParent)return;const r=l.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const c=l.querySelector(".rc");if(!c)return;l.scrollBy({left:c.offsetWidth+10,behavior:"smooth"})},2500);
   let t=0;l.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const cs=l.querySelectorAll(".rc"),n=cs.length/2;if(n<1||n%1)return;const half=cs[n].offsetLeft-cs[0].offsetLeft;if(half>0&&l.scrollLeft>=half-4){const sn=l.style.scrollSnapType;l.style.scrollSnapType="none";l.scrollLeft-=half;l.style.scrollSnapType=sn}},120)},{passive:true})}
  async function put(){
   const k=(location.hash||"").slice(1);if(!PICK[k])return;
   const q=document.querySelector("#v-detail .card.quote");if(!q||q.parentElement.querySelector(":scope>.crv"))return;
-  const L=(await get()).filter(x=>PICK[k].test(x.g||""));if(!L.length)return;
+  const A=await get(),H=k==="ipsi"?((HG&&HG.length)?HG:A.filter(x=>x.hg)):[];/* 입시 과정: '이 과정의 핵심' 바로 아래 대학 합격 후기 (2026-12-24 원장님) */
+  const L=A.filter(x=>PICK[k].test(x.g||"")&&!(H.length&&x.hg));
   if((location.hash||"").slice(1)!==k||!document.body.contains(q)||q.parentElement.querySelector(":scope>.crv"))return;
-  const one=x=>`<div class="rc"><div class="tp"><span class="tg">${E(x.hg?"🎓 "+String(x.hg).replace(/^수시 합격 · /,"").trim().split(" ")[0]+" 수시 합격":x.g)}</span><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}</div>`;
+  if(H.length){const sp=x=>String(x.hg||"").replace(/^수시 합격 · /,"").trim().split(" ")[0];const oh=x=>`<div class="rc"${x.ph?` data-rvp="${x.id}"`:""}><div class="un"><i>🎓</i>${E(sp(x))}<em>수시 합격</em></div><div class="tp"><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}</div>`;
+   const hw=document.createElement("div");hw.className="crv crvhg";hw.innerHTML=`<div class="hsec"><h2><i class="hic" style="color:#c48a12">🎓</i>2027학년도 대학 합격 후기</h2><p>퍼스트에서 준비해 수시에 합격한 학생들의 이야기예요</p></div><div class="hrv hgv">${H.map(oh).join("")}${H.length>1?H.map(oh).join("").replace(/<div class="rc"/g,'<div aria-hidden="true" class="rc"'):""}</div>`;q.after(hw);auto(hw.querySelector(".hrv"))}
+  if(!L.length)return;
+  const one=x=>`<div class="rc"${x.ph?` data-rvp="${x.id}"`:""}><div class="tp"><span class="tg">${E(x.hg?"🎓 "+String(x.hg).replace(/^수시 합격 · /,"").trim().split(" ")[0]+" 수시 합격":x.g)}</span><span class="nm">${E(x.n)} 님</span></div><div class="o">“${E(x.one)}”</div>${x.body?`<div class="bd">${E(x.body)}</div>`:""}</div>`;
   const w=document.createElement("div");w.className="crv";
-  w.innerHTML=`<div class="hsec"><h2><i class="hic" style="color:#a8552a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>퍼스트를 선택한 이유</h2><p>수강생이 직접 남긴 솔직한 후기예요</p></div><div class="hrv">${L.map(one).join("")}${L.length>1?L.map(one).join("").replace(/<div class="rc">/g,'<div class="rc" aria-hidden="true">'):""}</div>`;
-  const wr=q.parentElement,ky=wr&&wr.dataset.ord&&wr.dataset.crva,an=ky?(ky[0]==="."?wr.querySelector(":scope>.card"+ky):[...wr.children].find(e=>{const h=e.querySelector("h3");return h&&h.textContent.indexOf(ky)>=0})):null;if(an)an.after(w);else q.after(w);auto(w.querySelector(".hrv"));
+  w.innerHTML=`<div class="hsec"><h2><i class="hic" style="color:#a8552a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>퍼스트를 선택한 이유</h2><p>수강생이 직접 남긴 솔직한 후기예요</p></div><div class="hrv">${L.map(one).join("")}${L.length>1?L.map(one).join("").replace(/<div class="rc"/g,'<div aria-hidden="true" class="rc"'):""}</div>`;
+  const wr=q.parentElement,ky=wr&&wr.dataset.ord&&wr.dataset.crva,an=ky?(ky[0]==="."?wr.querySelector(":scope>.card"+ky):[...wr.children].find(e=>{const h=e.querySelector("h3");return h&&h.textContent.indexOf(ky)>=0})):null;if(an)an.after(w);else{const hb=q.parentElement.querySelector(":scope>.crvhg");(hb||q).after(w)}auto(w.querySelector(".hrv"));
  }
  const go=()=>setTimeout(put,60);
  addEventListener("hashchange",go);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
@@ -4562,5 +4567,12 @@ document.addEventListener("click",async e=>{const t=e.target;
    if(v&&v.querySelector(".rvb.dn")){done=true;const h=document.getElementById("rvHint");if(h)h.remove();try{toast("이미 후기를 남겨 주셨어요. 고맙습니다!")}catch(_){}return}
   }catch(_){}setTimeout(tick,500)}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tick);else tick()})();</script>
+<style id="rvphs">.rvph{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:1px solid #e6d3bd;background:#fffaf2;color:#8a4b2a;border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}#rvPV{position:fixed;inset:0;z-index:9999;background:#1a0f0a;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}#rvPV.on{display:flex}#rvPV .in{width:100%;max-width:440px}#rvPV img{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#2a1810}#rvPV p{text-align:center;color:#fff;font-size:14px;margin:0}#rvPV .tx{color:#fff;margin-top:14px;line-height:1.6}#rvPV .tx .un{color:#f9c53a;font-weight:900;font-size:16px}#rvPV .tx .o{font-weight:800;font-size:16px;margin:4px 0}#rvPV .tx .bd{font-size:14px;color:#eadfd3}#rvPV button{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#2a1810;font-size:18px;font-weight:900}</style>
+<script>/* 후기 사진은 카드에 바로 넣지 않고 '사진 보기'로 크게 봐요 (2026-12-24 원장님) */
+(function(){const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";let v=null;const C={};
+ function box(){if(v)return v;v=document.createElement("div");v.id="rvPV";v.innerHTML='<button type="button" aria-label="닫기">✕</button><div class="in"><p></p><img alt="후기 사진"><div class="tx"></div></div>';v.onclick=e=>{if(e.target.tagName!=="IMG")v.classList.remove("on")};document.body.appendChild(v);return v}
+ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-rvp]");if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.rvp,w=box(),im=w.querySelector("img"),p=w.querySelector("p"),tx=w.querySelector(".tx");tx.innerHTML="";[".un",".o",".bd"].forEach(k=>{const e=b.querySelector(k);if(e){const d=document.createElement("div");d.className=k.slice(1);d.textContent=[...e.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(" ");tx.appendChild(d)}});im.removeAttribute("src");im.style.display="none";p.textContent="사진을 불러오는 중…";w.classList.add("on");
+  try{const d=C[id]||await fetch(API+"?a=rvimg&id="+id).then(r=>r.json());C[id]=d;if(d.ok&&d.img){im.src=d.img;im.style.display="block";p.textContent=""}else p.textContent="사진을 불러오지 못했어요."}catch(_){p.textContent="인터넷 연결을 확인해 주세요."}},true);
+})();</script>
 </body>
 </html>

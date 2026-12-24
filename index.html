@@ -2245,7 +2245,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v547";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v548";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4581,7 +4581,12 @@ document.addEventListener("click",async e=>{const t=e.target;
  const empty=t=>!t||/…$/.test(t);
  function fill(){const C=get();IDS.forEach(id=>{const e=document.getElementById(id);if(e&&empty(e.textContent)&&C[id]){e.textContent=C[id];e.dataset.pv=C[id]}});try{anUpd()}catch(_){}}
  function save(){const C=get();let ch=false;IDS.forEach(id=>{const e=document.getElementById(id);if(!e)return;const t=e.textContent;if(!empty(t)&&C[id]!==t){C[id]=t;ch=true}if(!empty(t)&&e.dataset.pv!==t){e.dataset.pv=t;F[id]=1}});if(ch)try{localStorage.setItem("gjcnt",JSON.stringify(C))}catch(_){}}
- function retry(){if(!document.querySelector(".admN"))return;const miss=IDS.filter(id=>document.getElementById(id)&&!F[id]);if(!miss.length)return;[["tqn","tqCount"],["apn","apCount"],["akn","akCount"],["hkn","hkCount"],["prn","prCount"]].forEach(([id,fn])=>{if(miss.includes(id)&&typeof window[fn]==="function")try{window[fn]()}catch(_){}})}
- let tm=0;new MutationObserver(()=>{const a=document.querySelector(".admN");if(a&&!a.dataset.pf){a.dataset.pf="1";IDS.forEach(id=>{F[id]=0;const e=document.getElementById(id);if(e)e.dataset.pv=e.textContent||""});fill();clearTimeout(tm);tm=setTimeout(retry,7000)}clearTimeout(save.t);save.t=setTimeout(()=>{save();try{anUpd()}catch(_){}},80)}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+ const API2="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec",tk=()=>{try{return localStorage.getItem("gjat")||""}catch(_){return""}};
+ /* 방문 확정 대기(vqn)·월차(lvn)는 관리자 홈이 늦게 그려지면 아예 안 불러오던 문제 → 홈이 그려질 때 직접 불러와요 */
+ function vqLv(){const t=tk();if(!t)return;const v=document.getElementById("vqn"),l=document.getElementById("lvn");
+  if(v)fetch(API2,{method:"POST",body:JSON.stringify({a:"tq",k:t,v:1})}).then(r=>r.json()).then(j=>{if(j&&j.list)v.textContent=j.list.length+"명"}).catch(()=>{});
+  if(l)fetch(API2,{method:"POST",body:JSON.stringify({a:"lvq",k:t})}).then(r=>r.json()).then(j=>{if(j&&j.ok)l.textContent=(j.list||[]).filter(x=>x.st==="확인 전").length+"건"}).catch(()=>{})}
+ function retry(){if(!document.querySelector(".admN"))return;const miss=IDS.filter(id=>document.getElementById(id)&&!F[id]);if(!miss.length)return;if(miss.includes("vqn")||miss.includes("lvn"))vqLv();[["tqn","tqCount"],["apn","apCount"],["akn","akCount"],["hkn","hkCount"],["prn","prCount"]].forEach(([id,fn])=>{if(miss.includes(id)&&typeof window[fn]==="function")try{window[fn]()}catch(_){}})}
+ let tm=0;new MutationObserver(()=>{const a=document.querySelector(".admN");if(a&&!a.dataset.pf){a.dataset.pf="1";IDS.forEach(id=>{F[id]=0;const e=document.getElementById(id);if(e)e.dataset.pv=e.textContent||""});fill();setTimeout(vqLv,50);clearTimeout(tm);tm=setTimeout(retry,7000)}clearTimeout(save.t);save.t=setTimeout(()=>{save();try{anUpd()}catch(_){}},80)}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 })();</script></body>
 </html>

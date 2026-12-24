@@ -2247,7 +2247,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v538";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v539";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4127,7 +4127,7 @@ function auto(l){
  const hold=()=>{HOLD=Date.now()};
  if(!l.dataset.au){l.dataset.au="1";["touchstart","pointerdown","wheel"].forEach(ev=>l.addEventListener(ev,hold,{passive:true}))}
  l._at=setInterval(()=>{
-  if(document.hidden||Date.now()-HOLD<6000||!l.offsetParent)return;
+  if(document.hidden||Date.now()-HOLD<6000||!l.offsetParent||l.querySelector(".rc.op"))return;
   const r=l.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   const c=l.querySelector(".rc");if(!c)return;const step=c.offsetWidth+10;
   l.scrollBy({left:step,behavior:"smooth"});
@@ -4501,7 +4501,7 @@ document.addEventListener("click",async e=>{const t=e.target;
  const get=()=>LIST?Promise.resolve(LIST):fresh();
  setTimeout(fresh,300);
  function auto(l){if(l._at)clearInterval(l._at);const hold=()=>{HOLD=Date.now()};["touchstart","pointerdown","wheel"].forEach(ev=>l.addEventListener(ev,hold,{passive:true}));
-  l._at=setInterval(()=>{if(!document.body.contains(l)){clearInterval(l._at);return}if(document.hidden||Date.now()-HOLD<6000||!l.offsetParent)return;const r=l.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const c=l.querySelector(".rc");if(!c)return;l.scrollBy({left:c.offsetWidth+10,behavior:"smooth"})},2500);
+  l._at=setInterval(()=>{if(!document.body.contains(l)){clearInterval(l._at);return}if(document.hidden||Date.now()-HOLD<6000||!l.offsetParent||l.querySelector(".rc.op"))return;const r=l.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const c=l.querySelector(".rc");if(!c)return;l.scrollBy({left:c.offsetWidth+10,behavior:"smooth"})},2500);
   let t=0;l.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const cs=l.querySelectorAll(".rc"),n=cs.length/2;if(n<1||n%1)return;const half=cs[n].offsetLeft-cs[0].offsetLeft;if(half>0&&l.scrollLeft>=half-4){const sn=l.style.scrollSnapType;l.style.scrollSnapType="none";l.scrollLeft-=half;l.style.scrollSnapType=sn}},120)},{passive:true})}
  async function put(){
   const k=(location.hash||"").slice(1);if(!PICK[k])return;
@@ -4568,11 +4568,12 @@ document.addEventListener("click",async e=>{const t=e.target;
   }catch(_){}setTimeout(tick,500)}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tick);else tick()})();</script>
 <style id="rvphs">.rvph{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:1px solid #e6d3bd;background:#fffaf2;color:#8a4b2a;border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}#rvPV{position:fixed;inset:0;z-index:9999;background:#1a0f0a;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}#rvPV.on{display:flex}#rvPV .in{width:100%;max-width:440px}#rvPV img{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#2a1810}#rvPV p{text-align:center;color:#fff;font-size:14px;margin:0}#rvPV .tx{color:#fff;margin-top:14px;line-height:1.6}#rvPV .tx .un{color:#f9c53a;font-weight:900;font-size:16px}#rvPV .tx .o{font-weight:800;font-size:16px;margin:4px 0}#rvPV .tx .bd{font-size:14px;color:#eadfd3}#rvPV button{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#2a1810;font-size:18px;font-weight:900}</style>
-<script>/* 후기 사진은 카드에 바로 넣지 않고 '사진 보기'로 크게 봐요 (2026-12-24 원장님) */
-(function(){const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";let v=null;const C={};
- function box(){if(v)return v;v=document.createElement("div");v.id="rvPV";v.innerHTML='<button type="button" aria-label="닫기">✕</button><div class="in"><p></p><img alt="후기 사진"><div class="tx"></div></div>';v.onclick=e=>{if(e.target.tagName!=="IMG")v.classList.remove("on")};document.body.appendChild(v);return v}
- document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-rvp]");if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.rvp,w=box(),im=w.querySelector("img"),p=w.querySelector("p"),tx=w.querySelector(".tx");tx.innerHTML="";[".un",".o",".bd"].forEach(k=>{const e=b.querySelector(k);if(e){const d=document.createElement("div");d.className=k.slice(1);d.textContent=[...e.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(" ");tx.appendChild(d)}});{const e=b.querySelector(".hb");if(e){const d=e.cloneNode(true);tx.appendChild(d)}}im.removeAttribute("src");im.style.display="none";p.textContent="사진을 불러오는 중…";w.classList.add("on");
-  try{const d=C[id]||await fetch(API+"?a=rvimg&id="+id).then(r=>r.json());C[id]=d;if(d.ok&&d.img){im.src=d.img;im.style.display="block";p.textContent=""}else p.textContent="사진을 불러오지 못했어요."}catch(_){p.textContent="인터넷 연결을 확인해 주세요."}},true);
-})();</script>
+<script>/* 사진 있는 후기: 새 창 없이 그 카드 안에서 펼쳐 사진까지 보기 (2026-12-24 원장님) */
+(function(){const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";const C={};
+ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-rvp]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const on=!b.classList.contains("op");b.parentElement&&b.parentElement.querySelectorAll(".rc.op").forEach(z=>{if(z!==b)z.classList.remove("op")});b.classList.toggle("op",on);if(!on)return;
+  let w=b.querySelector(".rvpi");if(w&&w.querySelector("img"))return;if(!w){w=document.createElement("div");w.className="rvpi";b.appendChild(w)}w.textContent="사진을 불러오는 중…";
+  const id=b.dataset.rvp;try{const d=C[id]||await fetch(API+"?a=rvimg&id="+id).then(r=>r.json());C[id]=d;if(d.ok&&d.img){w.innerHTML="";const im=new Image();im.alt="후기 사진";im.src=d.img;w.appendChild(im)}else w.textContent="사진을 불러오지 못했어요."}catch(_){w.textContent="인터넷 연결을 확인해 주세요."}},true);
+})();</script><style id="rvpis">.rc .rvpi{display:none;margin-top:10px;font-size:12.5px;color:#9a7a62;text-align:center}.rc.op .rvpi{display:block}.rc .rvpi img{display:block;width:100%;border-radius:10px;max-height:70vh;object-fit:contain;background:#f6efe6}.hrv:has(.rc.op) .rc:not(.op){align-self:flex-start}.rc[data-rvp] .tp::after{content:"📷";margin-left:6px;font-size:12px}.rc.op[data-rvp] .tp::after{content:""}</style>
 </body>
 </html>

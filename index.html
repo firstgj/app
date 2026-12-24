@@ -2245,7 +2245,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v546";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v547";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4575,5 +4575,13 @@ document.addEventListener("click",async e=>{const t=e.target;
   let w=b.querySelector(".rvpi");if(w&&w.querySelector("img"))return;if(!w){w=document.createElement("div");w.className="rvpi";b.appendChild(w)}w.textContent="사진을 불러오는 중…";
   const id=b.dataset.rvp;try{const d=C[id]||await fetch(API+"?a=rvimg&id="+id).then(r=>r.json());C[id]=d;if(d.ok&&d.img){w.innerHTML="";const im=new Image();im.alt="후기 사진";im.src=d.img;w.appendChild(im)}else w.textContent="사진을 불러오지 못했어요."}catch(_){w.textContent="인터넷 연결을 확인해 주세요."}},true);
 })();</script><style id="rvpis">.rc .rvpi{display:none;margin-top:10px;font-size:12.5px;color:#9a7a62;text-align:center}.rc.op .rvpi{display:block}.rc .rvpi img{display:block;width:100%;border-radius:10px;max-height:70vh;object-fit:contain;background:#f6efe6}.hrv:has(.rc.op) .rc:not(.op){align-self:flex-start;height:var(--rh,auto)}.rc[data-rvp] .tp::after{content:"📷";margin-left:6px;font-size:12px}.rc.op[data-rvp] .tp::after{content:""}</style>
-<script>/* 카드 하나를 펼쳐도 나머지 카드는 원래 같은 높이 그대로 (2026-12-24) */window.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".hrv .rc");if(!c)return;const l=c.closest(".hrv");if(!l||l.querySelector(".rc.op"))return;const h=[...l.querySelectorAll(".rc")].reduce((m,x)=>Math.max(m,x.offsetHeight),0);if(h)l.style.setProperty("--rh",h+"px")},true);</script></body>
+<script>/* 카드 하나를 펼쳐도 나머지 카드는 원래 같은 높이 그대로 (2026-12-24) */window.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".hrv .rc");if(!c)return;const l=c.closest(".hrv");if(!l||l.querySelector(".rc.op"))return;const h=[...l.querySelectorAll(".rc")].reduce((m,x)=>Math.max(m,x.offsetHeight),0);if(h)l.style.setProperty("--rh",h+"px")},true);</script><script>/* 관리자 홈 숫자 한 번에 (2026-12-24 원장님): 관리자 홈이 그려지는 순간 지난 숫자를 바로 채우고, 7초 뒤 아직 안 온 숫자는 한 번 더 불러와요 */
+(function(){const IDS=["tqn","vqn","apn","akn","hkn","prn","lvn","csn2","stn","trn"];const F={};
+ const get=()=>{try{return JSON.parse(localStorage.getItem("gjcnt")||"{}")}catch(_){return{}}};
+ const empty=t=>!t||/…$/.test(t);
+ function fill(){const C=get();IDS.forEach(id=>{const e=document.getElementById(id);if(e&&empty(e.textContent)&&C[id]){e.textContent=C[id];e.dataset.pv=C[id]}});try{anUpd()}catch(_){}}
+ function save(){const C=get();let ch=false;IDS.forEach(id=>{const e=document.getElementById(id);if(!e)return;const t=e.textContent;if(!empty(t)&&C[id]!==t){C[id]=t;ch=true}if(!empty(t)&&e.dataset.pv!==t){e.dataset.pv=t;F[id]=1}});if(ch)try{localStorage.setItem("gjcnt",JSON.stringify(C))}catch(_){}}
+ function retry(){if(!document.querySelector(".admN"))return;const miss=IDS.filter(id=>document.getElementById(id)&&!F[id]);if(!miss.length)return;[["tqn","tqCount"],["apn","apCount"],["akn","akCount"],["hkn","hkCount"],["prn","prCount"]].forEach(([id,fn])=>{if(miss.includes(id)&&typeof window[fn]==="function")try{window[fn]()}catch(_){}})}
+ let tm=0;new MutationObserver(()=>{const a=document.querySelector(".admN");if(a&&!a.dataset.pf){a.dataset.pf="1";IDS.forEach(id=>{F[id]=0;const e=document.getElementById(id);if(e)e.dataset.pv=e.textContent||""});fill();clearTimeout(tm);tm=setTimeout(retry,7000)}clearTimeout(save.t);save.t=setTimeout(()=>{save();try{anUpd()}catch(_){}},80)}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+})();</script></body>
 </html>

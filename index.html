@@ -2261,7 +2261,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v566";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v567";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4627,14 +4627,14 @@ document.addEventListener("click",async e=>{const t=e.target;
  <label>자기소개 <small>연락처는 쓰지 마세요</small></label><textarea id="rsI" maxlength="600" placeholder="배우고 있는 것, 일하고 싶은 곳, 가능한 근무 시간 등을 짧게 적어 주세요">${E(r.intro||"")}</textarea>
  <div class="agr"><b>개인정보 제3자 제공 동의 (필수)</b>· 받는 곳: 면접을 제안하고 학원이 확정한 업체<br>· 항목: 이름, 연락처, 성별, 생년월일, 수강 과정, 희망 연봉, 자기소개<br>· 목적: 채용 면접 연락<br>· 보관: 채용 절차가 끝날 때까지 (최대 1년)<br>· 동의하지 않을 수 있고, 그러면 이력 등록이 안 돼요.</div>
  <label class="ck"><input type="checkbox" id="rsA">위 내용을 읽고 동의해요</label>
- <p class="er" id="rsE"></p><button type="button" class="go" data-rsgo="1">${D.rs?"고친 내용 저장":"이력 등록하기"}</button>${D.rs?`<button type="button" class="go g" data-rscx="1">취소</button>`:""}<p class="nt">등록 후 언제든 '이력 내리기'로 숨길 수 있어요.</p>`}
+ <p class="er" id="rsE"></p><button type="button" class="go" data-rsgo="1">${D.rs?"고친 내용 저장":"이력 등록하기"}</button><button type="button" class="go g" data-rscx="1">${D.rs?"취소":"접기"}</button><p class="nt">등록 후 언제든 '이력 내리기'로 숨길 수 있어요.</p>`}
  function viewHTML(){const r=D.rs,on=r.st==="공개";return `<h4>📄 내 이력</h4><p class="sb">${on?"<span class='tg'>인재 찾기에 공개 중</span>업체가 보고 면접 제안을 보낼 수 있어요.":"<span class='tg k'>내려 둠</span>지금은 업체에 보이지 않아요."}</p>
  <div class="row"><span>성별 · 생년월일</span><b>${E(r.sex)} · ${E(r.birth)}</b></div><div class="row"><span>수강 과정</span><b>${E(r.crs)}</b></div><div class="row"><span>수강 예상 종료일</span><b>${E(r.end||"-")}</b></div><div class="row"><span>희망 연봉</span><b>${E(r.pay||"-")}</b></div><div class="intro">${E(r.intro)}</div>
  <div class="bt2"><button type="button" class="go g" data-rsed="1">고치기</button><button type="button" class="go ${on?"g":"y"}" data-rsoo="${on?0:1}">${on?"이력 내리기":"다시 올리기"}</button></div><p class="er" id="rsE"></p>`}
  function draw(){const old=document.getElementById("rsC");if(!D||!(D.can||D.rs||(D.of&&D.of.length))){if(old)old.remove();return}
   const box=document.getElementById("mine");if(!box)return;let c=old;if(!c){c=document.createElement("div");c.id="rsC";c.className="rsC"}
   const job=/취업/.test((D.pre&&D.pre.crs)||(D.rs&&D.rs.crs)||"");
-  let h;if(!D.can&&!D.rs)h="";else if(D.rs&&!edit)h=viewHTML();else if(!D.rs&&!job&&!edit)h=`<details data-rsopen="1"><summary>💼 취업도 생각 중이라면 · 내 이력 등록<small>등록하면 업체가 보고 면접 제안을 보낼 수 있어요</small></summary></details>`;else h=formHTML();
+  let h;if(!D.can&&!D.rs)h="";else if(D.rs&&!edit)h=viewHTML();else if(!D.rs&&!edit)h=`<details data-rsopen="1"><summary>${job?"📄 내 이력 등록 ›":"💼 취업도 생각 중이라면 · 내 이력 등록 ›"}<small>등록하면 업체가 보고 면접 제안을 보낼 수 있어요</small></summary></details>`;else h=formHTML();
   c.innerHTML=h+ofHTML();
   const sj=box.querySelector("#stu-job:not(.pvx)")||(D.demo?box.querySelector("#stu-job.pvx"):null),ref=box.querySelector(":scope>.refer");
   if(D.demo&&!sj){c.remove();return}

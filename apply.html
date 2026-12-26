@@ -66,7 +66,7 @@ function draw(){const c=calc(),ch=(a,v)=>a.includes(v)?' class="on"':"";
  <div class="fin"><b>최종 수강료</b><strong>${won(c.fin)}</strong></div></div>
  ${D.todayOn?`<p style="font-size:12.5px;color:#7a6555;margin:6px 2px 0">당일 등록 할인은 결제 방법에 따라 달라져요. (이체 20% · 카드 10%)</p>`:""}</div>`}
  <div class="box"><h2>기본 정보</h2>
- <div class="row2"><div><label for="fName">이름</label><input id="fName" value="${esc(F.name)}" autocomplete="name"></div><div><label for="fBirth">생년월일</label><input id="fBirth" value="${esc(F.birth)}" inputmode="numeric" placeholder="예: 20090315"></div></div>
+ <div class="row2"><div><label for="fName">이름</label><input id="fName" value="${esc(F.name)}" autocomplete="name"></div><div><label for="fBirth">생년월일 <small style="font-weight:500;color:#9a8575">8자리</small></label><input id="fBirth" value="${esc(F.birth)}" inputmode="numeric"></div></div>
  <label for="fTel">연락처</label><input id="fTel" value="${esc(F.tel)}" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
  <label for="fGuard">보호자 연락처 <small>(학생일 때)</small></label><input id="fGuard" value="${esc(F.guard)}" inputmode="tel"></div>
  <div class="box"><h2>수업 희망</h2>

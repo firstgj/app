@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a1810">
+<title>인재 찾기 · 퍼스트바리스타제과제빵학원 광주점</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a1810}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 70px}
+.back{display:inline-block;margin-bottom:8px;color:#7a6555;text-decoration:none;font-size:14px}
+.hero{background:#2a1810;color:#fff;border-radius:20px;padding:18px 16px;margin-bottom:12px}
+.hero small{color:#f9c53a;font-weight:800;font-size:12.5px}
+.hero h1{font-size:21px;margin:4px 0 6px}
+.hero p{margin:0;font-size:13.5px;line-height:1.6;color:#e8dccd}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.steps div{background:rgba(255,255,255,.09);border-radius:12px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.4}
+.steps b{display:block;color:#f9c53a;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.tabs button{border:1.5px solid #e6d8c6;background:#fff;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;color:#5a4636;cursor:pointer}
+.tabs button.on{background:#2a1810;color:#fff;border-color:#2a1810}
+.cnt{font-size:13px;color:#7a6555;margin:0 0 8px}
+.it{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;border:1.5px solid #e6d8c6}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd b{font-size:16.5px}
+.pill{font-size:12px;font-weight:900;padding:3px 9px;border-radius:99px;background:#e3f2e8;color:#1d6b3a;white-space:nowrap}
+.pill.w{background:#fff3d4;color:#8a5a00}.pill.n{background:#f3ebe1;color:#7a6555}
+.meta{font-size:13px;color:#7a6555;margin-top:4px;line-height:1.55}
+.pay{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;background:#f6f1ea;border-radius:8px;padding:3px 8px}
+.intro{font-size:14px;line-height:1.6;color:#4a3a2e;margin:8px 0 0;white-space:pre-wrap}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:900;font-size:14.5px;cursor:pointer;background:#2a1810;color:#fff;margin-top:10px;text-align:center;text-decoration:none}
+.btn.y{background:#f9c53a;color:#2a1810}.btn.g{background:#f3ebe1;color:#2a1810}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.empty{background:#fff;border-radius:16px;padding:22px 16px;text-align:center;color:#7a6555;font-size:14px;line-height:1.6;border:1.5px dashed #e0d0bc}
+.sh{position:fixed;inset:0;background:rgba(20,10,5,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sh>div{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px 26px;max-height:92vh;overflow:auto}
+.sh h3{margin:0 0 4px;font-size:18px}
+.sh p.s{margin:0 0 8px;font-size:13px;color:#7a6555;line-height:1.55}
+.sh label{display:block;font-size:13px;font-weight:800;margin:10px 0 4px}
+.sh input,.sh textarea{width:100%;border:1.5px solid #e6d8c6;border-radius:11px;padding:10px 11px;font:inherit;font-size:15px;background:#fffdf9}
+.sh textarea{min-height:76px}
+.er{color:#c0392b;font-size:13px;font-weight:700;min-height:18px;margin:6px 0 0}
+.box{background:#f4faf6;border:1.5px solid #cfe6d7;border-radius:14px;padding:12px;margin-top:10px;font-size:14px;line-height:1.6}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid #f1e8de}
+.row span{color:#8a7768;flex:none}.row b{text-align:right;font-weight:700}
+.note{font-size:12px;color:#9a8575;line-height:1.6;margin-top:14px}
+.row a,.box a{color:#1d6b3a;font-weight:800}
+.foot{font-size:12px;color:#9a8575;text-align:center;margin-top:20px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="cnt">불러오는 중…</p></div>
+<script>
+/* 인재 찾기 (2026-12-26 원장님): 업체는 성별·나이·과정·희망 연봉·자기소개만 보고 면접 제안 → 원장님 확정 후 서로 정보 전달
+   ?o=코드 : 업체가 보낸 제안 결과 보기 / ?adm=1 : 원장님 면접 제안 확인 */
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+const $=s=>document.querySelector(s),E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const post=o=>fetch(API,{method:"POST",body:JSON.stringify(Object.assign({t:Date.now()},o))}).then(r=>r.json());
+const Q=new URLSearchParams(location.search),LS=k=>{try{return localStorage.getItem(k)||""}catch(_){return""}};
+const APP=$("#app"),FOOT=`<p class="foot">퍼스트바리스타제과제빵학원 광주점 · 062-714-2605<br>광주시 서구 상무중앙로 43 BYC빌딩 6층</p>`;
+const crsShort=c=>String(c||"").replace(/\s*\(.*?\)/g,"");
+
+/* ---------- 업체용 목록 ---------- */
+let LIST=[],TAB="all";
+function hero(){return `<a class="back" href="./#job">‹ 학원 홈</a><div class="hero"><small>업체 · 매장 사장님용</small><h1>🤝 우리 학원 인재 찾기</h1><p>현재 퍼스트 광주점에서 배우고 있는 수강생이에요.<br>마음에 드는 분께 <b>면접 제안</b>을 보내 주시면, 학원에서 확인한 뒤 서로 연락처를 전해 드려요.</p><div class="steps"><div><b>①</b>수강생 보기</div><div><b>②</b>면접 제안</div><div><b>③</b>학원 확인 후<br>연락처 전달</div></div></div>`}
+function drawList(){const L=LIST.filter(x=>TAB==="all"||(TAB==="bar"?x.bar:!x.bar));
+ APP.innerHTML=hero()+`<div class="tabs"><button data-t="all"${TAB==="all"?' class="on"':""}>전체</button><button data-t="bake"${TAB==="bake"?' class="on"':""}>제과·제빵</button><button data-t="bar"${TAB==="bar"?' class="on"':""}>바리스타</button></div><p class="cnt">구직 중인 수강생 ${L.length}명</p>`+
+ (L.length?L.map(x=>`<div class="it"><div class="hd"><b>${E(x.sex)} · ${x.age?E(x.age)+"세":"나이 비공개"}</b><span class="pill">구직 중</span></div><div class="meta">${E(crsShort(x.crs))}${x.end?" · "+E(x.end)+" 수료 예정":""}</div>${x.pay?`<span class="pay">희망 연봉 ${E(x.pay)}</span>`:""}<p class="intro">${E(x.intro)}</p><button class="btn y" data-of="${E(x.id)}">면접 제안 보내기</button></div>`).join(""):`<div class="empty">지금은 구직 중인 수강생이 없어요.<br>새 수강생이 이력을 올리면 이곳에 보여요.<br><br>직원이 급하시면 <a href="tel:0627142605">062-714-2605</a>로 문의해 주세요.</div>`)+
+ `<p class="note">· 이름·연락처는 학원이 제안을 확인한 뒤에만 전해 드려요.<br>· 수강생은 개인정보 제공에 동의하고 직접 이력을 올렸어요.<br>· 받은 정보는 채용 연락에만 써 주세요.</p>`+FOOT}
+async function loadList(){try{const j=await post({a:"rspub"});LIST=(j&&j.list)||[]}catch(_){LIST=[]}drawList()}
+function offerSheet(id){const x=LIST.find(y=>y.id===id);if(!x)return;const w=document.createElement("div");w.className="sh";
+ w.innerHTML=`<div><h3>면접 제안 보내기</h3><p class="s">${E(x.sex)} · ${x.age?E(x.age)+"세":""} · ${E(crsShort(x.crs))}<br>학원에서 확인한 뒤, 확정되면 수강생 연락처를 전해 드려요.</p>
+ <label>업체(매장) 이름</label><input id="oCo" maxlength="60" placeholder="예: ○○베이커리 상무점">
+ <div class="two"><div><label>담당자</label><input id="oMg" maxlength="30" placeholder="예: 홍길동 점장"></div><div><label>연락처</label><input id="oTl" inputmode="tel" maxlength="16" placeholder="010-0000-0000"></div></div>
+ <label>업종 · 지역</label><input id="oCt" maxlength="60" placeholder="예: 베이커리 카페 · 광주 서구">
+ <label>근무 조건</label><textarea id="oCd" maxlength="200" placeholder="예: 주 5일 09~18시 · 월 230만 원 · 제빵 보조"></textarea>
+ <p class="er" id="oEr"></p><button class="btn" id="oGo">제안 보내기</button><button class="btn g" id="oCx">닫기</button></div>`;
+ document.body.appendChild(w);w.onclick=e=>{if(e.target===w||e.target.id==="oCx")w.remove()};
+ $("#oGo").onclick=async()=>{const b=$("#oGo"),er=$("#oEr"),v=k=>$(k).value.trim();const o={a:"rsofr",id,co:v("#oCo"),mgr:v("#oMg"),mtel:v("#oTl"),cat:v("#oCt"),cond:v("#oCd")};
+  if(!o.co||!o.mgr||o.mtel.replace(/\D/g,"").length<9||!o.cat||!o.cond){er.textContent="모든 칸을 채워 주세요.";return}
+  b.disabled=true;b.textContent="보내는 중…";try{const j=await post(o);if(j&&j.ok){const u=location.origin+location.pathname+"?o="+j.code;try{localStorage.setItem("gjofr_"+j.code,o.co)}catch(_){}
+   w.firstElementChild.innerHTML=`<h3>✅ 제안을 보냈어요</h3><p class="s">학원에서 확인한 뒤 결과를 알려 드려요. 아래 주소로 언제든 결과를 볼 수 있어요. 꼭 저장해 두세요.</p><div class="box" style="word-break:break-all">${E(u)}</div><button class="btn y" id="oCp">주소 복사하기</button><a class="btn g" href="${E(u)}">결과 보기</a><button class="btn g" id="oCx">닫기</button>`;
+   $("#oCp").onclick=()=>{try{navigator.clipboard.writeText(u);$("#oCp").textContent="복사했어요"}catch(_){}}}
+  else{er.textContent=(j&&j.msg)||"보내지 못했어요. 다시 눌러 주세요.";b.disabled=false;b.textContent="다시 보내기"}}catch(_){er.textContent="인터넷 연결을 확인해 주세요.";b.disabled=false;b.textContent="다시 보내기"}}}
+
+/* ---------- 업체: 제안 결과 ---------- */
+async function loadOffer(c){let j=null;try{j=await post({a:"rsofv",o:c})}catch(_){}
+ if(!j||!j.ok){APP.innerHTML=hero()+`<div class="empty">제안을 찾지 못했어요. 주소를 다시 확인해 주세요.</div>`+FOOT;return}
+ let h=`<a class="back" href="talent.html">‹ 인재 찾기</a><div class="it"><div class="hd"><b>${E(j.co)}의 면접 제안</b><span class="pill ${j.st==="확정"?"":j.st==="거절"?"n":"w"}">${E(j.st)}</span></div><div class="meta">보낸 시각 ${E(j.at)}</div>`;
+ if(j.st==="확인 대기")h+=`<p class="intro">학원에서 확인하고 있어요. 확정되면 이 화면에 수강생 정보가 보여요.</p>`;
+ else if(j.st==="거절")h+=`<p class="intro">이번에는 연결이 어려워요. 다른 수강생께 제안해 보세요.</p><a class="btn y" href="talent.html">다른 수강생 보기</a>`;
+ else if(j.stu){const s=j.stu;h+=`<div class="box"><b style="display:block;font-size:16px;margin-bottom:4px">${E(s.name)}</b><div class="row"><span>연락처</span><b><a href="tel:${E(String(s.tel).replace(/\D/g,""))}">${E(s.tel)}</a></b></div><div class="row"><span>성별 · 생년월일</span><b>${E(s.sex)} · ${E(s.birth)}</b></div><div class="row"><span>수강 과정</span><b>${E(crsShort(s.crs))}</b></div><div class="row"><span>수료 예정</span><b>${E(s.end||"-")}</b></div><div class="row" style="border:0"><span>희망 연봉</span><b>${E(s.pay||"-")}</b></div><p class="intro">${E(s.intro)}</p></div><a class="btn y" href="tel:${E(String(s.tel).replace(/\D/g,""))}">📞 전화하기</a><p class="note">· 수강생에게도 업체 정보를 전해 드렸어요.<br>· 받은 정보는 채용 연락에만 써 주세요.</p>`}
+ APP.innerHTML=h+`</div>`+FOOT}
+
+/* ---------- 원장님: 면접 제안 확인 ---------- */
+let AD=null,AT="wait";
+async function loadAdm(){const k=LS("gjat");if(!k||LS("gjadm")!=="1"){APP.innerHTML=`<a class="back" href="./">‹ 홈</a><div class="empty">관리자 로그인 후 볼 수 있어요.</div>`;return}
+ try{AD=await post({a:"rsadm",k})}catch(_){AD=null}if(!AD||!AD.ok){APP.innerHTML=`<a class="back" href="./">‹ 홈</a><div class="empty">불러오지 못했어요. ${AD&&AD.auth===false?"관리자 로그인을 다시 해 주세요.":"잠시 후 다시 열어 주세요."}</div>`;return}drawAdm()}
+function smsU(tel,body){return "sms:"+String(tel).replace(/\D/g,"")+"?body="+encodeURIComponent(body)}
+function drawAdm(){const L=AD.list.filter(x=>AT==="all"||(AT==="wait"?x.st==="확인 대기":x.st===(AT==="ok"?"확정":"거절")));
+ APP.innerHTML=`<a class="back" href="./">‹ 홈</a><h2 style="margin:2px 0 4px;font-size:20px">🤝 면접 제안 확인</h2><p class="cnt">공개 중인 이력 ${AD.nrs}명 · <a href="talent.html" style="color:#7a6555">업체 화면 보기</a></p>
+ <div class="tabs">${[["wait","확인 대기 "+AD.wait],["ok","확정"],["no","거절"],["all","전체"]].map(([k,t])=>`<button data-at="${k}"${AT===k?' class="on"':""}>${t}</button>`).join("")}</div>`+
+ (L.length?L.map(x=>{const stuMsg=`퍼스트바리스타제과제빵학원 / 김종윤 원장입니다.\n\n${x.n}님께 면접 제안이 왔어요.\n· 업체: ${x.co}\n· 담당자: ${x.mgr} ${x.mtel}\n· 업종·지역: ${x.cat}\n· 근무 조건: ${x.cond}\n\n업체에서 곧 연락드릴 거예요. 궁금한 점은 편하게 물어봐 주세요.\nhttps://firstgj.kr`,
+  coMsg=`퍼스트바리스타제과제빵학원 / 김종윤 원장입니다.\n\n보내 주신 면접 제안이 확정됐어요.\n아래 주소에서 수강생 정보를 확인하고 연락해 주세요.\nhttps://firstgj.kr/talent.html?o=${x.code}\n\n좋은 인연이 되길 바랍니다.\nhttps://firstgj.kr`;
+  return `<div class="it"><div class="hd"><b>${E(x.co)} → ${E(x.n)}</b><span class="pill ${x.st==="확정"?"":x.st==="거절"?"n":"w"}">${E(x.st)}</span></div><div class="meta">${E(x.at)} · ${E(x.sex)} ${x.age?E(x.age)+"세":""} · ${E(crsShort(x.crs))}</div>
+  <div class="box" style="background:#fffdf9;border-color:#efe4d6"><div class="row"><span>담당자</span><b>${E(x.mgr)} · <a href="tel:${E(String(x.mtel).replace(/\D/g,""))}">${E(x.mtel)}</a></b></div><div class="row"><span>업종·지역</span><b>${E(x.cat)}</b></div><div class="row" style="border:0"><span>근무 조건</span><b>${E(x.cond)}</b></div></div>
+  ${x.st==="확인 대기"?`<div class="two"><button class="btn" data-act="ok" data-id="${E(x.id)}">확정</button><button class="btn g" data-act="no" data-id="${E(x.id)}">거절</button></div>`:""}
+  ${x.st==="확정"?`<div class="two"><a class="btn y" href="${E(smsU(x.tel,stuMsg))}">수강생에게 문자</a><a class="btn y" href="${E(smsU(x.mtel,coMsg))}">업체에 문자</a></div>`:""}</div>`}).join(""):`<div class="empty">${AT==="wait"?"확인할 면접 제안이 없어요.":"해당하는 제안이 없어요."}</div>`)}
+
+document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.t){TAB=t.dataset.t;drawList()}
+ else if(t.dataset.of)offerSheet(t.dataset.of);
+ else if(t.dataset.at){AT=t.dataset.at;drawAdm()}
+ else if(t.dataset.act){const ok=t.dataset.act==="ok";if(!confirm(ok?"확정할까요? 업체 결과 화면에 수강생 이름·연락처가 보이고, 수강생 앱에도 업체 정보가 보여요.":"거절할까요?"))return;
+  t.disabled=true;try{const j=await post({a:"rsact",k:LS("gjat"),id:t.dataset.id,act:t.dataset.act});if(j&&j.ok){await loadAdm();if(ok)alert("확정했어요. '수강생에게 문자' · '업체에 문자' 버튼으로 안내해 주세요.")}else{alert((j&&j.msg)||"처리하지 못했어요.");t.disabled=false}}catch(_){alert("인터넷 연결을 확인해 주세요.");t.disabled=false}}});
+if(Q.get("o"))loadOffer(Q.get("o"));else if(Q.get("adm"))loadAdm();else loadList();
+</script>
+</body>
+</html>

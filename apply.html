@@ -70,7 +70,7 @@ function draw(){const c=calc(),ch=(a,v)=>a.includes(v)?' class="on"':"";
  <label for="fTel">연락처</label><input id="fTel" value="${esc(F.tel)}" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
  <label for="fGuard">보호자 연락처 <small>(학생일 때)</small></label><input id="fGuard" value="${esc(F.guard)}" inputmode="tel"></div>
  <div class="box"><h2>수업 희망</h2>
- <label>희망 요일</label><div class="chips">${["월화","목금","토일"].map(d=>`<button type="button" data-d="${d}"${ch(F.days,d)}>${d}</button>`).join("")}</div>
+ <label>희망 요일</label><div class="chips">${(/기능사/.test(D.cname||"")?["월화수","월화","목금","토일"]:["월화","목금","토일"]).map(d=>`<button type="button" data-d="${d}"${ch(F.days,d)}>${d}</button>`).join("")}</div>
  <label>희망 시간대</label><div class="chips">${["오전","오후","저녁"].map(d=>`<button type="button" data-h="${d}"${ch(F.times,d)}>${d}</button>`).join("")}</div>
  <label>학원을 알게 된 경로</label><div class="chips">${CH.map(([l,v])=>`<button type="button" data-c="${v}"${F.ch===v?' class="on"':""}>${l}</button>`).join("")}</div></div>
  ${D.app?appBox():""}

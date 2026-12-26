@@ -1444,7 +1444,7 @@ async function rgTf(a){rgSave();const tel=String(RG.tel||"").replace(/\D/g,"");i
   RG.tf=null;RG.mx=true;await rgTdq();try{toast("무료 체험 혜택을 사용했어요 · 오늘 등록 시 최대 할인 적용")}catch(_){}}
  catch(e){if(b){b.disabled=false;b.textContent=a==="tfq"?"🎁 무료 체험 혜택 확인":"혜택 사용하고 최대 할인 적용"}rgErr(e&&e.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":(e&&e.msg)||"확인하지 못했어요. 다시 눌러 주세요.")}}
 async function rgTdq(){rgSave();const tel=String(RG.tel||"").replace(/\D/g,"");if(tel.length!==11)return rgErr("휴대폰 번호 11자리를 확인해 주세요.");const b=document.querySelector('#regBx [data-rg="tdq"]');if(b){b.disabled=true;b.textContent="확인하는 중…"}
- try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"tdq",k:LS("gjat"),sp:LS("gjstaffp"),p:tel})}).then(r=>r.json());if(!j.ok)throw j;if(!RG)return;RG.tdx={el:!!j.el,p:tel};rgDraw()}
+ try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"tdq",k:LS("gjat"),sp:LS("gjstaffp"),p:tel})}).then(r=>r.json());if(!j.ok)throw j;if(!RG)return;RG.tdx={el:!!j.el,p:tel,tf:j.tf||""};if(RG.tdx.tf)RG.mx=true;rgDraw()}
  catch(e){if(b){b.disabled=false;b.textContent="확인"}rgErr(e&&e.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":(e&&e.msg)||"확인하지 못했어요. 다시 눌러 주세요.")}}
 function rgClose(){document.getElementById("regSheet").classList.remove("on");RG=null}
 function rgSave(){if(!RG||RG.step!==1)return;const g=(id,v)=>{const e=document.getElementById(id);return e?e.value:v};RG.name=g("rgName",RG.name);RG.birth=g("rgBirth",RG.birth);RG.tel=g("rgTel",RG.tel);RG.guard=g("rgGuard",RG.guard);RG.extra=g("rgExtra",RG.extra)}
@@ -1454,7 +1454,7 @@ function rgDraw(){const b=document.getElementById("regBx"),c=rgCalc(),items=rgIt
 <label class="lb" for="rgName">이름</label><input class="in" id="rgName" value="${esc(RG.name)}" autocomplete="off">
 <label class="lb" for="rgTel">연락처</label><input class="in" id="rgTel" value="${esc(RG.tel)}" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
 <p class="err" id="rgErr"></p><button type="button" class="bb" data-rg="tdq">확인</button><p style="font-size:12.5px;color:var(--sub);margin:8px 2px 0">연락처를 확인한 뒤 수강 과정과 수강료가 나와요.</p>`;return}
- if(RG.step===1){const tdN=stfOn()||!RG.tdx?"":RG.tdx.el?`<div class="tdqg2">🎁 <b>최대 할인 적용 가능</b> · 오늘 등록 기준<button type="button" class="mxb${RG.mx!==false?" on":""}" data-rg="mx">${RG.mx!==false?"✓ 오늘 등록 시 최대 할인가 적용 중":"오늘 등록 시 최대 할인가 적용하기"}</button></div>`:`<div class="tdqn2"><b>최대 할인 적용 불가</b>최대 할인 혜택 기간이 경과되었습니다.${rgTfH()}</div>`;b.innerHTML=`<h4>📝 입학원서</h4><p>등록생이 직접 작성해 주세요.</p>${stp}${tdN}
+ if(RG.step===1){const tdN=stfOn()||!RG.tdx?"":RG.tdx.el&&RG.tdx.tf?`<div class="tdqg2">🎁 <b>${esc(RG.tdx.tf.slice(5).replace("-","/"))} 기준으로 최대 등록 혜택이 적용되었습니다.</b><small style="display:block;font-weight:500;margin-top:2px">무료 체험 혜택 사용 · 오늘 등록할 때만</small></div>`:RG.tdx.el?`<div class="tdqg2">🎁 <b>최대 할인 적용 가능</b> · 오늘 등록 기준<button type="button" class="mxb${RG.mx!==false?" on":""}" data-rg="mx">${RG.mx!==false?"✓ 오늘 등록 시 최대 할인가 적용 중":"오늘 등록 시 최대 할인가 적용하기"}</button></div>`:`<div class="tdqn2"><b>최대 할인 적용 불가</b>최대 할인 혜택 기간이 경과되었습니다.${rgTfH()}</div>`;b.innerHTML=`<h4>📝 입학원서</h4><p>등록생이 직접 작성해 주세요.</p>${stp}${tdN}
 <div class="row2"><div><label class="lb" for="rgName">이름</label><input class="in" id="rgName" value="${esc(RG.name)}" autocomplete="off"></div><div><label class="lb" for="rgBirth">생년월일 <small style="font-weight:500;color:var(--sub)">8자리</small></label><input class="in" id="rgBirth" value="${esc(RG.birth)}" inputmode="numeric" autocomplete="off"></div></div>
 <label class="lb" for="rgTel">연락처</label><input class="in" id="rgTel" value="${esc(RG.tel)}" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
 <label class="lb" for="rgGuard">보호자 연락처 <small style="font-weight:500;color:var(--sub)">(학생일 때)</small></label><input class="in" id="rgGuard" value="${esc(RG.guard)}" inputmode="tel" autocomplete="off">
@@ -2273,7 +2273,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v572";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v573";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

@@ -55,7 +55,7 @@ body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a
 <body>
 <div class="wrap" id="app"><p class="cnt">불러오는 중…</p></div>
 <script>
-/* 인재 찾기 (2026-12-26 원장님): 업체는 성별·나이·과정·희망 연봉·자기소개만 보고 면접 제안 → 원장님 확정 후 서로 정보 전달
+/* 인재 찾기 (2026-12-26 원장님): 업체는 성별·나이·과정·희망 급여·자기소개만 보고 면접 제안 → 원장님 확정 후 서로 정보 전달
    ?o=코드 : 업체가 보낸 제안 결과 보기 / ?adm=1 : 원장님 면접 제안 확인 */
 const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
 const $=s=>document.querySelector(s),E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -69,7 +69,7 @@ let LIST=[],TAB="all";
 function hero(){return `<a class="back" href="./#job">‹ 학원 홈</a><div class="hero"><small>업체 · 매장 사장님용</small><h1>🤝 우리 학원 인재 찾기</h1><p>현재 퍼스트 광주점에서 배우고 있는 수강생이에요.<br>마음에 드는 분께 <b>면접 제안</b>을 보내 주시면, 학원에서 확인한 뒤 서로 연락처를 전해 드려요.</p><div class="steps"><div><b>①</b>수강생 보기</div><div><b>②</b>면접 제안</div><div><b>③</b>학원 확인 후<br>연락처 전달</div></div></div>`}
 function drawList(){const L=LIST.filter(x=>TAB==="all"||(TAB==="bar"?x.bar:!x.bar));
  APP.innerHTML=hero()+`<div class="tabs"><button data-t="all"${TAB==="all"?' class="on"':""}>전체</button><button data-t="bake"${TAB==="bake"?' class="on"':""}>제과·제빵</button><button data-t="bar"${TAB==="bar"?' class="on"':""}>바리스타</button></div><p class="cnt">구직 중인 수강생 ${L.length}명</p>`+alBtn()+
- (L.length?L.map(x=>`<div class="it"><div class="hd"><b>${E(x.sex)} · ${x.age?E(x.age)+"세":"나이 비공개"}</b><span class="pill">구직 중</span></div><div class="meta">${E(crsShort(x.crs))}${x.end?" · "+E(x.end)+" 수료 예정":""}</div>${x.pay?`<span class="pay">희망 연봉 ${E(x.pay)}</span>`:""}<p class="intro">${E(x.intro)}</p><button class="btn y" data-of="${E(x.id)}">면접 제안 보내기</button></div>`).join(""):`<div class="empty">지금은 구직 희망자가 모두 취업한 상태입니다.<br>구직 희망자 이력서 등록 시 이곳에 보여요.<br>알림 설정 하시면 이력서 등록 시 바로 확인하실 수 있습니다.<br><br>직원이 급하시면 <a href="tel:0627142605">062-714-2605</a>로 문의해 주세요.</div>`)+
+ (L.length?L.map(x=>`<div class="it"><div class="hd"><b>${E(x.sex)} · ${x.age?E(x.age)+"세":"나이 비공개"}</b><span class="pill">구직 중</span></div><div class="meta">${E(crsShort(x.crs))}${x.end?" · "+E(x.end)+" 수료 예정":""}</div>${x.pay?`<span class="pay">희망 급여 ${E(x.pay)}</span>`:""}<p class="intro">${E(x.intro)}</p><button class="btn y" data-of="${E(x.id)}">면접 제안 보내기</button></div>`).join(""):`<div class="empty">지금은 구직 희망자가 모두 취업한 상태입니다.<br>구직 희망자 이력서 등록 시 이곳에 보여요.<br>알림 설정 하시면 이력서 등록 시 바로 확인하실 수 있습니다.<br><br>직원이 급하시면 <a href="tel:0627142605">062-714-2605</a>로 문의해 주세요.</div>`)+
  `<p class="note">· 이름·연락처는 학원이 제안을 확인한 뒤에만 전해 드려요.<br>· 수강생은 개인정보 제공에 동의하고 직접 이력을 올렸어요.<br>· 받은 정보는 채용 연락에만 써 주세요.</p>`+FOOT}
 async function loadList(){try{const j=await post({a:"rspub"});LIST=(j&&j.list)||[]}catch(_){LIST=[]}drawList()}
 function offerSheet(id){const x=LIST.find(y=>y.id===id);if(!x)return;const w=document.createElement("div");w.className="sh";
@@ -124,7 +124,7 @@ async function loadOffer(c){let j=null;try{j=await post({a:"rsofv",o:c})}catch(_
  let h=`<a class="back" href="talent.html">‹ 인재 찾기</a><div class="it"><div class="hd"><b>${E(j.co)}의 면접 제안</b><span class="pill ${j.st==="확정"?"":j.st==="거절"?"n":"w"}">${E(j.st)}</span></div><div class="meta">보낸 시각 ${E(j.at)}</div>`;
  if(j.st==="확인 대기")h+=`<p class="intro">학원에서 확인하고 있어요. 확정되면 이 화면에 수강생 정보가 보여요.</p>`;
  else if(j.st==="거절")h+=`<p class="intro">이번에는 연결이 어려워요. 다른 수강생께 제안해 보세요.</p><a class="btn y" href="talent.html">다른 수강생 보기</a>`;
- else if(j.stu){const s=j.stu;h+=`<div class="box"><b style="display:block;font-size:16px;margin-bottom:4px">${E(s.name)}</b><div class="row"><span>연락처</span><b><a href="tel:${E(String(s.tel).replace(/\D/g,""))}">${E(s.tel)}</a></b></div><div class="row"><span>성별 · 생년월일</span><b>${E(s.sex)} · ${E(s.birth)}</b></div><div class="row"><span>수강 과정</span><b>${E(crsShort(s.crs))}</b></div><div class="row"><span>수료 예정</span><b>${E(s.end||"-")}</b></div><div class="row" style="border:0"><span>희망 연봉</span><b>${E(s.pay||"-")}</b></div><p class="intro">${E(s.intro)}</p></div><a class="btn y" href="tel:${E(String(s.tel).replace(/\D/g,""))}">📞 전화하기</a><p class="note">· 수강생에게도 업체 정보를 전해 드렸어요.<br>· 받은 정보는 채용 연락에만 써 주세요.</p>`}
+ else if(j.stu){const s=j.stu;h+=`<div class="box"><b style="display:block;font-size:16px;margin-bottom:4px">${E(s.name)}</b><div class="row"><span>연락처</span><b><a href="tel:${E(String(s.tel).replace(/\D/g,""))}">${E(s.tel)}</a></b></div><div class="row"><span>성별 · 생년월일</span><b>${E(s.sex)} · ${E(s.birth)}</b></div><div class="row"><span>수강 과정</span><b>${E(crsShort(s.crs))}</b></div><div class="row"><span>수료 예정</span><b>${E(s.end||"-")}</b></div><div class="row" style="border:0"><span>희망 급여</span><b>${E(s.pay||"-")}</b></div><p class="intro">${E(s.intro)}</p></div><a class="btn y" href="tel:${E(String(s.tel).replace(/\D/g,""))}">📞 전화하기</a><p class="note">· 수강생에게도 업체 정보를 전해 드렸어요.<br>· 받은 정보는 채용 연락에만 써 주세요.</p>`}
  APP.innerHTML=h+`</div>`+FOOT}
 
 /* ---------- 원장님: 면접 제안 확인 ---------- */

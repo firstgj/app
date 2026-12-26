@@ -48,6 +48,7 @@ body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a
 .row span{color:#8a7768;flex:none}.row b{text-align:right;font-weight:700}
 .note{font-size:12px;color:#9a8575;line-height:1.6;margin-top:14px}
 .row a,.box a{color:#1d6b3a;font-weight:800}
+.alb{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #f3c56b;border-radius:16px;padding:12px 14px;margin:0 0 12px;cursor:pointer;width:100%;font:inherit;text-align:left;color:#2a1810}.alb i{font-style:normal;font-size:22px}.alb b{display:block;font-size:15px}.alb small{display:block;font-size:12.5px;color:#7a6555;margin-top:1px}.alb.on{border-color:#cfe6d7;background:#f4faf6}.seg{display:flex;gap:6px}.seg button{flex:1;border:1.5px solid #e6d8c6;background:#fff;border-radius:11px;padding:10px 4px;font:inherit;font-weight:800;font-size:14px;color:#2a1810}.seg button.on{background:#2a1810;color:#fff;border-color:#2a1810}
 .foot{font-size:12px;color:#9a8575;text-align:center;margin-top:20px;line-height:1.7}
 </style>
 </head>
@@ -67,7 +68,7 @@ const crsShort=c=>String(c||"").replace(/\s*\(.*?\)/g,"");
 let LIST=[],TAB="all";
 function hero(){return `<a class="back" href="./#job">‹ 학원 홈</a><div class="hero"><small>업체 · 매장 사장님용</small><h1>🤝 우리 학원 인재 찾기</h1><p>현재 퍼스트 광주점에서 배우고 있는 수강생이에요.<br>마음에 드는 분께 <b>면접 제안</b>을 보내 주시면, 학원에서 확인한 뒤 서로 연락처를 전해 드려요.</p><div class="steps"><div><b>①</b>수강생 보기</div><div><b>②</b>면접 제안</div><div><b>③</b>학원 확인 후<br>연락처 전달</div></div></div>`}
 function drawList(){const L=LIST.filter(x=>TAB==="all"||(TAB==="bar"?x.bar:!x.bar));
- APP.innerHTML=hero()+`<div class="tabs"><button data-t="all"${TAB==="all"?' class="on"':""}>전체</button><button data-t="bake"${TAB==="bake"?' class="on"':""}>제과·제빵</button><button data-t="bar"${TAB==="bar"?' class="on"':""}>바리스타</button></div><p class="cnt">구직 중인 수강생 ${L.length}명</p>`+
+ APP.innerHTML=hero()+`<div class="tabs"><button data-t="all"${TAB==="all"?' class="on"':""}>전체</button><button data-t="bake"${TAB==="bake"?' class="on"':""}>제과·제빵</button><button data-t="bar"${TAB==="bar"?' class="on"':""}>바리스타</button></div><p class="cnt">구직 중인 수강생 ${L.length}명</p>`+alBtn()+
  (L.length?L.map(x=>`<div class="it"><div class="hd"><b>${E(x.sex)} · ${x.age?E(x.age)+"세":"나이 비공개"}</b><span class="pill">구직 중</span></div><div class="meta">${E(crsShort(x.crs))}${x.end?" · "+E(x.end)+" 수료 예정":""}</div>${x.pay?`<span class="pay">희망 연봉 ${E(x.pay)}</span>`:""}<p class="intro">${E(x.intro)}</p><button class="btn y" data-of="${E(x.id)}">면접 제안 보내기</button></div>`).join(""):`<div class="empty">지금은 구직 희망자가 모두 취업한 상태입니다.<br>구직 희망자 이력서 등록 시 이곳에 보여요.<br>알림 설정 하시면 이력서 등록 시 바로 확인하실 수 있습니다.<br><br>직원이 급하시면 <a href="tel:0627142605">062-714-2605</a>로 문의해 주세요.</div>`)+
  `<p class="note">· 이름·연락처는 학원이 제안을 확인한 뒤에만 전해 드려요.<br>· 수강생은 개인정보 제공에 동의하고 직접 이력을 올렸어요.<br>· 받은 정보는 채용 연락에만 써 주세요.</p>`+FOOT}
 async function loadList(){try{const j=await post({a:"rspub"});LIST=(j&&j.list)||[]}catch(_){LIST=[]}drawList()}
@@ -85,6 +86,37 @@ function offerSheet(id){const x=LIST.find(y=>y.id===id);if(!x)return;const w=doc
    w.firstElementChild.innerHTML=`<h3>✅ 제안을 보냈어요</h3><p class="s">학원에서 확인한 뒤 결과를 알려 드려요. 아래 주소로 언제든 결과를 볼 수 있어요. 꼭 저장해 두세요.</p><div class="box" style="word-break:break-all">${E(u)}</div><button class="btn y" id="oCp">주소 복사하기</button><a class="btn g" href="${E(u)}">결과 보기</a><button class="btn g" id="oCx">닫기</button>`;
    $("#oCp").onclick=()=>{try{navigator.clipboard.writeText(u);$("#oCp").textContent="복사했어요"}catch(_){}}}
   else{er.textContent=(j&&j.msg)||"보내지 못했어요. 다시 눌러 주세요.";b.disabled=false;b.textContent="다시 보내기"}}catch(_){er.textContent="인터넷 연결을 확인해 주세요.";b.disabled=false;b.textContent="다시 보내기"}}}
+
+/* ---------- 업체: 새 이력 알림 받기 (2026-12-26) ---------- */
+const FN={all:"전체",bake:"제과·제빵",bar:"바리스타"};
+function alSt(){try{return JSON.parse(localStorage.getItem("gjtal")||"null")}catch(_){return null}}
+function alBtn(){const a=alSt();return a&&a.on?`<button class="alb on" data-al="1"><i>🔔</i><span><b>새 이력 알림 켜짐 · ${E(FN[a.f]||"전체")}</b><small>${E(a.co)} · 누르면 바꾸거나 끌 수 있어요</small></span></button>`:`<button class="alb" data-al="1"><i>🔔</i><span><b>새 이력 알림 받기</b><small>수강생이 이력을 올리면 휴대폰으로 바로 알려 드려요</small></span></button>`}
+let OSP=null;
+function osLoad(){if(OSP)return OSP;OSP=new Promise((ok,no)=>{if(!/firstgj\.kr$/.test(location.hostname)){no(new Error("host"));return}
+ window.OneSignalDeferred=window.OneSignalDeferred||[];const sc=document.createElement("script");sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";sc.defer=true;sc.onerror=()=>no(new Error("load"));document.head.appendChild(sc);
+ OneSignalDeferred.push(async O=>{try{await O.init({appId:"f8799b7c-809d-498d-9120-f021606d8cc7",serviceWorkerPath:"sw.js",serviceWorkerParam:{scope:"/"},notifyButton:{enable:false},autoResubscribe:true});ok(O)}catch(e){no(e)}})});return OSP}
+function alSheet(){const a=alSt()||{},w=document.createElement("div");let f=a.f||"all";w.className="sh";
+ w.innerHTML=`<div><h3>🔔 새 이력 알림 받기</h3><p class="s">수강생이 이력을 올리면 이 휴대폰으로 바로 알려 드려요. (밤 10시~아침 8시에 올라온 이력은 아침에 알려 드려요)</p>
+ <label>업체(매장) 이름</label><input id="aCo" maxlength="60" value="${E(a.co||"")}" placeholder="예: ○○베이커리 상무점">
+ <label>연락처 <small style="font-weight:600;color:#9a8575">선택</small></label><input id="aTl" inputmode="tel" maxlength="16" value="${E(a.tel||"")}" placeholder="010-0000-0000">
+ <label>받을 분야</label><div class="seg">${Object.keys(FN).map(k=>`<button type="button" data-af="${k}"${k===f?' class="on"':""}>${FN[k]}</button>`).join("")}</div>
+ <p class="er" id="aEr"></p><button class="btn y" id="aGo">${a.on?"알림 설정 저장":"알림 켜기"}</button>${a.on?`<button class="btn g" id="aOff">알림 끄기</button>`:""}<button class="btn g" id="aCx">닫기</button>
+ <p class="note">· 처음 켤 때 '알림 허용'을 눌러 주세요.<br>· 아이폰은 사파리에서 '홈 화면에 추가'한 뒤 그 아이콘으로 열어야 알림을 받을 수 있어요.</p></div>`;
+ document.body.appendChild(w);w.onclick=e=>{if(e.target===w||e.target.id==="aCx")w.remove();const b=e.target.closest("[data-af]");if(b){f=b.dataset.af;w.querySelectorAll("[data-af]").forEach(x=>x.classList.toggle("on",x===b))}};
+ const er=w.querySelector("#aEr");
+ w.querySelector("#aGo").onclick=async()=>{const b=w.querySelector("#aGo"),co=w.querySelector("#aCo").value.trim(),tel=w.querySelector("#aTl").value.trim();if(!co){er.textContent="업체(매장) 이름을 넣어 주세요.";return}
+  if(!("Notification" in window)){er.textContent="이 브라우저는 알림을 받을 수 없어요. 아이폰은 '홈 화면에 추가'한 뒤 그 아이콘으로 열어 주세요.";return}
+  b.disabled=true;b.textContent="설정하는 중…";try{const O=await osLoad();
+   if(Notification.permission!=="granted"){await O.Notifications.requestPermission()}
+   if(Notification.permission!=="granted"){throw new Error(Notification.permission==="denied"?"deny":"no")}
+   if(!O.User.PushSubscription.optedIn)await O.User.PushSubscription.optIn();
+   await O.User.addTags({talent:"1",tfield:f});
+   let sid="";for(let i=0;i<10&&!sid;i++){sid=O.User.PushSubscription.id||"";if(!sid)await new Promise(r=>setTimeout(r,400))}
+   const j=await post({a:"rssub",on:1,co,tel,f,sid});if(!j||!j.ok)throw new Error((j&&j.msg)||"save");
+   localStorage.setItem("gjtal",JSON.stringify({on:1,co,tel,f,sid}));w.remove();drawList();alert("알림을 켰어요. 새 이력이 올라오면 바로 알려 드릴게요.")}
+  catch(e){const m=String(e&&e.message||e);er.textContent=m==="deny"?"알림이 차단돼 있어요. 휴대폰 설정 → 브라우저(또는 앱) → 알림에서 허용해 주세요.":m==="host"?"firstgj.kr 홈페이지에서 열어 주세요.":m==="no"?"'알림 허용'을 눌러야 받을 수 있어요.":(/[가-힣]/.test(m)?m:"알림을 켜지 못했어요. 잠시 후 다시 눌러 주세요.");b.disabled=false;b.textContent="다시 시도"}};
+ const off=w.querySelector("#aOff");if(off)off.onclick=async()=>{off.disabled=true;try{const O=await osLoad();await O.User.addTags({talent:"0"})}catch(_){}
+  try{await post({a:"rssub",on:0,sid:a.sid||""})}catch(_){}localStorage.setItem("gjtal",JSON.stringify(Object.assign({},a,{on:0})));w.remove();drawList()}}
 
 /* ---------- 업체: 제안 결과 ---------- */
 async function loadOffer(c){let j=null;try{j=await post({a:"rsofv",o:c})}catch(_){}
@@ -113,6 +145,7 @@ function drawAdm(){const L=AD.list.filter(x=>AT==="all"||(AT==="wait"?x.st==="�
 document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;
  if(t.dataset.t){TAB=t.dataset.t;drawList()}
  else if(t.dataset.of)offerSheet(t.dataset.of);
+ else if(t.dataset.al)alSheet();
  else if(t.dataset.at){AT=t.dataset.at;drawAdm()}
  else if(t.dataset.act){const ok=t.dataset.act==="ok";if(!confirm(ok?"확정할까요? 업체 결과 화면에 수강생 이름·연락처가 보이고, 수강생 앱에도 업체 정보가 보여요.":"거절할까요?"))return;
   t.disabled=true;try{const j=await post({a:"rsact",k:LS("gjat"),id:t.dataset.id,act:t.dataset.act});if(j&&j.ok){await loadAdm();if(ok)alert("확정했어요. '수강생에게 문자' · '업체에 문자' 버튼으로 안내해 주세요.")}else{alert((j&&j.msg)||"처리하지 못했어요.");t.disabled=false}}catch(_){alert("인터넷 연결을 확인해 주세요.");t.disabled=false}}});

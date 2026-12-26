@@ -2273,7 +2273,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v576";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v577";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2721,7 +2721,7 @@ ${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>
  const post=o=>fetch(SAPI,{method:"POST",body:JSON.stringify(Object.assign({sp:L_("gjstaffp")},o))}).then(r=>r.json());
  /* 뒤로 가기 (2026-12-17): 학생 정보 → 자리배정 → 닫기 순서로 한 단계씩 */
  let DEPTH=0,BACKTO=null;
- function sheet(title,lvl){let d=document.getElementById("stMy");if(d)d.remove();d=document.createElement("div");d.id="stMy";d.className="stmy";
+ function sheet(title,lvl){let d=document.getElementById("stMy");if(d){try{const sb=d.querySelector(".stmb");if(sb&&d.dataset.seat)window.__seatY=sb.scrollTop}catch(_){}d.remove()}d=document.createElement("div");d.id="stMy";d.className="stmy";
   const want=lvl||1;try{while(DEPTH<want){history.pushState({stm:DEPTH+1},"",location.href);DEPTH++}}catch(_){}
   d.innerHTML=`<div class="stmb"><div class="stmh"><b>${title}</b><button type="button" class="stmx" aria-label="닫기">✕</button></div><div id="stmL"><p class="stmn">불러오는 중…</p></div></div>`;
   d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".stmx")){/* 학생 정보에서 ✕를 누르면 자리배정으로 돌아가요 (2026-12-17) */if(DEPTH>1&&BACKTO){try{history.back();return}catch(_){}}d.remove();const n=DEPTH;DEPTH=0;BACKTO=null;if(n)try{history.go(-n)}catch(_){}}});document.body.appendChild(d);return d.querySelector("#stmL")}
@@ -2822,8 +2822,8 @@ function asgEdit(el,x,C0){const k=L_("gjat"),tel=String(x.tel||"").replace(/\D/g
   if(AD&&C0)asgEdit(el,x,C0);
   /* 원장님: 학생 화면과 같은 '과정 한눈에' 카드로 등록 과정 칸을 바꿔요 (2026-12-17) */
   if(AD&&tel.length>=10)post({a:"stcrs",k:L_("gjat"),sp:"",p:tel}).then(j=>{const h=j&&j.ok&&window.crsHTML?window.crsHTML(j,{adm:1}):"";const b=el.querySelector("#stCrsB");if(h&&b)b.innerHTML=h}).catch(()=>{})}
- window.stSeatOpen=async function(back,adm){if(!back)ADM=adm?1:0;const el=sheet(ADM?"🪑 자리배정 · 전체 강의실":"🪑 자리배정");
-  if(back&&SEAT){seatDraw(el);bind(el);return}
+ window.stSeatOpen=async function(back,adm){if(!back)ADM=adm?1:0;const el=sheet(ADM?"🪑 자리배정 · 전체 강의실":"🪑 자리배정");try{document.getElementById("stMy").dataset.seat="1";if(!back)window.__seatY=0}catch(_){}
+  if(back&&SEAT){seatDraw(el);bind(el);try{const y=window.__seatY||0;const sb=el.closest(".stmb");if(sb&&y)requestAnimationFrame(()=>{sb.scrollTop=y})}catch(_){}return}
   /* 빠른 표시 (2026-12-17): 마지막 자리배정을 휴대폰에 저장해 두고 먼저 보여 준 뒤, 새 자료가 오면 바꿔요 */
   const LK="gjseat_"+(ADM?"a":L_("gjstaffp").slice(-4)),live=()=>document.body.contains(el);let shown=false;
   try{const c=JSON.parse(localStorage.getItem(LK)||"null");if(c&&c.ok){SEAT=c;seatDraw(el);bind(el);shown=true}}catch(_){}

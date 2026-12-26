@@ -1105,7 +1105,19 @@ function jbToast(m){if(typeof toast==="function")toast(m)}
 function jobStuHTML(){setTimeout(jobStuLoad,0);let c=null;try{c=JSON.parse(localStorage.getItem("gjjobl")||"null")}catch(_){}if(c&&c.list)JOBL=c.list;return `<div id="jobStu">${jobStuInner()}</div>`}
 function jobStuInner(){const open=JOBL.filter(j=>j.open&&!j.mine),mine=JOBL.filter(j=>j.mine);
  const card=j=>`<div class="jbc"><span class="jbt">${xesc(j.cat||"")}</span>${j.mine?`<span class="jbt g">${xesc(j.mine)}</span>`:(j.dl?`<span class="jbt k">~${xesc(String(j.dl).slice(5).replace("-","/"))}</span>`:"")}<b>${xesc(j.co)}${j.type?" · "+xesc(j.type):""}</b><p>${xesc(j.loc)} · ${xesc(j.hours)} · ${xesc(j.pay)}</p>${j.desc?`<p style="margin-top:4px">${xesc(j.desc)}</p>`:""}${j.mine?"":`<button class="btn" type="button" data-jap="${xesc(j.id)}" style="background:#2a1810;color:#fff;margin:10px 0 0">지원하기</button>`}</div>`;
- return `<div class="card" style="grid-column:1/-1"><b style="display:block;font-size:16px;margin-bottom:8px">💼 구인 공고 ${open.length}건</b>${open.map(card).join("")||'<p style="margin:0;font-size:13px;color:var(--sub)">지금은 모집 중인 공고가 없어요. 새 공고가 올라오면 알림으로 알려 드려요.</p>'}${mine.length?`<b style="display:block;font-size:14px;margin:12px 0 6px">내 지원 ${mine.length}건</b>${mine.map(card).join("")}`:""}</div>`}
+ const alOn=jobAlOn();
+ return `<div class="card" style="grid-column:1/-1"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><b style="font-size:16px">💼 구인 공고 ${open.length}건</b><button type="button" data-jbal="1" style="flex:none;border:1.5px solid ${alOn?"#cfe6d7":"#f3c56b"};background:${alOn?"#f4faf6":"#fff8e6"};color:${alOn?"#1d6b3a":"#7a5200"};border-radius:99px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:800">${alOn?"🔔 새 공고 알림 켜짐":"🔕 새 공고 알림 받기"}</button></div>${open.map(card).join("")||`<p style="margin:0;font-size:13px;color:var(--sub)">지금은 모집 중인 공고가 없어요. ${alOn?"새 업체 공고가 올라오면 알림으로 바로 알려 드려요.":"'새 공고 알림 받기'를 켜 두면 새 업체 공고가 올라올 때 바로 알려 드려요."}</p>`}${mine.length?`<b style="display:block;font-size:14px;margin:12px 0 6px">내 지원 ${mine.length}건</b>${mine.map(card).join("")}`:""}</div>`}
+/* 새 구인 공고 알림 받기 (2026-12-26 원장님) */
+function jobAlOn(){let pm=false;try{pm=Notification.permission==="granted"}catch(_){}return pm&&localStorage.getItem("gjjobal")!=="0"}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-jbal]");if(!b)return;const p=jbP();const on=!jobAlOn();
+ if(b.closest(".pvx")){try{localStorage.setItem("gjjobal",on?"1":"0")}catch(_){}jobStuDraw();toast(on?"새 구인 공고가 올라오면 바로 알려 드릴게요":"새 공고 알림을 껐어요");return}
+ if(on){if(typeof Notification==="undefined"){toast("이 휴대폰에서는 알림을 받을 수 없어요. 홈 화면에 설치한 앱에서 켜 주세요");return}
+  try{if(Notification.permission!=="granted"){const O=window.OneSignal;if(O&&O.Notifications&&O.User){try{await O.Notifications.requestPermission();if(!O.User.PushSubscription.optedIn)await O.User.PushSubscription.optIn()}catch(_){}}else await Notification.requestPermission()}}catch(_){}
+  if(Notification.permission!=="granted"){toast(Notification.permission==="denied"?"알림이 차단돼 있어요. 휴대폰 설정에서 알림을 허용해 주세요":"'허용'을 눌러야 알림을 받을 수 있어요");return}
+  try{if(typeof tagPush==="function")tagPush()}catch(_){}}
+ try{localStorage.setItem("gjjobal",on?"1":"0")}catch(_){}jobStuDraw();
+ if(p)fetch(JAPI,{method:"POST",body:JSON.stringify({a:"jbal",p,on:on?1:0})}).catch(()=>{});
+ toast(on?"새 구인 공고가 올라오면 바로 알려 드릴게요":"새 공고 알림을 껐어요")});
 function jobStuDraw(){const e=document.getElementById("jobStu");if(e)e.innerHTML=jobStuInner()}
 function jobStuLoad(){const p=jbP();if(!p)return;fetch(JAPI,{method:"POST",body:JSON.stringify({a:"jbl",p:p})}).then(r=>r.json()).then(d=>{if(!d||!d.ok)return;JOBL=d.list||[];try{localStorage.setItem("gjjobl",JSON.stringify({t:Date.now(),list:JOBL}))}catch(_){}jobStuDraw()}).catch(()=>{})}
 function jobAsk(id){const j=JOBL.find(x=>x.id===id);if(!j)return;const old=document.getElementById("jbm");if(old)old.remove();
@@ -2261,7 +2273,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v568";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v569";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

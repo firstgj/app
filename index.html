@@ -1437,10 +1437,10 @@ function rgOpen(key){RG={key:key};const items=rgItems(),k=key,pk=(FEE||[]).filte
 function rgTfH(){if(stfOn())return "";const t=RG&&RG.tf;const bs="display:block;width:100%;margin-top:8px;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer";
  if(!t)return `<button type="button" data-rg="tfq" style="${bs};background:#fff;color:#1d6b3a;border:1.5px solid #1d6b3a">🎁 무료 체험 혜택 확인</button>`;
  if(t.can)return `<div style="margin-top:8px;background:#e9f6ee;border-radius:10px;padding:10px;color:#1d6b3a;font-weight:700;font-size:14px;line-height:1.5">무료 체험 혜택이 남아 있어요.<br>체험 대신 이 혜택을 쓰면 <b>오늘 등록할 때만</b> 최대 할인이 적용돼요.<small style="display:block;font-weight:500;color:#4a6a55">1인 1회 · 쓰면 나중에 무료 체험 혜택은 없어요 · 합격보장반 제외</small></div><button type="button" data-rg="tfu" style="${bs};background:#1d6b3a;color:#fff">혜택 사용하고 최대 할인 적용</button>`;
- return `<div style="margin-top:8px;background:#f1efe8;border-radius:10px;padding:10px;color:#5f5e5a;font-size:13.5px;line-height:1.5">${t.tr?"무료 체험에 참여한 기록("+esc(t.tr.slice(5).replace("-","/"))+")이 있어요.":"무료 체험 혜택을 이미 사용했어요("+esc(String(t.used).slice(5).replace("-","/"))+")."}<br>추가 할인은 아래에서 직접 넣어 주세요.</div>`}
+ return `<div style="margin-top:8px;background:#f1efe8;border-radius:10px;padding:10px;color:#5f5e5a;font-size:13.5px;line-height:1.5">${t.reg&&!t.tr&&!t.used?"이미 등록한 수강생("+esc(t.reg.slice(5).replace("-","/"))+" 등록)이라 무료 체험 혜택으로도 최대 할인이 적용되지 않아요. 꼭 필요하면 '최대 할인 예외 해제'를 이용해 주세요.":t.tr?"무료 체험에 참여한 기록("+esc(t.tr.slice(5).replace("-","/"))+")이 있어요.":"무료 체험 혜택을 이미 사용했어요("+esc(String(t.used).slice(5).replace("-","/"))+")."}<br>추가 할인은 아래에서 직접 넣어 주세요.</div>`}
 async function rgTf(a){rgSave();const tel=String(RG.tel||"").replace(/\D/g,"");if(tel.length!==11)return rgErr("휴대폰 번호 11자리를 확인해 주세요.");const b=document.querySelector('#regBx [data-rg="'+a+'"]');if(b){b.disabled=true;b.textContent="확인하는 중…"}
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:a,k:LS("gjat"),p:tel,n:RG.name||""})}).then(r=>r.json());if(!j.ok)throw j;if(!RG)return;
-  if(a==="tfq"){RG.tf={can:!!j.can,tr:j.tr||"",used:j.used||""};rgDraw();return}
+  if(a==="tfq"){RG.tf={can:!!j.can,tr:j.tr||"",used:j.used||"",reg:j.reg||""};rgDraw();return}
   RG.tf=null;RG.mx=true;await rgTdq();try{toast("무료 체험 혜택을 사용했어요 · 오늘 등록 시 최대 할인 적용")}catch(_){}}
  catch(e){if(b){b.disabled=false;b.textContent=a==="tfq"?"🎁 무료 체험 혜택 확인":"혜택 사용하고 최대 할인 적용"}rgErr(e&&e.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":(e&&e.msg)||"확인하지 못했어요. 다시 눌러 주세요.")}}
 async function rgTdq(){rgSave();const tel=String(RG.tel||"").replace(/\D/g,"");if(tel.length!==11)return rgErr("휴대폰 번호 11자리를 확인해 주세요.");const b=document.querySelector('#regBx [data-rg="tdq"]');if(b){b.disabled=true;b.textContent="확인하는 중…"}
@@ -2273,7 +2273,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v573";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v574";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

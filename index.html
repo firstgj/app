@@ -2286,7 +2286,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v597";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v598";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4134,15 +4134,17 @@ window.rvBtn=function(c){
  try{
   const R=window.RV;if(!R||!R.m||L("gjguest")==="1"||L("gjpar")==="1")return "";
   if(c.st!=="수강"&&c.st!=="휴학")return "";
-  const g=R.m[c.k];if(!g||shown[g])return "";shown[g]=1;
-  if(R.done&&R.done[g])return `<div class="rvb dn">✓ 후기 남김</div>`;
-  return `<button type="button" class="rvb" data-rvg="${E(g)}">✍️ 수강 후기 남기기</button>`;
+  /* 2026-12-28 원장님: 후기는 과목마다 — 매달 새 후기가 올라오게 */
+  const g=R.m[c.k];if(!g)return "";const sj=String((R.s&&R.s[c.k])||c.course||"").trim(),key=g+"|"+sj;if(shown[key])return "";shown[key]=1;
+  if(R.done&&R.done[key])return `<div class="rvb dn">✓ 후기 남김</div>`;
+  return `<button type="button" class="rvb" data-rvg="${E(g)}" data-rvs="${E(sj)}">✍️ 수강 후기 남기기</button>`;
  }catch(_){return ""}
 };
 let IMG="",ONE="",BODY="";
-function form(g){
- IMG="";
- open(`<div class="hd"><div><b>${E(g)} 후기</b><small>과정마다 한 번만 남길 수 있어요</small></div><button type="button" class="x" data-rvx>✕</button></div>
+let SJ="";
+function form(g,sj){
+ IMG="";SJ=sj||"";
+ open(`<div class="hd"><div><b>${E(SJ||g)} 후기</b><small>과목마다 한 번 남길 수 있어요</small></div><button type="button" class="x" data-rvx>✕</button></div>
  <label>한 줄 소감 <i class="req">필수</i></label><input type="text" id="rvO" maxlength="60" placeholder="예) 기초부터 차근차근 알려 주셔서 자신감이 생겼어요">
  <label>자세한 후기 <i>짧게 써도 괜찮아요</i></label><textarea id="rvB" maxlength="500" placeholder="수업에서 좋았던 점을 편하게 적어 주세요"></textarea><div class="cnt"><span id="rvBn">0</span> / 500</div>
  <label>수업 사진 <i>선택</i></label><div class="ph" id="rvP"><button type="button" class="pb" data-rvpick>📷 사진 고르기</button></div><input type="file" id="rvF" accept="image/*" hidden>
@@ -4164,12 +4166,12 @@ async function send(g,btn){
  btn.disabled=true;btn.textContent="보내는 중…";m.textContent="";
  try{
   const p=(document.getElementById("code")||{}).value?document.getElementById("code").value.replace(/\D/g,""):"";
-  const d=await fetch(API,{method:"POST",body:JSON.stringify({a:"rvadd",p:p,dv:L("gjd"),k:L("gjat"),g:g,one:one,body:body,img:IMG})}).then(r=>r.json());
+  const d=await fetch(API,{method:"POST",body:JSON.stringify({a:"rvadd",p:p,dv:L("gjd"),k:L("gjat"),g:g,s:SJ,one:one,body:body,img:IMG})}).then(r=>r.json());
   if(!d.ok){if(d.dup)mark(g);m.textContent=d.msg||"보내지 못했어요. 잠시 뒤 다시 눌러 주세요.";btn.disabled=false;btn.textContent="후기 보내기";return}
   ONE=one;BODY=body;mark(g);thanks();
  }catch(_){m.textContent="보내지 못했어요. 잠시 뒤 다시 눌러 주세요.";btn.disabled=false;btn.textContent="후기 보내기"}
 }
-function mark(g){try{window.RV.done=window.RV.done||{};window.RV.done[g]=1;const M=window.MINE_;if(M)showMine(M.name,M.list)}catch(_){}}
+function mark(g){try{window.RV.done=window.RV.done||{};window.RV.done[g+"|"+SJ]=1;const M=window.MINE_;if(M)showMine(M.name,M.list)}catch(_){}}
 function thanks(){
  open(`<div class="hd"><div></div><button type="button" class="x" data-rvx>✕</button></div><div class="ty"><div class="em">🙏</div><b>소중한 후기 고마워요!</b><p>원장님이 확인한 뒤 홈에 소개돼요.<br>이름은 김○○처럼 가려서 보여요.</p></div>
  <div class="gbox"><b>구글 후기에도 남겨 주실래요?</b><p>버튼을 누르면 방금 쓴 후기가 복사되고 학원 구글 후기 창이 열려요. 붙여 넣고 별만 눌러 주세요.</p></div>
@@ -4194,7 +4196,7 @@ async function adm(){
 }
 async function setSt(box,st,btn){btn.disabled=true;try{const d=await fetch(API,{method:"POST",body:JSON.stringify({a:"rvset",k:L("gjat"),id:+box.dataset.id,st:st})}).then(r=>r.json());if(d.ok){const x=RVL.find(r=>r.id===+box.dataset.id);if(x)x.st=st;admDraw();homeLoad(true);return}}catch(_){}btn.disabled=false}
 document.addEventListener("click",e=>{const t=e.target;
- const b=t.closest("[data-rvg]");if(b){e.preventDefault();form(b.dataset.rvg);return}
+ const b=t.closest("[data-rvg]");if(b){e.preventDefault();form(b.dataset.rvg,b.dataset.rvs);return}
  const ad=t.closest("[data-rvadm]");if(ad){e.preventDefault();adm();return}
  if(!t.closest("#rvW"))return;
  if(t.id==="rvW"||t.closest("[data-rvx]")){close();return}

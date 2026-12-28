@@ -921,8 +921,8 @@ function qzHTML(k){const st=QS[k],d=QD[k],n=d.q.length,a=XA[k];
  if(st.s<n){const q=d.q[st.s];
   return `${xh(a,"quiz",d.t)}<div class="qzp"><span style="color:${a}">${st.s+1} / ${n}</span><i><b style="width:${(st.s+1)/n*100}%;background:${a}"></b></i></div><p class="qzq">${q[0]}</p><div class="qzo">${q[1].map((o,i)=>`<button type="button" onclick="qzPick('${k}',${i})">${o}</button>`).join("")}</div>`}
  const r=st.a;let h,b,todo=[];
- if(k==="ipsi"){if(!qzOpen())return xh(a,"quiz",d.t)+qzGate(k,r);return xh(a,"quiz",d.t)+qzIpsiR(r,a)}
- if(k==="startup")return xh(a,"quiz",d.t)+qzStartR(r,a); /* 2026-12-23 무료 창업 진단 리포트 */ /* 2026-12-23 진단 결과를 학년별 리포트로 */
+ if(k==="ipsi"){if(!qzOpen(k))return xh(a,"quiz",d.t)+qzGate(k,r);return xh(a,"quiz",d.t)+qzIpsiR(r,a)}
+ if(k==="startup"){if(!qzOpen(k))return xh(a,"quiz",d.t)+qzGate(k,r);return xh(a,"quiz",d.t)+qzStartR(r,a)} /* 2026-12-23 무료 창업 진단 리포트 */ /* 2026-12-23 진단 결과를 학년별 리포트로 */
  if(false){ }else{
   const c=[0,0,0];r.forEach(i=>c[i]++);const w=c.indexOf(Math.max(...c));
   const R=[["커피 전문 카페","좁은 공간에서도 회전율로 승부하는 타입이에요. 커피 맛과 빠른 손이 가장 큰 무기입니다.",["바리스타 실무","원두 고르기","시그니처 음료 개발"]],
@@ -945,16 +945,16 @@ function qzAskGo(gate){const $=i=>document.getElementById(i),m=$("qzM"),n=$("qzN
  if(!$("qzA").checked){m.textContent="개인정보 수집·이용에 동의해 주세요.";return}
  const g=$("qzGo");if(g.dataset.s)return;g.dataset.s=1;g.textContent="보내는 중…";
  const u=XAPI+"?a=lead&k="+($("qzF").dataset.k||"qz")+"&n="+encodeURIComponent(n)+"&p="+p+"&d="+encodeURIComponent($("qzF").dataset.d||"")+"&f=gjapp_"+($("qzF").dataset.k||"qz");
- const ok=()=>{if(gate){try{localStorage.setItem("gjqzok","1")}catch(_){}document.getElementById("qz-ipsi").innerHTML=qzHTML("ipsi");return}$("qzF").classList.remove("on");$("qzOk").classList.add("on")};
+ const ok=()=>{if(gate){try{localStorage.setItem(gate==="startup"?"gjczok":"gjqzok","1")}catch(_){}document.getElementById("qz-"+gate).innerHTML=qzHTML(gate);return}$("qzF").classList.remove("on");$("qzOk").classList.add("on")};
  const send=k=>fetch(u).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;ok()}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{delete g.dataset.s;g.textContent="다시 보내기";m.textContent="전송이 안 됐어요. 잠시 후 다시 눌러 주세요."}});send(0)}
 /* 무료 진학 진단 결과는 이름·연락처를 남겨야 보여요 (2026-12-28 원장님). 관리자·강사·수강생 기기는 바로 보여요 */
-function qzOpen(){try{if(typeof bAdm==="function"&&bAdm())return true;if(localStorage.getItem("gjstaff")==="1"||(localStorage.getItem("gjp")||"").length===11)return true;return localStorage.getItem("gjqzok")==="1"}catch(_){return false}}
-function qzGate(k,r){const d=QD[k],D=d.q.map((q,i)=>q[1][r[i]]).join(" · ").replace(/"/g,"");return `<div class="qzg"><div class="qzgi">📋</div><b>진단이 끝났어요!</b><p>이름과 연락처를 남기시면<br>학년별 맞춤 <u>진학 진단 결과</u>를 바로 보여 드려요.</p></div>
-<div class="qzf on" id="qzF" data-k="qz" data-d="${D}"><input id="qzN" type="text" maxlength="20" placeholder="이름" autocomplete="name"><input id="qzP" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (010)" autocomplete="tel">
+function qzOpen(k){try{if(typeof bAdm==="function"&&bAdm())return true;if(localStorage.getItem("gjstaff")==="1"||(localStorage.getItem("gjp")||"").length===11)return true;return localStorage.getItem(k==="startup"?"gjczok":"gjqzok")==="1"}catch(_){return false}}
+function qzGate(k,r){const d=QD[k],D=d.q.map((q,i)=>q[1][r[i]]).join(" · ").replace(/"/g,""),S=k==="startup";return `<div class="qzg"><div class="qzgi">📋</div><b>진단이 끝났어요!</b><p>이름과 연락처를 남기시면<br>${S?"나에게 맞는 <u>창업 진단 결과</u>를":"학년별 맞춤 <u>진학 진단 결과</u>를"} 바로 보여 드려요.</p></div>
+<div class="qzf on" id="qzF" data-k="${S?"cz":"qz"}" data-d="${D}"><input id="qzN" type="text" maxlength="20" placeholder="이름" autocomplete="name"><input id="qzP" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (010)" autocomplete="tel">
 <label class="qzag"><input type="checkbox" id="qzA"> 진단 결과 안내·상담 연락을 위한 개인정보(이름·연락처) 수집·이용에 동의해요</label>
-<div class="qzm2" id="qzM"></div><button type="button" class="btn" id="qzGo" style="background:#2a1810;color:#fff" onclick="qzAskGo(1)">결과 보기</button></div>
+<div class="qzm2" id="qzM"></div><button type="button" class="btn" id="qzGo" style="background:#2a1810;color:#fff" onclick="qzAskGo('${k}')">결과 보기</button></div>
 <button type="button" class="btn ghost" style="margin-top:8px" onclick="qzReset('${k}')">다시 하기</button>`}
-function qzForm(lb,k,D){if(typeof bAdm==="function"&&bAdm())return "";try{if(localStorage.getItem("gjqzok")==="1")return `<div class="qzok on"><b>상담 신청이 접수됐어요</b><p>진단 결과를 확인하고 원장님이 직접 연락드릴게요.</p></div>`}catch(_){}return `<button type="button" class="btn" id="qzAskB" style="margin-top:16px;background:#2a1810;color:#fff" onclick="qzAskOpen()">${lb}</button>
+function qzForm(lb,k,D){if(typeof bAdm==="function"&&bAdm())return "";try{if(localStorage.getItem(k==="cz"?"gjczok":"gjqzok")==="1")return `<div class="qzok on"><b>상담 신청이 접수됐어요</b><p>진단 결과를 확인하고 원장님이 직접 연락드릴게요.</p></div>`}catch(_){}return `<button type="button" class="btn" id="qzAskB" style="margin-top:16px;background:#2a1810;color:#fff" onclick="qzAskOpen()">${lb}</button>
 <div class="qzf" id="qzF" data-k="${k}" data-d="${D.join(" · ").replace(/"/g,"")}"><b>이름과 연락처만 남겨 주세요</b><p>진단 결과와 함께 전달돼요. 확인 후 원장님이 직접 연락드려요.</p>
 <input id="qzN" type="text" maxlength="20" placeholder="이름" autocomplete="name"><input id="qzP" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (010)" autocomplete="tel">
 <label class="qzag"><input type="checkbox" id="qzA"> 상담 연락을 위한 개인정보(이름·연락처) 수집·이용에 동의해요</label>
@@ -2282,7 +2282,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v590";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v591";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

@@ -2282,7 +2282,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v593";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v594";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -4429,6 +4429,8 @@ document.addEventListener("click",async e=>{const t=e.target;
  /* 학원 저장소에 올린 영상(sh/영상ID.mp4)이 있으면 유튜브 대신 직접 재생 — 유튜브 표시(AI·Shorts·좋아요)가 안 떠요 (2026-12-23) */
  let LOC={};try{(JSON.parse(LSg("gjshv")||"[]")||[]).forEach(y=>LOC[y]=1)}catch(_){}
  const has=y=>!!LOC[y];
+ /* 2026-12-28 원장님: 유튜브 화면(AI 표시)이 나오지 않게 학원 저장소에 올린 영상만 보여요. 아직 안 올라간 새 쇼츠는 올라간 뒤(매일 밤) 보여요 */
+ let RAW=L;const setL=()=>{L=RAW.filter(x=>has(x.y))};setL();
  const TH=(y,hq)=>has(y)?"sh/"+y+".jpg":"https://i.ytimg.com/vi/"+y+"/"+(hq?"hqdefault":"oardefault")+".jpg";
  const VID=(y,mute)=>{const v=document.createElement("video");v.muted=mute;v.defaultMuted=mute;if(mute)v.setAttribute("muted","");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.loop=true;v.preload="auto";v.disablePictureInPicture=true;v.setAttribute("controlslist","nodownload noplaybackrate");v.src="sh/"+y+".mp4";return v};
  const SRC=(y,mute,api)=>"https://www.youtube-nocookie.com/embed/"+y+"?autoplay=1&mute="+(mute?1:0)+"&playsinline=1&controls=0&loop=1&playlist="+y+"&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0"+(api?"&enablejsapi=1&origin="+encodeURIComponent(location.origin):"");
@@ -4557,8 +4559,8 @@ document.addEventListener("click",async e=>{const t=e.target;
  /* 시작: 저장해 둔 목록으로 먼저 그리고, 새 목록을 받아 다시 그려요. 문자·카톡으로 받은 ?sh= 링크면 그 영상부터 열어요 */
  function start(){
   draw();
-  fetch("sh/v.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.ids))return;const s2=JSON.stringify(j.ids);if(s2===LSg("gjshv"))return;LSs("gjshv",s2);LOC={};j.ids.forEach(y=>LOC[y]=1);PVY="";draw()}).catch(()=>{});
-  fetch(API+"?a=shorts").then(r=>r.json()).then(j=>{if(!j||!j.ok||!Array.isArray(j.list))return;const s=JSON.stringify(j.list);if(s!==JSON.stringify(L)){L=j.list;LSs("gjsh",s);draw()}
+  fetch("sh/v.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.ids))return;const s2=JSON.stringify(j.ids);if(s2===LSg("gjshv"))return;LSs("gjshv",s2);LOC={};j.ids.forEach(y=>LOC[y]=1);setL();PVY="";draw()}).catch(()=>{});
+  fetch(API+"?a=shorts").then(r=>r.json()).then(j=>{if(!j||!j.ok||!Array.isArray(j.list))return;const s=JSON.stringify(j.list);if(s!==JSON.stringify(RAW)){RAW=j.list;setL();LSs("gjsh",s);draw()}
    try{const y=new URLSearchParams(location.search).get("sh");if(y&&!window.__shOpened){window.__shOpened=1;const i=L.findIndex(x=>x.y===y);if(i>=0)openV(i)}}catch(_){}}).catch(()=>{});
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();

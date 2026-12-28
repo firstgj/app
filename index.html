@@ -2273,7 +2273,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v582";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v583";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2763,9 +2763,10 @@ ${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>
   const TD=(SEAT&&SEAT.today)||new Date().toLocaleDateString("sv"),M={};(x.crs||[]).forEach(c=>{if(!c.s||c.s>TD)return;let y=+c.s.slice(0,4),m=+c.s.slice(5,7);const e0=c.e||c.s,e=e0>TD?TD:e0,ey=+e.slice(0,4),em=+e.slice(5,7);for(let i=0;i<36&&(y<ey||(y===ey&&m<=em));i++){const k=y+"-"+String(m).padStart(2,"0"),n=c.cc||c.c;(M[k]=M[k]||[]);if(M[k].indexOf(n)<0)M[k].push(n);m++;if(m>12){m=1;y++}}});
   const MK=Object.keys(M).sort().reverse(),ym=(SEAT&&SEAT.today||"").slice(0,7);
   return `<div class="stpi"><b style="font-size:14.5px">등록 · 결제</b>${R.length?R.map(r=>`<div class="stcr"><span>${md(r.d)||"-"} 등록<br><small style="color:#8a7768">${ES(r.c||"-")}</small></span><b style="font-size:14px;text-align:right">${won(r.amt)}${r.rf?`<br><small style="color:#a32d2d">환불 ${ES(r.rf)}</small>`:""}</b></div>`).join(""):`<p class="stmn">매출현황에 등록 기록이 없어요.</p>`}${R.length>1?`<div class="stcr"><span><b>합계</b></span><b>${won(R.reduce((t,r)=>t+(Number(String(r.net||r.amt||"").replace(/[^\d]/g,""))||0),0))}</b></div>`:""}</div>`}
- function admHist(x){const TD=(SEAT&&SEAT.today)||new Date().toLocaleDateString("sv"),M={};(x.crs||[]).forEach(c=>{if(!c.s||c.s>TD)return;let y=+c.s.slice(0,4),m=+c.s.slice(5,7);const e0=c.e||c.s,e=e0>TD?TD:e0,ey=+e.slice(0,4),em=+e.slice(5,7);for(let i=0;i<36&&(y<ey||(y===ey&&m<=em));i++){const k=y+"-"+String(m).padStart(2,"0"),n=c.cc||c.c;(M[k]=M[k]||[]);if(M[k].indexOf(n)<0)M[k].push(n);m++;if(m>12){m=1;y++}}});
-  const MK=Object.keys(M).sort().reverse(),ym=TD.slice(0,7);
-  return `<div class="stpi"><b style="font-size:14.5px">수강 이력</b>${MK.length?MK.map(k=>`<div class="stcr"><span>${+k.slice(0,4)}년 ${+k.slice(5)}월${k===ym?" <i class=\"go\">이번 달</i>":""}</span><b style="font-size:13.5px;text-align:right;font-weight:700">${M[k].map(ES).join("<br>")}</b></div>`).join(""):`<p class="stmn">아직 수강한 이력이 없어요.</p>`}</div>`}
+ function admHist(x){/* 수강 이력 (2026-12-28 원장님): 월 대신 실제 수업 기간(시작일 ~ 종료일)과 상태로 */const TD=(SEAT&&SEAT.today)||new Date().toLocaleDateString("sv"),dt=d=>d?d.slice(0,4)+"."+d.slice(5,7)+"."+d.slice(8,10):"",seen={};
+  const L=(x.crs||[]).filter(c=>c.s).filter(c=>{const k=(c.cc||c.c)+"|"+c.s+"|"+(c.e||"");if(seen[k])return false;seen[k]=1;return true}).sort((a,b)=>String(b.s).localeCompare(String(a.s)));
+  const tag=c=>c.st==="휴학"?["","휴학"]:c.s>TD?["go","시작 예정"]:(c.e&&c.e<TD)||c.st==="수강 완료"?["","종료"]:["ok","수강 중"];
+  return `<div class="stpi"><b style="font-size:14.5px">수강 이력</b>${L.length?L.map(c=>{const t=tag(c);return `<div class="stcr"><span>${dt(c.s)} ~ ${c.e?dt(c.e):""}<br><i class="${t[0]}" style="margin-top:3px;display:inline-block">${t[1]}</i></span><b style="font-size:13.5px;text-align:right;font-weight:700">${ES(c.cc||c.c)}</b></div>`}).join(""):`<p class="stmn">아직 수강한 이력이 없어요.</p>`}</div>`}
 /* 빈자리 배정 (2026-12-18 원장님 지시): 자리배정에서 빈자리(＋ 배정)를 누르면 반 배정 전 학생을 불러와서 바로 이 반에 배정해요 */
  function seatPick(c){const el=sheet("🪑 빈자리 배정",2);BACKTO=()=>stSeatOpen(1);const S=SEAT,k=L_("gjat");
   const kw=String(c.course||"").replace(/\s/g,"").slice(0,2),fitC=x=>(x.crs||[]).some(y=>y.st==="배정 전"&&String(y.c).replace(/\s/g,"").indexOf(kw)>=0);

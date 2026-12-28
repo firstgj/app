@@ -2273,7 +2273,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v581";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v582";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2810,12 +2810,13 @@ function asgEdit(el,x,C0){const k=L_("gjat"),tel=String(x.tel||"").replace(/\D/g
      box._L=L;return}
     if(b.dataset.ac==="nx"){const S=SEAT,kw=String(C0.course||"").replace(/\s/g,"").slice(0,2),L=(S.nxt||[]).slice().sort((a,b)=>((String(b.course).replace(/\s/g,"").indexOf(kw)>=0)-(String(a.course).replace(/\s/g,"").indexOf(kw)>=0))||String(a.start).localeCompare(b.start)||String(a.room).localeCompare(b.room));
      box.innerHTML=`<b style="font-size:14.5px">다음 달 어느 반에 배정할까요?</b><p class="stmn" style="text-align:left;margin:4px 0 6px;font-size:12.5px">반을 누르면 바로 배정돼요. 지금 반(${ES(C0.room)} ${ES(C0.day)} ${ES(tn(C0.time))})은 그대로 두고, 다음 반이 더해져요.</p>`+(L.length?asgRooms(L,kw,"data-nx",C0):`<p class="stmn">다음 달에 개강하는 반이 없어요.</p>`)+`<button type="button" class="stgo" data-ac="back" style="background:#e9e0d4;color:#2a1810">취소</button>`;
-     box._N=L;return}
+     box._N=L;box._R=findRow().catch(()=>null);return}
     if(b.dataset.ac==="back"){stuInfo(x,C0);return}}
    const nx=e.target.closest("[data-nx]");if(nx){const c=(box._N||[])[+nx.dataset.nx];if(!c)return;box.innerHTML='<p class="stmn">다음 반에 배정하는 중…</p>';
-    try{const row=await findRow();if(!row){box.innerHTML='<p class="stmn">지금 반의 과목 줄을 찾지 못했어요. 자리배정을 새로 열어 주세요.</p>';return}
+    try{let row=box._R?await box._R:null;if(!row)row=await findRow();if(!row){box.innerHTML='<p class="stmn">지금 반의 과목 줄을 찾지 못했어요. 자리배정을 새로 열어 주세요.</p>';return}
      const j=await call({a:"asgnext",p:tel,r0:row.r,room:c.room,day:c.day,time:c.time,start:c.start});
-     if(j&&j.ok){try{localStorage.removeItem("gjseat_a")}catch(_){}BACKTO=null;try{history.back()}catch(_){}setTimeout(()=>stSeatOpen(0,1),400);try{toast(x.n+" 학생을 "+c.room+" "+c.day+" "+tn(c.time)+" ("+md(c.start)+" 시작) 반에 이월 배정했어요")}catch(_){}}
+     if(j&&j.ok){/* 이월 배정 빠르게 (2026-12-28 원장님): 전체를 다시 불러오지 않고 화면에 바로 더한 뒤 보던 자리로 돌아가요 */try{localStorage.removeItem("gjseat_a")}catch(_){}try{if(Array.isArray(c.list)&&!c.list.some(y=>y.n===x.n&&String(y.tel||"")===String(x.tel||"")))c.list.push(Object.assign({},x,{st:"수강",s:c.start,e:"",ab:[],tr:""}))}catch(_){}
+      BACKTO=()=>stSeatOpen(1);try{history.back()}catch(_){}try{toast(x.n+" 학생을 "+c.room+" "+c.day+" "+tn(c.time)+" ("+md(c.start)+" 시작) 반에 이월 배정했어요")}catch(_){}}
      else box.innerHTML=`<p class="stmn">${ES((j&&j.msg)||"배정하지 못했어요.")}</p>`}catch(err){box.innerHTML=`<p class="stmn">${ES(err.message||"인터넷 연결을 확인해 주세요.")}</p>`}return}
    const m=e.target.closest("[data-mv]");if(m){const c=(box._L||[])[+m.dataset.mv];if(!c)return;box.innerHTML='<p class="stmn">반을 옮기는 중…</p>';
     try{const row=await findRow();if(!row){box.innerHTML='<p class="stmn">이 반에 배정된 과목 줄을 찾지 못했어요.</p>';return}

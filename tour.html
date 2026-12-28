@@ -56,13 +56,15 @@ var D={"GMI": [["마들렌", "madeleine", "반죽 휴지와 볼록 솟은 배꼽
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 // 과정별 교육과정 카드
+/* 2026-12-28 원장님: 블랑제 마스터 클래스 B클래스 */
+var BLB=[["생크림식빵","b-cream","생크림을 넣은 반죽으로 부드럽고 촉촉한 식빵"],["소세지빵","b-sausage","소시지 감싸 성형하기와 토핑 올려 굽기"],["감자버거번","b-potato","감자를 넣은 반죽으로 폭신한 버거 빵"],["치즈바게트","b-cheesebag","바게트 칼집 내기와 치즈 올려 굽기"],["호두크림치즈","b-walnut","호두 반죽에 크림치즈 필링 채우기"],["먹물치아바타","b-inkciabatta","높은 수분 반죽으로 기공이 살아 있는 치아바타"],["몽블랑","b-montblanc","버터 접기와 말아 성형하는 결 살린 빵"],["크로와상","b-croissant","버터 접어 밀기로 바삭한 결 만들기"]];
 function m8(L,P,kind){return{L:L.map(function(x){return[x[0],x[2],P+x[1]+".webp"]}),kind:kind}}
 function bac(k){var c=D.BAC[k];return{L:c.L.map(function(x){return[x[0],x[1],(c.p||"ba-")+x[2]+".webp"]}),grp:c.grp,sub:c.sub,info:c.inf.slice(0,3).map(function(x){return x[0]}).join(" · ")}}
 var C={
  gm:Object.assign(m8(D.GMI,"gm-"),{t:"구움과자 마스터 클래스",dp:1,info:"8회 · 1개월 · 주 2회",sub:"카페 쇼케이스의 대표 구움과자 8가지를 내 손으로 완성해요"}),
  ta:Object.assign(m8(D.TAI,"ta-"),{t:"타르트 마스터 클래스",dp:1,info:"8회 · 1개월 · 주 2회",sub:"반죽부터 필링까지, 카페 인기 타르트 8가지를 완성해요"}),
  mc:Object.assign(m8(D.MCI,"mc-"),{t:"마카롱 마스터 클래스",dp:1,info:"8회 · 1개월 · 주 2회",sub:"세 가지 머랭으로 꼬끄부터 응용까지, 마카롱 기본기를 익혀요"}),
- bl:Object.assign(m8(D.BLI,"bl-"),{t:"블랑제 마스터 클래스",dp:1,info:"8회 · 1개월 · 주 2회",sub:"베이커리 인기 빵 8가지를 반죽부터 굽기까지 완성해요"}),
+ bl:Object.assign(m8(D.BLI.concat(BLB),"bl-"),{t:"블랑제 마스터 클래스",dp:1,info:"8회 · 1개월 · 주 2회",sub:"베이커리 인기 빵 8가지를 반죽부터 굽기까지 완성해요 (A·B클래스)",grp:[["A클래스",0,8],["B클래스",8,16]],gn:1}),
  ck:Object.assign(bac("케이크 마스터 클래스"),{t:"케이크 마스터 클래스",dp:1}),
  ba:Object.assign(bac("바리스타 실무"),{t:"바리스타 실무"}),
  b2:Object.assign(bac("바리스타 2급 자격증"),{t:"바리스타 2급 자격증"}),
@@ -101,7 +103,7 @@ var P={
 var CS=[],CUR="",SEL="",LEFT=0,NAME="",timer=null;
 function card(k){var c=C[k];return '<button type="button" class="cd'+(SEL===k?" on":"")+'" data-c="'+k+'">'+(c.dp?'<span class="bdp">베이킹 디플로마</span><br>':"")+esc(c.t.replace(" 클래스",""))+'<small>'+esc(c.info||"")+'</small><em>'+(c.L?"회차 보기 ›":"보기 ›")+'</em></button>'}
 function detail(k){var c=C[k],h='<div class="dt"><div class="tt"><b>'+esc(c.t)+'</b></div><div class="sub">'+esc(c.sub||"")+(c.info?' · '+esc(c.info):"")+'</div>';
- if(c.L){var rows=function(a,b){return c.L.slice(a,b).map(function(x,i){return '<div class="ri"><img src="'+x[2]+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><span class="n">'+(a+i+1)+'회</span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></div></div>'}).join("")};
+ if(c.L){var rows=function(a,b){return c.L.slice(a,b).map(function(x,i){return '<div class="ri"><img src="'+x[2]+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><span class="n">'+((c.gn?0:a)+i+1)+'회</span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></div></div>'}).join("")};
   h+=c.grp?c.grp.map(function(g){return '<h4>'+esc(g[0])+'</h4>'+rows(g[1],g[2])}).join(""):rows(0,c.L.length);h+='<p class="nt">※ 시기와 트렌드에 따라 일부 품목은 바뀔 수 있어요.</p>'}
  else h+='<ul class="pt">'+c.pts.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';
  return h+'</div>'}

@@ -92,7 +92,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
  else if(t.dataset.app){F.app=!F.app;draw()}
  else if(t.dataset.cp){const s=ACCT.bank+" "+ACCT.no;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast("계좌번호를 복사했어요."),()=>toast(s))}});
 async function send(){const er=$("err"),tel=F.tel.replace(/\D/g,"");er.textContent="";
- if(!F.name.trim())return er.textContent="이름을 적어 주세요.";if(tel.length<10)return er.textContent="연락처를 다시 확인해 주세요.";
+ if(!F.name.trim())return er.textContent="이름을 적어 주세요.";if(!((v=>{const d=String(v||"").replace(/\D/g,"");if(d.length!==8)return false;const y=+d.slice(0,4),m=+d.slice(4,6),dd=+d.slice(6,8),t=new Date(y,m-1,dd);return y>=1930&&y<=new Date().getFullYear()&&t.getMonth()===m-1&&t.getDate()===dd})(F.birth)))return er.textContent="생년월일 8자리를 적어 주세요. (예: 20080315)";if(tel.length<10)return er.textContent="연락처를 다시 확인해 주세요.";
  if(!F.pay)return er.textContent="결제 방법(계좌 이체·카드)을 골라 주세요.";if(!F.agree)return er.textContent="개인정보 수집·이용에 동의해 주세요.";
  const b=$("go");b.disabled=true;b.textContent="보내는 중…";
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"rgs",t:T,name:F.name.trim(),birth:F.birth,tel,guard:F.guard,days:F.days.join("·"),times:F.times.join("·"),ch:F.ch,pay:F.pay,payer:F.payer.trim(),card:F.card,inst:F.inst,agree:1,app:F.app&&D.app?1:0})}).then(r=>r.json());

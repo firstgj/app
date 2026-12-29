@@ -76,8 +76,8 @@ function draw(){
  $("pr").innerHTML=PER.map(([k,l])=>`<button type="button" class="${P===k?"on":""}" data-p="${k}">${l}</button>`).join("");
  const[a,b,pa,pb]=range(P,D.today);const app=r=>r[1]==="학원 앱"&&r[2]==="전체";
  const[o,n]=sum(D.visits,a,b,app),[po,pn]=sum(D.visits,pa,pb,app);
- const days=Math.max(1,Math.round((new Date(b)-new Date(a))/864e5)+1);
- let h=`<div class="grid"><div class="k"><small>방문자</small><b>${n.toLocaleString()}명</b>${cmp(n,pn)}</div><div class="k"><small>열린 횟수</small><b>${o.toLocaleString()}회</b>${cmp(o,po)}</div><div class="k"><small>하루 평균</small><b>${days>1?Math.round(n/days):n}명</b><i>${md(a)}${a!==b?"~"+md(b):""}</i></div></div>`;
+ const days=Math.max(1,Math.round((new Date(b)-new Date(a))/864e5)+1);const dset=new Set(D.visits.filter(r=>r[0]>=a&&r[0]<=b&&app(r)).map(r=>r[0])),dd=dset.size,a0=dd?[...dset].sort()[0]:a;
+ let h=`<div class="grid"><div class="k"><small>방문자</small><b>${n.toLocaleString()}명</b>${cmp(n,pn)}</div><div class="k"><small>열린 횟수</small><b>${o.toLocaleString()}회</b>${cmp(o,po)}</div><div class="k"><small>하루 평균</small><b>${days>1?Math.round(n/(dd||1)):n}명</b><i>${md(a0)}${a0!==b?"~"+md(b):""}</i></div></div>`;
  // 날짜별
  const bd=[];let d=days>1?a:addD(b,-6);for(;d<=b;d=addD(d,1))bd.push(d);
  const dv=bd.map(x=>sum(D.visits,x,x,app)[1]),mx=Math.max(1,...dv);

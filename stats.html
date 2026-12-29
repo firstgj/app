@@ -24,6 +24,7 @@
 .row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px dashed #efe3d3;font-size:14px}.row:last-child{border-bottom:0}
 .row .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .nm u{text-decoration:none;font-size:11.5px;font-weight:700;background:#f6efe6;color:#7a6555;border-radius:6px;padding:2px 6px;margin-right:6px}
 .row .v{text-align:right;font-weight:900;white-space:nowrap}.row .v small{font-weight:500;color:#7a6555;font-size:12px;margin-left:4px}
+.row .nm small.ds{display:block;white-space:normal;font-size:11.5px;color:#7a6555;line-height:1.4;margin-top:1px}
 .row .br{grid-column:1/-1;height:6px;background:#f6efe6;border-radius:4px;overflow:hidden}.row .br span{display:block;height:100%;background:#f3b43c;border-radius:4px}
 .seg{display:flex;gap:4px;background:#f6efe6;border-radius:10px;padding:3px}.seg button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:#7a6555;padding:5px 9px;border-radius:8px;cursor:pointer}.seg button.on{background:#fff;color:#2a1810;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .sc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sc button{border:1.5px solid #e6d8c6;background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;color:#7a6555;cursor:pointer}.sc button.on{border-color:#2a1810;color:#2a1810;background:#fbf6ef}
@@ -52,6 +53,7 @@ const ymd=d=>new Date(d.getTime()+9*3600e3).toISOString().slice(0,10);
 const addD=(s,n)=>{const d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const WD="일월화수목금토";const wd=s=>WD[new Date(s+"T00:00:00Z").getUTCDay()];
 const md=s=>(+s.slice(5,7))+"/"+(+s.slice(8,10));
+const SDS={"설치 앱":"휴대폰 홈 화면에 설치한 학원 앱 아이콘으로 연 경우","직접 입력":"주소창에 직접 치거나 즐겨찾기로 연 경우, 또는 어디서 왔는지 남지 않은 경우","firstgj.kr":"문자·블로그 등에 넣은 학원 홈페이지 링크로 연 경우","입시맵·진로맵":"입시맵·진로맵 화면에서 넘어온 경우"};
 let D=null,P="tw",SEG="v",SCF="전체",ALL=false;
 const PER=[["td","오늘"],["yd","어제"],["tw","이번 주"],["lw","지난주"],["d7","최근 7일"],["d30","최근 30일"]];
 function range(p,today){const w=(new Date(today+"T00:00:00Z").getUTCDay()+6)%7,mon=addD(today,-w);
@@ -85,9 +87,9 @@ function draw(){
  // 유입 경로
  const S={};D.visits.forEach(r=>{if(r[0]>=a&&r[0]<=b&&r[1]==="학원 앱"&&r[2]!=="전체")S[r[2]]=(S[r[2]]||0)+r[4]});
  const sl=Object.entries(S).sort((x,y)=>y[1]-x[1]),st=sl.reduce((t,x)=>t+x[1],0)||1;
- h+=`<div class="it"><h2>들어온 경로</h2>${sl.length?sl.slice(0,8).map(([k,v])=>`<div class="row"><span class="nm">${esc(k)}</span><span class="v">${v}명<small>${Math.round(v/st*100)}%</small></span><div class="br"><span style="width:${Math.round(v/sl[0][1]*100)}%"></span></div></div>`).join(""):"<p class='msg' style='padding:10px 0'>기록이 없어요</p>"}</div>`;
+ h+=`<div class="it"><h2>들어온 경로</h2>${sl.length?sl.slice(0,8).map(([k,v])=>`<div class="row"><span class="nm">${esc(k)}${SDS[k]?`<small class="ds">(${SDS[k]})</small>`:""}</span><span class="v">${v}명<small>${Math.round(v/st*100)}%</small></span><div class="br"><span style="width:${Math.round(v/sl[0][1]*100)}%"></span></div></div>`).join(""):"<p class='msg' style='padding:10px 0'>기록이 없어요</p>"}</div>`;
  // 많이 누른 곳
- const T={},SC={};D.taps.forEach(r=>{if(r[0]<a||r[0]>b)return;if(SEG!=="a"&&r[1]!==(SEG==="v"?"방문자":"수강생"))return;const i=r[2].indexOf(" › "),sc=i>0?r[2].slice(0,i):"기타";let t=i>0?r[2].slice(i+3):r[2];if(/^\d+\.\s/.test(t))t="문제 답 고르기";else if(/^Later$/i.test(t))t="알림 허용 나중에";SC[sc]=(SC[sc]||0)+r[3];if(SCF!=="전체"&&sc!==SCF)return;const key=sc+"\u0001"+t;T[key]=T[key]||[0,0];T[key][0]+=r[3];T[key][1]+=r[4]});
+ const T={},SC={};D.taps.forEach(r=>{if(r[0]<a||r[0]>b)return;if(SEG!=="a"&&r[1]!==(SEG==="v"?"방문자":"수강생"))return;const i=r[2].indexOf(" › "),sc=i>0?r[2].slice(0,i):"기타";let t=i>0?r[2].slice(i+3):r[2];if(/^\d+\.\s/.test(t))t="문제 답 고르기";else if(/^Later$/i.test(t))t="알림 허용 나중에";else if(sc==="홈"&&t==="닫기")t="학원 소식 팝업 닫기";SC[sc]=(SC[sc]||0)+r[3];if(SCF!=="전체"&&sc!==SCF)return;const key=sc+"\u0001"+t;T[key]=T[key]||[0,0];T[key][0]+=r[3];T[key][1]+=r[4]});
  const tl=Object.entries(T).sort((x,y)=>y[1][0]-x[1][0]),scs=Object.entries(SC).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
  if(SCF!=="전체"&&scs.indexOf(SCF)<0)scs.unshift(SCF);
  const show=ALL?tl:tl.slice(0,15);

@@ -87,7 +87,7 @@ function draw(){
  const sl=Object.entries(S).sort((x,y)=>y[1]-x[1]),st=sl.reduce((t,x)=>t+x[1],0)||1;
  h+=`<div class="it"><h2>들어온 경로</h2>${sl.length?sl.slice(0,8).map(([k,v])=>`<div class="row"><span class="nm">${esc(k)}</span><span class="v">${v}명<small>${Math.round(v/st*100)}%</small></span><div class="br"><span style="width:${Math.round(v/sl[0][1]*100)}%"></span></div></div>`).join(""):"<p class='msg' style='padding:10px 0'>기록이 없어요</p>"}</div>`;
  // 많이 누른 곳
- const T={},SC={};D.taps.forEach(r=>{if(r[0]<a||r[0]>b)return;if(SEG!=="a"&&r[1]!==(SEG==="v"?"방문자":"수강생"))return;const i=r[2].indexOf(" › "),sc=i>0?r[2].slice(0,i):"기타",t=i>0?r[2].slice(i+3):r[2];SC[sc]=(SC[sc]||0)+r[3];if(SCF!=="전체"&&sc!==SCF)return;const key=sc+"\u0001"+t;T[key]=T[key]||[0,0];T[key][0]+=r[3];T[key][1]+=r[4]});
+ const T={},SC={};D.taps.forEach(r=>{if(r[0]<a||r[0]>b)return;if(SEG!=="a"&&r[1]!==(SEG==="v"?"방문자":"수강생"))return;const i=r[2].indexOf(" › "),sc=i>0?r[2].slice(0,i):"기타";let t=i>0?r[2].slice(i+3):r[2];if(/^\d+\.\s/.test(t))t="문제 답 고르기";else if(/^Later$/i.test(t))t="알림 허용 나중에";SC[sc]=(SC[sc]||0)+r[3];if(SCF!=="전체"&&sc!==SCF)return;const key=sc+"\u0001"+t;T[key]=T[key]||[0,0];T[key][0]+=r[3];T[key][1]+=r[4]});
  const tl=Object.entries(T).sort((x,y)=>y[1][0]-x[1][0]),scs=Object.entries(SC).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
  if(SCF!=="전체"&&scs.indexOf(SCF)<0)scs.unshift(SCF);
  const show=ALL?tl:tl.slice(0,15);

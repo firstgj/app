@@ -2294,7 +2294,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v604";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v605";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2442,6 +2442,11 @@ function stat(force){try{if(LS("gjstaff")==="1")return;let id=LS("gjd");if(!id){
  const n=("Notification" in window&&Notification.permission==="granted")?1:0,key=new Date().toLocaleDateString("sv")+"|"+new Date().getHours()+"|"+(inApp()?1:0)+(isStu()?1:0)+n;
  if(!force&&LS("gjst")===key)return;LS("gjst",key);
  fetch(API+"?a=stat&d="+id+"&i="+(inApp()?1:0)+"&s="+(isStu()?1:0)+"&n="+n+"&f="+encodeURIComponent(gfrom())+"&trk="+encodeURIComponent(window.gjRT?gjRT():""))}catch(_){}}
+/* 탭·버튼 누른 기록 (2026-12-29) — 원장님·강사 기기 제외, 화면 모양은 그대로 */
+(function(){const SCR={"":"홈",home:"홈",purpose:"홈",startup:"카페창업",job:"취업",ipsi:"입시",hobby:"취미",cert:"자격증",student:"수강생",notice:"학원 소식",online:"온라인 상담",schedule:"일정",akl:"상담 신청",pvl:"방문 상담",fmore:"학원 소식",fld:"수강생"};let lk="",lt=0;
+const cl=t=>String(t||"").split("\n").map(x=>x.trim()).filter(Boolean)[0]||"";
+const nm=e=>{let t=e.getAttribute("data-tk")||cl(e.innerText)||e.getAttribute("aria-label")||e.getAttribute("title")||"";if(!t){const i=e.querySelector("img[alt]");if(i)t=i.alt}t=t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D›‹»«✕×→←↗]/gu,"").replace(/\s+/g," ").trim();return t.length>22?t.slice(0,22)+"…":t};
+document.addEventListener("click",ev=>{try{if(LS("gjadm")==="1"||LS("gjstaff")==="1")return;const e=ev.target.closest&&ev.target.closest('a,button,summary,label,[role=tab],[role=button],[onclick],[data-gab],[data-ti],.tier,.pick');if(!e||e.closest(".adm,.admS"))return;const t=nm(e);if(!t||/^\d+$/.test(t))return;let h=(location.hash||"").replace(/^#/,"").split(/[?&]/)[0];const sc=SCR[h]!=null?SCR[h]:(h?"기타 화면":"홈");const k=sc+" › "+t,n=Date.now();if(k===lk&&n-lt<1500)return;lk=k;lt=n;const d=new Date().toLocaleDateString("sv");let m={};try{m=JSON.parse(LS("gjtap")||"{}")}catch(_){}if(m.d!==d)m={d:d,k:[]};const u=m.k.indexOf(k)<0?1:0;if(u){m.k.push(k);if(m.k.length>300)m.k=m.k.slice(-300);try{localStorage.setItem("gjtap",JSON.stringify(m))}catch(_){}}let g="v";try{g=isStu()?"s":"v"}catch(_){}fetch(API+"?a=tap&t="+encodeURIComponent(k)+"&g="+g+"&u="+u,{keepalive:true}).catch(()=>{})}catch(_){}},true)})();
 function hit(){try{if(LS("gjadm")==="1"||LS("gjstaff")==="1")return;let f="";try{f=(new URL(location.href).searchParams.get("from")||"").replace(/[^0-9A-Za-z가-힣_-]/g,"").slice(0,20)}catch(_){}if(inApp())f="app";if(!f)f=gfrom();const d=new Date().toLocaleDateString("sv"),u=LS("gjhd")!==d?1:0;if(u)LS("gjhd",d);fetch(API+"?a=hit&app=gjapp&u="+u+"&f="+encodeURIComponent(f))}catch(_){}}
 hit();
 stat();

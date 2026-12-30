@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1810">
+<title>환불 접수·처리</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a1810;word-break:keep-all}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 70px}h1{font-size:21px;margin:4px 0}
+.sub{font-size:13px;color:#7a6555;margin:0 0 12px;line-height:1.6}.back{display:inline-block;margin-bottom:10px;color:#7a6555;text-decoration:none;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ebdfd0;border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{border:0;background:none;border-radius:11px;padding:10px 4px;font:inherit;font-size:14px;font-weight:800;color:#7a6555;cursor:pointer}
+.tabs button.on{background:#2a1810;color:#f3b43c}.tabs i{font-style:normal;display:inline-block;min-width:20px;margin-left:4px;background:#c0392b;color:#fff;border-radius:999px;font-size:11.5px;padding:1px 6px}
+.it{background:#fff;border-radius:18px;padding:15px;margin-bottom:12px;border:1.5px solid #e6d8c6}.it h2{font-size:15px;margin:0 0 10px}
+.it h2 small{font-weight:500;color:#7a6555;font-size:12px;margin-left:6px}
+label{display:block;font-size:12.5px;font-weight:700;color:#7a6555;margin:10px 0 4px}
+input,select,textarea{width:100%;border:1.5px solid #e4d8cb;border-radius:11px;padding:11px;font:inherit;font-size:15px;background:#fff;color:#2a1810}
+textarea{min-height:64px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.srch{display:flex;gap:6px}.srch input{flex:1}.srch button.b{flex:none;width:auto;padding:0 18px}
+button.b{border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:15px;width:100%;cursor:pointer;background:#2a1810;color:#f3b43c}
+button.r{background:#c0392b;color:#fff}button:disabled{opacity:.55}
+.pay{display:block;width:100%;text-align:left;border:1.5px solid #e6d8c6;background:#fbf6ef;border-radius:13px;padding:10px 12px;margin-bottom:7px;font:inherit;cursor:pointer;color:#2a1810}
+.pay.on{border-color:#c0392b;background:#fff3ef;box-shadow:0 0 0 2px #f6c9bd inset}.pay b{font-size:14.5px}.pay small{display:block;font-size:12.5px;color:#7a6555;margin-top:2px}
+.pay .am{float:right;font-weight:900}.pay .dn{display:inline-block;font-size:11px;font-weight:800;background:#ebdfd0;color:#7a6555;border-radius:6px;padding:1px 6px;margin-left:6px}
+.calc{background:#fbf6ef;border-radius:14px;padding:12px;margin-top:10px}
+.calc .rl{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0}.calc .rl b{font-weight:800}
+.calc .bg{margin-top:6px;border-top:1px dashed #e0cdb6;padding-top:8px;display:flex;justify-content:space-between;align-items:baseline}.calc .bg span{font-weight:800}.calc .bg b{font-size:22px;color:#c0392b;font-weight:900}
+.rule{font-size:12px;color:#7a6555;line-height:1.6;margin-top:6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg button{border:1.5px solid #e6d8c6;background:#fff;border-radius:11px;padding:10px 4px;font:inherit;font-size:13.5px;font-weight:800;color:#7a6555;cursor:pointer}
+.seg button.on{border-color:#2a1810;background:#2a1810;color:#f3b43c}
+.due{background:#fff6dc;border:1.5px dashed #e3b04b;border-radius:12px;padding:9px 12px;font-size:13.5px;margin-top:10px;color:#5a3d00}.due b{color:#c0392b}
+.rq{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed #efe3d3}.rq:last-child{border-bottom:0}
+.rq .l b{font-size:15px}.rq .l small{display:block;font-size:12.5px;color:#7a6555;margin-top:2px}
+.rq .r{text-align:right;flex:none}.rq .r b{display:block;font-size:16px;font-weight:900;color:#c0392b}
+.rq .r em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px;margin:4px 0}
+.ov{background:#fde3dc;color:#b3361b}.td{background:#fff1d6;color:#9a6a00}.wt{background:#ebdfd0;color:#7a6555}.ok{background:#e3f3e8;color:#1d6b3a}
+.rq .r button{display:block;margin-top:4px;border:0;border-radius:9px;background:#1d6b3a;color:#fff;font:inherit;font-size:12.5px;font-weight:800;padding:7px 10px;cursor:pointer}
+.rq .r .chg{display:block;margin:5px 0 0;font-size:12px;font-weight:700;color:#7a6555;text-align:right}.rq .r .chg input{display:block;width:132px;margin-top:3px;padding:6px 8px;font-size:13px;border-radius:9px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.sum div{background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:10px 12px}.sum small{display:block;font-size:12px;color:#7a6555}.sum b{font-size:19px;font-weight:900}
+.msg{text-align:center;color:#7a6555;padding:24px 0;font-size:14px}
+.demo{background:#2a1810;color:#ffe08a;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;text-align:center;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html#home">‹ 관리자 홈</a>
+<h1>환불 접수·처리</h1>
+<p class="sub">환불을 접수하면 매출현황 환불 칸에 적히고, 처리 예정일에 맞춰 처리 대기 목록에 보여요.</p>
+<div id="dm"></div>
+<div class="tabs" id="tabs"></div>
+<div id="box"></div>
+</div>
+<script>
+const DEMO=/[?&]demo=/.test(location.search);
+const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
+let TK="";try{TK=localStorage.getItem("gjat")||""}catch(_){}
+const post=b=>fetch(API,{method:"POST",body:JSON.stringify(Object.assign({k:TK},b))}).then(r=>r.json());
+let BUSY=false,NOTE="";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const won=n=>Math.round(+n||0).toLocaleString()+"원";
+const ymd=d=>new Date(d.getTime()+9*36e5).toISOString().slice(0,10);
+const TODAY=ymd(new Date());
+const md=s=>s?(+s.slice(5,7))+"/"+(+s.slice(8,10)):"-";
+/* 처리 예정일: 1~15일 접수 → 그달 말일, 16일~말일 접수 → 다음 달 15일 (환불 규정 안내) */
+function dueOf(d){const y=+d.slice(0,4),m=+d.slice(5,7),day=+d.slice(8,10);if(day<=15)return ymd(new Date(Date.UTC(y,m,0,3)));return ymd(new Date(Date.UTC(y,m,15,3)))}
+function dleft(d){const n=Math.round((new Date(d)-new Date(TODAY))/864e5);return n>0?["D-"+n,"wt"]:n===0?["오늘","td"]:[(-n)+"일 지남","ov"]}
+/* 교습비 반환 기준 (학원법 시행령 별표 4) */
+function rule(total,done){if(!total)return[0,""];if(done<=0)return[1,"수업 시작 전 · 전액"];const r=done/total;if(r<1/3)return[2/3,"3분의 1 지나기 전 · 3분의 2"];if(r<1/2)return[1/2,"2분의 1 지나기 전 · 2분의 1"];return[0,"2분의 1 지난 뒤 · 반환 없음"]}
+let DED=0,DUE="",TAB="new",SEL=null,HOW="카드 취소",D={wait:[],done:[]},FOUND=[];
+function fake(){
+ FOUND=[{row:301,date:"2026-12-03",name:"예시 수강생",course:"디저트류",card:700000,cash:0,cn:"신한 · 3개월",rf:""},{row:322,date:"2026-12-17",name:"예시 수강생",course:"제빵류",card:0,cash:560000,cn:"이체",rf:""},{row:288,date:"2026-11-20",name:"예시 수강생",course:"바리스타 2급 자격증",card:350000,cash:0,cn:"국민 · 일시불",rf:"환불 완료"}];
+ D.wait=[{row:340,name:"예시 학생A",course:"구움과자 마스터 클래스",ra:"2026-12-29",due:"2026-12-31",amt:190000,how:"카드 취소"},{row:341,name:"예시 학생B",course:"제빵류",ra:"2026-12-29",due:"2026-12-31",amt:293000,how:"계좌 이체"},{row:310,name:"예시 학생C",course:"타르트 마스터 클래스",ra:"2026-12-12",due:"2026-12-29",amt:466000,how:"카드 취소"}];
+ D.done=[{row:300,name:"예시 학생D",course:"바리스타 실무",ra:"2026-12-02",dd:"2026-12-15",amt:653000,how:"계좌 이체"},{row:290,name:"예시 학생E",course:"마카롱 마스터 클래스",ra:"2026-12-05",dd:"2026-12-31",amt:466000,how:"카드 대체"}]}
+function tabs(){const n=D.wait.length;$("tabs").innerHTML=[["new","환불 접수"],["wait","처리 대기"+(n?`<i>${n}</i>`:"")],["done","처리 완료"]].map(([k,l])=>`<button type="button" class="${TAB===k?"on":""}" data-tab="${k}">${l}</button>`).join("")}
+function vNew(){const s=SEL!=null?FOUND[SEL]:null,paid=s?s.card+s.cash:0;
+
+ return`<div class="it"><h2>① 학생 찾기</h2><div class="srch"><input id="q" placeholder="이름 또는 휴대폰 번호" value="${esc(DEMO?"예시 수강생":QV)}"><button type="button" class="b" id="sb">찾기</button></div>
+ ${FOUND.length?`<label>등록 내역 · 환불할 등록을 골라 주세요</label>${FOUND.map((p,i)=>`<button type="button" class="pay ${SEL===i?"on":""}" data-pay="${i}" ${p.rf?"disabled":""}><span class="am">${won(p.card+p.cash)}</span><b>${esc(p.course)}</b>${p.rf?`<span class="dn">${esc(p.rf)}</span>`:""}<small>${md(p.date)} 등록 · ${esc(p.cn)}</small></button>`).join("")}`:""}</div>
+ ${s?`<div class="it"><h2>② 환불 금액<small>${esc(s.name)} · ${esc(s.course)}</small></h2>
+ <div class="calc"><div class="rl"><span>등록 금액</span><b>${won(paid)}</b></div>
+ <label>공제 금액</label><input id="ded" inputmode="numeric" placeholder="0" value="${DED?DED.toLocaleString():""}">
+ <div class="bg"><span>환불 금액</span><b>${won(Math.max(0,paid-DED))}</b></div>
+ <p class="rule">환불 금액 = 등록 금액 − 공제 금액</p></div>
+ <label>환불 방법</label><div class="seg">${["카드 취소","계좌 이체","카드 대체"].map(h=>`<button type="button" class="${HOW===h?"on":""}" data-how="${h}">${h}</button>`).join("")}</div>
+ <label>사유·메모</label><textarea id="memo" placeholder="예) 개인 사정으로 수강 중단"></textarea>
+ <label>환불 처리 예정일</label><input id="due" type="date" value="${DUE||dueOf(TODAY)}"><div class="due">규정대로면 오늘(${md(TODAY)}) 접수 → <b>${md(dueOf(TODAY))}</b>까지 처리<br><small>1~15일 접수는 그달 말일, 16일~말일 접수는 다음 달 15일 · 날짜를 바꿀 수 있어요</small></div></div>
+ <button type="button" class="b r" id="go">환불 접수하기</button>`:""}`}
+function vWait(){const L=D.wait.slice().sort((a,b)=>a.due.localeCompare(b.due)),sum=L.reduce((t,x)=>t+x.amt,0),od=L.filter(x=>x.due<=TODAY).length;
+ return`<div class="sum"><div><small>처리 대기</small><b>${L.length}건 · ${won(sum)}</b></div><div><small>오늘까지 처리할 것</small><b style="color:${od?"#c0392b":"inherit"}">${od}건</b></div></div>
+ <div class="it">${L.length?L.map(r=>{const[t,c]=dleft(r.due);return`<div class="rq"><div class="l"><b>${esc(r.name)}</b><small>${esc(r.course)}</small><small>접수 ${md(r.ra)} · 처리 예정 ${md(r.due)} · ${esc(r.how)}</small></div><div class="r"><b>− ${won(r.amt)}</b><em class="${c}">${t}</em><button type="button" data-ok="${r.row}">처리 완료</button><label class="chg">예정일 변경<input type="date" data-chg="${r.row}" value="${r.due}"></label></div></div>`}).join(""):`<p class="msg">처리할 환불이 없어요</p>`}</div>`}
+function vDone(){const L=D.done,sum=L.reduce((t,x)=>t+x.amt,0);
+ return`<div class="sum"><div><small>이번 달 처리 완료</small><b>${L.length}건</b></div><div><small>환불 금액</small><b>${won(sum)}</b></div></div>
+ <div class="it">${L.length?L.map(r=>`<div class="rq"><div class="l"><b>${esc(r.name)}</b><small>${esc(r.course)}</small><small>접수 ${md(r.ra)} · 처리 ${md(r.dd)} · ${esc(r.how)}</small></div><div class="r"><b>− ${won(r.amt)}</b><em class="ok">처리 완료</em></div></div>`).join(""):`<p class="msg">이번 달 처리한 환불이 없어요</p>`}</div>`}
+function draw(){tabs();$("box").innerHTML=TAB==="new"?vNew():TAB==="wait"?vWait():vDone()}
+document.addEventListener("click",e=>{
+ if(e.target.id==="sb"){search();return}
+ if(e.target.id==="go"){submit();return}
+ const ok=e.target.closest("[data-ok]");if(ok){done(+ok.dataset.ok,ok);return}
+ const t=e.target.closest("[data-tab],[data-pay],[data-how]");if(!t)return;
+ if(t.dataset.tab){TAB=t.dataset.tab}else if(t.dataset.pay){SEL=+t.dataset.pay;DED=0;DUE=""}else{HOW=t.dataset.how}draw()});
+document.addEventListener("change",e=>{const c=e.target.dataset&&e.target.dataset.chg;if(!c||!e.target.value)return;if(DEMO){const r=D.wait.find(x=>String(x.row)===c);if(r){r.due=e.target.value;draw()}return}e.target.disabled=true;post({a:"rfdue",row:+c,due:e.target.value}).then(j=>{if(j.ok){D=j;draw();toast("예정일을 "+md(e.target.value)+"로 바꿨어요")}else{alert(j.msg||"바꾸지 못했어요");draw()}}).catch(()=>{alert("인터넷 연결을 확인해 주세요");draw()})});
+document.addEventListener("input",e=>{const id=e.target.id;if(id==="due"){DUE=e.target.value;return}if(id==="ded"){DED=+e.target.value.replace(/\D/g,"")||0;const s=FOUND[SEL],paid=s?s.card+s.cash:0;if(DED>paid)DED=paid;e.target.value=DED?DED.toLocaleString():"";const b=e.target.closest(".calc").querySelector(".bg b");if(b)b.textContent=won(paid-DED)}});
+function toast(m){NOTE=m;const n=document.createElement("div");n.textContent=m;n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a1810;color:#ffe08a;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:99;max-width:90%;text-align:center";document.body.appendChild(n);setTimeout(()=>n.remove(),2600)}
+function search(){const q=($("q").value||"").trim();if(DEMO){draw();return}if(!q){alert("이름이나 휴대폰 번호를 넣어 주세요");return}const b=$("sb");b.disabled=true;b.textContent="찾는 중";
+ post({a:"rfs",q}).then(j=>{if(!j.ok){alert(j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 화면에서 번호를 다시 넣어 주세요.":"찾지 못했어요"));b.disabled=false;b.textContent="찾기";return}FOUND=j.list;SEL=null;DED=0;DUE="";QV=q;draw();if(!FOUND.length)toast("등록 내역을 찾지 못했어요")}).catch(()=>{alert("인터넷 연결을 확인해 주세요");b.disabled=false;b.textContent="찾기"})}
+function submit(){const s=FOUND[SEL];if(!s)return;const paid=s.card+s.cash,amt=paid-DED,due=($("due")||{}).value||dueOf(TODAY),memo=($("memo")||{}).value||"";
+ if(!(amt>0)){alert("환불 금액이 0원이에요. 공제 금액을 확인해 주세요");return}
+ if(!confirm(s.name+" · "+s.course+"\n환불 금액 "+won(amt)+" ("+HOW+")\n처리 예정일 "+md(due)+"\n\n이대로 접수할까요?"))return;
+ if(DEMO){toast("예시 화면이라 저장되지 않아요");return}
+ const b=$("go");b.disabled=true;b.textContent="접수 중…";
+ post({a:"rfa",row:s.row,name:s.name,amt,due,how:HOW,memo}).then(j=>{if(j.ok){D=j;FOUND=[];SEL=null;DED=0;DUE="";TAB="wait";draw();toast("환불을 접수했어요 · 처리 예정일 "+md(due))}else{alert(j.msg||"접수하지 못했어요");b.disabled=false;b.textContent="환불 접수하기"}}).catch(()=>{alert("인터넷 연결을 확인해 주세요");b.disabled=false;b.textContent="환불 접수하기"})}
+function done(row,b){const r=D.wait.find(x=>x.row===row);if(!r)return;if(!confirm(r.name+" · "+won(r.amt)+"\n환불 처리를 완료했나요?"))return;
+ if(DEMO){D.wait=D.wait.filter(x=>x.row!==row);D.done.unshift(Object.assign(r,{dd:r.due||TODAY}));draw();return}
+ b.disabled=true;post({a:"rfok",row}).then(j=>{if(j.ok){D=j;draw();toast("처리 완료로 바꿨어요")}else{alert(j.msg||"바꾸지 못했어요");b.disabled=false}}).catch(()=>{alert("인터넷 연결을 확인해 주세요");b.disabled=false})}
+let QV="";
+function load(){if(!TK){$("box").innerHTML='<p class="msg">관리자 화면에서 관리자 번호를 먼저 넣어 주세요.</p>';return}
+ $("box").innerHTML='<p class="msg">불러오는 중…</p>';post({a:"rfl"}).then(j=>{if(j.ok){D=j;draw()}else $("box").innerHTML=`<p class="msg">${j.auth===false?"관리자 확인이 풀렸어요. 관리자 화면에서 번호를 다시 넣어 주세요.":"불러오지 못했어요."}</p>`}).catch(()=>{$("box").innerHTML='<p class="msg">인터넷 연결을 확인해 주세요.</p>'})}
+if(DEMO){$("dm").innerHTML=`<div class="demo">예시 화면이에요 · 이름과 금액은 예시예요</div>`;fake();const m=location.search.match(/demo=(\w+)/)[1];if(m==="wait"||m==="done")TAB=m;if(m==="new"){SEL=0;DED=110000}}
+if(DEMO)draw();else load();
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="q")search()});
+</script>
+</body>
+</html>

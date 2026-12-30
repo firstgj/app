@@ -4,107 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1b1410">
-<title>퍼스트 컨트롤타워</title>
+<meta name="theme-color" content="#2a1810">
+<title>컨트롤 타워 · 지점 통합 관리</title>
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4ede3;font-family:'Noto Sans KR',sans-serif;color:#2a1810;word-break:keep-all}
-.top{background:#1b1410;color:#fff;padding:18px 16px 16px}.top .in{max-width:900px;margin:0 auto}
-.top h1{margin:0;font-size:21px;font-weight:900;color:#f3b43c}.top p{margin:4px 0 0;font-size:12.5px;color:#cdbba8}
-.top .tm{float:right;border:1px solid #5a4636;background:none;color:#e8d9c6;border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-.wrap{max-width:900px;margin:0 auto;padding:14px 14px 70px}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{flex:none;border:1.5px solid #e2d4c2;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:800;color:#7a6555;cursor:pointer}.tabs button.on{background:#2a1810;border-color:#2a1810;color:#f3b43c}
-h2{font-size:16px;margin:16px 2px 8px;display:flex;justify-content:space-between;align-items:baseline}h2 small{font-size:12px;color:#7a6555;font-weight:500}
-.sum{background:#2a1810;color:#fff;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
-.sum div small{display:block;font-size:11.5px;color:#cdbba8}.sum div b{display:block;font-size:20px;font-weight:900;color:#f3b43c;margin-top:2px}.sum div i{font-style:normal;font-size:11.5px;color:#e8d9c6}
-.br{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cd{background:#fff;border:1.5px solid #e6d8c6;border-radius:18px;padding:14px}
-.cd .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cd .hd b{font-size:16px;font-weight:900}
-.cd .hd a{font-size:12px;font-weight:800;color:#7a6555;text-decoration:none;border:1.5px solid #e6d8c6;border-radius:9px;padding:4px 8px}
-.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #efe3d3;font-size:14px}.kv:last-child{border-bottom:0}.kv span{color:#7a6555}.kv b{font-weight:900}
-.kv b.r{color:#c0392b}.kv b.g{color:#1d6b3a}
-.up{color:#1d6b3a}.dn{color:#c0392b}
-.big{font-size:24px;font-weight:900;margin:2px 0 6px}
-.lg{background:#fff6dc;border:1.5px dashed #e3b04b;border-radius:14px;padding:12px;font-size:13.5px;line-height:1.6}.lg a{color:#7a3e00;font-weight:800}
-.bars{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:6px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
-.bars span{width:100%;border-radius:4px 4px 0 0;min-height:2px}.bars em{font-style:normal;font-size:10px;color:#7a6555;margin-top:3px}
-.lgd{display:flex;gap:12px;font-size:12px;color:#7a6555;margin-top:6px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed #efe3d3;font-size:13.5px}.li:last-child{border-bottom:0}.li small{display:block;color:#7a6555;font-size:12px}
-.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:5px;color:#fff}.tg{background:#8a4b2a}.tb{background:#2f4a85}
-.msg{text-align:center;color:#7a6555;padding:20px 0;font-size:14px}
-.go{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.go a{display:block;background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:12px;text-decoration:none;color:#2a1810;font-weight:800;font-size:14px}.go a small{display:block;font-weight:500;color:#7a6555;font-size:12px;margin-top:2px}
-@media(max-width:640px){.sum{grid-template-columns:1fr 1fr}.br{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a1810;word-break:keep-all}
+.top{background:#2a1810;color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}.top .in{max-width:760px;margin:0 auto}
+.top small{color:#f3b43c;font-weight:800;font-size:12px}.top h1{margin:2px 0 2px;font-size:21px;font-weight:900}.top p{margin:0 0 10px;font-size:12.5px;color:#cdbba8}
+.top .bk{float:right;color:#cdbba8;font-size:12.5px;text-decoration:none;border:1px solid #5a4636;border-radius:9px;padding:5px 9px;margin-left:6px}
+.top .rf{float:right;color:#e8d9c6;background:none;font:inherit;font-size:12.5px;border:1px solid #5a4636;border-radius:9px;padding:5px 9px;cursor:pointer}
+.tabs{display:flex;gap:4px}.tabs button{flex:1;border:0;background:none;color:#cdbba8;font:inherit;font-weight:800;font-size:15px;padding:10px 4px;border-bottom:3px solid transparent;cursor:pointer}.tabs button.on{color:#f3b43c;border-bottom-color:#f3b43c}
+.w{max-width:760px;margin:0 auto;padding:14px 14px 80px}
+h3{font-size:15px;margin:18px 2px 8px}
+.alert{display:block;width:100%;text-align:left;border:0;border-radius:16px;padding:13px 14px;background:#c0392b;color:#fff;font:inherit;cursor:pointer;margin-bottom:12px}.alert b{font-size:15px}.alert p{margin:4px 0 0;font-size:12.5px;line-height:1.6;opacity:.95}
+.alert.ok{background:#e3f3e8;color:#1d6b3a;cursor:default}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.g div{background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;color:#7a6555}.g b{display:block;font-size:22px;font-weight:900;color:#2a1810}.g .r b{color:#c0392b}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1.5px solid #e6d8c6;font-size:13.5px}
+th{background:#fbf6ef;color:#7a6555;font-weight:700;font-size:12px;padding:8px 4px}td{padding:9px 4px;text-align:center;border-top:1px dashed #efe3d3}td:first-child{font-weight:800}
+.red{color:#c0392b;font-weight:900}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.ch{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.ch button{flex:none;border:1.5px solid #e6d8c6;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;color:#7a6555;cursor:pointer}.ch button.on{background:#2a1810;color:#f3b43c;border-color:#2a1810}
+.c{background:#fff;border:1.5px solid #e6d8c6;border-left:5px solid var(--c);border-radius:14px;padding:11px 12px;margin-bottom:8px;transition:box-shadow .3s}.c.hl{box-shadow:0 0 0 3px #f3b43c}
+.c .h{display:flex;justify-content:space-between;align-items:center;gap:8px}.c .h b{font-size:16px}
+.bd{display:inline-block;color:#fff;background:var(--c);border-radius:6px;font-size:11.5px;font-weight:800;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.st{font-size:12px;font-weight:800;background:#fff1d6;color:#9a6a00;border-radius:7px;padding:2px 8px;white-space:nowrap}.st.l{background:#fde3dc;color:#b3361b}
+.c small{display:block;color:#7a6555;font-size:12.5px;margin-top:3px}.mm{background:#fbf6ef;border-radius:9px;padding:6px 9px;font-size:12.5px;margin-top:6px;color:#5e4d40}
+.bt{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}.bt button,.bt a{border:0;border-radius:10px;background:#f3ebe1;color:#2a1810;font:inherit;font-size:13px;font-weight:800;padding:9px 2px;cursor:pointer;text-align:center;text-decoration:none}.bt .k{background:#2a1810;color:#f3b43c}
+.empty{text-align:center;color:#7a6555;padding:18px 0;background:#fff;border-radius:14px;border:1.5px dashed #e6d8c6}
+.note{font-size:12px;color:#7a6555;text-align:center;line-height:1.6;margin-top:14px}
+.tot{background:#2a1810;color:#fff;border-radius:18px;padding:16px}.tot .l{font-size:12.5px;color:#cdbba8}.tot .v{font-size:28px;font-weight:900;color:#f3b43c;margin:2px 0 8px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 10px;font-size:12.5px}
+.bar{background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:12px}.bar .r{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:5px 0}.bar .r span{width:44px;font-weight:800;flex:none}.bar .r i{display:block;height:14px;border-radius:7px;background:var(--c);min-width:3px}
+.br{background:#fff;border:1.5px solid #e6d8c6;border-top:5px solid var(--c);border-radius:16px;padding:14px;margin-bottom:12px}.br .nm{font-size:18px}.br .s{font-size:12.5px;color:#7a6555;margin-top:6px}.br .n{font-size:24px;font-weight:900}
+.br .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.br .row div{background:#fbf6ef;border-radius:11px;padding:8px;text-align:center;font-size:12px;color:#7a6555}.br .row b{display:block;font-size:19px;color:#2a1810}
+.bt2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bt2 a{display:block;text-align:center;text-decoration:none;border-radius:11px;padding:11px 4px;font-weight:800;font-size:13.5px;background:#f3ebe1;color:#2a1810}.bt2 a.p{background:#2a1810;color:#f3b43c}
+.lg{background:#fff6dc;border:1.5px dashed #e3b04b;border-radius:14px;padding:11px 12px;font-size:13px;line-height:1.6;margin-bottom:10px}.lg a{color:#7a3e00;font-weight:800}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end}.sh>div{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sh h4{margin:0;font-size:17px}.sh p{margin:3px 0 10px;font-size:13px;color:#7a6555}.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sg button{border:1.5px solid #e6d8c6;background:#fff;border-radius:11px;padding:10px 2px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}.sg button.on{background:#2a1810;color:#f3b43c;border-color:#2a1810}
+.sh .dt{display:none;gap:6px;margin-top:8px}.sh .dt.on{display:flex}.sh .dt input{flex:1}
+.sh textarea,.sh input{width:100%;border:1.5px solid #e6d8c6;border-radius:11px;padding:10px;font:inherit;font-size:15px;margin-top:8px}.sh textarea{min-height:60px}
+.go{display:flex;gap:8px;margin-top:10px}.go button{flex:1;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:15px;background:#f3ebe1;cursor:pointer}.go .p{flex:2;background:#2a1810;color:#f3b43c}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2a1810;color:#ffe08a;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:99;max-width:90%;text-align:center}
+.msg{text-align:center;color:#7a6555;padding:26px 0}
+@media(max-width:420px){.g b{font-size:19px}}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><button class="tm" id="rf" type="button">새로고침</button><h1>퍼스트 컨트롤타워</h1><p>광주점 · 부산점 매출 · 상담 · 운영을 한 화면에서 봐요 <span id="at"></span></p></div></div>
-<div class="wrap">
-<div class="tabs" id="tabs"></div>
-<div id="box"><p class="msg">불러오는 중…</p></div>
-</div>
+<div class="top"><div class="in"><a class="bk" href="index.html#home">관리자 홈</a><button class="rf" id="rf" type="button">새로고침</button><small>컨트롤 타워</small><h1>지점 통합 관리</h1><p id="dt"></p>
+<div class="tabs"><button data-t="cs" class="on">상담 관리</button><button data-t="sale">매출</button><button data-t="br">지점</button></div></div></div>
+<div class="w" id="box"><p class="msg">광주점·부산점 자료를 모으고 있어요…</p></div>
+<div id="toast" hidden></div>
 <script>
-/* 퍼스트 컨트롤타워 (2026-12-30 원장님): 광주·부산 서버를 함께 불러 매출·상담·운영을 모아 봐요.
-   두 앱이 같은 주소(firstgj.kr) 안에 있어서, 각 앱에서 관리자 번호를 넣어 둔 기록(광주 gjat · 부산 bs:gjat)을 그대로 써요. */
-const BR=[
- {k:"gj",n:"광주점",api:"https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec",tk:"gjat",app:"index.html",c:"#8a4b2a",tg:"tg"},
- {k:"bs",n:"부산점",api:"https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec",tk:"bs:gjat",app:"bs/index.html",c:"#2f4a85",tg:"tb"}];
-const $=id=>document.getElementById(id);
+/* 컨트롤 타워 · 지점 통합 관리 (2026-12-30 원장님): 2026-12-09 샘플(firstgj/branch hq.html) 기능을 실제 광주·부산 자료로 연결
+   - 지점마다 앱·서버·시트는 따로, 이 화면에서만 두 지점을 한눈에 봐요. 대구는 앱이 생기면 BR에 한 줄 추가.
+   - 각 지점 앱에서 관리자 번호를 한 번 넣어 둔 기록(광주 gjat · 부산 bs:gjat)을 그대로 써요. */
+const BR={
+ gj:{n:"광주",api:"https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec",tk:"gjat",pre:"",c:"#c0561f"},
+ bs:{n:"부산",api:"https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec",tk:"bs:gjat",pre:"bs/",c:"#7a4fa0"}};
+const K=Object.keys(BR),$=i=>document.getElementById(i);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const man=n=>{n=Math.round(+n||0);if(Math.abs(n)>=1e4){const m=n/1e4;return (Math.abs(m)>=100?Math.round(m):Math.round(m*10)/10).toLocaleString()+"만"}return n.toLocaleString()+"원"};
-const ymd=d=>new Date(d.getTime()+9*36e5).toISOString().slice(0,10),TODAY=ymd(new Date()),YM=TODAY.slice(0,7);
-const prevYM=m=>{let y=+m.slice(0,4),mm=+m.slice(5,7)-1;if(!mm){y--;mm=12}return y+"-"+String(mm).padStart(2,"0")};
-let TAB="all",S={};
-const tok=b=>{try{return localStorage.getItem(b.tk)||""}catch(_){return ""}};
-const post=(b,body)=>fetch(b.api,{method:"POST",body:JSON.stringify(Object.assign({k:tok(b)},body))}).then(r=>r.json());
-async function loadOne(b){const t=tok(b),o={b,login:!!t,sal:null,todo:null,soon:null,rf:null,err:""};
- if(/PENDING/.test(b.api)){o.err="서버 준비 중";return o}
- if(!t){o.err="로그인 필요";return o}
- const [s,td,sn,rf]=await Promise.all([post(b,{a:"sal"}).catch(()=>null),post(b,{a:"csl",f:"todo",s:""}).catch(()=>null),post(b,{a:"csl",f:"soon",s:""}).catch(()=>null),post(b,{a:"rfl"}).catch(()=>null)]);
- if(s&&s.auth===false){o.login=false;o.err="관리자 확인이 풀렸어요";return o}
- o.sal=s&&s.ok?s:null;o.todo=td&&td.ok?td.list||[]:null;o.soon=sn&&sn.ok?sn.list||[]:null;o.rf=rf&&rf.ok?rf:null;if(!o.sal)o.err="불러오지 못했어요";return o}
-async function load(){$("box").innerHTML='<p class="msg">광주점·부산점 숫자를 모으고 있어요. 5초쯤 걸려요.</p>';
- const r=await Promise.all(BR.map(loadOne));S={};r.forEach(o=>S[o.b.k]=o);$("at").textContent="· "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+" 기준";draw()}
-const mo=(o,m)=>o&&o.sal&&o.sal.months&&o.sal.months[m]||{net:0,sale:0,refund:0,rn:0,n:0,inq:0,nw:0,card:0,cash:0};
-function tabs(){$("tabs").innerHTML=[["all","전체"],["sales","매출"],["cs","상담"],["ops","운영"]].map(([k,l])=>`<button type="button" class="${TAB===k?"on":""}" data-t="${k}">${l}</button>`).join("")}
-function login(o){return `<div class="lg"><b>${o.b.n}</b> ${esc(o.err)}<br>${/준비/.test(o.err)?"부산 서버 권한 승인이 끝나면 자동으로 연결돼요.":`<a href="${o.b.app}#home">${o.b.n} 앱 관리자 화면</a>에서 관리자 번호를 한 번 넣고 다시 열어 주세요.`}</div>`}
-function vAll(){const L=BR.map(b=>S[b.k]),ok=L.filter(o=>o&&o.sal);
- const tm=ok.reduce((a,o)=>a+mo(o,YM).net,0),pm=ok.reduce((a,o)=>a+mo(o,prevYM(YM)).net,0),tdS=ok.reduce((a,o)=>a+((o.sal.today||{}).sale||0)-((o.sal.today||{}).refund||0),0),reg=ok.reduce((a,o)=>a+mo(o,YM).n,0),inq=ok.reduce((a,o)=>a+mo(o,YM).inq,0);
- const todo=L.reduce((a,o)=>a+(o&&o.todo?o.todo.length:0),0),rfw=L.reduce((a,o)=>a+(o&&o.rf?o.rf.wait.length:0),0);
- const d=pm?Math.round((tm-pm)/Math.abs(pm)*100):null;
- let h=`<div class="sum"><div><small>오늘 매출 (두 지점)</small><b>${man(tdS)}</b></div><div><small>이번 달 순매출</small><b>${man(tm)}</b><i class="${d==null?"":d>=0?"up":"dn"}">${d==null?"":"지난달보다 "+(d>=0?"▲":"▼")+Math.abs(d)+"%"}</i></div><div><small>이번 달 등록 · 문의</small><b>${reg}건 · ${inq}건</b></div><div><small>미처리 상담 · 환불 대기</small><b>${todo}건 · ${rfw}건</b></div></div>`;
- h+=`<div class="br">${L.map(o=>brCard(o)).join("")}</div>`;
- h+=`<h2>최근 12개월 순매출<small>지점별</small></h2><div class="cd">${chart()}</div>`;
- h+=`<h2>바로 가기</h2><div class="go">${BR.map(b=>`<a href="${b.app}#home"><span class="tag ${b.tg}">${b.n}</span>관리자 화면<small>상담·원서·자리배정</small></a><a href="${b.k==="bs"?"bs/":""}consult.html"><span class="tag ${b.tg}">${b.n}</span>상담 관리<small>문의 목록·문자</small></a><a href="${b.k==="bs"?"bs/":""}sales.html"><span class="tag ${b.tg}">${b.n}</span>매출 분석<small>월별·과정별</small></a>`).join("")}</div>`;
- return h}
-function brCard(o){if(!o||!o.sal)return `<div class="cd"><div class="hd"><b>${o?o.b.n:""}</b></div>${login(o)}</div>`;
- const m=mo(o,YM),p=mo(o,prevYM(YM)),t=o.sal.today||{},d=p.net?Math.round((m.net-p.net)/Math.abs(p.net)*100):null,cv=m.inq?Math.round(m.nw/m.inq*100):null;
- return `<div class="cd"><div class="hd"><b><span class="tag ${o.b.tg}">${o.b.n}</span></b><a href="${o.b.app}#home">앱 열기 ›</a></div>
- <div class="kv"><span>오늘 매출</span><b>${man((t.sale||0)-(t.refund||0))}</b></div>
- <div class="kv"><span>이번 달 순매출</span><b>${man(m.net)} <small class="${d==null?"":d>=0?"up":"dn"}">${d==null?"":(d>=0?"▲":"▼")+Math.abs(d)+"%"}</small></b></div>
- <div class="kv"><span>이번 달 등록</span><b>${m.n}건</b></div>
- <div class="kv"><span>문의 → 등록</span><b>${m.inq}건 → ${m.nw}건${cv==null?"":" ("+cv+"%)"}</b></div>
- <div class="kv"><span>미처리 상담</span><b class="${o.todo&&o.todo.length?"r":""}">${o.todo?o.todo.length+"건":"-"}</b></div>
- <div class="kv"><span>오늘·내일 상담 일정</span><b>${o.soon?o.soon.length+"건":"-"}</b></div>
- <div class="kv"><span>환불 대기</span><b class="${o.rf&&o.rf.wait.length?"r":""}">${o.rf?o.rf.wait.length+"건":"-"}</b></div></div>`}
-function chart(){const ms=[];let m=YM;for(let i=0;i<12;i++){ms.unshift(m);m=prevYM(m)}
- const val=(k,mm)=>Math.max(0,mo(S[k],mm).net),mx=Math.max(1,...ms.map(mm=>BR.reduce((a,b)=>a+val(b.k,mm),0)));
- return `<div class="bars">${ms.map(mm=>`<div>${BR.slice().reverse().map(b=>`<span style="height:${Math.round(val(b.k,mm)/mx*100)}%;background:${b.c}"></span>`).join("")}<em>${+mm.slice(5)}월</em></div>`).join("")}</div><div class="lgd">${BR.map(b=>`<span><i style="background:${b.c}"></i>${b.n}</span>`).join("")}</div>`}
-function vSales(){return `<h2>지점별 이번 달 매출<small>${+YM.slice(5)}월</small></h2><div class="br">${BR.map(b=>{const o=S[b.k];if(!o||!o.sal)return `<div class="cd"><div class="hd"><b>${b.n}</b></div>${login(o)}</div>`;const m=mo(o,YM);
- const cats=Object.entries(m.cats||{}).sort((a,c)=>c[1]-a[1]).slice(0,6);
- return `<div class="cd"><div class="hd"><b><span class="tag ${b.tg}">${b.n}</span></b><a href="${b.k==="bs"?"bs/":""}sales.html">매출 분석 ›</a></div><div class="big">${man(m.net)}</div>
- <div class="kv"><span>월매출 (등록 ${m.n}건)</span><b>${man(m.sale)}</b></div><div class="kv"><span>카드</span><b>${man(m.card)}</b></div><div class="kv"><span>이체·현금</span><b>${man(m.cash)}</b></div><div class="kv"><span>환불 (${m.rn}건)</span><b class="r">${m.refund?"− "+man(m.refund):"없음"}</b></div>
- ${cats.length?`<div style="margin-top:8px;font-size:12.5px;color:#7a6555">많이 등록한 과정</div>`+cats.map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><b>${man(v)}</b></div>`).join(""):""}</div>`}).join("")}</div><h2>최근 12개월 순매출</h2><div class="cd">${chart()}</div>`}
-function vCs(){const all=[];BR.forEach(b=>{const o=S[b.k];if(o&&o.todo)o.todo.forEach(x=>all.push(Object.assign({_b:b},x)))});
- const soon=[];BR.forEach(b=>{const o=S[b.k];if(o&&o.soon)o.soon.forEach(x=>soon.push(Object.assign({_b:b},x)))});
- const ln=x=>`<div class="li"><div><span class="tag ${x._b.tg}">${x._b.n}</span><b>${esc(x.n||"이름 없음")}</b><small>${esc([x.subj,x.st].filter(Boolean).join(" · ")).slice(0,60)}</small></div><div style="text-align:right;flex:none"><small>${esc(String(x.d||x.at||"").slice(5,16))}${x.t?" "+esc(x.t):""}</small></div></div>`;
- return `${BR.filter(b=>!S[b.k]||!S[b.k].todo).map(b=>login(S[b.k]||{b,err:"불러오지 못했어요"})).join("")}<h2>오늘·내일 상담 일정<small>${soon.length}건</small></h2><div class="cd">${soon.length?soon.map(ln).join(""):'<p class="msg">잡힌 상담이 없어요</p>'}</div>
- <h2>미처리 상담<small>${all.length}건 · 먼저 들어온 순</small></h2><div class="cd">${all.length?all.slice(0,60).map(ln).join(""):'<p class="msg">미처리 상담이 없어요</p>'}</div>`}
-function vOps(){return `<h2>환불 대기<small>처리 예정일 순</small></h2><div class="cd">${(()=>{const L=[];BR.forEach(b=>{const o=S[b.k];if(o&&o.rf)o.rf.wait.forEach(x=>L.push(Object.assign({_b:b},x)))});L.sort((a,c)=>String(a.due).localeCompare(String(c.due)));return L.length?L.map(x=>`<div class="li"><div><span class="tag ${x._b.tg}">${x._b.n}</span><b>${esc(x.name)}</b><small>${esc(x.course)}</small></div><div style="text-align:right;flex:none"><b style="color:#c0392b">− ${man(x.amt)}</b><small>예정 ${esc(String(x.due||"").slice(5))}</small></div></div>`).join(""):'<p class="msg">환불 대기가 없어요</p>'})()}</div>
- <h2>지점 운영 화면</h2><div class="go">${BR.map(b=>`<a href="${b.app}#home"><span class="tag ${b.tg}">${b.n}</span>자리배정·반 관리<small>관리자 홈에서 열기</small></a><a href="${b.k==="bs"?"bs/":""}refunds.html"><span class="tag ${b.tg}">${b.n}</span>환불 접수·처리<small>처리 대기 확인</small></a>`).join("")}</div>`}
-function draw(){tabs();$("box").innerHTML=TAB==="all"?vAll():TAB==="sales"?vSales():TAB==="cs"?vCs():vOps()}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(t){TAB=t.dataset.t;draw()}if(e.target.id==="rf")load()});
-load();
+const W=n=>Math.round(+n||0).toLocaleString()+"원",M=n=>Math.round((+n||0)/1e4).toLocaleString()+"만";
+const kst=()=>new Date(Date.now()+9*36e5),TODAY=kst().toISOString().slice(0,10),YM=TODAY.slice(0,7);
+const LIM=60; /* 연락 안 한 문의 경고 기준 (분) */
+{const d=kst();$("dt").textContent=(d.getUTCMonth()+1)+"월 "+d.getUTCDate()+"일 ("+"일월화수목금토"[d.getUTCDay()]+") · 지점 문의·상담·매출을 한곳에서"}
+let TAB=(location.hash||"#cs").slice(1),F="all",HL="",D={};
+if(!/^(cs|sale|br)$/.test(TAB))TAB="cs";
+const tok=k=>{try{return localStorage.getItem(BR[k].tk)||""}catch(_){return ""}};
+const post=(k,b)=>fetch(BR[k].api,{method:"POST",body:JSON.stringify(Object.assign({k:tok(k)},b))}).then(r=>r.json());
+const pt=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{1,2}):(\d{2})/);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):0};
+const age=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?m+"분":m<1440?Math.floor(m/60)+"시간"+(m%60?" "+m%60+"분":""):Math.floor(m/1440)+"일"};
+const fmt=s=>{const m=String(s||"").match(/\d{4}-(\d{2})-(\d{2})\s*(\d{1,2}:\d{2})?/);return m?(+m[1])+"/"+(+m[2])+(m[3]?" "+m[3]:""):""};
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,2600)}
+async function loadBr(k){const o={k,ok:false,err:"",todo:[],soon:[],all:[],sal:null,rf:null};
+ if(!tok(k)){o.err="login";return o}
+ const [td,sn,al,sl,rf]=await Promise.all(["todo","soon","all"].map(f=>post(k,{a:"csl",f,s:""}).catch(()=>null)).concat([post(k,{a:"sal"}).catch(()=>null),post(k,{a:"rfl"}).catch(()=>null)]));
+ if([td,sl].some(x=>x&&x.auth===false)){o.err="login";return o}
+ if(!td||!td.ok){o.err="net";return o}
+ o.ok=true;o.todo=(td.list||[]).filter(x=>!x.ended);o.soon=sn&&sn.ok?sn.list||[]:[];o.all=al&&al.ok?al.list||[]:[];o.sal=sl&&sl.ok?sl:null;o.rf=rf&&rf.ok?rf:null;
+ o.todo.forEach(x=>{x._k=k;x._t=pt(x.at)});return o}
+async function load(){$("box").innerHTML='<p class="msg">광주점·부산점 자료를 모으고 있어요…</p>';const r=await Promise.all(K.map(loadBr));D={};r.forEach(o=>D[o.k]=o);draw()}
+const okK=()=>K.filter(k=>D[k]&&D[k].ok);
+const mo=k=>(D[k]&&D[k].sal&&D[k].sal.months&&D[k].sal.months[YM])||{net:0,sale:0,n:0,inq:0,nw:0,card:0,cash:0,refund:0,rn:0};
+const td=k=>(D[k]&&D[k].sal&&D[k].sal.today)||{};
+function stat(k){const o=D[k];if(!o||!o.ok)return null;
+ const today=o.soon.filter(x=>String(x.d)===TODAY).length;
+ const trial=o.all.filter(x=>x.st==="무료 체험"&&!x.ended).length;
+ const nores=o.all.filter(x=>(x.st==="상담예정"||x.st==="등록예정")&&x.d&&String(x.d)<TODAY&&!x.ended).length;
+ const re=o.todo.filter(x=>/재전화|부재/.test(x.st)).length,wait=o.todo.filter(isWait).length;
+ /* 첫 연락까지: 이번 달 문의 중 기록이 있는 문의의 (기록 시각 − 접수 시각) 가운데 값 */
+ const gaps=o.all.filter(x=>String(x.at).slice(0,7)===YM&&x.memoAt&&+x.cnt>=1).map(x=>(pt(String(x.memoAt).slice(0,16))-pt(x.at))/6e4).filter(m=>m>=0&&m<30*1440).sort((a,b)=>a-b);
+ const med=gaps.length?gaps[Math.floor(gaps.length/2)]:null,first=med==null?"-":med<60?Math.round(med)+"분":med<1440?Math.floor(med/60)+"시간"+(Math.round(med%60)?" "+Math.round(med%60)+"분":""):Math.round(med/1440)+"일";
+ const m=mo(k),mon=o.all.filter(x=>String(x.at).slice(0,7)===YM),cons=mon.filter(x=>/상담|등록|체험/.test(x.st)).length;
+ return {today,trial,nores,re,wait,first,slow:med!=null&&med>120,f:[m.inq||mon.length,Math.max(cons,m.nw||0),m.nw||0]}}
+const isWait=x=>x.st==="접수대기"||/앱접수|폼접수/.test(x.st);
+const open=()=>okK().reduce((a,k)=>a.concat(D[k].todo),[]);
+const late=()=>open().filter(x=>isWait(x)&&x._t&&(Date.now()-x._t)/6e4>=LIM).sort((a,b)=>a._t-b._t);
+function loginBox(){const bad=K.filter(k=>!D[k]||!D[k].ok);return bad.map(k=>`<div class="lg"><b>${BR[k].n}점</b> ${D[k]&&D[k].err==="net"?"자료를 불러오지 못했어요. 새로고침을 눌러 주세요.":`관리자 확인이 필요해요. <a href="${BR[k].pre}index.html#home">${BR[k].n}점 앱 관리자 화면</a>에서 관리자 번호를 한 번 넣고 다시 열어 주세요.`}</div>`).join("")}
+function card(x){const c=BR[x._k],lt=isWait(x)&&x._t&&(Date.now()-x._t)/6e4>=LIM,tel=String(x.tel||"").replace(/\D/g,"");
+ return `<div class="c${HL===x._k+x.id?" hl":""}" id="q-${x._k}${esc(x.id)}" style="--c:${c.c}"><div class="h"><span><span class="bd">${c.n}</span><b>${esc(x.n||"이름 없음")}</b></span><span class="st${lt?" l":""}">${lt?age(x._t)+" 지남":esc(x.st)}</span></div>
+ <small>접수 ${fmt(x.at)} · ${esc(x.src||"-")} · ${esc(String(x.subj||"").slice(0,24))}${isWait(x)?" · 아직 연락 안 함":""}${x.d?" · 예정 "+fmt(x.d+" "+(x.t||"")):""}</small>${x.memoF?`<div class="mm">${esc(String(x.memoF).split("\n")[0].slice(0,80))}</div>`:""}
+ <div class="bt"><a href="tel:${tel}">전화</a><a href="${c.pre}consult.html?s=${tel}">문자</a><button class="k" data-a="rec" data-k="${x._k}" data-i="${esc(x.id)}">기록하기</button><a href="${c.pre}consult.html?s=${tel}">지점 앱</a></div></div>`}
+function csView(){const O=open(),LT=late(),cnt=k=>O.filter(x=>k==="all"||x._k===k).length,S={};K.forEach(k=>S[k]=stat(k));
+ const sum=f=>K.reduce((a,k)=>a+(S[k]?S[k][f]:0),0),wait=O.filter(isWait).length;
+ const list=O.filter(x=>F==="all"||x._k===F).sort((a,b)=>(isWait(a)?0:1)-(isWait(b)?0:1)||a._t-b._t);
+ return loginBox()+(LT.length?`<button class="alert" data-a="jump" data-k="${LT[0]._k}" data-i="${esc(LT[0].id)}"><b>⚠ ${LIM}분 넘게 연락 안 한 문의 ${LT.length}건</b><p>${LT.slice(0,6).map(x=>BR[x._k].n+"점 "+esc(x.n)+" ("+age(x._t)+" 전 접수)").join(" · ")}<br>누르면 바로 그 문의로 이동해요</p></button>`
+  :`<div class="alert ok"><b>✓ ${LIM}분 넘게 밀린 문의가 없어요</b><p>새 문의는 들어온 뒤 ${LIM}분이 지나도록 연락하지 않으면 여기에 떠요.</p></div>`)+
+ `<div class="g"><div class="${wait?"r":""}"><b>${wait}</b>연락 전 문의</div><div><b>${sum("today")}</b>오늘 상담</div><div><b>${sum("trial")}</b>무료 체험</div><div><b>${sum("re")}</b>재연락 대상</div></div>
+ <h3>지점별 상담 현황</h3><table><tr><th>지점</th><th>연락 전</th><th>오늘 상담</th><th>결과 미입력</th><th>첫 연락까지</th></tr>${K.map(k=>{const s=S[k];if(!s)return `<tr><td><span class="dot" style="background:${BR[k].c}"></span>${BR[k].n}</td><td colspan="4" style="color:#7a6555">연결 필요</td></tr>`;
+  return `<tr><td><span class="dot" style="background:${BR[k].c}"></span>${BR[k].n}</td><td class="${s.wait>=2?"red":""}">${s.wait}</td><td>${s.today}</td><td class="${s.nores?"red":""}">${s.nores}</td><td class="${s.slow?"red":""}">${s.first}</td></tr>`}).join("")}</table>
+ <h3>이번 달 문의 → 상담 → 등록</h3><table><tr><th>지점</th><th>문의</th><th>상담</th><th>등록</th><th>등록률</th></tr>${K.map(k=>{const s=S[k];if(!s)return "";const f=s.f,r=f[0]?Math.round(f[2]/f[0]*100):0;
+  return `<tr><td>${BR[k].n}</td><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td class="${f[0]&&r<20?"red":""}">${f[0]?r+"%":"-"}</td></tr>`}).join("")}</table>
+ <h3>처리할 문의 (지점 모아 보기)</h3><div class="ch">${[["all","전체"]].concat(K.map(k=>[k,BR[k].n])).map(a=>`<button data-f="${a[0]}" class="${F===a[0]?"on":""}">${a[1]} ${cnt(a[0])}</button>`).join("")}</div>
+ ${list.length?list.slice(0,120).map(card).join(""):`<div class="empty">처리할 문의가 없어요.</div>`}
+ <p class="note">기록하기는 그 지점 상담 관리에 바로 저장돼요. 문자는 그 지점 상담 관리의 문자 모음에서 보내요.</p>`}
+function saleView(){const ks=okK();let tot=0,card=0,cash=0,nw=0,mx=1,mon={},ts=0,tmx=1;
+ ks.forEach(k=>{const t=td(k);tot+=(t.sale||0)-(t.refund||0);card+=t.card||0;cash+=t.cash||0;nw+=t.n||0;mon[k]=mo(k).net;ts+=mon[k];mx=Math.max(mx,mon[k]);tmx=Math.max(tmx,(t.sale||0)-(t.refund||0))});
+ return loginBox()+`<div class="tot"><div class="l">오늘 전 지점 매출</div><div class="v">${W(tot)}</div><div class="chips"><span>카드 ${W(card)}</span><span>이체·현금 ${W(cash)}</span><span>신규 등록 ${nw}명</span></div></div>
+ <h3>지점별 오늘 매출</h3><div class="bar">${ks.map(k=>{const v=(td(k).sale||0)-(td(k).refund||0);return `<div class="r" style="--c:${BR[k].c}"><span>${BR[k].n}</span><i style="width:${Math.round(Math.max(0,v)/tmx*58)}%"></i>${W(v)}</div>`}).join("")||'<div class="r">자료 없음</div>'}</div>
+ <h3>이번 달 지점별 순매출</h3><div class="bar">${ks.map(k=>`<div class="r" style="--c:${BR[k].c}"><span>${BR[k].n}</span><i style="width:${Math.round(Math.max(0,mon[k])/mx*58)}%"></i>${M(mon[k])}</div>`).join("")}<div class="r" style="margin-top:10px;font-weight:800"><span>합계</span>${M(ts)} 원</div></div>
+ <h3>이번 달 지점별 자세히</h3><table><tr><th>지점</th><th>월매출</th><th>환불</th><th>순매출</th><th>등록</th></tr>${ks.map(k=>{const m=mo(k);return `<tr><td>${BR[k].n}</td><td>${M(m.sale)}</td><td class="${m.refund?"red":""}">${m.refund?"−"+M(m.refund):"-"}</td><td>${M(m.net)}</td><td>${m.n}건</td></tr>`}).join("")}</table>
+ <p class="note">지점별 자세한 매출은 '지점' 탭에서 '매출 분석'을 눌러 보세요.</p>`}
+function brView(){return K.map(k=>{const c=BR[k],o=D[k],t=td(k),s=stat(k);return `<div class="br" style="--c:${c.c}"><b class="nm">${c.n}점</b>${o&&o.ok?`<div class="s">오늘 매출</div><div class="n">${W((t.sale||0)-(t.refund||0))}</div>
+ <div class="row"><div><b>${o.todo.length}</b>처리할 문의</div><div><b>${s?s.today:0}</b>오늘 상담</div><div><b>${t.n||0}</b>오늘 도착한 원서</div></div>
+ <div class="row"><div><b>${mo(k).n}</b>이번 달 등록</div><div><b>${o.rf?o.rf.wait.length:"-"}</b>환불 대기</div><div><b>${s?s.trial:0}</b>무료 체험</div></div>`:`<div class="lg" style="margin-top:8px">관리자 확인이 필요해요. 아래 '관리자 화면'에서 관리자 번호를 한 번 넣어 주세요.</div>`}
+ <div class="bt2"><a class="p" href="${c.pre}index.html#home">관리자 화면</a><a href="${c.pre}index.html#purpose">고객 화면</a><a href="${c.pre}consult.html">상담 관리</a><a href="${c.pre}sales.html">매출 분석</a><a href="${c.pre}refunds.html">환불 접수·처리</a><a href="${c.pre}stats.html">홈페이지 통계</a></div></div>`}).join("")+
+ `<p class="note">지점마다 앱과 자료는 따로 운영되고, 이 화면에서만 지점을 한눈에 봅니다.</p>`}
+function draw(){$("box").innerHTML=TAB==="cs"?csView():TAB==="sale"?saleView():brView();document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB))}
+const OPT=[["부재","부재"],["재전화요망","재전화요망"],["상담예정","상담 예약"],["상담완료","상담 완료"],["등록완료","등록"],["취소","취소"]];
+function rec(x){const s=document.createElement("div");s.className="sh";let pick="";
+ s.innerHTML=`<div><h4>${BR[x._k].n}점 · ${esc(x.n)}</h4><p>${esc(String(x.subj||"").slice(0,30))} · 지금 상태: ${esc(x.st)}</p><div class="sg">${OPT.map(o=>`<button type="button" data-o="${o[0]}">${o[1]}</button>`).join("")}</div>
+ <div class="dt" id="dt2"><input type="date" id="dd" value="${TODAY}"><input type="time" id="tt" step="1800"></div>
+ <textarea id="mm" placeholder="메모 (예: 토요일 2시 방문 상담 예약)"></textarea><div class="go"><button type="button" data-x="1">닫기</button><button type="button" class="p" data-s="1">저장</button></div></div>`;
+ s.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b){if(e.target===s)s.remove();return}
+  if(b.dataset.o){pick=b.dataset.o;s.querySelectorAll("[data-o]").forEach(y=>y.classList.toggle("on",y===b));s.querySelector("#dt2").classList.toggle("on",pick==="상담예정");return}
+  if(b.dataset.x){s.remove();return}
+  if(b.dataset.s){if(!pick){toast("결과를 하나 골라 주세요.");return}const m=s.querySelector("#mm").value.trim(),d=pick==="상담예정"?s.querySelector("#dd").value:"",t=pick==="상담예정"?s.querySelector("#tt").value:"";
+   if(pick==="상담예정"&&!d){toast("상담 날짜를 골라 주세요.");return}
+   b.disabled=true;b.textContent="저장 중…";
+   try{const j=await post(x._k,{a:"css",id:x.id,st:pick,d,t,memo:m});if(!j.ok)throw j;
+    s.remove();toast(BR[x._k].n+"점 "+x.n+" → '"+pick+"'로 기록했어요.");const o=D[x._k];if(/상담예정|상담완료|등록완료|취소/.test(pick))o.todo=o.todo.filter(y=>y!==x);else{x.st=pick;if(m)x.memoF=m}draw()}
+   catch(err){b.disabled=false;b.textContent="저장";toast(err&&err.auth===false?"관리자 확인이 풀렸어요. 그 지점 앱에서 다시 들어와 주세요.":(err&&err.msg)||"저장하지 못했어요. 다시 눌러 주세요.")}}});
+ document.body.appendChild(s)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="rf"){load();return}
+ if(b.dataset.t){TAB=b.dataset.t;history.replaceState(null,"","#"+TAB);draw();return}
+ if(b.dataset.f){F=b.dataset.f;draw();return}
+ const a=b.dataset.a;if(!a)return;const o=D[b.dataset.k],x=o&&o.todo.find(y=>String(y.id)===b.dataset.i);if(!x)return;
+ if(a==="jump"){F="all";HL=x._k+x.id;draw();const el=document.getElementById("q-"+x._k+x.id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{HL="";const z=document.getElementById("q-"+x._k+x.id);if(z)z.classList.remove("hl")},2500);return}
+ if(a==="rec")rec(x)});
+load();setInterval(()=>{if(TAB==="cs"&&!document.querySelector(".sh"))draw()},60000);
 </script>
 </body>
 </html>

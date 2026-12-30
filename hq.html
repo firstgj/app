@@ -46,11 +46,19 @@ th{background:#fbf6ef;color:#7a6555;font-weight:700;font-size:12px;padding:8px 4
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2a1810;color:#ffe08a;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:99;max-width:90%;text-align:center}
 .msg{text-align:center;color:#7a6555;padding:26px 0}
 @media(max-width:420px){.g b{font-size:19px}}
+.pfb{background:#fff;border:1.5px solid #e6d8c6;border-top:5px solid var(--c);border-radius:16px;padding:14px;margin-bottom:12px}
+.pfb .hd{display:flex;justify-content:space-between;align-items:center}.pfb .hd b{font-size:18px}.pfb .hd button{border:0;background:#2a1810;color:#f3b43c;font:inherit;font-weight:800;font-size:12.5px;border-radius:9px;padding:6px 10px}
+.pf3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.pf3 div{background:#fbf6ef;border-radius:11px;padding:8px 4px;text-align:center;font-size:12px;color:#7a6555}.pf3 b{display:block;font-size:17px;color:#2a1810}.pf3 .m b{color:#c0392b}.pf3 .p b{color:#1d6b3a}
+.bep{margin:4px 0 2px;font-size:12.5px;color:#7a6555;display:flex;justify-content:space-between}.bep b{color:#2a1810}.bepb{height:14px;background:#f1e6d8;border-radius:7px;overflow:hidden;position:relative}.bepb i{display:block;height:100%;background:var(--c);border-radius:7px}.bepb.ok i{background:#2e9e5b}
+.fc{font-size:13px;margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#fff6dc}.fc.m{background:#fde3dc;color:#8a2a16}.fc.p{background:#e3f3e8;color:#1d6b3a}
+.cr{margin-top:8px}.cr .r{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0}.cr .r span{width:54px;flex:none;color:#5e4d40;font-weight:700}.cr .r em{flex:1;height:9px;background:#f1e6d8;border-radius:5px;overflow:hidden;font-style:normal}.cr .r em i{display:block;height:100%;background:#b9a48d}.cr .r.ov em i{background:#c0392b}.cr .r b{min-width:96px;white-space:nowrap;text-align:right;flex:none}.cr .r.ov b{color:#c0392b}
+.demo{background:#2a1810;color:#f3b43c;text-align:center;font-weight:800;font-size:12.5px;border-radius:10px;padding:7px;margin-bottom:10px}
+.pfh{display:block;font-size:13.5px;margin:12px 0 4px}.pfh small{font-weight:500;color:#7a6555;font-size:11.5px;margin-left:4px}.pfl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #efe3d3;font-size:14px}.pfl span small{display:block;font-size:11px;color:#7a6555}.pfl input{width:46%;text-align:right;border:1.5px solid #e6d8c6;border-radius:9px;padding:8px;font:inherit;font-size:15px}
 </style>
 </head>
 <body>
 <div class="top"><div class="in"><a class="bk" href="index.html#home">관리자 홈</a><button class="rf" id="rf" type="button">새로고침</button><small>컨트롤 타워</small><h1>지점 통합 관리</h1><p id="dt"></p>
-<div class="tabs"><button data-t="cs" class="on">상담 관리</button><button data-t="sale">매출</button><button data-t="br">지점</button></div></div></div>
+<div class="tabs"><button data-t="cs" class="on">상담 관리</button><button data-t="sale">매출</button><button data-t="pf">수익</button><button data-t="br">지점</button></div></div></div>
 <div class="w" id="box"><p class="msg">광주점·부산점 자료를 모으고 있어요…</p></div>
 <div id="toast" hidden></div>
 <script>
@@ -67,7 +75,7 @@ const kst=()=>new Date(Date.now()+9*36e5),TODAY=kst().toISOString().slice(0,10),
 const LIM=60; /* 연락 안 한 문의 경고 기준 (분) */
 {const d=kst();$("dt").textContent=(d.getUTCMonth()+1)+"월 "+d.getUTCDate()+"일 ("+"일월화수목금토"[d.getUTCDay()]+") · 지점 문의·상담·매출을 한곳에서"}
 let TAB=(location.hash||"#cs").slice(1),F="all",HL="",D={};
-if(!/^(cs|sale|br)$/.test(TAB))TAB="cs";
+if(!/^(cs|sale|pf|br)$/.test(TAB))TAB="cs";
 const tok=k=>{try{return localStorage.getItem(BR[k].tk)||""}catch(_){return ""}};
 const post=(k,b)=>fetch(BR[k].api,{method:"POST",body:JSON.stringify(Object.assign({k:tok(k)},b))}).then(r=>r.json());
 const pt=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{1,2}):(\d{2})/);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):0};
@@ -76,12 +84,21 @@ const fmt=s=>{const m=String(s||"").match(/\d{4}-(\d{2})-(\d{2})\s*(\d{1,2}:\d{2
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,2600)}
 async function loadBr(k){const o={k,ok:false,err:"",todo:[],soon:[],all:[],sal:null,rf:null};
  if(!tok(k)){o.err="login";return o}
- const [td,sn,al,sl,rf]=await Promise.all(["todo","soon","all"].map(f=>post(k,{a:"csl",f,s:""}).catch(()=>null)).concat([post(k,{a:"sal"}).catch(()=>null),post(k,{a:"rfl"}).catch(()=>null)]));
+ const [td,sn,al,sl,rf,pf]=await Promise.all(["todo","soon","all"].map(f=>post(k,{a:"csl",f,s:""}).catch(()=>null)).concat([post(k,{a:"sal"}).catch(()=>null),post(k,{a:"rfl"}).catch(()=>null),post(k,{a:"pfg"}).catch(()=>null)]));
  if([td,sl].some(x=>x&&x.auth===false)){o.err="login";return o}
  if(!td||!td.ok){o.err="net";return o}
- o.ok=true;o.todo=(td.list||[]).filter(x=>!x.ended);o.soon=sn&&sn.ok?sn.list||[]:[];o.all=al&&al.ok?al.list||[]:[];o.sal=sl&&sl.ok?sl:null;o.rf=rf&&rf.ok?rf:null;
+ o.ok=true;o.todo=(td.list||[]).filter(x=>!x.ended);o.soon=sn&&sn.ok?sn.list||[]:[];o.all=al&&al.ok?al.list||[]:[];o.sal=sl&&sl.ok?sl:null;o.rf=rf&&rf.ok?rf:null;o.pf=pf&&pf.ok?pf:null;o.pfNo=!!(pf&&pf.own===false);
  o.todo.forEach(x=>{x._k=k;x._t=pt(x.at)});return o}
-async function load(){$("box").innerHTML='<p class="msg">광주점·부산점 자료를 모으고 있어요…</p>';const r=await Promise.all(K.map(loadBr));D={};r.forEach(o=>D[o.k]=o);draw()}
+/* 예시 화면 (?demo=pf): 서버를 부르지 않고 예시 숫자로만 그려요 */
+window.PF_DEMO=/[?&]demo=pf/.test(location.search);
+function pfDemo(){const mk=(net,n,nw,inq,cost,crs,re,recv)=>({ok:true,todo:[],soon:[],all:Array.from({length:inq},(_,i)=>({at:YM+"-0"+(1+i%9)+" 10:00",st:i<nw?"등록완료":"상담완료"})),rf:{wait:[],done:[]},
+  sal:{months:{[YM]:{net,sale:net,refund:0,n,nw,inq}},today:{}},pf:{cost,crs,re,recv}});
+ D={gj:mk(28600000,24,14,52,{rent:3800000,hq:1500000,staff:8200000,mat:4100000,ad:600000,etc:900000},
+   [{n:"제과제빵기능사",s:9200000,c:3100000},{n:"입시 과정",s:7800000,c:2300000},{n:"바리스타 실무",s:4300000,c:1500000},{n:"구움과자",s:3600000,c:1900000},{n:"제빵류(취미)",s:3700000,c:2600000}],{re:9,end:15},{due:1200000,ins:3400000}),
+  bs:mk(12400000,13,9,61,{rent:4500000,hq:1500000,staff:7800000,mat:2600000,ad:1800000,etc:700000},
+   [{n:"바리스타 2급",s:4200000,c:1500000},{n:"제빵류(취미)",s:3800000,c:2300000},{n:"디저트류",s:2600000,c:1700000},{n:"카페 창업",s:1800000,c:600000}],{re:3,end:14},{due:2900000,ins:1100000})};
+ K.forEach(k=>D[k].k=k);draw()}
+async function load(){if(window.PF_DEMO){pfDemo();return}$("box").innerHTML='<p class="msg">광주점·부산점 자료를 모으고 있어요…</p>';const r=await Promise.all(K.map(loadBr));D={};r.forEach(o=>D[o.k]=o);draw()}
 const okK=()=>K.filter(k=>D[k]&&D[k].ok);
 const mo=k=>(D[k]&&D[k].sal&&D[k].sal.months&&D[k].sal.months[YM])||{net:0,sale:0,n:0,inq:0,nw:0,card:0,cash:0,refund:0,rn:0};
 const td=k=>(D[k]&&D[k].sal&&D[k].sal.today)||{};
@@ -128,7 +145,32 @@ function brView(){return K.map(k=>{const c=BR[k],o=D[k],t=td(k),s=stat(k);return
  <div class="row"><div><b>${mo(k).n}</b>이번 달 등록</div><div><b>${o.rf?o.rf.wait.length:"-"}</b>환불 대기</div><div><b>${s?s.trial:0}</b>무료 체험</div></div>`:`<div class="lg" style="margin-top:8px">관리자 확인이 필요해요. 아래 '관리자 화면'에서 관리자 번호를 한 번 넣어 주세요.</div>`}
  <div class="bt2"><a class="p" href="${c.pre}index.html#home">관리자 화면</a><a href="${c.pre}index.html#purpose">고객 화면</a><a href="${c.pre}consult.html">상담 관리</a><a href="${c.pre}sales.html">매출 분석</a><a href="${c.pre}refunds.html">환불 접수·처리</a><a href="${c.pre}stats.html">홈페이지 통계</a></div></div>`}).join("")+
  `<p class="note">지점마다 앱과 자료는 따로 운영되고, 이 화면에서만 지점을 한눈에 봅니다.</p>`}
-function draw(){$("box").innerHTML=TAB==="cs"?csView():TAB==="sale"?saleView():brView();document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB))}
+
+/* ===== 수익 탭 (2026-12-30 원장님: 수익이 가장 우선 — 매출만이 아니라 비용·이익·손익분기·새는 돈·돈 되는 과정·받을 돈까지) ===== */
+const PF_STD={mat:["재료비",15],staff:["인건비",35],rent:["임대료",20],ad:["광고비",10]}; /* 매출 대비 기준 % (원장님이 바꿀 수 있어요) */
+const PF_KEYS=[["rent","임대료·관리비"],["hq","본사 비용"],["staff","인건비"],["mat","재료비"],["ad","광고비"],["etc","기타"]];
+const pfC=k=>(D[k]&&D[k].pf&&D[k].pf.cost)||{};const pfSum=c=>PF_KEYS.reduce((a,x)=>a+(+c[x[0]]||0),0);
+const dIn=()=>{const d=kst();return {e:d.getUTCDate(),n:new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()}};
+function pfView(){const ks=okK(),dd=dIn();let tN=0,tC=0,tF=0;
+ ks.forEach(k=>{const n=mo(k).net,c=pfSum(pfC(k));tN+=n;tC+=c;tF+=Math.round(n/dd.e*dd.n)-c});
+ const pr=tN-tC;
+ return (window.PF_DEMO?'<div class="demo">예시 화면 · 숫자는 모두 예시예요</div>':"")+loginBox()+
+ `<div class="tot"><div class="l">이번 달 전 지점 이익 (${dd.e}일까지)</div><div class="v" style="color:${pr<0?"#ff8a7a":"#f3b43c"}">${pr<0?"−":""}${M(Math.abs(pr))} 원</div><div class="chips"><span>매출 ${M(tN)}</span><span>비용 ${M(tC)}</span><span>월말 예상 이익 ${tF<0?"−":""}${M(Math.abs(tF))}</span></div></div>
+ <h3>지점별 손익</h3>`+ks.map(k=>{const c=pfC(k),n=mo(k).net,C=pfSum(c),p=n-C,f=Math.round(n/dd.e*dd.n),fp=f-C,r=C?Math.round(n/C*100):0,need=Math.max(0,C-n),left=dd.n-dd.e+1;
+  if(D[k].pfNo)return `<div class="pfb" style="--c:${BR[k].c}"><div class="hd"><b>${BR[k].n}점</b></div><div class="fc">수익은 원장님 관리자 번호로 들어온 기기에서만 볼 수 있어요.</div></div>`;
+  return `<div class="pfb" style="--c:${BR[k].c}"><div class="hd"><b>${BR[k].n}점</b><button type="button" data-a="pfin" data-k="${k}">비용 입력</button></div>${C?"":`<div class="fc m">이번 달 비용을 아직 넣지 않았어요. '비용 입력'을 눌러 넣어 주세요. 비용을 넣어야 이익이 맞게 나와요.</div>`}${D[k].pf&&D[k].pf.at?`<small style="display:block;color:#7a6555;font-size:11.5px;margin-top:4px">비용 수정 ${esc(D[k].pf.at)}</small>`:""}
+  <div class="pf3"><div><b>${M(n)}</b>순매출</div><div><b>${M(C)}</b>비용</div><div class="${p<0?"m":"p"}"><b>${p<0?"−":"+"}${M(Math.abs(p))}</b>이익</div></div>
+  <div class="bep"><span>손익분기점 달성</span><b>${r}%</b></div><div class="bepb${r>=100?" ok":""}"><i style="width:${Math.min(100,r)}%"></i></div>
+  <div class="fc ${fp<0?"m":"p"}">${need?`손익분기점까지 <b>${M(need)}</b> 남았어요 · 남은 ${left}일 하루 ${M(need/left)}씩`:`손익분기점을 넘었어요 · 지금부터 매출은 이익이에요`}<br>이대로 가면 월말 이익 <b>${fp<0?"−":"+"}${M(Math.abs(fp))}</b></div>
+  <div class="cr">${Object.keys(PF_STD).map(x=>{const v=+c[x]||0,pc=n?Math.round(v/n*100):0,ov=pc>PF_STD[x][1];return `<div class="r${ov?" ov":""}"><span>${PF_STD[x][0]}</span><em><i style="width:${Math.min(100,pc*2)}%"></i></em><b>${pc}% ${ov?"▲ 기준 "+PF_STD[x][1]+"%":"· 기준 "+PF_STD[x][1]+"%"}</b></div>`}).join("")}</div></div>`}).join("")+
+ `<h3>영업 효율 (이번 달)</h3><table><tr><th>지점</th><th>수강생 1명당<br>매출</th><th>문의 1건당<br>광고비</th><th>등록 1명당<br>광고비</th><th>재등록</th></tr>${ks.map(k=>{const m=mo(k),ad=+pfC(k).ad||0,s=stat(k),inq=s?s.f[0]:0,rg=D[k].pf&&D[k].pf.re||{};
+  return `<tr><td>${BR[k].n}</td><td>${m.n?M(m.net/m.n):"-"}</td><td>${inq?M(ad/inq):"-"}</td><td class="${m.nw&&ad/m.nw>500000?"red":""}">${m.nw?M(ad/m.nw):"-"}</td><td class="${rg.end&&rg.re/rg.end<.3?"red":""}">${rg.end?rg.re+"/"+rg.end+"명":"-"}</td></tr>`}).join("")}</table>
+ <h3>돈 되는 과정 (매출 − 재료비 − 강사비)</h3>${ks.map(k=>{const L=((D[k].pf&&D[k].pf.crs)||[]).map(x=>Object.assign({m:x.s-x.c},x)).sort((a,b)=>b.m-a.m);
+  return L.length?`<table style="margin-bottom:8px"><tr><th style="text-align:left;padding-left:10px"><span class="dot" style="background:${BR[k].c}"></span>${BR[k].n}</th><th>매출</th><th>재료·강사비</th><th>남는 돈</th><th>이익률</th></tr>${L.map(x=>{const pc=x.s?Math.round(x.m/x.s*100):0;return `<tr><td style="text-align:left;padding-left:10px">${esc(x.n)}</td><td>${M(x.s)}</td><td>${M(x.c)}</td><td>${M(x.m)}</td><td class="${pc<35?"red":""}">${pc}%</td></tr>`}).join("")}</table>`:""}).join("")}
+ <h3>받을 돈</h3><table><tr><th>지점</th><th>미수금</th><th>분납 남은 금액</th><th>환불 대기</th></tr>${ks.map(k=>{const g=(D[k].pf&&D[k].pf.recv)||{},rw=D[k].rf&&D[k].rf.wait?D[k].rf.wait.reduce((a,x)=>a+(+x.amt||0),0):0;
+  return `<tr><td>${BR[k].n}</td><td class="${g.due?"red":""}">${g.due?M(g.due):"-"}</td><td>${g.ins?M(g.ins):"-"}</td><td>${rw?"−"+M(rw):"-"}</td></tr>`}).join("")}</table>
+ <p class="note">비용은 지점마다 '비용 입력'으로 한 달에 한 번 넣고, 재료비는 발주할 때마다 더해요.<br>빨간 글씨는 기준을 넘었거나 손해가 나는 곳이에요. 기준 비율은 원장님이 바꿀 수 있어요.</p>`}
+function draw(){$("box").innerHTML=TAB==="cs"?csView():TAB==="sale"?saleView():TAB==="pf"?pfView():brView();document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB))}
 const OPT=[["부재","부재"],["재전화요망","재전화요망"],["상담예정","상담 예약"],["상담완료","상담 완료"],["등록완료","등록"],["취소","취소"]];
 function rec(x){const s=document.createElement("div");s.className="sh";let pick="";
  s.innerHTML=`<div><h4>${BR[x._k].n}점 · ${esc(x.n)}</h4><p>${esc(String(x.subj||"").slice(0,30))} · 지금 상태: ${esc(x.st)}</p><div class="sg">${OPT.map(o=>`<button type="button" data-o="${o[0]}">${o[1]}</button>`).join("")}</div>
@@ -144,11 +186,25 @@ function rec(x){const s=document.createElement("div");s.className="sh";let pick=
     s.remove();toast(BR[x._k].n+"점 "+x.n+" → '"+pick+"'로 기록했어요.");const o=D[x._k];if(/상담예정|상담완료|등록완료|취소/.test(pick))o.todo=o.todo.filter(y=>y!==x);else{x.st=pick;if(m)x.memoF=m}draw()}
    catch(err){b.disabled=false;b.textContent="저장";toast(err&&err.auth===false?"관리자 확인이 풀렸어요. 그 지점 앱에서 다시 들어와 주세요.":(err&&err.msg)||"저장하지 못했어요. 다시 눌러 주세요.")}}});
  document.body.appendChild(s)}
+const PF_CATS=["입시","카페창업","취업","자격증","프리패스","실무·취미"];
+function pfIn(k){const pf=D[k].pf||{cost:{},crs:[]},c=pf.cost||{},cm={};(pf.crs||[]).forEach(x=>cm[x.n]=x);const cats=PF_CATS.concat((pf.crs||[]).map(x=>x.n).filter(n=>PF_CATS.indexOf(n)<0));
+ const s=document.createElement("div");s.className="sh";const ni=(id,lb,v,hint)=>`<label class="pfl"><span>${lb}${hint?`<small>${hint}</small>`:""}</span><input inputmode="numeric" data-n="${id}" value="${v?Math.round(v).toLocaleString():""}" placeholder="0"></label>`;
+ s.innerHTML=`<div style="max-height:88vh;overflow:auto"><h4>${BR[k].n}점 · ${(+YM.slice(5))}월 비용 입력</h4><p>한 달 금액을 원 단위로 넣어 주세요. 재료비는 발주할 때마다 더해서 고쳐 주면 돼요.</p>
+ <b class="pfh">비용</b>${[["rent","임대료·관리비"],["hq","본사 비용"],["staff","인건비","직원·강사 급여 합계"],["mat","재료비","이번 달 발주 합계"],["ad","광고비"],["etc","기타","통신·전산·소모품 등"]].map(x=>ni("c."+x[0],x[1],c[x[0]],x[2])).join("")}
+ <b class="pfh">받을 돈</b>${ni("c.due","미수금",c.due)}${ni("c.ins","분납 남은 금액",c.ins)}
+ <b class="pfh">과정별 재료·강사비 <small>돈 되는 과정 계산용 · 모르면 비워 두세요</small></b>${cats.map(n=>ni("r."+n,n+(cm[n]&&cm[n].s?` <small>매출 ${M(cm[n].s)}</small>`:""),cm[n]&&cm[n].c)).join("")}
+ <textarea id="pfm" placeholder="메모 (예: 1월 임대료 인상분 포함)">${esc(pf.memo||"")}</textarea><div class="go"><button type="button" data-x="1">닫기</button><button type="button" class="p" data-s="1">저장</button></div></div>`;
+ s.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.n){const d=t.value.replace(/\D/g,"");t.value=d?(+d).toLocaleString():""}});
+ s.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b){if(e.target===s)s.remove();return}if(b.dataset.x){s.remove();return}
+  if(b.dataset.s){const cost={},crs={};s.querySelectorAll("[data-n]").forEach(i=>{const v=+i.value.replace(/\D/g,"")||0,[g,key]=[i.dataset.n.slice(0,1),i.dataset.n.slice(2)];if(g==="c")cost[key]=v;else crs[key]=v});
+   b.disabled=true;b.textContent="저장 중…";try{const j=await post(k,{a:"pfs",m:YM,cost,crs,memo:s.querySelector("#pfm").value.trim()});if(!j.ok)throw j;s.remove();toast(BR[k].n+"점 비용을 저장했어요.");D[k]=await loadBr(k);draw()}
+   catch(err){b.disabled=false;b.textContent="저장";toast(err&&err.auth===false?"관리자 확인이 풀렸어요. 그 지점 앱에서 다시 들어와 주세요.":err&&err.own===false?"원장님 기기에서만 저장할 수 있어요.":"저장하지 못했어요. 다시 눌러 주세요.")}}});
+ document.body.appendChild(s)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.id==="rf"){load();return}
  if(b.dataset.t){TAB=b.dataset.t;history.replaceState(null,"","#"+TAB);draw();return}
  if(b.dataset.f){F=b.dataset.f;draw();return}
- const a=b.dataset.a;if(!a)return;const o=D[b.dataset.k],x=o&&o.todo.find(y=>String(y.id)===b.dataset.i);if(!x)return;
+ const a=b.dataset.a;if(!a)return;if(a==="pfin"){if(window.PF_DEMO){toast("예시 화면에서는 저장되지 않아요.");return}if(D[b.dataset.k]&&D[b.dataset.k].ok)pfIn(b.dataset.k);return}const o=D[b.dataset.k],x=o&&o.todo.find(y=>String(y.id)===b.dataset.i);if(!x)return;
  if(a==="jump"){F="all";HL=x._k+x.id;draw();const el=document.getElementById("q-"+x._k+x.id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{HL="";const z=document.getElementById("q-"+x._k+x.id);if(z)z.classList.remove("hl")},2500);return}
  if(a==="rec")rec(x)});
 load();setInterval(()=>{if(TAB==="cs"&&!document.querySelector(".sh"))draw()},60000);

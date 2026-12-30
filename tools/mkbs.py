@@ -60,6 +60,7 @@ def conv(txt, name):
         txt = re.sub(r'importScripts\([^)]*onesignal[^)]*\);?', '', txt, flags=re.I)
         txt = txt.replace('gjapp-v', 'bsapp-v')
     if name.endswith('.html'):
+        txt = re.sub(r'<a class="anR" href="hq.html" data-hq="1">.*?</a>', '', txt)  # 컨트롤 타워는 광주 관리자 홈에서만
         txt = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + SHIM, txt, count=1)
         txt = txt.replace('<title>', '<title>[부산] ', 1) if '<title>' in txt and '[부산]' not in txt else txt
     if name == 'manifest.json':

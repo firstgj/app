@@ -1432,6 +1432,9 @@ const RG_CH=[["인터넷 검색","온라인"],["SNS","SNS"],["지인 추천","�
 function rgKey(){if(RG&&RG.key)return RG.key;const k=(location.hash||"#home").slice(1);return feeKey(k)}
 const RG_P=[["startup","카페창업"],["job","취업"],["job_barista","취업 바리스타"],["ipsi","입시"],["cert_baking","자격증 제과제빵"],["cert_barista","자격증 바리스타"],["hobby","취미"]];
 function rgHas(k){return (FEE||[]).some(r=>r.p===FEE_P[k]&&(r.k==="패키지"||r.k==="과정")&&feeNum(r.w))}
+/* 문자 모음 '전화 상담 · 입학원서'에서 넘어오면 입학원서를 바로 열고, 링크를 만들면 문자로 돌아가요 (2026-12-30) */
+window.APLH=null;try{if(new URLSearchParams(location.search).get("aplh")==="1"){const h=JSON.parse(localStorage.getItem("gjaplh")||"null");if(h&&Date.now()-h.at<1800e3){window.APLH=h;let n=0;const go=()=>{if(typeof FEE!=="undefined"&&FEE){try{rgStart()}catch(_){}}else if(n++<40)setTimeout(go,300)};setTimeout(go,600)}}}catch(_){}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-aplb]")){try{localStorage.removeItem("gjaplh")}catch(_){}location.href="consult.html?apl=1"}});
 function rgStart(){if(!FEE){toast("수강료를 불러오는 중이에요. 잠시 후 다시 눌러 주세요.");feeLoad();return}const k=(location.hash||"#home").slice(1),key=feeKey(k);
  if(FEE_P[key]&&rgHas(key)){rgOpen(key);return}
  RG={step:0};document.getElementById("regBx").innerHTML=`<h4>📝 입학원서</h4><p>어떤 과정으로 등록하나요?</p><div class="pk2">${RG_P.filter(([k])=>rgHas(k)).map(([k,l])=>`<button type="button" data-rgk="${k}">${l}<span>›</span></button>`).join("")||'<p class="err">수강료 탭에 금액이 들어간 과정이 없어요.</p>'}</div>${fiSec()}<button type="button" class="bb g" data-rg="close">취소</button>`;document.getElementById("regSheet").classList.add("on")}
@@ -1449,7 +1452,7 @@ function rgCalc(){const it=rgItems().filter((r,i)=>RG.sel.includes(i));const bas
  return {it,base,orig,disc:base0,rt,xd,xv,fin,f:f.join(" − ")}}
 function rgOpen(key){RG={key:key};const items=rgItems(),k=key,pk=(FEE||[]).filter(r=>r.p===FEE_P[k]&&r.k==="패키지"&&r.w);let pre=-1;
  const selP=pk[FEESEL[k]||0];if(selP)pre=items.indexOf(selP);if(pre<0&&items.length)pre=0;
- RG={key:key,step:1,sel:pre>=0?[pre]:[],open:false,name:"",birth:"",tel:"",guard:"",today:"none",sk:"add",pay:"card",extra:"",unit:"won",days:[],times:[],ch:"",date:rgYmd(),agree:false,res:null};try{if(TDQ){RG.tel=TDQ.p.replace(/(\d{3})(\d{4})(\d{4})/,"$1-$2-$3")}}catch(_){}rgDraw();document.getElementById("regSheet").classList.add("on")}
+ RG={key:key,step:1,sel:pre>=0?[pre]:[],open:false,name:"",birth:"",tel:"",guard:"",today:"none",sk:"add",pay:"card",extra:"",unit:"won",days:[],times:[],ch:"",date:rgYmd(),agree:false,res:null};try{if(TDQ){RG.tel=TDQ.p.replace(/(\d{3})(\d{4})(\d{4})/,"$1-$2-$3")}}catch(_){}try{if(window.APLH){RG.name=APLH.n||RG.name;RG.tel=String(APLH.tel).replace(/(\d{3})(\d{4})(\d{4})/,"$1-$2-$3")}}catch(_){}rgDraw();document.getElementById("regSheet").classList.add("on")}
 /* 무료 체험 혜택으로 최대 할인 (2026-12-21 원장님 지시): 체험 이력이 없으면 체험 대신 그 혜택으로 그날 등록할 때만 최대 할인 · 1인 1회 · 합격보장반 제외 */
 function rgTfH(){if(stfOn())return "";const t=RG&&RG.tf;const bs="display:block;width:100%;margin-top:8px;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer";
  if(!t)return `<button type="button" data-rg="tfq" style="${bs};background:#fff;color:#1d6b3a;border:1.5px solid #1d6b3a">🎁 무료 체험 혜택 확인</button>`;
@@ -1693,8 +1696,8 @@ async function rgLink(btn,fix){const c=rgCalc(),t=LS("gjat");if(!t||admExpired()
  btn.disabled=true;btn.textContent="링크 만드는 중…";const inc=[];c.it.forEach(r=>String(r.inc||"").split(/\s*,\s*/).filter(Boolean).forEach(v=>inc.push(v)));
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"rgl",k:t,cname:c.it.map(r=>r.n).join(", "),inc:inc.join(" · "),orig:c.orig,base:c.base,todayOn:c.mx?false:RG.today!=="none",extra:c.mx?c.xd:rgNum(RG.extra),unit:c.mx?"won":RG.unit,fix:fix||0,key:RG.key,m:RG.name.trim(),tel:String(RG.tel||"").replace(/\D/g,"")})}).then(r=>r.json());
   if(!j.ok){btn.disabled=false;btn.textContent="📨 발송용 원서 링크 만들기";rgErr(j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":"링크를 만들지 못했어요."));return}
-  const nm=RG.name.trim();RG.lurl=j.url;RG.lmsg=`[퍼스트바리스타제과제빵학원 광주점]\n\n${nm?nm+"님, ":""}상담해 주셔서 감사해요.\n아래 링크에서 입학원서를 작성해 보내 주세요.\n\n📝 ${j.url}\n\n· 결제는 계좌 이체 또는 카드(결제 문자로 결제) 중에 고를 수 있어요.\n· 링크는 7일 동안 열려요.\n\n홈페이지 https://firstgj.kr\n☎ 062-714-2605`;
-  document.getElementById("regBx").innerHTML=`<h4>📨 원서 링크를 만들었어요</h4><p>상담자에게 보내 주세요. 작성해서 보내면 매출현황·수강등록에 자동으로 들어가고 알림이 와요.</p><div class="selbox"><b>${esc(c.it.map(r=>r.n).join(", "))}</b><small>${esc(nm?nm+" · ":"")}${fix?"결제 금액 "+rgWon(fix)+" (고정)":"할인 수강료 "+rgWon(c.base)}</small></div><div class="selbox" style="word-break:break-all"><small>${esc(j.url)}</small></div><button type="button" class="bb kk" data-rg="lshare">💬 카톡·문자로 보내기</button><button type="button" class="bb g" data-rg="lcopy">링크만 복사</button><button type="button" class="bb g" data-rg="close">닫기</button>`}
+  const nm=RG.name.trim();RG.lurl=j.url;try{if(window.APLH)localStorage.setItem("gjaplr",JSON.stringify({tel:String(RG.tel||APLH.tel).replace(/\D/g,""),n:RG.name.trim(),cname:c.it.map(r=>r.n).join(", "),url:j.url,at:Date.now()}))}catch(_){}RG.lmsg=`[퍼스트바리스타제과제빵학원 광주점]\n\n${nm?nm+"님, ":""}상담해 주셔서 감사해요.\n아래 링크에서 입학원서를 작성해 보내 주세요.\n\n📝 ${j.url}\n\n· 결제는 계좌 이체 또는 카드(결제 문자로 결제) 중에 고를 수 있어요.\n· 링크는 7일 동안 열려요.\n\n홈페이지 https://firstgj.kr\n☎ 062-714-2605`;
+  document.getElementById("regBx").innerHTML=`<h4>📨 원서 링크를 만들었어요</h4><p>상담자에게 보내 주세요. 작성해서 보내면 매출현황·수강등록에 자동으로 들어가고 알림이 와요.</p><div class="selbox"><b>${esc(c.it.map(r=>r.n).join(", "))}</b><small>${esc(nm?nm+" · ":"")}${fix?"결제 금액 "+rgWon(fix)+" (고정)":"할인 수강료 "+rgWon(c.base)}</small></div><div class="selbox" style="word-break:break-all"><small>${esc(j.url)}</small></div>${window.APLH?`<button type="button" class="bb kk" data-aplb="1">📨 전화 상담 문자로 보내기</button>`:""}<button type="button" class="bb kk" data-rg="lshare">💬 카톡·문자로 보내기</button><button type="button" class="bb g" data-rg="lcopy">링크만 복사</button><button type="button" class="bb g" data-rg="close">닫기</button>`}
  catch(_){btn.disabled=false;btn.textContent="📨 발송용 원서 링크 만들기";rgErr("인터넷 연결을 확인해 주세요.")}}
 function rgErr(m){const e=document.getElementById("rgErr");if(e)e.textContent=m}
 async function rgSubmit(btn){const c=rgCalc(),tel=RG.tel.replace(/\D/g,"");const ST=stfOn();const t=LS("gjat");if(!ST&&(!t||admExpired())){rgErr("관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.");return}
@@ -2294,7 +2297,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v611";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v612";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});

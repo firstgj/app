@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1410">
+<title>퍼스트 컨트롤타워</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4ede3;font-family:'Noto Sans KR',sans-serif;color:#2a1810;word-break:keep-all}
+.top{background:#1b1410;color:#fff;padding:18px 16px 16px}.top .in{max-width:900px;margin:0 auto}
+.top h1{margin:0;font-size:21px;font-weight:900;color:#f3b43c}.top p{margin:4px 0 0;font-size:12.5px;color:#cdbba8}
+.top .tm{float:right;border:1px solid #5a4636;background:none;color:#e8d9c6;border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 70px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{flex:none;border:1.5px solid #e2d4c2;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:800;color:#7a6555;cursor:pointer}.tabs button.on{background:#2a1810;border-color:#2a1810;color:#f3b43c}
+h2{font-size:16px;margin:16px 2px 8px;display:flex;justify-content:space-between;align-items:baseline}h2 small{font-size:12px;color:#7a6555;font-weight:500}
+.sum{background:#2a1810;color:#fff;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.sum div small{display:block;font-size:11.5px;color:#cdbba8}.sum div b{display:block;font-size:20px;font-weight:900;color:#f3b43c;margin-top:2px}.sum div i{font-style:normal;font-size:11.5px;color:#e8d9c6}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cd{background:#fff;border:1.5px solid #e6d8c6;border-radius:18px;padding:14px}
+.cd .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cd .hd b{font-size:16px;font-weight:900}
+.cd .hd a{font-size:12px;font-weight:800;color:#7a6555;text-decoration:none;border:1.5px solid #e6d8c6;border-radius:9px;padding:4px 8px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #efe3d3;font-size:14px}.kv:last-child{border-bottom:0}.kv span{color:#7a6555}.kv b{font-weight:900}
+.kv b.r{color:#c0392b}.kv b.g{color:#1d6b3a}
+.up{color:#1d6b3a}.dn{color:#c0392b}
+.big{font-size:24px;font-weight:900;margin:2px 0 6px}
+.lg{background:#fff6dc;border:1.5px dashed #e3b04b;border-radius:14px;padding:12px;font-size:13.5px;line-height:1.6}.lg a{color:#7a3e00;font-weight:800}
+.bars{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:6px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bars span{width:100%;border-radius:4px 4px 0 0;min-height:2px}.bars em{font-style:normal;font-size:10px;color:#7a6555;margin-top:3px}
+.lgd{display:flex;gap:12px;font-size:12px;color:#7a6555;margin-top:6px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed #efe3d3;font-size:13.5px}.li:last-child{border-bottom:0}.li small{display:block;color:#7a6555;font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:5px;color:#fff}.tg{background:#8a4b2a}.tb{background:#2f4a85}
+.msg{text-align:center;color:#7a6555;padding:20px 0;font-size:14px}
+.go{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.go a{display:block;background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:12px;text-decoration:none;color:#2a1810;font-weight:800;font-size:14px}.go a small{display:block;font-weight:500;color:#7a6555;font-size:12px;margin-top:2px}
+@media(max-width:640px){.sum{grid-template-columns:1fr 1fr}.br{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><button class="tm" id="rf" type="button">새로고침</button><h1>퍼스트 컨트롤타워</h1><p>광주점 · 부산점 매출 · 상담 · 운영을 한 화면에서 봐요 <span id="at"></span></p></div></div>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<div id="box"><p class="msg">불러오는 중…</p></div>
+</div>
+<script>
+/* 퍼스트 컨트롤타워 (2026-12-30 원장님): 광주·부산 서버를 함께 불러 매출·상담·운영을 모아 봐요.
+   두 앱이 같은 주소(firstgj.kr) 안에 있어서, 각 앱에서 관리자 번호를 넣어 둔 기록(광주 gjat · 부산 bs:gjat)을 그대로 써요. */
+const BR=[
+ {k:"gj",n:"광주점",api:"https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec",tk:"gjat",app:"index.html",c:"#8a4b2a",tg:"tg"},
+ {k:"bs",n:"부산점",api:"https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec",tk:"bs:gjat",app:"bs/index.html",c:"#2f4a85",tg:"tb"}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const man=n=>{n=Math.round(+n||0);if(Math.abs(n)>=1e4){const m=n/1e4;return (Math.abs(m)>=100?Math.round(m):Math.round(m*10)/10).toLocaleString()+"만"}return n.toLocaleString()+"원"};
+const ymd=d=>new Date(d.getTime()+9*36e5).toISOString().slice(0,10),TODAY=ymd(new Date()),YM=TODAY.slice(0,7);
+const prevYM=m=>{let y=+m.slice(0,4),mm=+m.slice(5,7)-1;if(!mm){y--;mm=12}return y+"-"+String(mm).padStart(2,"0")};
+let TAB="all",S={};
+const tok=b=>{try{return localStorage.getItem(b.tk)||""}catch(_){return ""}};
+const post=(b,body)=>fetch(b.api,{method:"POST",body:JSON.stringify(Object.assign({k:tok(b)},body))}).then(r=>r.json());
+async function loadOne(b){const t=tok(b),o={b,login:!!t,sal:null,todo:null,soon:null,rf:null,err:""};
+ if(/PENDING/.test(b.api)){o.err="서버 준비 중";return o}
+ if(!t){o.err="로그인 필요";return o}
+ const [s,td,sn,rf]=await Promise.all([post(b,{a:"sal"}).catch(()=>null),post(b,{a:"csl",f:"todo",s:""}).catch(()=>null),post(b,{a:"csl",f:"soon",s:""}).catch(()=>null),post(b,{a:"rfl"}).catch(()=>null)]);
+ if(s&&s.auth===false){o.login=false;o.err="관리자 확인이 풀렸어요";return o}
+ o.sal=s&&s.ok?s:null;o.todo=td&&td.ok?td.list||[]:null;o.soon=sn&&sn.ok?sn.list||[]:null;o.rf=rf&&rf.ok?rf:null;if(!o.sal)o.err="불러오지 못했어요";return o}
+async function load(){$("box").innerHTML='<p class="msg">광주점·부산점 숫자를 모으고 있어요. 5초쯤 걸려요.</p>';
+ const r=await Promise.all(BR.map(loadOne));S={};r.forEach(o=>S[o.b.k]=o);$("at").textContent="· "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+" 기준";draw()}
+const mo=(o,m)=>o&&o.sal&&o.sal.months&&o.sal.months[m]||{net:0,sale:0,refund:0,rn:0,n:0,inq:0,nw:0,card:0,cash:0};
+function tabs(){$("tabs").innerHTML=[["all","전체"],["sales","매출"],["cs","상담"],["ops","운영"]].map(([k,l])=>`<button type="button" class="${TAB===k?"on":""}" data-t="${k}">${l}</button>`).join("")}
+function login(o){return `<div class="lg"><b>${o.b.n}</b> ${esc(o.err)}<br>${/준비/.test(o.err)?"부산 서버 권한 승인이 끝나면 자동으로 연결돼요.":`<a href="${o.b.app}#home">${o.b.n} 앱 관리자 화면</a>에서 관리자 번호를 한 번 넣고 다시 열어 주세요.`}</div>`}
+function vAll(){const L=BR.map(b=>S[b.k]),ok=L.filter(o=>o&&o.sal);
+ const tm=ok.reduce((a,o)=>a+mo(o,YM).net,0),pm=ok.reduce((a,o)=>a+mo(o,prevYM(YM)).net,0),tdS=ok.reduce((a,o)=>a+((o.sal.today||{}).sale||0)-((o.sal.today||{}).refund||0),0),reg=ok.reduce((a,o)=>a+mo(o,YM).n,0),inq=ok.reduce((a,o)=>a+mo(o,YM).inq,0);
+ const todo=L.reduce((a,o)=>a+(o&&o.todo?o.todo.length:0),0),rfw=L.reduce((a,o)=>a+(o&&o.rf?o.rf.wait.length:0),0);
+ const d=pm?Math.round((tm-pm)/Math.abs(pm)*100):null;
+ let h=`<div class="sum"><div><small>오늘 매출 (두 지점)</small><b>${man(tdS)}</b></div><div><small>이번 달 순매출</small><b>${man(tm)}</b><i class="${d==null?"":d>=0?"up":"dn"}">${d==null?"":"지난달보다 "+(d>=0?"▲":"▼")+Math.abs(d)+"%"}</i></div><div><small>이번 달 등록 · 문의</small><b>${reg}건 · ${inq}건</b></div><div><small>미처리 상담 · 환불 대기</small><b>${todo}건 · ${rfw}건</b></div></div>`;
+ h+=`<div class="br">${L.map(o=>brCard(o)).join("")}</div>`;
+ h+=`<h2>최근 12개월 순매출<small>지점별</small></h2><div class="cd">${chart()}</div>`;
+ h+=`<h2>바로 가기</h2><div class="go">${BR.map(b=>`<a href="${b.app}#home"><span class="tag ${b.tg}">${b.n}</span>관리자 화면<small>상담·원서·자리배정</small></a><a href="${b.k==="bs"?"bs/":""}consult.html"><span class="tag ${b.tg}">${b.n}</span>상담 관리<small>문의 목록·문자</small></a><a href="${b.k==="bs"?"bs/":""}sales.html"><span class="tag ${b.tg}">${b.n}</span>매출 분석<small>월별·과정별</small></a>`).join("")}</div>`;
+ return h}
+function brCard(o){if(!o||!o.sal)return `<div class="cd"><div class="hd"><b>${o?o.b.n:""}</b></div>${login(o)}</div>`;
+ const m=mo(o,YM),p=mo(o,prevYM(YM)),t=o.sal.today||{},d=p.net?Math.round((m.net-p.net)/Math.abs(p.net)*100):null,cv=m.inq?Math.round(m.nw/m.inq*100):null;
+ return `<div class="cd"><div class="hd"><b><span class="tag ${o.b.tg}">${o.b.n}</span></b><a href="${o.b.app}#home">앱 열기 ›</a></div>
+ <div class="kv"><span>오늘 매출</span><b>${man((t.sale||0)-(t.refund||0))}</b></div>
+ <div class="kv"><span>이번 달 순매출</span><b>${man(m.net)} <small class="${d==null?"":d>=0?"up":"dn"}">${d==null?"":(d>=0?"▲":"▼")+Math.abs(d)+"%"}</small></b></div>
+ <div class="kv"><span>이번 달 등록</span><b>${m.n}건</b></div>
+ <div class="kv"><span>문의 → 등록</span><b>${m.inq}건 → ${m.nw}건${cv==null?"":" ("+cv+"%)"}</b></div>
+ <div class="kv"><span>미처리 상담</span><b class="${o.todo&&o.todo.length?"r":""}">${o.todo?o.todo.length+"건":"-"}</b></div>
+ <div class="kv"><span>오늘·내일 상담 일정</span><b>${o.soon?o.soon.length+"건":"-"}</b></div>
+ <div class="kv"><span>환불 대기</span><b class="${o.rf&&o.rf.wait.length?"r":""}">${o.rf?o.rf.wait.length+"건":"-"}</b></div></div>`}
+function chart(){const ms=[];let m=YM;for(let i=0;i<12;i++){ms.unshift(m);m=prevYM(m)}
+ const val=(k,mm)=>Math.max(0,mo(S[k],mm).net),mx=Math.max(1,...ms.map(mm=>BR.reduce((a,b)=>a+val(b.k,mm),0)));
+ return `<div class="bars">${ms.map(mm=>`<div>${BR.slice().reverse().map(b=>`<span style="height:${Math.round(val(b.k,mm)/mx*100)}%;background:${b.c}"></span>`).join("")}<em>${+mm.slice(5)}월</em></div>`).join("")}</div><div class="lgd">${BR.map(b=>`<span><i style="background:${b.c}"></i>${b.n}</span>`).join("")}</div>`}
+function vSales(){return `<h2>지점별 이번 달 매출<small>${+YM.slice(5)}월</small></h2><div class="br">${BR.map(b=>{const o=S[b.k];if(!o||!o.sal)return `<div class="cd"><div class="hd"><b>${b.n}</b></div>${login(o)}</div>`;const m=mo(o,YM);
+ const cats=Object.entries(m.cats||{}).sort((a,c)=>c[1]-a[1]).slice(0,6);
+ return `<div class="cd"><div class="hd"><b><span class="tag ${b.tg}">${b.n}</span></b><a href="${b.k==="bs"?"bs/":""}sales.html">매출 분석 ›</a></div><div class="big">${man(m.net)}</div>
+ <div class="kv"><span>월매출 (등록 ${m.n}건)</span><b>${man(m.sale)}</b></div><div class="kv"><span>카드</span><b>${man(m.card)}</b></div><div class="kv"><span>이체·현금</span><b>${man(m.cash)}</b></div><div class="kv"><span>환불 (${m.rn}건)</span><b class="r">${m.refund?"− "+man(m.refund):"없음"}</b></div>
+ ${cats.length?`<div style="margin-top:8px;font-size:12.5px;color:#7a6555">많이 등록한 과정</div>`+cats.map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><b>${man(v)}</b></div>`).join(""):""}</div>`}).join("")}</div><h2>최근 12개월 순매출</h2><div class="cd">${chart()}</div>`}
+function vCs(){const all=[];BR.forEach(b=>{const o=S[b.k];if(o&&o.todo)o.todo.forEach(x=>all.push(Object.assign({_b:b},x)))});
+ const soon=[];BR.forEach(b=>{const o=S[b.k];if(o&&o.soon)o.soon.forEach(x=>soon.push(Object.assign({_b:b},x)))});
+ const ln=x=>`<div class="li"><div><span class="tag ${x._b.tg}">${x._b.n}</span><b>${esc(x.n||"이름 없음")}</b><small>${esc([x.subj,x.st].filter(Boolean).join(" · ")).slice(0,60)}</small></div><div style="text-align:right;flex:none"><small>${esc(String(x.d||x.at||"").slice(5,16))}${x.t?" "+esc(x.t):""}</small></div></div>`;
+ return `${BR.filter(b=>!S[b.k]||!S[b.k].todo).map(b=>login(S[b.k]||{b,err:"불러오지 못했어요"})).join("")}<h2>오늘·내일 상담 일정<small>${soon.length}건</small></h2><div class="cd">${soon.length?soon.map(ln).join(""):'<p class="msg">잡힌 상담이 없어요</p>'}</div>
+ <h2>미처리 상담<small>${all.length}건 · 먼저 들어온 순</small></h2><div class="cd">${all.length?all.slice(0,60).map(ln).join(""):'<p class="msg">미처리 상담이 없어요</p>'}</div>`}
+function vOps(){return `<h2>환불 대기<small>처리 예정일 순</small></h2><div class="cd">${(()=>{const L=[];BR.forEach(b=>{const o=S[b.k];if(o&&o.rf)o.rf.wait.forEach(x=>L.push(Object.assign({_b:b},x)))});L.sort((a,c)=>String(a.due).localeCompare(String(c.due)));return L.length?L.map(x=>`<div class="li"><div><span class="tag ${x._b.tg}">${x._b.n}</span><b>${esc(x.name)}</b><small>${esc(x.course)}</small></div><div style="text-align:right;flex:none"><b style="color:#c0392b">− ${man(x.amt)}</b><small>예정 ${esc(String(x.due||"").slice(5))}</small></div></div>`).join(""):'<p class="msg">환불 대기가 없어요</p>'})()}</div>
+ <h2>지점 운영 화면</h2><div class="go">${BR.map(b=>`<a href="${b.app}#home"><span class="tag ${b.tg}">${b.n}</span>자리배정·반 관리<small>관리자 홈에서 열기</small></a><a href="${b.k==="bs"?"bs/":""}refunds.html"><span class="tag ${b.tg}">${b.n}</span>환불 접수·처리<small>처리 대기 확인</small></a>`).join("")}</div>`}
+function draw(){tabs();$("box").innerHTML=TAB==="all"?vAll():TAB==="sales"?vSales():TAB==="cs"?vCs():vOps()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(t){TAB=t.dataset.t;draw()}if(e.target.id==="rf")load()});
+load();
+</script>
+</body>
+</html>

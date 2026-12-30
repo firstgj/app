@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script>/* 부산점 앱: 광주 앱과 같은 주소(firstgj.kr) 안에 있어서 기기 저장값을 따로 써요 */(function(){try{var P="bs:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};Object.defineProperty(window,"OneSignalDeferred",{value:{push:function(){}},writable:false,configurable:false});window.BS_BRANCH=1}catch(e){}})();</script><style>/* 광주점 실적 숫자는 부산 앱에서 숨겨요 — 부산 실적이 생기면 따로 넣어요 */.hproof,.trust{display:none!important}</style>
+<meta charset="utf-8">
+<script>/* 문자 인사: 이름이 '제과제빵1234'처럼 숫자 4자리로 끝나면 이름 없이 (2026-12-21) */window.HIN=n=>{n=String(n==null?"":n).trim();return !!n&&!/\d{4}$/.test(n)};window.HI=n=>HIN(n)?"안녕하세요, "+String(n).trim()+"님.":"안녕하세요.";</script>
+
+<script src="demo.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1810">
+<title>[부산] 상담 관리</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6efe6;font-family:'Noto Sans KR',sans-serif;color:#2a1810}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:20px;margin:4px 0 4px}
+.sub{font-size:13px;color:#7a6555;margin:0 0 12px;line-height:1.55}
+.back{display:inline-block;margin-bottom:10px;color:#7a6555;text-decoration:none;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs button{border:1.5px solid #e6d8c6;background:#fff;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;color:#5a4636;cursor:pointer}
+.tabs button.on{background:#2a1810;color:#fff;border-color:#2a1810}
+.srch{display:flex;gap:6px;margin-bottom:10px}
+.srch input{flex:1;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:#fff}
+.btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:900;font-size:14px;cursor:pointer;background:#2a1810;color:#fff}
+.btn.y{background:#f9c53a;color:#2a1810}.btn.g{background:#fff;color:#2a1810;border:1.5px solid #e6d8c6}
+.it{background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:10px;border:1.5px solid #e6d8c6}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hd b{font-size:17px}
+.meta{font-size:13px;color:#7a6555;margin-top:3px;line-height:1.55}
+.pill{font-size:12px;font-weight:900;padding:3px 9px;border-radius:99px;background:#eee3d6;color:#5a4636;white-space:nowrap}
+.p-wait{background:#e7c46a;color:#4a3300}.p-plan{background:#3d5fb8;color:#fff}.p-done{background:#256b3a;color:#fff}.p-no{background:#ddd;color:#666}
+.memo{font-size:13px;background:#f8f2ea;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.55;white-space:pre-wrap;word-break:break-all}
+.memo small{color:#7a6555}
+.acts{display:flex;gap:6px;margin-top:10px}
+.acts a,.acts button{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px 0;font-size:13px;font-weight:900;border:1.5px solid #e6d8c6;background:#fff;color:#2a1810;font-family:inherit;cursor:pointer}
+.acts .e{background:#2a1810;color:#fff;border-color:#2a1810}
+form.ed{margin-top:10px;border-top:1px dashed #e6d8c6;padding-top:10px;display:none}
+form.ed.on{display:block}
+label{display:block;font-size:13px;font-weight:700;margin:8px 0 4px}
+select,input[type=date],input[type=text],input[type=tel],textarea{width:100%;border:1.5px solid #e6d8c6;border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips button{border:1.5px solid #e6d8c6;background:#fff;border-radius:99px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.chips button.on{background:#f9c53a;border-color:#f9c53a;font-weight:900}
+#msg{font-size:14px;color:#7a6555;margin:10px 0}
+.note{font-size:12px;color:#7a6555;background:#fff8e1;border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.6}
+.newbox{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;border:2px solid #f9c53a;display:none}
+.newbox.on{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a1810;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9}
+.sh{position:fixed;inset:0;background:rgba(42,24,16,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}.sh>div{background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 26px;width:100%;max-width:560px}.sh h3{margin:0 0 4px;font-size:19px}.sh p{margin:0 0 12px;font-size:14px;color:#7a6555}.sh .o{display:block;width:100%;text-align:left;border:1.5px solid #e6d8c6;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;font:inherit;font-size:15.5px;font-weight:800;color:#2a1810;cursor:pointer}.sh .o small{display:block;font-size:12.5px;font-weight:500;color:#7a6555;margin-top:2px}.sh .o.c{border-color:#d7d3cc;background:#f6f4f0}.sh .x{width:100%;border:0;background:none;color:#7a6555;font:inherit;font-size:14px;padding:8px;cursor:pointer}.sh .dt{display:none;gap:8px;margin:-2px 0 10px}.sh .dt.on{display:flex}.sh .dt input,.sh .dt select{flex:1;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:15px}.sh .dt button{border:0;background:#2a1810;color:#fff;border-radius:12px;padding:0 16px;font:inherit;font-weight:800}
+</style>
+<!-- 글자 길게 눌러 선택·복사 막기, 입력칸은 그대로 (2026-12-23 원장님) --><style id="nosel">html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./#student">‹ 홈으로</a>
+<h1>📋 상담 관리</h1>
+<p class="sub">문의마다 진행상태·상담 날짜·메모를 여기서 기록해요. 저장하면 재연락 문자 대상과 상담예정 목록에도 바로 반영돼요.</p>
+<p class="note">본사 전산(FMS)이 열려 있는 동안은 FMS에도 똑같이 적어 주세요. FMS가 멈추면 이 화면의 기록이 원본이 돼요.</p>
+<div class="tabs" id="tabs">
+<button data-f="all" class="on">전체 최근</button>
+<button data-f="todo">처리할 문의</button>
+<button data-f="soon">오늘·내일 상담 및 등록</button>
+<button data-f="chk">⚠️ 꼭 확인</button>
+<button data-new="1" style="margin-left:auto;background:#f9c53a;border-color:#f9c53a;color:#2a1810">＋ 새 문의</button>
+</div>
+<div class="srch"><input id="q" placeholder="이름 또는 전화번호 뒤 4자리" inputmode="search"><button class="btn g" id="qb">찾기</button></div>
+
+<form class="newbox" id="nb">
+<b style="font-size:16px">새 문의 직접 등록</b>
+<p class="sub" style="margin:4px 0 0">전화·방문·카톡으로 받은 문의를 바로 적어 두세요.</p>
+<div class="row2"><div><label>이름</label><input type="text" name="n" required></div><div><label>연락처</label><input type="tel" name="tel" placeholder="010-0000-0000" required></div></div>
+<label>문의 경로</label><div class="chips" data-name="src"><button type="button" class="on">전화</button><button type="button">방문</button><button type="button">카톡</button><button type="button">네이버</button><button type="button">지인 소개</button><button type="button">기타</button></div>
+<label>관심 과정</label><input type="text" name="subj" placeholder="예: 카페창업, 제과제빵기능사, 입시">
+<div class="row2"><div><label>진행상태</label><select name="st"></select></div><div><label>상담 날짜</label><input type="date" name="d"></div></div>
+<label>상담 시간</label><select name="t"></select>
+<label>메모</label><textarea name="memo"></textarea>
+<label style="display:flex;gap:10px;align-items:flex-start;background:#fff4dc;border:1.5px solid #f3b43c;border-radius:10px;padding:10px;margin-top:10px;font-weight:400;cursor:pointer"><input type="checkbox" name="priv" style="width:20px;height:20px;flex:none;margin:1px 0 0"><span><b>📌 관리자 체크만 (시트에 올리지 않음)</b><br><small style="color:#5a3d00">기존 수강생 통화처럼 나만 챙길 일정이에요. 상담문의DB·재연락·상담예정에 안 들어가고 자동 문자도 나가지 않아요.</small></span></label>
+<div class="acts"><button type="button" data-cancel="1">취소</button><button type="submit" class="e">등록</button></div>
+</form>
+
+<div id="msg">불러오는 중...</div>
+<div id="list"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec";
+const $=id=>document.getElementById(id);
+let TK="";try{TK=localStorage.getItem("gjat")||""}catch(_){}
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const post=o=>fetch(API,{method:"POST",body:JSON.stringify(Object.assign({k:TK},o))}).then(r=>r.json());
+const ST=["접수대기","재전화요망","부재","상담예정","상담완료","등록예정","등록완료","오류/거부","기타"];
+const TM=["","10:00","10:30","11:00","11:30","12:00","13:00","14:00","14:30","15:00","15:30","16:00","16:30","17:00","18:00","19:00","19:30","20:00","20:30","21:00"];
+const opt=(a,v)=>a.map(x=>`<option value="${esc(x)}"${x===v?" selected":""}>${x?esc(x):"선택 안 함"}</option>`).join("");
+const pc=s=>/접수대기|재전화|부재|앱접수|폼접수/.test(s)?"p-wait":s==="상담예정"?"p-plan":/등록|상담완료/.test(s)?"p-done":/오류/.test(s)?"p-no":"";
+const md=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?Number(m[2])+"/"+Number(m[3]):""};
+let F="all",L=[],LAST=0; /* 처음 열면 전체 최근부터 (2026-12-15) */
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2200)}
+/* 오늘·내일 상담 및 등록 탭의 문자 = 일정 취소 안내 문자 (2026-12-09) */
+const WD="일월화수목금토";
+function smsHref(it){const tel=String(it.tel||"").replace(/[^\d]/g,"");if(F!=="soon"||!it.d)return"sms:"+tel;
+ const d=new Date(String(it.trial&&it.trial.d||it.d).slice(0,10)+"T00:00:00");const tm=it.trial?String(it.trial.time||it.t||"").slice(0,5):String(it.t||"").slice(0,5);
+ const kind=it.trial&&it.st==="무료 체험"?"무료 체험":it.st==="등록예정"?"등록 방문":"방문 상담";
+ const body="[퍼스트바리스타제과제빵학원 부산점]\n\n"+(HIN(it.n)?it.n+"님,\n":"")+(d.getMonth()+1)+"월 "+d.getDate()+"일("+WD[d.getDay()]+")"+(tm?" "+tm:"")+"\n"+kind+" 일정이 취소되었어요.\n\n다시 날짜를 잡고 싶으시면\n이 문자로 편하게 답장 주세요.\n\n☎ 051-000-0000\n홈페이지 https://firstgj.kr";
+ return"sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body)}
+/* 종료 = 등록완료 · 등록예정 · 재연락 · 취소 중 고르기 (2026-12-09) */
+async function saveSt(it,o){const q=Object.assign({a:"css",id:it.id,d:"",t:"",memo:""},o);if(it.noRec)Object.assign(q,{a:"csn",priv:0,n:it.n,tel:it.tel,subj:"무료 체험",src:"무료 체험"});return post(q)}
+/* 바로 수정 (2026-12-16 원장님 요청): 기록하기를 열지 않고 진행상태·날짜·시간만 바로 바꿔요. 화면은 먼저 바뀌고 저장은 뒤에서 해요(실패하면 되돌림) */
+function qeOpen(i){const it=L[i];if(!it||it.ended)return;const d=document.createElement("div");d.className="sh";let st=ST.indexOf(it.st)>-1?it.st:"";
+ const need=s=>s==="상담예정"||s==="등록예정";
+ d.innerHTML=`<div><h3>${esc(it.n)} 님 바로 수정</h3><p>바꿀 진행상태를 누르고 날짜·시간을 고친 뒤 저장해 주세요.</p>
+ <div class="qs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">${ST.map(x=>`<button type="button" data-qs="${esc(x)}" style="border:1.5px solid ${x===st?"#2a1810":"#e6d8c6"};background:${x===st?"#2a1810":"#fff"};color:${x===st?"#fff":"#2a1810"};border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer">${esc(x)}</button>`).join("")}</div>
+ <div style="display:flex;gap:8px;margin-bottom:6px"><input type="date" value="${esc(String(it.d||"").slice(0,10))}" style="flex:1;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:15px"><select style="flex:1;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:15px">${opt(TM,String(it.t||"").slice(0,5))}</select></div>
+ <p class="qh" style="font-size:12.5px;margin:0 0 12px"></p>
+ <button type="button" data-qk="ok" style="width:100%;border:0;background:#f3b43c;color:#2a1810;border-radius:14px;padding:13px;font:inherit;font-size:16px;font-weight:900;cursor:pointer">저장</button>
+ <button class="x" data-qk="x">닫기</button></div>`;
+ const hint=()=>{d.querySelector(".qh").textContent=need(st)?"📅 "+st+"은 날짜를 꼭 골라 주세요.":"날짜·시간은 비워 둬도 돼요."};hint();document.body.appendChild(d);
+ d.onclick=e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-qs],[data-qk]");if(!b)return;
+  if(b.dataset.qs!=null){st=b.dataset.qs;d.querySelectorAll("[data-qs]").forEach(x=>{const on=x.dataset.qs===st;x.style.background=on?"#2a1810":"#fff";x.style.color=on?"#fff":"#2a1810";x.style.borderColor=on?"#2a1810":"#e6d8c6"});hint();return}
+  if(b.dataset.qk==="x"){d.remove();return}
+  const dv=d.querySelector("input").value,tv=d.querySelector("select").value;
+  if(!st){toast("진행상태를 골라 주세요");return}if(need(st)&&!dv){toast("날짜를 골라 주세요");return}
+  if(st===it.st&&dv===String(it.d||"").slice(0,10)&&tv===String(it.t||"").slice(0,5)){d.remove();return}
+  d.remove();const bak={st:it.st,d:it.d,t:it.t,app:it.app},o={st:st,d:dv,t:tv,memo:""};
+  it.app=(it.app||[]).concat([{at:new Date(Date.now()+9*36e5).toISOString().slice(0,16).replace("T"," "),st:st,d:dv,t:tv,memo:""}]);it.st=st;it.d=dv;it.t=tv;draw();toast("바꿨어요 · 저장하는 중이에요");
+  saveSt(it,o).then(j=>{if(j&&j.ok){toast("저장했어요");if(!$("q").value.trim())cSet(F,L);if(it.noRec)load(undefined,1)}else throw j}).catch(j=>{Object.assign(it,bak);draw();toast((j&&j.msg)||"저장하지 못했어요 · 원래대로 돌렸어요")})}}
+function endSheet(i){const it=L[i];if(!it)return;const d=document.createElement("div");d.className="sh";
+ d.innerHTML=`<div><h3>${esc(it.n)} 님 정리하기</h3><p>어떻게 정리할지 골라 주세요.</p>
+ <button class="o" data-k="done">✅ 등록완료<small>등록이 끝났어요 — 지금처럼 등록완료로 기록</small></button>
+ <button class="o" data-k="plan">💳 등록예정<small>날짜를 고르면 그날 '오늘·내일 상담 및 등록'에 다시 나와요</small></button>
+ <div class="dt"><input type="date" value="${esc(String(it.d||"").slice(0,10))}"><select>${opt(TM,"")}</select><button data-k="planok">저장</button></div>
+ <button class="o" data-k="re">🔁 재연락<small>재연락 문자 발송 대상으로 돌려요</small></button>
+ <button class="o c" data-k="end">⛔ 취소<small>지금처럼 회색으로 종료 · 재연락 문자도 멈춰요</small></button>
+ <button class="x" data-k="x">닫기</button></div>`;
+ document.body.appendChild(d);
+ d.onclick=async e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
+  if(k==="x"){d.remove();return}
+  if(k==="plan"){d.querySelector(".dt").classList.toggle("on");return}
+  if(k==="end"){if(it.noRec){toast("먼저 기록하기로 한 번 저장하면 취소(종료)할 수 있어요");return}
+   const why=prompt(it.n+" 님을 종료할까요?\n재연락 문자가 멈추고 목록에서 빠져요.\n\n종료 이유 (선택, 비워도 돼요):","");if(why===null)return;
+   bgSave(()=>post({a:"cse",id:it.id,why:why}),"종료했어요 · 재연락 문자도 멈췄어요","종료하지 못했어요",x=>{x.ended="종료"});return}
+  let o=null,msg="";
+  if(k==="done"){o={st:"등록완료",memo:"정리: 등록완료"};msg="등록완료로 기록했어요"}
+  if(k==="re"){o={st:"재전화요망",memo:"정리: 재연락"};msg="재연락 문자 대상으로 돌렸어요"}
+  if(k==="planok"){const dv=d.querySelector(".dt input").value,tv=d.querySelector(".dt select").value;if(!dv){toast("등록 날짜를 골라 주세요");return}o={st:"등록예정",d:dv,t:tv,memo:"정리: 등록예정"};msg="등록예정으로 옮겼어요 · 그날 다시 보여요"}
+  if(!o)return;bgSave(()=>saveSt(it,o),msg,"저장하지 못했어요",x=>{x.st=o.st;if(o.d){x.d=o.d;x.t=o.t}})};
+ /* 빠른 정리 (2026-12-10): 서버 저장을 기다리지 않고 화면에서 먼저 정리한 뒤, 저장은 뒤에서 해요. 실패하면 원래대로 되돌려요 */
+ function bgSave(run,ok,ng,patch){d.remove();const F0=F,keep=F==="all"||F==="vsf"||$("q").value.trim(),L0=L.slice(),bak=Object.assign({},it),x=L.indexOf(it);
+  if(keep)patch(it);else if(x>-1)L.splice(x,1);draw();toast("저장하는 중이에요 · 계속 쓰셔도 돼요");
+  run().then(j=>{if(j&&j.ok){toast(ok);cClear();cSet(F,L);setTimeout(()=>{if(!isBusy())load(undefined,1)},1500)}else throw j}).catch(j=>{Object.assign(it,bak);if(F===F0){L=L0;draw()}else cClear();toast((j&&j.msg)||ng)})}
+}
+/* 상황별 문자 (2026-12-10, 지점 통합 앱과 같은 방식): 문자 버튼을 누르면 지금 상태에 맞는 문자를 골라 보여 줘요 */
+const SMK=[["first","첫 문의 안내"],["absent","부재중"],["recall","재연락"],["confirm","상담 일정 확인"],["trial","무료 체험 안내"],["tstart","체험 시작"],["tstud","체험 시작 (학생)"],["tday","체험 당일 등록 혜택"],["after","상담 후 등록 안내"],["visited","방문 상담 감사"],["waitd","오늘 결정 기다리는 분"],["today","당일 등록 혜택"],["think","고민 중인 분"],["visit","방문 일정 정하는 분"],["talk","상의 후 결정하는 분"],["miss","뵙지 못한 분"],["noshow","체험 노쇼"],["tcancel","체험 취소"],["cancel","일정 변경·취소"],["aplp","전화 상담 · 입학원서"],["reg","등록 완료 안내"]];
+/* 문자 종류를 단계별로 묶어 보여요 (2026-12-17) */
+const SMG=[["상담 전",["first","absent","recall","confirm","cancel","miss"]],["체험",["trial","tstart","tstud","tday","noshow","tcancel"]],["상담 후",["after","visited","waitd","today","think","visit","talk"]],["등록",["aplp","reg"]]];
+function smPick(it){if(it.trial&&it.st==="무료 체험"&&!it.ended){/* 체험 당일 수업 시작 시각이 지나면 '체험 시작' 문자를 골라 둬요 (2026-12-17) */const n=new Date(),td=n.toLocaleDateString("sv"),d=String(it.trial.d||it.d||"").slice(0,10),h=parseInt(String(it.trial.time||it.t||""),10);if(d===td&&h>=0&&n.getHours()>=h)return"tstart"}if(F==="soon"&&it.d)return"cancel";if(it.trial&&it.ended)return"tcancel";
+ /* 고민 중인 분 (2026-12-11): 최근 메모에 생각·고민·알아보·상의·비교가 있으면 먼저 골라 둠 */
+ const mm=[it.memoF||""].concat((it.app||[]).slice(-2).map(h=>h.memo||"")).join(" ");if(!it.ended&&!/등록완료|등록 완료/.test(String(it.st||""))&&/(일정|시간|스케줄|날짜).{0,12}(확인|체크|보고|맞춰|정해|결정)|방문.{0,10}(결정|정해|정하|가능한 ?(날|시간))/.test(mm))return"visit";/* 방문 일정 정하는 분 (2026-12-16) */if(!it.ended&&!/등록완료|등록 완료/.test(String(it.st||""))&&/상의|의논|얘기해|이야기해/.test(mm))return"talk";/* 상의 후 결정하는 분 (2026-12-16) */if(!it.ended&&!/등록완료|등록 완료/.test(String(it.st||""))&&/생각|고민|알아보|알아본|상의|비교/.test(mm))return"think";const st=String(it.ended?"취소":(it.trial&&it.st==="무료 체험"?"무료 체험":it.st)||"");return /등록완료|등록 완료/.test(st)?"reg":/접수/.test(st)?"first":/부재/.test(st)?"absent":/재전화|재연락/.test(st)?"recall":/체험/.test(st)?"trial":/상담예정|상담 예약|등록예정/.test(st)?"confirm":/상담완료|통화 완료/.test(st)?(/방문/.test(mm)?"visited":"after"):/취소|종료/.test(st)?"cancel":"first"}
+/* 방문 상담 감사 문자용 (2026-12-17): 상담 과정 → 홈 과정 화면, 수강료 시트의 원수강료 */
+const SMKN={startup:"카페창업",job:"취업",ipsi:"입시",cert:"자격증",hobby:"취미"};
+function smKey(t){const k=smKey0(t);if(k||!FEEL)return k;const n=String(t||"").replace(/[\s()·]/g,"");const r=FEEL.find(x=>x.n&&n.indexOf(String(x.n).replace(/[\s()·]/g,""))>-1&&smKey0(x.p));return r?smKey0(r.p):""}
+function smKey0(t){t=String(t||"");return /창업/.test(t)?"startup":/취업/.test(t)?"job":/입시|마스터 ?클래스|대회|진로/.test(t)?"ipsi":/기능사|자격증|2급/.test(t)?"cert":/취미|원데이|디저트류|제빵류|케이크류|프리패스/.test(t)?"hobby":""}
+let FEEL=null;try{FEEL=JSON.parse(localStorage.getItem("gjfeel")||"null")}catch(_){}
+setTimeout(()=>{post({a:"fee"}).then(j=>{if(j&&j.ok&&j.list){FEEL=j.list;try{localStorage.setItem("gjfeel",JSON.stringify(j.list))}catch(_){}}}).catch(()=>{})},1200);
+function smNum(x){return Number(String(x||"").replace(/[^\d]/g,""))||0}
+function smWon(n){n=Math.round(n);if(n>=10000&&n%10000===0)return (n/10000).toLocaleString("ko-KR")+"만 원";return n.toLocaleString("ko-KR")+"원"}
+/* 방문 상담 감사 금액 기준 통일 (2026-12-17): 모든 과정이 수강료 탭의 '원수강료(I칸)'에서 50% (만 원 단위) */
+function smRows(ck){if(!FEEL||!ck)return[];const seen={};return FEEL.filter(r=>smKey(r.p)===ck&&/과정|패키지/.test(r.k)&&smNum(r.o)>=10000&&!seen[r.n]&&(seen[r.n]=1))}
+function smVis(it){const k0=smKey(it.subj),ck=it._ck||k0;if(!FEEL)return null;const rs=smRows(ck);let r=null;
+ if(it._fn)r=rs.find(x=>x.n===it._fn);
+ if(!r&&!it._fn&&(!it._ck||it._ck===k0)){const f=smFee(it.subj);if(f)r=rs.find(x=>x.n===f.n)||null}
+ if(!r){const ps=rs.filter(x=>x.k==="패키지");if(ps.length===1)r=ps[0]}
+ return r?{n:r.n,o:smNum(r.o)}:null}
+function smFee(sj){if(!FEEL||!sj)return null;const nm=x=>String(x||"").replace(/[\s()·]/g,""),t=nm(String(sj).split(/[,\n]/)[0]).replace(/과정$/,"");if(!t)return null;
+ const pkO=/^(카페)?창업$|^취업$/.test(t),ov=r=>smNum(r.o)||(/^\d+$/.test(String(r.w||"").trim())?+r.w:0),rows=FEEL.filter(r=>/과정|패키지/.test(r.k)&&ov(r)>=10000),pick=r=>r?{n:r.n,o:ov(r)}:null;
+ let r=pkO?null:rows.find(x=>nm(x.n)===t||nm(x.n).replace(/과정$/,"")===t);if(!r&&!pkO){const z=x=>nm(x).replace(/자격증|^\[[^\]]*\]/g,"");r=rows.find(x=>z(x.n)===z(String(sj).split(/[,\n]/)[0]))}if(r)return pick(r);
+ const k=smKey(sj),pk={startup:"카페창업",job:"취업"}[k];if(pk){const ps=rows.filter(x=>x.p===pk&&x.k==="패키지");if(ps.length===1)return pick(ps[0])}
+ if(/^(카페)?창업|^취업$|^입시$|^자격증$|^취미$/.test(t))return null;/* 목적만 적힌 문의는 반이 여러 개라 금액을 넣지 않아요 */
+ const hit=rows.filter(x=>nm(x.n).indexOf(t)>-1||t.indexOf(nm(x.n))>-1),names=[...new Set(hit.map(x=>x.n))];return names.length===1?pick(hit[0]):null}
+function smDt(d,t){if(!d)return"(날짜·시간)";const x=new Date(String(d).slice(0,10)+"T00:00:00");if(isNaN(x))return d+(t?" "+t:"");return(x.getMonth()+1)+"월 "+x.getDate()+"일("+WD[x.getDay()]+")"+(t?" "+String(t).slice(0,5):"")}
+/* 이벤트 혜택 기한 (2026-12-19 원장님 지시): 문자를 보내는 날은 빼고 무조건 +2일까지 최대 50% — 상담 때도 "내일모레까지"로 안내 */
+function evDl(){const b=new Date(Date.now()+9*36e5);b.setUTCDate(b.getUTCDate()+2);return{lab:(b.getUTCMonth()+1)+"월 "+b.getUTCDate()+"일("+"일월화수목금토"[b.getUTCDay()]+")"}}
+function smBody(k,it){/* 문자 창에서 고른 상담 과정을 모든 문자에 똑같이 써요 (2026-12-17) */if(it._ck&&k!=="visited"&&it._ck!==smKey(it.subj))it=Object.assign({},it,{subj:SMKN[it._ck]});const sj=it.subj?String(it.subj).split(/[,\n]/)[0].replace(/^\[[^\]]*\]/,"").trim().slice(0,20).replace(/\s*과정$/,"")+" 과정":"과정",hi=HI(it.n)+"\n퍼스트바리스타제과제빵학원 부산점입니다.\n\n",sch=(()=>{const d=new Date(Date.now()+9*36e5),m1=d.getUTCMonth()+1,m2=m1%12+1;return "\n\n▶ "+m1+"월~"+m2+"월 개강 일정·남은 자리\nhttps://firstgj.kr/bs/?from=sms#schedule"})()/* 2026-12-18: 개강 일정 공지로 바로 가는 링크 */,end=(c=>c?"\n\n▶ "+SMKN[c]+" 과정 안내 보기\nhttps://firstgj.kr/bs/#"+c+"\n":"\n\n▶ 과정 안내 보기\nhttps://firstgj.kr\n")(smKey(it.subj))+"\n☎ 051-000-0000",endP="\n\n▶ 목적별 과정 안내\nhttps://firstgj.kr/bs/#purpose\n\n☎ 051-000-0000",adr="부산 부산진구 (주소 입력 예정)",tri="\n\n▶ 무료 체험 수업 신청\nhttps://firstgj.kr/bs/trial.html?from=sms";const min3="\n\n▶ 3분만 보세요\nhttps://firstgj.kr/bs/choose.html";/* 부재중·재연락은 3분 안내 링크 (2026-12-17) */
+ const ev=evDl(),evW=ev.lab+"까지 등록하시면",evN="(이벤트 기간 "+ev.lab+"까지만 적용돼요)";const evT=f=>"🎁 이벤트 혜택 ("+ev.lab+"까지)\n"+(f?f.n+" 교육청 등록 수강료 "+smWon(f.o)+"에서\n최대 50% 할인된 "+smWon(Math.round(f.o/2/10000)*10000)+"!":"수강료 최대 50% 할인!");const evB=f=>"🎁 이벤트 혜택 ("+ev.lab+"까지)\n"+(f?f.n+" 교육청 등록 수강료 "+smWon(f.o)+"에서\n최대 50% 할인된 "+smWon(Math.round(f.o/2/10000)*10000)+"!":"수강료 최대 50% 할인!")+"\n\n이벤트 기간이라 "+ev.lab+"까지 등록 시 적용돼요.\n할인 혜택은 등록 시스템에서 자동으로 적용돼서\n"+ev.lab+" 밤 10시가 지나면 혜택이 자동으로 마감돼요.\n이후 등록 시 20% 할인은 가능합니다.";const isT=!!(it.trial&&it.st==="무료 체험"),when=isT?smDt(it.trial.d||it.d,it.trial.time||it.t):smDt(it.d,it.t),kind=isT?"무료 체험":it.st==="등록예정"?"등록 방문":"방문 상담";
+ /* 상황별 문자 정리 (2026-12-19 원장님 지시): 1번 '첫 문의 안내'처럼 간결하게 — 인사(김종윤 원장) → 상황 2~3줄 → 혜택 2줄 → 링크 → 답장 안내 → 과정 안내·전화 */
+ const H=HI(it.n)+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n",LK=(t,u)=>"▶ "+t+"\n"+u+"\n\n",C3=LK("3분만 보세요","https://firstgj.kr/bs/choose.html"),SC=sch.replace(/^\n\n/,"")+"\n\n",BK=LK("방문 상담 예약","https://firstgj.kr/bs/book.html?from=sms"),TRL=LK("무료 체험 수업 신청","https://firstgj.kr/bs/trial.html?from=sms"),RP="더 궁금하신 점이 있으시면\n이 문자로 편하게 답장 주세요.\n\n",EN=end.replace(/^\n\n/,""),E2=f=>evT(f)+"\n\n",d1=(()=>{const x=new Date(Date.now()+9*36e5+864e5);return (x.getUTCMonth()+1)+"월 "+x.getUTCDate()+"일("+"일월화수목금토"[x.getUTCDay()]+")"})()/* 체험 혜택 기한: 체험 날 +1일 (2026-12-19) */,tdt=smDt(it.trial&&it.trial.d||it.d,it.trial&&it.trial.time||it.t),sjs=it.subj?sj+" ":"";
+ return{/* 첫 문의 안내 (2026-12-28 원장님): 첫 통화 후 — 금액 없이 최대 할인 혜택 기간만 · 방문 예약·3분·홈페이지 링크 */first:H+"방금 통화 감사합니다.\n말씀드린 "+sjs+"내용을\n다시 보실 수 있도록 안내를 보내 드려요.\n\n🎁 수강료 최대 할인 혜택 기간\n"+ev.lab+"까지\n\n"+BK+C3+LK("학원 홈페이지","https://firstgj.kr/bs/")+RP+"☎ 051-000-0000",
+ absent:H+"문의 주신 "+sj+" 안내로 전화드렸는데\n연결이 되지 않았어요.\n편하신 시간을 답장으로 알려 주세요.\n\n"+C3+SC+EN,
+ recall:H+"지난번 말씀 주신 대로 다시 연락드려요.\n"+sj+" 상담이 편하신 시간을\n답장으로 알려 주세요.\n\n"+C3+SC+EN,
+ confirm:H+kind+" 일정을 안내드려요.\n📅 "+when+"\n📍 "+adr+"\n\n"+(kind==="방문 상담"&&it.d?"🎁 지금 "+(new Date(Date.now()+9*36e5).getUTCMonth()+1)+"월 리미티드 프로모션 기간이라\n상담 오시면 특별 혜택도 함께 안내해 드릴게요.\n\n":"")/* 방문 상담 예약 확정: 예약일이 최대 할인 받을 수 있는 날 (2026-12-22 원장님 지시 · 기한 재촉 문구 없이) */+"일정이 바뀌시면 미리 답장 주세요.\n\n"+LK("상담 오시기 전 3분만 보세요","https://firstgj.kr/bs/visit.html")+EN,
+ cancel:H+when+" "+kind+" 일정이\n취소되었어요.\n\n다시 날짜를 잡고 싶으시면\n아래에서 예약하시거나 답장 주세요.\n\n"+BK+EN,
+ miss:H+when+" "+kind+(isT?" 수업":"")+" 시간에\n뵙지 못해 연락드려요.\n편하신 날짜로 다시 예약해 주세요.\n\n"+BK+EN,
+ trial:H+"무료 체험 수업 일정을 안내드려요.\n📅 "+tdt+"\n📍 "+adr+"\n\n재료비 없이, 만든 제품은 모두 가져가세요.\n일정이 바뀌시면 미리 답장 주세요.\n\n"+C3+EN,
+ tstart:H+"지금 무료 체험 수업이 시작됐어요! 🧁\n직접 만들어 보면서\n나에게 맞는 수업인지 느껴 보세요.\n\n🎁 체험 혜택 ("+d1+"까지)\n최대 50% 할인 + 원하는 요일·시간대 우선 배정\n(이후 등록 시 20% 할인)\n\n"+C3+SC+RP+EN,
+ tstud:(()=>{const dl=d1;return H+"지금 무료 체험 수업이 시작됐어요! 🧁\n직접 만들어 보면서\n나에게 맞는 수업인지 느껴 보세요.\n\n🎁 학생 체험 혜택 ("+dl+"까지)\n최대 50% 할인 + 원하는 요일·시간대 우선 배정\n(부모님과 상의하실 수 있게 하루를 더 드려요)\n\n"+C3+SC+RP+EN})(),
+ tday:H+"오늘 무료 체험 수업 함께해 주셔서 감사합니다. 🧁\n직접 만들어 보시니 어떠셨나요?\n\n🎁 체험 당일 등록 혜택\n오늘 등록하시면 최대 할인 혜택이 적용돼요.\n최대 50% 할인 + 원하는 요일·시간대 우선 배정\n\n체험하신 오늘이 가장 좋은 조건으로\n등록하실 수 있는 날이에요.\n\n"+SC+RP+EN,
+ noshow:H+tdt+" 무료 체험 수업에\n뵙지 못해 연락드려요.\n무료 체험은 1인 1회라 이번 신청으로 사용되었어요.\n\n수업이 궁금하시면 방문 상담으로 안내해 드릴게요.\n\n"+BK+EN,
+ tcancel:H+"신청해 주신 무료 체험 수업이 취소되었어요.\n다시 체험하고 싶으시면 언제든 신청해 주세요.\n\n"+LK("수강생 관리·혜택 미리 보기","https://firstgj.kr/bs/tour.html?t="+(it._tl||"(링크 만드는 중…)"))+TRL+EN,
+ after:H+"상담 받아 주셔서 감사합니다.\n"+sj+" 등록이나 일정이 궁금하시면\n편하게 답장 주세요.\n\n"+E2(smVis(it))+C3+SC+EN,
+ visited:(()=>{const k0=smKey(it.subj),ck=it._ck||k0,f=smVis(it),nm=it._ck&&it._ck!==k0?SMKN[ck]+" 과정":sj;return H+(it.subj||it._ck?nm+" ":"")+"방문 상담 받아 주셔서 감사합니다.\n상담 때 보신 내용을\n다시 보실 수 있도록 안내를 보내 드려요.\n\n"+E2(f)+C3+SC+RP+EN})(),
+ waitd:(()=>{const f=smVis(it);return H+"오늘 상담해 주셔서 다시 한번 감사드려요.\n결정에 도움이 될까 해서 한 번 더 안내드려요.\n\n"+evT(f)+"\n("+ev.lab+" 밤 10시 마감, 이후 등록 시 20%)\n\n"+C3+SC+RP+EN})(),
+ today:H+"오늘 "+sj+" 문의 주셔서 감사합니다.\n\n"+E2(smVis(it))+C3+SC+RP+EN,
+ think:H+sjs+"상담 주셔서 감사합니다.\n천천히 비교해 보시고 결정하세요.\n직접 보고 고르실 수 있게 무료 체험도 있어요.\n\n"+E2(smVis(it))+TRL+SC+RP+EN,
+ visit:H+sjs+"상담 주셔서 감사합니다.\n편하신 날짜와 시간에\n방문 상담 예약해 주세요.\n\n"+E2(smVis(it))+BK+RP+EN,
+ talk:H+sjs+"상담 주셔서 감사합니다.\n함께 상의하실 수 있도록\n안내를 보내 드려요.\n\n"+E2(smVis(it))+C3+SC+RP+EN,
+ /* 전화 상담 후 입학원서 바로 보내기 (2026-12-30 원장님) */
+ aplp:H+"방금 "+sjs+"상담 통화 감사합니다.\n말씀 나눈 내용으로 입학원서를 보내 드려요.\n\n📝 입학원서 작성\n"+(it._apl||"(입학원서 링크를 만들면 여기에 들어가요)")+"\n\n· 이름·생년월일·희망 요일과 시간을 넣고\n  결제 방법(계좌 이체·카드)을 골라 보내 주세요.\n· 카드는 원서를 받은 뒤 결제 문자를 보내 드려요.\n· 링크는 7일 동안 열려요.\n\n"+RP+"학원 홈페이지\nhttps://firstgj.kr\n\n☎ 051-000-0000",
+ reg:H+sj+" 등록해 주셔서 감사합니다.\n첫 수업에서 반갑게 뵙겠습니다.\n\n홈페이지에서 휴대폰 번호를 넣으면\n수업 일정·자리 확인, 결석 알리기를 할 수 있어요.\n\n"+LK("내 수업 확인하기","https://firstgj.kr/bs/#student")+"☎ 051-000-0000"}[k]}
+(function(){const st=document.createElement("style");st.textContent='.dupb{margin:8px 0 4px;background:#f6f1ea;border-radius:10px;padding:8px 10px;font-size:13px;color:#5e4d40}.dupb summary{font-weight:800;cursor:pointer;color:#7a4a10}.dupb summary small{font-weight:600;color:#9a8575;margin-left:4px}.dupb div{margin-top:4px;line-height:1.45}#gjSms{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}#gjSms>div{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;color:#2a1d14}#gjSms h4{margin:0 0 2px;font-size:17px}#gjSms .sb{font-size:12.5px;color:#8a7768;margin:0 0 10px}#gjSms .au{background:#fff6dc;border-radius:12px;padding:9px 12px;font-size:12.5px;color:#7a5a10;margin-bottom:10px}#gjSms .au b{color:#2a1810}#gjSms .gt{display:flex;background:#f3ebe1;border-radius:12px;padding:3px;gap:3px;margin-bottom:8px}#gjSms .gt button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font:inherit;font-weight:800;font-size:13.5px;color:#8a7768;cursor:pointer}#gjSms .gt button.on{background:#fff;color:#2a1810;box-shadow:0 1px 3px rgba(0,0,0,.12)}#gjSms .cp{display:flex;flex-wrap:wrap;align-items:center;gap:5px;background:#fff6dc;border-radius:12px;padding:8px 10px;margin-bottom:10px}#gjSms .cp span{font-size:12px;font-weight:800;color:#7a5a10;margin-right:2px}#gjSms .cp button{border:1.5px solid #ecd9a8;background:#fff;border-radius:16px;padding:6px 10px;font:inherit;font-weight:700;font-size:12.5px;color:#2a1d14;cursor:pointer}#gjSms .cp button.on{background:#f9c53a;border-color:#f9c53a}#gjSms .cf{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:-4px 0 10px;padding:0 2px}#gjSms .cf span{font-size:12px;font-weight:800;color:#8a7768;width:100%}#gjSms .cf button{border:1.5px solid #e6dacb;background:#fff;border-radius:16px;padding:6px 10px;font:inherit;font-weight:700;font-size:12px;color:#2a1d14;cursor:pointer}#gjSms .cf button.on{background:#2a1810;color:#fff;border-color:#2a1810}#gjSms .ch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#gjSms .ch button{border:1.5px solid #e6dacb;background:#faf6f1;border-radius:20px;padding:8px 11px;font:inherit;font-weight:700;font-size:12.5px;color:#2a1d14;cursor:pointer}#gjSms .ch button.on{background:#2a1810;color:#fff;border-color:#2a1810}#gjSms textarea{width:100%;min-height:250px;border:1.5px solid #e6dacb;border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.6;background:#fdfbf8;color:#2a1d14;resize:vertical;box-sizing:border-box}#gjSms .ht{font-size:11.5px;color:#a08f80;margin:6px 2px 12px}#gjSms .go{display:flex;gap:6px}#gjSms .go button{flex:1;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;font-size:14.5px;background:#f3ebe1;color:#2a1d14;cursor:pointer}#gjSms .go button.p{background:#f9c53a;flex:2}';document.head.appendChild(st)})();
+function smOpen(it,k0){const old=document.getElementById("gjSms");if(old)old.remove();const tel=String(it.tel||"").replace(/[^\d]/g,"");let k=k0||smPick(it);const k1=k;k=(typeof SMMAP!=="undefined"&&SMMAP[k])||k;if((k==="disc"||k==="tstart")&&!it._dc)it._dc={sit:dcSit(k1,it),dd:null,link:"",c:""};const s=document.createElement("div");s.id="gjSms";
+ s.innerHTML='<div><h4></h4><p class="sb"></p><div class="au">지금 상태 <b></b>에 맞는 문자를 골라 놨어요</div><div class="gt">'+SMG.map((g,i)=>'<button type="button" data-gg="'+i+'">'+g[0]+'</button>').join("")+'</div><div class="ch">'+SMK.map(x=>'<button type="button" data-gk="'+x[0]+'" data-gi="'+SMG.findIndex(g=>g[1].includes(x[0]))+'">'+x[1]+'</button>').join("")+'</div><div class="cp"><span>상담 과정</span>'+Object.keys(SMKN).map(c=>'<button type="button" data-gc="'+c+'">'+SMKN[c]+'</button>').join("")+'</div><div class="cf"></div><textarea aria-label="문자 내용"></textarea><p class="ht">이름·과정·일정·홈페이지 주소가 자동으로 들어갔어요. 보내기 전에 고칠 수 있어요.</p><div class="go"><button type="button" data-gx="1">닫기</button><button type="button" class="p" data-gs="1">문자 앱으로 보내기</button></div></div>';
+ s.querySelector("h4").textContent=it.n+"님께 문자";s.querySelector(".sb").textContent=[it.tel,it.subj&&String(it.subj).slice(0,30)].filter(Boolean).join(" · ");s.querySelector(".au b").textContent="'"+(it.ended?"종료":(it.trial&&it.st==="무료 체험"?"무료 체험":it.st)||"문의")+"'";
+ const ta=s.querySelector("textarea"),gsB=s.querySelector("[data-gs]");const shG=i=>{s.querySelectorAll("[data-gg]").forEach(b=>b.classList.toggle("on",+b.dataset.gg===i));s.querySelectorAll("[data-gk]").forEach(b=>b.style.display=+b.dataset.gi===i?"":"none")};const set=x=>{k=x;ta.value=smBody(x,it);s.querySelectorAll("[data-gk]").forEach(b=>b.classList.toggle("on",b.dataset.gk===x));shG(SMG.findIndex(g=>g[1].includes(x)));const cp=s.querySelector(".cp");const ck=it._ck||smKey(it.subj);cp.querySelectorAll("[data-gc]").forEach(b=>b.classList.toggle("on",b.dataset.gc===ck));const cf=s.querySelector(".cf"),rs=(x==="visited"||x==="waitd")?smRows(ck):[],fv=(x==="visited"||x==="waitd")?smVis(it):null;cf.style.display=rs.length?"":"none";cf.innerHTML=rs.length?'<span>금액 기준 과정</span>'+rs.map(r=>'<button type="button" data-gf="'+esc(r.n)+'"'+(fv&&fv.n===r.n?' class="on"':"")+'>'+esc(r.n)+'</button>').join(""):"";gsB.disabled=false;
+  /* 전화 상담 · 입학원서 (2026-12-30): 링크가 없으면 먼저 만들게 해요 → 입학원서 화면에서 만든 링크가 이 문자에 자동으로 들어가요 */
+  if(x==="aplp"&&!it._apl){gsB.disabled=true;cf.style.display="";cf.innerHTML='<button type="button" data-aplm="1" style="background:#2a1810;color:#f9c53a;border-color:#2a1810">📝 입학원서 링크 만들기</button><small style="display:block;width:100%;color:#8a7768;font-size:12px;margin-top:4px">과정·금액을 정해 링크를 만들면 이 문자에 자동으로 들어가요</small>'}
+  /* 체험 취소 문자 (2026-12-14): 그분 전용 수강생 관리·혜택 미리 보기(1시간) 링크를 만들어 넣어요 */
+  if(x==="tcancel"&&!it._tl){gsB.disabled=true;const sj=String(it._ck?SMKN[it._ck]:it.subj||"")+" "+String(it.trial&&it.trial.memo||""),cs=[["입시",/입시/],["카페창업",/창업/],["취업",/취업/],["자격증",/자격증|기능사|2급/],["취미",/취미|원데이|구움과자|제빵|바리스타|체험/]].filter(c=>c[1].test(sj)).map(c=>c[0]);
+   post({a:"tlm",n:it.n,tel:it.tel||"",cs:(cs.length?cs:["카페창업","취업","자격증","취미"]).join(",")}).then(j=>{if(j&&j.ok&&j.t){it._tl=j.t;if(k==="tcancel"){ta.value=smBody("tcancel",it);gsB.disabled=false}}else if(k==="tcancel")ta.value="미리 보기 링크를 만들지 못했어요. 닫았다가 다시 눌러 주세요."}).catch(()=>{if(k==="tcancel")ta.value="인터넷 연결을 확인한 뒤 다시 눌러 주세요."})};try{dcSet(s,it,x,gsB)}catch(_){}};set(k);
+ s.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(!b){if(e.target===s)s.remove();return}
+  if(b.dataset.dcs||b.dataset.dcd!=null||b.dataset.dcm){dcClick(b,s,it,k,ta,gsB);return}if(b.dataset.gc){it._ck=b.dataset.gc;it._fn=null;set(k);return}if(b.dataset.gf){it._fn=b.dataset.gf;set(k);return}if(b.dataset.gg){shG(+b.dataset.gg);return}if(b.dataset.gk){set(b.dataset.gk);return}if(b.dataset.gx){s.remove();return}
+  if(b.dataset.aplm){try{localStorage.setItem("gjaplh",JSON.stringify({tel:tel,n:/\d{4}$/.test(String(it.n||""))?"":String(it.n||""),at:Date.now()}))}catch(_){}const ck=it._ck||smKey(it.subj);location.href="index.html?aplh=1#"+(ck||"home");return}if(b.dataset.gs){if(k==="tstart"){/* 시작 문자를 보내면 무료 체험 관리와 똑같이 '체험 참여'로 기록해요 */const d=String(it.trial&&it.trial.d||it.d||"").slice(0,10);try{localStorage.setItem("gjtrs:"+tel+":"+d,"1")}catch(_){}post({a:"tat",n:it.n,tel:it.tel,d:d,v:"참여",how:"시작 문자"}).catch(()=>{})}s.remove();location.href="sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(ta.value)}});
+ document.body.appendChild(s)}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-sm]");if(!a)return;const it=L[+a.dataset.sm];if(!it)return;e.preventDefault();e.stopPropagation();smOpen(it)},true);
+function card(it,i){
+ if(it.trial&&!it.trial.d)it.trial.d=it.d;
+ const app=(it.app||[]).slice().reverse().map(h=>`<div>· ${esc(md(h.at))} ${esc(h.at.slice(11))} <b>${esc(h.st)}</b>${h.d?" ("+esc(md(h.d))+(h.t?" "+esc(h.t):"")+")":""} ${esc(h.memo)}</div>`).join("");
+ const tel=String(it.tel||"");
+ return `<div class="it" data-i="${i}"${it.trial?' style="border-color:#f3d48a;background:#fffaf0"':""}>
+ <div class="hd"><div><b>${esc(it.n)}</b>${it.priv?` <span style="background:#faeeda;color:#633806;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700">📌 시트 미반영</span>`:""} <span style="font-size:13px;color:#7a6555">${esc(tel)}</span>
+ <div class="meta">${it.at?`접수 ${esc(md(it.at))} ${esc(String(it.at).slice(11))} · ${esc(it.src||it.acc||"")}`:""}${it.subj?"<br>관심: "+esc(String(it.subj).slice(0,60)):""}${it.st==="상담예정"&&it.d?"<br>📅 상담 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.st==="등록예정"&&it.d?"<br>💳 등록 예정 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.trial?`${it.at?"<br>":""}<span style="color:#5a3d00;font-weight:700">🧁 무료 체험 ${esc(md(it.trial.d))} ${esc(it.trial.time||it.t||"")}${it.trial.room?" · "+esc(it.trial.room):""}</span>${it.trial.memo?" · "+esc(String(it.trial.memo).slice(0,60)):""}`:""}${it.why?`<br><b style="color:#a32d2d">⚠️ ${esc(it.why)}</b>`:""}</div></div>
+ <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none">${it.ended?`<span class="pill" style="background:#f1efe8;color:#444441">⛔ 종료</span>`:it.trial&&it.st==="무료 체험"?`<span class="pill" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험</span>`:`<span class="pill ${pc(it.st)}" data-qe="${i}" style="cursor:pointer">${esc(it.st||"-")}</span>`}${it.ended?"":`<button type="button" data-qe="${i}" style="border:1.5px solid #f3b43c;background:#fff4dc;color:#5a3d00;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">✏️ 수정</button>`}</div></div>${it.ended?`<div style="font-size:12px;color:#5f5e5a;margin-top:4px">${esc(it.ended)}</div>`:""}
+ ${it.memoF?`<div class="memo"><small>${it.vsf?"방문 상담 신청서 응답":(it.fms?"FMS":"접수")+" 메모 "+esc(md(it.memoAt))}</small><br>${esc(String(it.memoF).slice(0,300))}</div>`:""}
+ ${app?`<div class="memo"><small>앱에 기록한 내용</small>${app}</div>`:""}
+ <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><button type="button" data-snd="${i}" style="background:#2a1810;border-color:#2a1810;color:#fff">📨 보내기</button>${it.ended?"":``}<button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>${it.ended?"":``}
+ <form class="ed" data-f="${i}">
+ <div class="row2"><div><label>진행상태</label><select name="st">${opt(ST,ST.indexOf(it.st)>-1?it.st:"")}</select></div><div><label>상담 날짜</label><input type="date" name="d" value="${esc(it.d||"")}"></div></div>
+ <label>상담 시간</label><select name="t">${opt(TM,String(it.t||"").slice(0,5))}</select>
+ <label>메모</label><textarea name="memo" placeholder="통화 내용, 다음 연락 시점 등"></textarea>
+ <div class="acts"><button type="button" data-x="${i}">닫기</button><button type="submit" class="e">저장</button></div>
+ </form></div>`}
+const GRP=["","상담 날짜가 지났는데 결과 미입력","등록예정인데 날짜가 지났거나 없음","앱·폼 신청 아직 미처리","상담완료 후 등록 안 함 (3~14일)","📌 관리자 체크"];
+/* 같은 번호는 카드 하나로 (2026-12-26 원장님): 가장 위(최근) 문의만 보이고, 같은 번호의 다른 문의는 그 카드 안 '이전 문의'로 묶어요 */
+function dupKey(it){const k=String(it.tel||"").replace(/\D/g,"");return k.length>=10&&!/^0100{7,8}$/.test(k)?k:""}
+function dupBox(it){const D=it._dp||[];if(!D.length)return"";return `<details class="dupb"><summary>📎 같은 번호 다른 문의 ${D.length}건 <small>눌러서 보기</small></summary>${D.map(x=>`<div>· ${esc(md(x.at||""))} 접수 · <b>${esc(x.ended?"종료":(x.st||"문의"))}</b>${x.subj?" · "+esc(String(x.subj).replace(/^\[[^\]]*\]/,"").slice(0,24)):""}${x.d?" · 📅 "+esc(md(x.d))+(x.t?" "+esc(String(x.t).slice(0,5)):""):""}</div>`).join("")}</details>`}
+function draw(){let h="",g=-1,cnt=0;const seen={};L.forEach(x=>{x._dp=null});const hide=new Set();L.forEach((it,i)=>{const k=dupKey(it);if(!k)return;if(seen[k]!=null){const f=L[seen[k]];(f._dp=f._dp||[]).push(it);hide.add(i)}else seen[k]=i});
+ L.forEach((it,i)=>{if(hide.has(i))return;cnt++;if(F==="chk"&&it.grp!==g){g=it.grp;const n=L.filter((x,j)=>x.grp===g&&!hide.has(j)).length;h+=`<div style="font-weight:800;color:#993c1d;margin:14px 2px 6px">${esc(GRP[g]||"")} · ${n}</div>`}let c=card(it,i);const db=dupBox(it);if(db)c=c.replace('<form class="ed"',db+'<form class="ed"');h+=c});$("list").innerHTML=h;
+ $("msg").textContent=cnt?cnt+"명"+(L.length>cnt?" (같은 번호 "+(L.length-cnt)+"건 묶음)":""):(F==="todo"?"처리할 문의가 없어요 👍":F==="chk"?"지금 꼭 확인할 사람이 없어요 👍":F==="vsf"?"아직 작성된 방문 상담 신청서가 없어요":"해당하는 문의가 없어요")}
+/* 빠른 표시 (2026-12-08): 탭별 마지막 목록을 휴대폰에 저장해 두고 먼저 보여준 뒤, 뒤에서 새 목록으로 바꿈 */
+const CK=f=>"gjcs_"+f;
+function cGet(f){try{const c=JSON.parse(localStorage.getItem(CK(f))||"null");return c&&Array.isArray(c.l)?c:null}catch(_){return null}}
+function cSet(f,l){try{localStorage.setItem(CK(f),JSON.stringify({at:Date.now(),l}))}catch(_){}}
+function cClear(){try{["todo","soon","chk","all"].forEach(f=>localStorage.removeItem(CK(f)))}catch(_){}}
+const isBusy=()=>document.querySelector("form.ed.on")||$("nb").classList.contains("on");
+let REQ=0;
+/* 이 화면에서 바로 관리자 번호 넣기 (2026-12-21): 통화 후 다른 브라우저로 열려도 홈까지 안 가도 돼요 */
+function admBox(why){const m=$("msg");m.innerHTML=`<div style="background:#fff;border:1.5px solid #e6d8c6;border-radius:14px;padding:14px;margin-top:6px"><b style="display:block;font-size:15px;margin-bottom:4px">🔐 관리자 번호를 넣어 주세요</b><span style="font-size:13px;color:#7a6555">${esc(why)} 여기서 넣으면 이 브라우저에서 30일 동안 유지돼요.</span><div style="display:flex;gap:8px;margin-top:10px"><input id="admC" type="password" inputmode="numeric" autocomplete="off" placeholder="관리자 번호" style="flex:1;border:1.5px solid #e6d8c6;border-radius:10px;padding:11px;font:inherit;font-size:16px"><button type="button" id="admG" style="border:0;border-radius:10px;padding:0 16px;background:#2a1810;color:#fff;font:inherit;font-weight:800">확인</button></div><p id="admM" style="margin:8px 0 0;font-size:13px;color:#c0392b"></p></div>`;
+ const go=async()=>{const v=$("admC").value.trim();if(!v){$("admM").textContent="번호를 넣어 주세요.";return}$("admG").disabled=true;$("admM").textContent="확인하는 중이에요…";
+  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"adm",c:v})}).then(r=>r.json());if(j.ok&&j.t&&!j.guest){try{localStorage.setItem("gjat",j.t);localStorage.setItem("gjatT",String(Date.now()));localStorage.setItem("gjadm","1")}catch(_){}TK=j.t;window.AUTHX=0;$("msg").textContent="";toast("관리자 확인됐어요");load()}else{$("admG").disabled=false;$("admM").textContent="번호가 맞지 않아요."}}
+  catch(_){$("admG").disabled=false;$("admM").textContent="인터넷 연결을 확인해 주세요."}};
+ $("admG").onclick=go;$("admC").addEventListener("keydown",e=>{if(e.key==="Enter")go()});setTimeout(()=>{try{$("admC").focus()}catch(_){}},100)}
+async function load(s,quiet){
+ if(!TK){admBox("이 브라우저에는 관리자 확인이 없어요.");return}
+ const my=++REQ,f=F;let cached=false;
+ if(!s&&!quiet){const c=cGet(f);if(c){L=srt(c.l,f);draw();$("msg").textContent=(L.length?L.length+"건 · ":"")+"새로 확인 중...";cached=true}}
+ /* 검색은 휴대폰에 저장된 목록에서 먼저 바로 찾아 보여 주고, 서버 결과로 채워요 (2026-12-17) */
+ if(s&&!quiet){const loc=localFind(s);if(loc.length){L=loc;draw();$("msg").textContent=loc.length+"건 · 더 찾는 중...";cached=true}}
+ if(!quiet&&!cached){$("msg").textContent="불러오는 중...";$("list").innerHTML=""}
+ try{const j=await post({a:"csl",f:f,s:s||""});
+  if(my!==REQ)return;
+  if(j.auth===false){window.AUTHX=1;cClear();L=[];$("list").innerHTML="";admBox("관리자 확인이 끝났어요.");return}
+  if(!j.ok){$("msg").textContent=j.msg||"불러오지 못했어요.";return}
+  const nl=srt(j.list||[],s?"":f);if(!s)cSet(f,nl);
+  if((cached||quiet)&&isBusy()){$("msg").textContent=L.length+"건";return}
+  const old=new Set(L.map(x=>x.id)),nw=nl.filter(x=>!old.has(x.id)).length;L=nl;LAST=Date.now();draw();if(!s&&(quiet||cached)&&nw&&old.size)toast("새 문의 "+nw+"건이 들어왔어요");
+  if(!s&&!quiet&&!load.pf){load.pf=1;setTimeout(prefetch,300)}}catch(_){if(my!==REQ)return;$("msg").textContent=cached?L.length+"건 · 인터넷이 느려 저장된 목록을 보여드려요":"불러오지 못했어요. 잠시 후 다시 열어 주세요."}
+}
+function localFind(s){const d=String(s).replace(/\D/g,""),seen={},out=[];["all","todo","soon","chk"].forEach(f=>{const c=cGet(f);if(!c)return;c.l.forEach(x=>{if(!x||seen[x.id])return;const hit=String(x.n||"").indexOf(s)>-1||(d.length>=4&&String(x.tel||"").replace(/\D/g,"").indexOf(d)>-1);if(hit){seen[x.id]=1;out.push(x)}})});return out.slice(0,50)}
+/* 시간순 정리 (2026-12-08): 최근 접수가 맨 위 · 오늘·내일은 상담 시간 빠른 순 · 꼭 확인은 묶음 안에서 최근 접수 순 */
+const AT=x=>String(x.at||""),DT=x=>x.d?String(x.d)+" "+String(x.t||"99:99"):"9999";
+function srt(l,f){return l.slice().sort((a,b)=>f==="soon"?(DT(a)<DT(b)?-1:DT(a)>DT(b)?1:AT(b).localeCompare(AT(a))):f==="chk"&&a.grp!==b.grp?(a.grp||0)-(b.grp||0):AT(b).localeCompare(AT(a)))}
+/* 다른 탭도 미리 받아 두기 → 탭을 눌러도 바로 보임 */
+function prefetch(){["todo","soon","chk","all"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,srt(j.list||[],f))}).catch(()=>{}),i*400))}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,[data-f],[data-qe]");if(!t)return;
+ if(t.parentElement&&t.parentElement.id==="tabs"){
+  if(t.dataset.new){$("nb").classList.toggle("on");return}
+  [...$("tabs").children].forEach(b=>b.classList.toggle("on",b===t));F=t.dataset.f;$("q").value="";try{history.replaceState(null,"","#"+F);sessionStorage.setItem("gjcs_tab",F)}catch(_){}scrollTo(0,0);load();return}
+ if(t.dataset.qe!=null){qeOpen(+t.dataset.qe);return}
+ if(t.dataset.end!=null){endSheet(+t.dataset.end);return}
+ if(t.dataset.ed!=null){document.querySelectorAll("form.ed").forEach(f=>f.classList.toggle("on",f.dataset.f===t.dataset.ed&&!f.classList.contains("on")));return}
+ if(t.dataset.x!=null){t.closest("form").classList.remove("on");return}
+ if(t.dataset.cancel){$("nb").classList.remove("on");return}
+ if(t.parentElement&&t.parentElement.classList.contains("chips")){[...t.parentElement.children].forEach(b=>b.classList.toggle("on",b===t));return}
+});
+$("qb").onclick=()=>{const s=$("q").value.trim();if(s)load(s)};
+/* 휴대폰 연락처의 "학원 앱 상담 기록" 링크(?q=전화번호 뒤 4자리)로 들어오면 바로 그 사람을 찾아요 (2026-12-11) */
+try{const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0.replace(/[^0-9가-힣a-zA-Z]/g,"").slice(0,20);setTimeout(()=>$("qb").click(),600)}}catch(_){}
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("qb").click()}});
+document.addEventListener("submit",async e=>{
+ e.preventDefault();const f=e.target,fd=new FormData(f),b=f.querySelector("[type=submit]");
+ if(f.id==="nb"){
+  const o={a:"csn",priv:fd.get("priv")?1:0,n:fd.get("n"),tel:fd.get("tel"),subj:fd.get("subj"),st:fd.get("st"),d:fd.get("d"),t:fd.get("t"),memo:fd.get("memo"),src:(f.querySelector(".chips .on")||{}).textContent||"전화"};
+  b.disabled=true;b.textContent="등록 중...";
+  try{const j=await post(o);if(j.ok){toast(o.priv?"📌 관리자 체크로 등록했어요 (시트 미반영)":"새 문의를 등록했어요");f.reset();f.classList.remove("on");load()}else toast(j.auth===false?"관리자 확인이 풀렸어요 · 홈에서 관리자 모드로 다시 들어와 주세요":(j.msg||"등록하지 못했어요"))}catch(_){toast("인터넷 연결을 확인한 뒤 다시 눌러 주세요")}
+  b.disabled=false;b.textContent="등록";return}
+ const it=L[+f.dataset.f];if(!it)return;
+ const o={a:"css",id:it.id,st:fd.get("st"),d:fd.get("d"),t:fd.get("t"),memo:fd.get("memo")};
+ if(it.noRec)Object.assign(o,{a:"csn",priv:0,n:it.n,tel:it.tel,subj:"무료 체험",src:"무료 체험"}); // 상담문의에 없는 체험자는 기록하면 새 문의로 만들어 이어져요 (2026-12-09)
+ if(!o.st){toast("진행상태를 골라 주세요");return}
+ if(o.st==="상담예정"&&!o.d){toast("상담 날짜를 골라 주세요");return}
+ b.disabled=true;b.textContent="저장 중...";
+ try{const j=await post(o);if(j.ok){toast(it.priv?"저장했어요 (관리자 체크 · 시트 미반영)":"저장했어요 · 재연락·상담예정에도 반영됐어요");
+   it.app=(it.app||[]).concat([{at:new Date(Date.now()+9*36e5).toISOString().slice(0,16).replace("T"," "),st:o.st,d:o.d,t:o.t,memo:o.memo}]);it.st=o.st;it.d=o.d;it.t=o.t;draw();if(!$("q").value.trim())cSet(F,L);if(o.a==="csn")load(undefined,1)}
+  else toast(j.msg||"저장하지 못했어요")}catch(_){toast("저장하지 못했어요")}
+ b.disabled=false;b.textContent="저장";
+});
+$("nb").querySelector("[name=st]").innerHTML=opt(ST,"접수대기");
+$("nb").querySelector("[name=t]").innerHTML=opt(TM,"");
+/* 자동 새로 불러오기 (2026-12-07): 상담문의DB 갱신(09~20시 30분마다, 그 밖 1시간마다) 직후에 맞춰 다시 불러옴 */
+function kst(){return new Date(Date.now()+9*36e5)}
+function isDay(){const h=kst().getUTCHours();return h>=9&&h<20}
+function nextDelay(){const k=kst(),m=k.getUTCMinutes(),s=k.getUTCSeconds();const c=isDay()?[16,46]:[16];for(const x of c)if(x>m)return((x-m)*60-s)*1e3;return((76-m)*60-s)*1e3}
+function autoTick(){const busy=document.querySelector("form.ed.on")||$("nb").classList.contains("on")||$("q").value.trim();
+ if(busy||document.hidden){setTimeout(autoTick,6e4);return}
+ Promise.resolve(load(undefined,1)).finally(()=>setTimeout(autoTick,nextDelay()))}
+setTimeout(autoTick,nextDelay());
+/* 실시간 반영 (2026-12-10): 15초마다 서버의 '바뀜 표시'만 확인하고, FMS나 앱에서 바뀌었으면 바로 새로 불러와요 */
+let CSV="";
+async function stampTick(){let wait=15e3;
+ try{if(TK&&!document.hidden){const j=await post({a:"csv"});const v=(j&&j.v)||"";
+  if(v&&CSV&&v!==CSV){if(isBusy()||$("q").value.trim())wait=5e3;else{CSV=v;await load(undefined,1);setTimeout(prefetch,500)}}
+  else if(v)CSV=v}}catch(_){}
+ setTimeout(stampTick,wait)}
+setTimeout(stampTick,3e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LAST&&Date.now()-LAST>(isDay()?30:60)*6e4&&!document.querySelector("form.ed.on")&&!$("nb").classList.contains("on")&&!$("q").value.trim())load(undefined,1)});
+/* 새로고침해도 보던 탭·위치 그대로 (2026-12-09) */
+(function(){let f="";try{f=(location.hash||"").slice(1)||sessionStorage.getItem("gjcs_tab")||""}catch(_){}
+ if(["todo","soon","chk","all"].indexOf(f)>-1){F=f;[...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.f===f))}
+ let y=0;try{y=+sessionStorage.getItem("gjcs_y_"+F)||0}catch(_){}
+ if(y){const go=()=>{if(document.body.scrollHeight>y+innerHeight*0.5)scrollTo(0,y)};setTimeout(go,60);setTimeout(go,900);setTimeout(go,2500)}
+ addEventListener("pagehide",()=>{try{sessionStorage.setItem("gjcs_y_"+F,String(scrollY))}catch(_){}})})();
+/* 방문 상담 신청서에서 넘어오면 그 사람 문의를 바로 찾아 보여요 (2026-12-20) */
+(function(){let q="";try{q=new URLSearchParams(location.search).get("s")||""}catch(_){}if(q){{const d0=q.replace(/\D/g,"");if(/^82\d{9,10}$/.test(d0))q="0"+d0.slice(2);else if(/^0\d{9,10}$/.test(d0))q=d0}$("q").value=q;const r=load(q);/* 통화 끝나면 자동으로 열기 (2026-12-21): 번호로 찾았는데 기록이 없으면 새 문의 등록 칸을 그 번호로 열어 둬요 */const d=q.replace(/\D/g,"");if(d.length>=10&&r&&r.then)r.then(()=>{if(L.length){/* 기록이 있는 번호 (2026-12-21): 메모가 먼저 보이게 카드 맨 위를 보여 주고, 아래 기록하기 칸도 열어 둬요 */const f0=document.querySelector('form.ed[data-f="0"]');if(f0)f0.classList.add("on");const c0=document.querySelector('.it[data-i="0"]');if(c0)setTimeout(()=>c0.scrollIntoView({block:"start"}),50);return}if(window.AUTHX){toast("관리자 확인이 풀렸어요 · 홈에서 관리자 모드로 다시 들어와 주세요");return}
+ /* 상담 기록이 없으면 수강생 번호인지 먼저 확인해요 (2026-12-21): 수강생이면 새 문의 칸 대신 수강 과정을 보여 줘요 */
+ const nbOpen=()=>{const f=$("nb");if(!f)return;f.classList.add("on");const t=f.querySelector("[name=tel]");if(t)t.value=d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3");const n=f.querySelector("[name=n]");if(n)n.focus()};
+ post({a:"stq",p:d}).then(j=>{if(j&&j.auth===false){toast("관리자 확인이 풀렸어요 · 홈에서 관리자 모드로 다시 들어와 주세요");return}
+  if(!j||!j.ok){$("msg").textContent="수강생인지 확인하지 못했어요";$("list").innerHTML=`<div class="it"><div style="font-size:14px;color:#5a4030;margin-bottom:8px">${esc((j&&j.msg)||"잠시 뒤 다시 확인해 주세요.")}</div><button type="button" id="nbGo" style="border:1.5px solid #2a1810;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800">새 문의로 등록하기</button></div>`;const g=$("nbGo");if(g)g.onclick=nbOpen;return}
+  const sl=j.list||[];if(sl.length){const tf=d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3"),W=s=>String(s||"").slice(5).replace("-","/");
+  $("msg").textContent="수강생 번호예요";$("list").innerHTML=`<div class="it" style="border:2px solid #9fd3b0;background:#f2fbf5"><div style="font-weight:900;font-size:16px">🎓 수강생 · ${j.n?esc(j.n)+" · ":""}${esc(tf)}</div><div style="font-size:13px;color:#5a4030;margin:4px 0 8px">상담 기록은 없고 수강 중이거나 수강했던 번호예요.</div>${sl.map(x=>`<div style="padding:6px 0;border-top:1px solid #dcefe2;font-size:14px"><b>${esc(x.c)}</b> <span style="font-size:12px;font-weight:800;color:${x.st==="수강 중"?"#1d6b3a":"#7a6555"}">${esc(x.st)}</span><div style="font-size:12.5px;color:#7a6555">${esc([x.day,x.time].filter(String).join(" "))}${x.s?" · "+W(x.s)+"~"+W(x.e):""}${x.room?" · "+esc(x.room):""}</div></div>`).join("")}<div style="margin-top:8px"><a href="tel:${esc(d)}" style="color:#7a3d1d;font-weight:800;text-decoration:none">📞 전화</a></div></div>`;return}
+  const f=$("nb");if(!f)return;f.classList.add("on");const t=f.querySelector("[name=tel]");if(t)t.value=d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3");const n=f.querySelector("[name=n]");if(n)n.focus();toast("처음 연락 온 번호예요 · 새 문의로 등록해 주세요")}).catch(()=>{$("msg").textContent="인터넷 연결을 확인해 주세요"})})}else load()})();
+
+/* 뒤로가기 (2026-12-17): 문자·바로 수정·정리하기 창이 열려 있으면 뒤로가기로 그 창만 닫고 상담 관리 화면에 머물러요 */
+(function(){const isOv=n=>n&&n.nodeType===1&&n.parentNode!==null&&(n.id==="gjSms"||n.classList.contains("sh"));let skip=0,fromPop=0;
+ new MutationObserver(ms=>{ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.nodeType===1&&(n.id==="gjSms"||n.classList.contains("sh"))){n._gjh=1;history.pushState({gjov:1},"",location.href)}});
+  m.removedNodes.forEach(n=>{if(n._gjh&&!n._gjp){if(history.state&&history.state.gjov){skip++;history.back()}}})})}).observe(document.body,{childList:true});
+ addEventListener("popstate",()=>{if(skip>0){skip--;return}const ov=[...document.body.children].filter(n=>n._gjh);const t=ov[ov.length-1];if(t){t._gjp=1;t.remove()}})})();
+
+/* 전화 문의 후 '할인 조회 링크' 보내기 (2026-12-21 원장님 지시): 과정을 고르면 그분 전용 링크를 만들어 문자로 보내요 · 17시 전=당일, 17시 이후=다음 날까지 */
+function tdlOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.length!==11){toast("휴대폰 번호가 없어서 보낼 수 없어요");return}
+ const L=(FEEL||[]).filter(r=>(r.k==="과정"||r.k==="패키지")&&smNum(r.w)>0);if(!L.length){toast("수강료를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요");return}
+ const ps=[...new Set(L.map(r=>r.p))],key=smKey(it.subj||""),sel=new Set();
+ const d=document.createElement("div");d.className="sh";
+ d.innerHTML=`<div style="max-height:88vh;overflow:auto"><h3>📞 오늘 등록 할인 · ${esc(it.n)} 님</h3><p style="background:#fff4dc;border-radius:10px;padding:8px 10px;font-weight:700;color:#5a3d00">통화로 최대 할인을 안내한 분께 · 17시 전 오늘, <span style="white-space:nowrap">17시 후 내일까지</span></p><p>안내한 과정을 골라 주세요. 링크를 받은 분이 본인 번호를 넣으면 고른 과정의 최대 할인 금액만 보여요.</p>
+ ${ps.map(p=>`<details${smKey0(p)===key?" open":""} style="margin-bottom:8px;border:1.5px solid #e6d8c6;border-radius:12px;padding:8px 10px"><summary style="font-weight:800;cursor:pointer">${esc(p)}</summary>${L.filter(r=>r.p===p).map(r=>`<label style="display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:14.5px"><input type="checkbox" data-tk="${esc(r.p+"|"+r.n)}" style="width:20px;height:20px;flex:none"><span>${esc(r.n)}${r.k==="패키지"?" <small style='color:#7a6555'>(패키지)</small>":""}</span></label>`).join("")}</details>`).join("")}
+ <div class="tdlr" style="display:none;margin:10px 0"><p class="tdln" style="font-weight:700;color:#1d6b3a;margin:0 0 6px"></p><textarea style="width:100%;min-height:230px;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:14.5px"></textarea></div>
+ <button class="o" data-k="mk" style="text-align:center;background:#c0392b;border-color:#c0392b;color:#fff">링크 만들기</button>
+ <button class="o" data-k="send" style="display:none;text-align:center;background:#2a1810;border-color:#2a1810;color:#fff">💬 문자 보내기</button>
+ <button class="x" data-k="x">닫기</button></div>`;
+ d.addEventListener("change",e=>{const c=e.target.closest("[data-tk]");if(c){c.checked?sel.add(c.dataset.tk):sel.delete(c.dataset.tk)}});
+ d.addEventListener("click",async e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
+  if(k==="x"){d.remove();return}
+  if(k==="send"){const ta=d.querySelector("textarea");d.remove();location.href="sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(ta.value);return}
+  if(k==="mk"){if(!sel.size){toast("과정을 하나 이상 골라 주세요");return}b.disabled=true;b.textContent="만드는 중…";
+   try{const j=await post({a:"tdlm",p:tel,n:it.n,cs:[...sel]});if(!j||!j.ok){b.disabled=false;b.textContent="링크 만들기";toast((j&&j.msg)||(j&&j.auth===false?"관리자 확인이 풀렸어요":"만들지 못했어요"));return}
+    const td=j.today,dl=j.dl,when=dl===td?"오늘":dl>td?"내일":"";
+    d.querySelector(".tdln").textContent=when?`✓ 링크를 만들었어요 · ${when}(${dl.slice(5).replace("-","/")})까지 최대 할인으로 보여요`:`⚠️ 이 번호는 전에 보낸 링크의 마감일(${dl.slice(5).replace("-","/")})이 지나서 '적용 불가'로 보여요. 열어 주려면 '최대 할인 예외 해제'를 해 주세요.`;
+    d.querySelector("textarea").value=HI(it.n)+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n통화로 안내드린 등록 최대 할인 금액을\n아래 링크에서 휴대폰 번호로 확인하실 수 있어요."+(when?"\n("+(new Date().getMonth()+1)+"월 리미티드 프로모션 · 적용 기한은 조회 시 확인)":"")+"\n\nhttps://firstgj.kr/bs/td.html?c="+j.c+"\n\n☎ 051-000-0000";
+    d.querySelector(".tdlr").style.display="block";d.querySelectorAll("details").forEach(x=>x.style.display="none");b.style.display="none";d.querySelector('[data-k="send"]').style.display="block"}
+   catch(_){b.disabled=false;b.textContent="링크 만들기";toast("인터넷 연결을 확인해 주세요")}}});
+ document.body.appendChild(d)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tdl]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.tdl];if(it)tdlOpen(it)},true);
+
+/* 이벤트 최대 할인 조회 링크 (2026-12-21 원장님 지시): 상담을 못 잡았거나 고민 중인 분께 · 보낸 날 포함 +2일 · 다른 최대 할인 규칙과 완전히 별개 */
+function tdeOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.length!==11){toast("휴대폰 번호가 없어서 보낼 수 없어요");return}
+ /* 2026-12-21 원장님 지시: 제과제빵 과정(취미·자격증) / 바리스타 과정(2급·실무) 두 가지로 통일 · 번호 입력한 날 +2일 · 기간 안에 등록하면 다른 과정도 같은 최대 할인 */
+ const L=(FEEL||[]).filter(r=>(r.k==="과정"||r.k==="패키지")&&smNum(r.w)>0);if(!L.length){toast("수강료를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요");return}
+ const G={bake:{t:"제과제빵 과정",e:"🥐",cs:L.filter(r=>(r.p==="취미"&&r.n==="제빵류")||(r.p==="자격증 제과제빵"&&r.n==="제과제빵기능사")).map(r=>r.p+"|"+r.n)}/* 2026-12-21: 제빵류·제과제빵기능사만 */,
+  bar:{t:"바리스타 과정",e:"☕",cs:L.filter(r=>(r.p==="자격증 바리스타")||(r.p==="취업 바리스타"&&/바리스타 실무/.test(r.n))).map(r=>r.p+"|"+r.n)}};
+ if(!G.bar.cs.some(x=>/실무/.test(x))){const r=L.find(z=>/바리스타 실무/.test(z.n));if(r)G.bar.cs.push(r.p+"|"+r.n)}
+ const lastM=String(((it.app||[]).slice(-1)[0]||{}).memo||it.memoF||"").trim(),memo=[it.subj,it.memoF,(it.app||[]).map(h=>h.memo||"").join(" ")].filter(Boolean).join(" ");
+ let g=/바리스타|커피|라떼/.test(memo)?"bar":"bake",called=!/부재|미연결/.test(lastM)&&!/^\s*(카톡|문자|아이폰|문자 발송|문자 추가 발송)?\s*$/.test(lastM);
+ const nm=x=>G[x].cs.map(k=>k.split("|")[1]).join(", ");
+ const d=document.createElement("div");d.className="sh";
+ const pill=(k,v,on,lab)=>`<button type="button" data-${k}="${v}" style="flex:1;border:1.5px solid ${on?"#2a1810":"#e6d8c6"};background:${on?"#2a1810":"#fff"};color:${on?"#fff":"#2a1810"};border-radius:12px;padding:11px 6px;font:inherit;font-weight:800;font-size:15px">${lab}</button>`;
+ const draw=()=>{d.querySelector(".tdg").innerHTML=pill("g","bake",g==="bake","🥐 제과제빵 과정")+pill("g","bar",g==="bar","☕ 바리스타 과정");d.querySelector(".tdc").innerHTML=pill("c","1",called,"📞 통화한 분")+pill("c","0",!called,"📵 통화 못 한 분");d.querySelector(".tdl").textContent="안내 수강료: "+(nm(g)||"없음")};
+ d.innerHTML=`<div style="max-height:88vh;overflow:auto"><h3>🤔 고민 중 이벤트 · ${esc(it.n||"")} 님</h3><p style="background:#fdeee6;border-radius:10px;padding:8px 10px;font-weight:700;color:#8a2a1a">받은 분이 번호를 넣은 날부터 <span style="white-space:nowrap">+2일</span> · 기간 안에 등록하면 다른 과정도 같은 최대 할인</p>
+ <p style="margin:10px 0 6px;font-weight:700">문의 과정</p><div class="tdg" style="display:flex;gap:8px"></div><p class="tdl" style="font-size:13px;color:#7a6555;margin:6px 2px 0"></p>
+ <p style="margin:12px 0 6px;font-weight:700">통화 여부</p><div class="tdc" style="display:flex;gap:8px"></div>
+ <div class="tder" style="display:none;margin:10px 0"><p class="tden" style="font-weight:700;color:#1d6b3a;margin:0 0 6px"></p><textarea style="width:100%;min-height:300px;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:14.5px"></textarea></div>
+ <button class="o" data-k="mk" style="text-align:center;background:#c0392b;border-color:#c0392b;color:#fff;margin-top:12px">이벤트 링크 만들기</button>
+ <button class="o" data-k="send" style="display:none;text-align:center;background:#2a1810;border-color:#2a1810;color:#fff">💬 문자 보내기</button>
+ <button class="x" data-k="x">닫기</button></div>`;
+ draw();
+ d.addEventListener("click",async e=>{if(e.target===d){d.remove();return}
+  const gb=e.target.closest("[data-g]");if(gb){g=gb.dataset.g;draw();return}const cb=e.target.closest("[data-c]");if(cb){called=cb.dataset.c==="1";draw();return}
+  const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
+  if(k==="x"){d.remove();return}
+  if(k==="send"){const ta=d.querySelector("textarea");d.remove();location.href="sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(ta.value);return}
+  if(k==="mk"){if(!G[g].cs.length){toast("수강료 탭에서 과정을 찾지 못했어요");return}b.disabled=true;b.textContent="만드는 중…";
+   try{const j=await post({a:"tdem",p:tel,n:it.n||"",cs:G[g].cs});if(!j||!j.ok){b.disabled=false;b.textContent="이벤트 링크 만들기";toast((j&&j.msg)||(j&&j.auth===false?"관리자 확인이 풀렸어요":"만들지 못했어요"));return}
+    const mon=new Date().getMonth()+1,dd=j.dl?j.dl.slice(5).replace("-","/"):"",t=G[g].t;
+    d.querySelector(".tden").textContent=!j.dl?"✓ 링크를 만들었어요 · 받은 분이 번호를 넣은 날부터 +2일 동안 최대 할인이에요":j.dl>=j.today?`✓ 링크를 만들었어요 · 이미 조회한 분이라 처음 마감일(${dd})이 그대로 적용돼요`:`⚠️ 이 번호는 이벤트 마감일(${dd})이 지나서 '이벤트 종료'로 보여요.`;
+    d.querySelector("textarea").value=(it.n&&!/^(무명|제과제빵|바리스타|제빵|제고제빵|원데이)\d*$/.test(it.n)?HI(it.n)+"":"안녕하세요.")+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n"+(called?t+" 문의 주셔서 다시 연락드려요.":"지난번 "+t+" 문의 주셨는데 연락이 닿지 않아 다시 연락드려요.")+"\n\n지금 "+mon+"월 리미티드 이벤트로\n최대 할인 혜택 적용 기간이에요.\n\n아래 링크에 휴대폰 번호를 입력하시면\n최대 할인 혜택 조회하실 수 있습니다.\n기간 안에 등록하시면 다른 과정도\n똑같이 최대 할인이 적용돼요.\n\n▶ 이벤트 할인 조회\nhttps://firstgj.kr/bs/ev.html?c="+j.c+"\n\n☎ 051-000-0000";
+    d.querySelector(".tder").style.display="block";["tdg","tdc","tdl"].forEach(c=>d.querySelector("."+c).style.display="none");d.querySelectorAll("p").forEach(p=>{if(/^(문의 과정|통화 여부)$/.test(p.textContent))p.style.display="none"});b.style.display="none";d.querySelector('[data-k="send"]').style.display="block"}
+   catch(_){b.disabled=false;b.textContent="이벤트 링크 만들기";toast("인터넷 연결을 확인해 주세요")}}});
+ document.body.appendChild(d)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tde]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.tde];if(it)tdeOpen(it)},true);
+/* 🏫 방문 후 안내 (2026-12-21 원장님 지시): 방문 상담 후 '생각해 볼게요' 하신 분께 — 오늘 등록 최대 할인 vs 내일부터 카드·이체 할인, 최소 차이 금액 자동 계산 */
+function vsoMax(r){const w=smNum(r.w),spm=String(r.sp||"").split("|"),spw=smNum(spm[1]);if(/합격보장/.test(r.n))return w;if(spm[0]&&spw)return Math.min(spw,w)||spw;const tp=Math.min(90,Math.max(1,parseInt(spm[2])||50));const fo=x=>Math.max(smNum(x.o),smNum(x.w));let o=0;if(r.k==="패키지"){const nn=x=>String(x||"").replace(/\s/g,"");const inc=String(r.inc||"").split(/[,，]/).map(x=>x.trim()).filter(Boolean),rs=inc.map(n=>(FEEL||[]).find(x=>x.k==="과정"&&nn(x.n)===nn(n))).filter(Boolean);o=smNum(r.o)||(rs.length===inc.length&&rs.length?rs.reduce((a,x)=>a+fo(x),0):w)}else o=fo(r);const v=Math.round(o*(100-tp)/100/10000)*10000;return v>0?Math.min(v,w):w}
+function vsoText(it,rows,code){const late=new Date().getHours()>=17,cafe=rows.some(r=>/카페\s*창업/.test(r.n)),today=rows.reduce((a,r)=>a+vsoMax(r),0),tm=rows.reduce((a,r)=>a+Math.round(smNum(r.w)*.8),0)+(cafe?1980000:0),df=tm-today,man=df>=100000?Math.floor(df/100000)*10:Math.floor(df/10000);/* 10만 원 미만 차이는 1만 원 단위로 (2026-12-21) */
+ const save=man>0?"이벤트 기간 안에 등록하시면\n최소 "+man.toLocaleString()+"만 원 이상을 아끼실 수 있습니다.\n\n":"";
+ const head="안녕하세요"+(it.n&&!/\d{4}$/.test(it.n)?", "+it.n+"님":"")+".\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n오늘 상담 오셔서 감사합니다.\n";
+ const pk=smKey0((rows[0]||{}).p||""),PN={startup:"카페창업",job:"취업",ipsi:"입시",cert:"자격증",hobby:"취미"};
+ const tail="결정하신 마음이 있다면\n편하게 연락 주세요.\n전화로도 등록 가능합니다.\n\n▶ 최대 할인 혜택·적용 기한 조회\n"+(code?"https://firstgj.kr/bs/td.html?c="+code:"(아래 '조회 링크 만들기'를 누르면 링크가 들어가요)")+"\n\n▶ 3분만 보세요\nhttps://firstgj.kr/bs/choose.html\n\n☎ 051-000-0000";/* 기한은 조회할 때만 보여요 · 문자에는 날짜를 넣지 않아요 (2026-12-21 원장님 지시) */
+ const body=cafe?"창업은 큰 결정이라 충분히 고민하시는 게 당연하죠.\n\n다만 두 가지만 꼭 챙겨 드리고 싶어요.\n\n✔ 이벤트 기간 안에 등록 시\n· 상담 때 안내드린 최대 할인 혜택 적용\n· 카페 관리 앱 무료 지원\n\n✔ 이벤트 종료 후 등록 시\n· 카드·이체 기본 할인만 적용\n· 카페 관리 앱 198만 원 별도\n\n":"충분히 고민하시는 게 당연하죠.\n\n다만 한 가지만 꼭 챙겨 드리고 싶어요.\n\n✔ 이벤트 기간 안에 등록 시\n상담 때 안내드린 최대 할인 혜택 적용\n\n✔ 이벤트 종료 후 등록 시\n카드·이체 기본 할인만 적용\n\n";
+ return {t:head+body+save+tail,today:today,tm:tm,df:df,cafe:cafe,late:late}}
+function vsoOpen(it){const tel=String(it.tel||"").replace(/\D/g,"");if(tel.length!==11){toast("휴대폰 번호가 없어서 보낼 수 없어요");return}
+ const L=(FEEL||[]).filter(r=>(r.k==="과정"||r.k==="패키지")&&smNum(r.w)>0);if(!L.length){toast("수강료를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요");return}
+ const ps=[...new Set(L.map(r=>r.p))],key=smKey(it.subj||""),sel=new Set(),W=v=>Math.round(v/10000).toLocaleString()+"만 원";
+ const d=document.createElement("div");d.className="sh";
+ d.innerHTML=`<div style="max-height:88vh;overflow:auto"><h3>🏫 방문 후 안내 · ${esc(it.n||"")} 님</h3><p style="background:#eef6ee;border-radius:10px;padding:8px 10px;font-weight:700;color:#1d6b3a">방문 상담 후 생각해 보신다는 분께 · 오늘 등록 최대 할인 vs 내일부터 카드·이체 할인</p><div class="vsv" style="display:flex;gap:6px;margin:0 0 10px">${[["1","🌞 17시 전 방문 · 방문한 날까지"],["0","🌙 17시 이후 방문 · 다음 날까지"]].map(([v,t])=>`<label style="flex:1;display:flex;gap:6px;align-items:center;border:1.5px solid #e6d8c6;border-radius:10px;padding:8px;font-size:13px;font-weight:700"><input type="radio" name="vsvb" value="${v}"${v==="1"?" checked":""} style="flex:none">${t}</label>`).join("")}</div><p>상담한 과정을 골라 주세요. 최소 차이 금액이 자동으로 들어가요.</p>
+ ${ps.map(p=>`<details${smKey0(p)===key?" open":""} style="margin-bottom:8px;border:1.5px solid #e6d8c6;border-radius:12px;padding:8px 10px"><summary style="font-weight:800;cursor:pointer">${esc(p)}</summary>${L.filter(r=>r.p===p).map(r=>`<label style="display:flex;gap:8px;align-items:center;padding:6px 2px;font-size:14.5px"><input type="checkbox" data-tk="${esc(r.p+"|"+r.n)}" style="width:20px;height:20px;flex:none"><span>${esc(r.n)}${r.k==="패키지"?" <small style='color:#7a6555'>(패키지)</small>":""}</span></label>`).join("")}</details>`).join("")}
+ <div class="vsr" style="display:none;margin:10px 0"><p class="vsn" style="font-weight:700;color:#1d6b3a;margin:0 0 6px;font-size:13.5px;line-height:1.5"></p><textarea style="width:100%;min-height:300px;border:1.5px solid #e6d8c6;border-radius:12px;padding:10px;font:inherit;font-size:14.5px"></textarea></div>
+ <button class="o" data-k="mk" style="display:none;text-align:center;background:#c0392b;border-color:#c0392b;color:#fff">🔗 조회 링크 만들기</button><button class="o" data-k="send" style="display:none;text-align:center;background:#2a1810;border-color:#2a1810;color:#fff">💬 문자 보내기</button>
+ <div class="vsimw" style="display:none;margin:10px 0"><img class="vsim" style="width:100%;border-radius:14px;border:1.5px solid #e6d8c6"></div>
+ <button class="o" data-k="img" style="display:none;text-align:center;background:#1d6b3a;border-color:#1d6b3a;color:#fff">🖼 비교 이미지 보내기</button>
+ <button class="x" data-k="x">닫기</button></div>`;
+ let code="";const upd=()=>{const rows=L.filter(r=>sel.has(r.p+"|"+r.n)),box=d.querySelector(".vsr"),sb=d.querySelector('[data-k="send"]'),mb=d.querySelector('[data-k="mk"]');if(!rows.length){box.style.display="none";sb.style.display="none";mb.style.display="none";return}
+  sb.style.display=code?"block":"none";mb.style.display=code?"none":"block";
+  const x=vsoText(it,rows,code);d.querySelector("textarea").value=x.t;d.querySelector(".vsn").textContent="오늘 "+W(x.today)+" · 내일부터 이체 "+W(x.tm)+(x.cafe?" (앱 198만 원 포함)":"")+" → 차이 "+W(Math.max(0,x.df));box.style.display="block";try{d._img=vsoImg(it,rows,x);d.querySelector(".vsim").src=d._img;d.querySelector(".vsimw").style.display="block";d.querySelector('[data-k="img"]').style.display="block"}catch(_){}};
+ d.addEventListener("change",e=>{if(e.target.name==="vsvb"){code="";upd();return}const c=e.target.closest("[data-tk]");if(c){c.checked?sel.add(c.dataset.tk):sel.delete(c.dataset.tk);code="";upd()}});
+ d.addEventListener("click",async e=>{if(e.target===d){d.remove();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
+  if(k==="x"){d.remove();return}
+  if(k==="mk"){if(!sel.size){toast("과정을 하나 이상 골라 주세요");return}b.disabled=true;b.textContent="만드는 중…";
+   try{const vb=(d.querySelector('[name="vsvb"]:checked')||{}).value!=="0";const j=await post({a:"tdlm",p:tel,n:it.n,cs:[...sel],vb:vb?1:0});b.disabled=false;b.textContent="🔗 조회 링크 만들기";if(!j||!j.ok){toast((j&&j.msg)||(j&&j.auth===false?"관리자 확인이 풀렸어요":"만들지 못했어요"));return}
+    code=j.c;upd();if(j.dl<j.today)toast("⚠️ 이 번호는 전에 보낸 링크 마감일이 지나서 '적용 불가'로 보여요");else toast("조회 링크를 넣었어요 · "+(j.dl===j.today?"오늘":"내일")+"까지 최대 할인으로 보여요")}
+   catch(_){b.disabled=false;b.textContent="🔗 조회 링크 만들기";toast("인터넷 연결을 확인해 주세요")}return}
+  if(k==="img"){vsoShare(d._img,it);return}
+  if(k==="send"){const ta=d.querySelector("textarea");location.href="sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(ta.value);toast("문자를 보낸 뒤 '비교 이미지 보내기'로 이미지도 보내 주세요");return}});
+ document.body.appendChild(d)}
+/* 오늘 등록 vs 내일 이후 비교 이미지 (2026-12-21 원장님 지시) */
+function vsoImg(it,rows,x){const app=x.cafe?1980000:0;return cmpImg({who:(it.n&&!/\d{4}$/.test(it.n)?it.n+"님 ":""),course:rows.map(r=>r.n).join(", "),today:x.today,bank:x.tm-app,card:rows.reduce((a,r)=>a+Math.round(smNum(r.w)*.9),0),cafe:x.cafe,late:x.late})}
+/* 오늘(내일까지) 등록 vs 이후 등록 비교 이미지 — 수강료 화면과 같은 모양 (2026-12-21) */
+function cmpImg(o){const W=720,c=document.createElement("canvas"),g=c.getContext("2d"),F='"Noto Sans KR",system-ui,sans-serif';c.width=W;c.height=1100;
+ const M=v=>{v=Math.round(v/1000)*1000;const m=Math.floor(v/10000),k=Math.round((v%10000)/1000);return m.toLocaleString()+"만"+(k?" "+k+"천":"")+" 원"},app=o.cafe?1980000:0,df=o.bank+app-o.today,man=df>=100000?Math.floor(df/100000)*10:Math.floor(df/10000);/* 10만 원 미만 차이는 1만 원 단위로 (2026-12-21) */
+ const A="이벤트 기간 내 등록",B="이벤트 종료 후 등록";/* 기한은 조회할 때만 보여요 (2026-12-21) */
+ const rr=(X,Y,w,h,r,fill,st,lw)=>{g.beginPath();g.moveTo(X+r,Y);g.arcTo(X+w,Y,X+w,Y+h,r);g.arcTo(X+w,Y+h,X,Y+h,r);g.arcTo(X,Y+h,X,Y,r);g.arcTo(X,Y,X+w,Y,r);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||3;g.stroke()}};
+ const T=(t,X,Y,sz,col,wt,al)=>{g.font=(wt||400)+" "+sz+"px "+F;g.fillStyle=col;g.textAlign=al||"left";g.fillText(t,X,Y)};
+ const fit=(t,max,sz,wt)=>{g.font=(wt||400)+" "+sz+"px "+F;while(g.measureText(t).width>max&&t.length>2)t=t.slice(0,-2)+"…";return t};
+ g.fillStyle="#f6f1ea";g.fillRect(0,0,W,1100);const gr=g.createLinearGradient(0,0,W,190);gr.addColorStop(0,"#3a2216");gr.addColorStop(1,"#7a4a2a");g.fillStyle=gr;g.fillRect(0,0,W,190);
+ T("퍼스트바리스타제과제빵학원 부산점",36,60,20,"rgba(255,255,255,.8)");T(fit((o.who||"")+"등록 혜택 비교",W-72,38,800),36,112,38,"#fff",800);T(A+" vs "+B,36,152,22,"rgba(255,255,255,.9)");
+ rr(28,214,W-56,62,20,"#fff");T(fit("상담 과정 · "+o.course,W-100,22,700),50,254,22,"#2a1810",700);
+ const cy=298,ch=o.cafe?410:332,cw=(W-56-16)/2,lx=28,rx=28+cw+16;
+ rr(lx,cy,cw,ch,22,"#f2fbf5","#1d6b3a",4);rr(rx,cy,cw,ch,22,"#fbf8f4","#d8c6b6",3);
+ const ta="✔ "+A+" 혜택",tb=B+" 혜택";g.font="800 22px "+F;rr(lx+22,cy+22,Math.min(cw-44,g.measureText(ta).width+28),44,12,"#1d6b3a");T(ta,lx+36,cy+52,22,"#fff",800);
+ g.font="800 22px "+F;rr(rx+22,cy+22,Math.min(cw-44,g.measureText(tb).width+28),44,12,"#b9a493");T(tb,rx+36,cy+52,22,"#fff",800);
+ rr(lx+22,cy+84,cw-44,46,12,"#1d6b3a");T("🎁 최대 할인 적용 가능",lx+cw/2,cy+115,21,"#fff",800,"center");
+ rr(rx+22,cy+84,cw-44,46,12,"#fbe3df","#b23a2a",2);T("최대 할인 적용 불가",rx+cw/2,cy+115,21,"#b23a2a",800,"center");
+ let y=cy+168;T("● 최대 할인 혜택 적용",lx+24,y,20,"#1d6b3a",700);T("· 카드·이체 기본 할인만",rx+24,y,20,"#5a4030",500);
+ if(o.cafe){y+=36;T("● 카페 관리 앱 무료 제작",lx+24,y,20,"#1d6b3a",700);T("✕ 카페 관리 앱 198만 원",rx+24,y,20,"#b23a2a",700)}
+ y+=52;T("등록 금액",lx+24,y,20,"#7a6555");T("이체 시",rx+24,y,20,"#7a6555");
+ y+=52;T(M(o.today),lx+24,y,42,"#2a1810",900);T(M(o.bank),rx+24,y,32,"#7a6555",800);
+ T("카드 시 "+M(o.card),rx+24,y+36,19,"#7a6555");if(o.cafe){T("+ 카페 관리 앱 198만 원 별도",rx+24,y+72,19,"#b23a2a",800);T("(카페 관리 앱 무료 제작 포함)",lx+24,y+36,19,"#1d6b3a",700)}
+ let sy=cy+ch+22;if(man>0){rr(28,sy,W-56,150,22,"#c0392b");T(A+"하시면",W/2,sy+52,23,"rgba(255,255,255,.92)",500,"center");T("최소 "+man.toLocaleString()+"만 원 이상 절약",W/2,sy+112,46,"#fff",900,"center");sy+=150}
+ T("※ 상담 때 안내드린 금액 기준이에요.",W/2,sy+52,19,"#7a6555",400,"center");T("☎ 051-000-0000 · firstgj.kr/bs",W/2,sy+84,19,"#7a6555",400,"center");
+ const H=sy+112,q=document.createElement("canvas");q.width=W;q.height=H;q.getContext("2d").drawImage(c,0,0);return q.toDataURL("image/jpeg",.92)}
+async function vsoShare(u,it){if(!u){toast("이미지를 만들지 못했어요");return}try{const b=await (await fetch(u)).blob(),f=new File([b],"등록혜택비교_"+(it.n||"")+".jpg",{type:"image/jpeg"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"등록 혜택 비교"});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=u;a.download="등록혜택비교_"+(it.n||"")+".jpg";document.body.appendChild(a);a.click();a.remove();toast("이미지를 저장했어요 · 문자나 카톡에서 첨부해 보내 주세요")}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vso]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.vso];if(it)vsoOpen(it)},true);
+</script>
+
+<style>
+/* 팝업 화면 크기 자동 맞춤 (2026-12-17 원장님 지시): 태블릿·큰 화면에서는 팝업을 넓고 크게(글씨·버튼도 함께), 가운데에 띄워요. 휴대폰은 그대로 */
+@media (min-width:700px){
+ .stmy,.rqs,.rfx,.dmbox,.jbm,.sheet,.sh,#gjSms{align-items:center!important}
+ .stmb,.rqs>div,.rfx>div,.dmin,.jbm>div,.sheet .bx,.sheet .bx.rgx,.sh>div,.sh form,#gjSms>div{zoom:1.15;width:calc(min(92vw,860px) / 1.15)!important;max-width:calc(min(92vw,860px) / 1.15)!important;max-height:calc(90vh / 1.15)!important;border-radius:22px!important;margin:0 auto}
+ #gmSh .gb{max-width:min(94vw,900px)!important;height:94%!important}
+ .pp-w{--w:min(82vw,62vh,520px)!important}
+}
+@media (min-width:1100px){
+ .stmb,.rqs>div,.rfx>div,.dmin,.jbm>div,.sheet .bx,.sheet .bx.rgx,.sh>div,.sh form,#gjSms>div{zoom:1.25;width:calc(min(86vw,1000px) / 1.25)!important;max-width:calc(min(86vw,1000px) / 1.25)!important;max-height:calc(90vh / 1.25)!important}
+}
+</style>
+<style>
+#gjSnd{position:fixed;inset:0;z-index:99998;background:rgba(42,24,16,.45);display:flex;align-items:flex-end}
+#gjSnd>div{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;color:#2a1810}
+#gjSnd h4{margin:0;font-size:17px;font-weight:900}#gjSnd .wh{font-size:13px;color:#7a6a5c;margin:3px 0 12px}
+#gjSnd .stp{display:flex;gap:4px;margin-bottom:12px}#gjSnd .stp span{cursor:pointer;flex:1;text-align:center;font-size:11.5px;font-weight:800;padding:6px 0;border-radius:8px;background:#f3ece2;color:#9a8a7c}#gjSnd .stp span.dn{background:#efe3d2;color:#8a4b2a}#gjSnd .stp span.on{background:#f9c53a;color:#2a1810}
+#gjSnd .si{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1.5px solid #eadccb;border-radius:14px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+#gjSnd .si.rec{border-color:#f3b43c;background:#fff9ea}#gjSnd .si>i{font-style:normal;font-size:20px;width:28px;text-align:center;flex:none}#gjSnd .si div{flex:1;min-width:0}#gjSnd .si b{font-size:15px;display:block}#gjSnd .si small{font-size:12.5px;color:#7a6a5c}
+#gjSnd .si em{font-style:normal;font-size:11px;font-weight:900;background:#f9c53a;border-radius:8px;padding:2px 6px;margin-left:4px;vertical-align:1px}#gjSnd .ok{color:#2e7d5b;font-weight:800}
+#gjSnd .mo{display:block;width:100%;border:0;background:none;font:inherit;font-size:13.5px;color:#8a4b2a;font-weight:800;padding:8px 0}#gjSnd .cl{display:block;width:100%;border:1.5px solid #e6d8c6;background:#fff;border-radius:12px;padding:11px;font:inherit;font-weight:800;margin-top:6px}
+</style>
+<script>
+/* 상담 관리 '📨 보내기' 한곳 정리 (2026-12-22): 사람 카드 하나에서 그 단계에 맞는 문자·카드·링크를 고름 */
+(function(){
+const LK="gjsent";let SENT={};try{SENT=JSON.parse(localStorage.getItem(LK)||"{}")}catch(_){}
+const tk=it=>String(it.tel||"").replace(/\D/g,"");
+const mark=(it,key)=>{const t=tk(it);if(!t)return;(SENT[t]=SENT[t]||{})[key]=new Date().toLocaleDateString("sv");try{localStorage.setItem(LK,JSON.stringify(SENT))}catch(_){}};
+const was=(it,key)=>{const d=(SENT[tk(it)]||{})[key];return d?d.slice(5).replace("-","/"):""};
+const KN=k=>(SMK.find(x=>x[0]===k)||[,"문자"])[1];
+const STG=["문의","상담 예약","체험","방문 후","등록"];
+function stage(it,k){if(/^reg$/.test(k))return 4;if(it.trial&&!it.ended&&/trial|tstart|tstud|tday|noshow|tcancel/.test(k))return 2;if(/after|visited|waitd|today|think|visit|talk/.test(k))return 3;if(/confirm|cancel/.test(k)||/상담예정|등록예정/.test(String(it.st||"")))return 1;return 0}
+const q=o=>Object.entries(o).filter(([,v])=>v).map(([k,v])=>k+"="+encodeURIComponent(v)).join("&");
+function items(it,k,sg){const tr=it.trial||{},sj=String(it.subj||"").split(/[,\n]/)[0],pk=smKey(it.subj)||"",A=[];
+ const msg=(key,sub)=>({key:"m_"+key,ic:"💬",t:KN(key)+" 문자",s:sub||"이름·과정·일정이 들어간 문자",go:()=>smOpen(it,key)});
+ const vcard={key:"vcard",ic:"📍",t:"방문 상담 확정 카드",s:it.d?"상담 "+md(it.d)+(it.t?" "+it.t:""):"날짜·시간을 정한 뒤",go:()=>location.href="card_visit.html?"+q({n:it.n,p:tk(it),d:it.d,t:it.t,s:sj})};
+ const tcard={key:"tcard",ic:"🧁",t:"체험 확정 카드",s:tr.d?"체험 "+md(tr.d)+(tr.time?" "+tr.time:""):"체험 날짜를 정한 뒤",go:()=>location.href="card.html?"+q({n:it.n,tel:tk(it),d:tr.d||it.d,t:tr.time||it.t,s:tr.subj||sj})};
+ const curr={key:"curr",ic:"📚",t:"교육과정 카드",s:(SMKN[pk]||"과정")+" 과정 이미지",go:()=>location.href="curr.html?"+q({n:it.n,tel:tk(it),p:pk||"ipsi"})};
+ const tdl={key:"tdl",ic:"📞",t:"오늘 등록 할인 조회 링크",s:"통화 후 · 번호로 조회하는 링크",go:()=>tdlOpen(it)};
+ const tde={key:"tde",ic:"🤔",t:"고민 중 이벤트 링크",s:"생각해 본다는 분께",go:()=>tdeOpen(it)};
+ const vso={key:"vso",ic:"🏫",t:"방문 후 안내 문자",s:"최대 할인 조회 링크 포함",go:()=>vsoOpen(it)};
+ if(sg===0){A.push(msg(k),tdl,curr,tde)}
+ else if(sg===1){A.push(vcard,msg(k),curr)}
+ else if(sg===2){A.push(tr.d&&!was(it,"tcard")?tcard:msg(k),tr.d&&!was(it,"tcard")?msg(k):tcard,curr)}
+ else if(sg===3){A.push(vso,msg(k),tdl,tde,curr)}
+ else {A.push(msg("reg","등록을 축하하는 안내"))}
+ return A}
+function open(it,pick){const k=smPick(it),sg0=stage(it,k),sg=pick==null?sg0:pick,KS={0:"first",1:"confirm",2:"trial",3:"after",4:"reg"},k2=sg===sg0?k:KS[sg],L2=items(it,k2,sg),o=document.getElementById("gjSnd");if(o)o.remove();
+ const s=document.createElement("div");s.id="gjSnd";
+ s.innerHTML='<div><h4></h4><div class="wh"></div><div class="stp">'+STG.map((x,i)=>'<span role="button" data-sg="'+i+'" class="'+(i===sg?"on":i<sg0?"dn":"")+'">'+x+'</span>').join("")+'</div>'+L2.map((x,i)=>{const w=was(it,x.key);return '<button type="button" class="si'+(i===0&&sg===sg0?" rec":"")+'" data-si="'+i+'"><i>'+x.ic+'</i><div><b>'+esc(x.t)+(i===0&&sg===sg0?' <em>추천</em>':"")+'</b><small'+(w?' class="ok">✓ '+w+' 보냄':'>'+esc(x.s))+'</small></div></button>'}).join("")+'<button type="button" class="mo" data-all="1">다른 문자 모두 보기 ›</button><button type="button" class="cl" data-x="1">닫기</button></div>';
+ s.querySelector("h4").textContent="📨 "+(typeof HIN==="function"&&!HIN(it.n)?"":it.n+"님께 ")+"보내기";
+ s.querySelector(".wh").textContent=[it.subj&&String(it.subj).slice(0,24),"지금 "+STG[sg0]+" 단계"+(sg!==sg0?" · "+STG[sg]+" 보는 중":"")].filter(Boolean).join(" · ");
+ s.addEventListener("click",e=>{const g=e.target.closest("[data-sg]");if(g){open(it,+g.dataset.sg);return}const b=e.target.closest("button");if(!b)return;if(e.target===s||b.dataset.x){s.remove();return}
+  if(b.dataset.all){s.remove();smOpen(it);return}
+  if(b.dataset.si!=null){const x=L2[+b.dataset.si];mark(it,x.key);s.remove();x.go()}});
+ s.addEventListener("click",e=>{if(e.target===s)s.remove()});
+ document.body.appendChild(s)}
+window.sndOpen=open;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-snd]");if(!b)return;e.preventDefault();e.stopPropagation();const it=L[+b.dataset.snd];if(it)open(it)},true);
+})();
+</script>
+<script>/* 문자 정리 (2026-12-24 원장님): 단계별 5묶음 · 등록 할인 안내는 한 곳에서 상황·기한·과정을 골라 조회 링크로 보내요 */
+SMK.push(["disc","등록 할인 안내"]);
+SMG.length=0;SMG.push(["문의",["first","absent","recall","miss"]],["상담·체험",["confirm","visit","trial","tstart"]],["할인 안내",["disc"]],["변경",["cancel","tcancel","noshow"]],["등록",["aplp","reg"]]);
+const SMMAP={tstud:"tstart",tday:"disc",after:"disc",visited:"disc",waitd:"disc",today:"disc",think:"disc",talk:"disc"};
+const DCS=[["phone","전화 상담 후"],["visit","방문 상담 후"],["trial","체험 후"],["think","고민 중"]];
+const DCL="(과정을 고르고 링크를 넣으면 여기에 들어가요)";
+function dcTd(it){return String(it.trial&&it.trial.d||"").slice(0,10)===new Date().toLocaleDateString("sv")}
+function dcSit(k1,it){if(/^(think|talk)$/.test(k1))return"think";if(/^(visited|waitd|after)$/.test(k1))return"visit";if(k1==="tday"||(it.trial&&it.st==="무료 체험"))return"trial";return /방문/.test(String(it.st||"")+String(it.memoF||""))?"visit":"phone"}
+function dcDef(k,D){if(k==="tstart"||D.sit==="trial")return 0;if(D.sit==="think")return 2;return new Date().getHours()<17?0:1}
+function dcTrial(k,D){return k==="tstart"||D.sit==="trial"}
+function dcWord(k,D,it){return D.dd===0&&dcTrial(k,D)&&(k==="tstart"||dcTd(it))?"체험 당일":["오늘까지","내일까지","모레까지"][D.dd]}
+function dcDs(i){const x=new Date(Date.now()+i*864e5);return (x.getMonth()+1)+"/"+x.getDate()+"("+"일월화수목금토"[x.getDay()]+")"}
+function dcBody(k,it){const D=it._dc;if(D.dd==null)D.dd=dcDef(k,D);const sj=String(it.subj||"").split(/[,\n]/)[0].replace(/^\[[^\]]*\]/,"").trim().slice(0,20);
+ const I={phone:"통화로 안내드린 "+(sj?sj+" ":"")+"등록 혜택을\n정리해서 보내 드려요.",visit:"방문 상담 와 주셔서 감사합니다.\n상담 때 안내드린 등록 혜택을\n정리해서 보내 드려요.",trial:"무료 체험 수업에 와 주셔서 감사합니다. 🧁\n직접 만들어 보시니 어떠셨나요?",think:"충분히 비교해 보시고 결정하세요.\n결정에 도움이 되도록\n등록 혜택을 보내 드려요."};
+ const intro=k==="tstart"?"지금 무료 체험 수업이 시작됐어요! 🧁\n직접 만들어 보면서\n나에게 맞는 수업인지 느껴 보세요.":I[D.sit];
+ return HI(it.n)+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n"+intro+"\n\n🎁 "+dcWord(k,D,it)+" 등록하시면\n최대 할인 + 원하는 요일·시간대 우선 배정\n\n아래 링크에 휴대폰 번호를 넣으시면\n수강료와 적용 기한을 바로 확인하실 수 있어요.\n\n▶ 내 최대 할인 조회\n"+(D.link||DCL)+(k==="tstart"?"\n\n▶ 3분만 보세요\nhttps://firstgj.kr/bs/choose.html":"")+"\n\n▶ 과정 안내 보기\nhttps://firstgj.kr\n\n☎ 051-000-0000"}
+const _smBody0=smBody;smBody=function(k,it){if(k==="disc"||k==="tstart"){if(!it._dc)it._dc={sit:dcSit(k,it),dd:null,link:"",c:""};return dcBody(k,it)}return _smBody0(k,it)};
+function dcSet(s,it,x,gsB){let p=s.querySelector(".dcp");if(!p){p=document.createElement("div");p.className="dcp";s.querySelector(".cf").after(p)}
+ if(x!=="disc"&&x!=="tstart"){p.innerHTML="";p.style.display="none";s.querySelector(".cp").style.display="";if(!(x==="tcancel"&&!it._tl))gsB.disabled=false;return}
+ const D=it._dc;p.style.display="";s.querySelector(".cp").style.display="none";s.querySelector(".cf").style.display="none";
+ const L=(FEEL||[]).filter(r=>(r.k==="과정"||r.k==="패키지")&&smNum(r.w)>0),ps=[...new Set(L.map(r=>r.p))],ck=smKey(it.subj);
+ const sit=x==="disc"?'<p class="dh">상황</p><div class="dc">'+DCS.map(a=>'<button type="button" data-dcs="'+a[0]+'"'+(D.sit===a[0]?' class="on"':"")+'>'+a[1]+'</button>').join("")+'</div>':"";
+ const dl='<p class="dh">문자에 쓸 최대 할인 기한</p><div class="dd">'+[0,1,2].map(i=>'<button type="button" data-dcd="'+i+'"'+(D.dd===i?' class="on"':"")+'>'+(i===0&&dcTrial(x,D)&&(x==="tstart"||dcTd(it))?"체험 당일":["오늘까지","내일까지","모레까지"][i])+'<small>'+dcDs(i)+'</small></button>').join("")+'</div>';
+ const cs=L.length?'<p class="dh">상담·체험한 과정 <small>받은 분이 번호를 넣으면 고른 과정의 최대 할인만 보여요</small></p><div class="dk">'+ps.map(g=>'<details'+(smKey(g)===ck?" open":"")+'><summary>'+esc(g)+'</summary>'+L.filter(r=>r.p===g).map(r=>'<label><input type="checkbox" data-dck="'+esc(r.p+"|"+r.n)+'"><span>'+esc(r.n)+(r.k==="패키지"?" <small>(패키지)</small>":"")+'</span></label>').join("")+'</details>').join("")+'</div><button type="button" class="dm" data-dcm="1">🔗 고른 과정으로 조회 링크 넣기</button>':'<p class="dh">수강료를 불러오는 중이에요. 잠시 뒤 다시 열어 주세요.</p>';
+ p.innerHTML=D.link?(sit+'<p class="dn">✓ '+esc(D.note||"")+'</p>'):(sit+dl+cs);gsB.disabled=!D.link;if(!D.link)gsB.textContent="과정을 고르고 링크를 넣어 주세요";else gsB.textContent="문자 앱으로 보내기"}
+async function dcClick(b,s,it,k,ta,gsB){const D=it._dc;if(!D)return false;
+ if(b.dataset.dcs){D.sit=b.dataset.dcs;if(!D.link)D.dd=dcDef(k,D);ta.value=dcBody(k,it);dcSet(s,it,k,gsB);return true}
+ if(b.dataset.dcd!=null){D.dd=+b.dataset.dcd;ta.value=dcBody(k,it);dcSet(s,it,k,gsB);return true}
+ if(b.dataset.dcm){const cs=[...s.querySelectorAll("[data-dck]:checked")].map(c=>c.dataset.dck);if(!cs.length){toast("과정을 하나 이상 골라 주세요");return true}const tel=String(it.tel||"").replace(/\D/g,"");if(tel.length!==11){toast("휴대폰 번호가 없어서 링크를 만들 수 없어요");return true}
+  b.disabled=true;b.textContent="링크 만드는 중…";try{const tr=dcTrial(k,D);const j=await post({a:"tdlm",p:tel,n:it.n||"",cs:cs,dd:D.dd,tr:tr?1:0,fx:1});if(!j||!j.ok){b.disabled=false;b.textContent="🔗 고른 과정으로 조회 링크 넣기";toast((j&&j.msg)||(j&&j.auth===false?"관리자 확인이 풀렸어요":"만들지 못했어요"));return true}
+   D.link="https://firstgj.kr/bs/td.html?c="+j.c;const w=dcWord(k,D,it);D.note="과정 "+cs.length+"개 · "+w+" "+(j.dl&&/^\d{4}-\d{2}-\d{2}$/.test(j.dl)?j.dl.slice(5).replace("-","/"):dcDs(D.dd))+(j.again?" (전에 보낸 링크 기한 그대로)":"")+" 기한으로 링크를 넣었어요";
+   ta.value=ta.value.split(DCL).join(D.link);dcSet(s,it,k,gsB)}catch(_){b.disabled=false;b.textContent="🔗 고른 과정으로 조회 링크 넣기";toast("인터넷 연결을 확인해 주세요")}return true}
+ return false}
+(function(){const st=document.createElement("style");st.textContent='#gjSms .dcp{margin:0 0 10px}#gjSms .dh{font-size:12.5px;font-weight:800;color:#5a3d00;margin:8px 0 5px}#gjSms .dh small{font-weight:600;color:#8a7768;margin-left:4px}#gjSms .dc,#gjSms .dd{display:flex;gap:5px;flex-wrap:wrap}#gjSms .dc button,#gjSms .dd button{flex:1;min-width:22%;border:1.5px solid #e6dacb;background:#fff;border-radius:12px;padding:8px 4px;font:inherit;font-weight:800;font-size:13px;color:#2a1d14;cursor:pointer}#gjSms .dd button small{display:block;font-size:11px;font-weight:600;color:#8a7768;margin-top:1px}#gjSms .dc button.on,#gjSms .dd button.on{background:#2a1810;border-color:#2a1810;color:#fff}#gjSms .dd button.on small{color:#f9c53a}#gjSms .dk details{border:1.5px solid #e6dacb;border-radius:12px;padding:7px 10px;margin-bottom:6px}#gjSms .dk summary{font-weight:800;font-size:13.5px;cursor:pointer}#gjSms .dk label{display:flex;gap:8px;align-items:center;padding:5px 2px;font-size:14px}#gjSms .dk input{width:19px;height:19px;flex:none}#gjSms .dk small{color:#8a7768}#gjSms .dm{width:100%;margin-top:4px;padding:11px;border:0;border-radius:12px;background:#c0392b;color:#fff;font:inherit;font-weight:800;font-size:14.5px}#gjSms .dn{font-weight:700;color:#1d6b3a;font-size:13px;margin:8px 0 0}';document.head.appendChild(st)})();
+/* 문자 모음 (2026-12-26 원장님): 관리자 홈 '오늘 처리할 일'에서 바로 — 번호만 넣고 모든 문자를 골라 즉시 발송 */
+function qsOpen(){const o=document.getElementById("qkS");if(o)o.remove();const s=document.createElement("div");s.id="qkS";
+ const hs=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"];
+ s.innerHTML='<div><h4>📨 문자 모음</h4><p class="sb">번호만 넣으면 모든 문자를 골라 바로 보낼 수 있어요.<br>상담 관리에 있는 분이면 그 정보가 자동으로 들어가요.</p><label>휴대폰 번호<input id="qkT" type="tel" inputmode="numeric" autocomplete="off" placeholder="010-0000-0000"></label><label>이름 <small>모르면 비워 두세요</small><input id="qkN" autocomplete="off"></label><details id="qkW"><summary>날짜·시간 넣기 <small>상담 일정 확인·체험 안내·취소 문자일 때</small></summary><div class="r"><input type="date" id="qkD"><select id="qkH"><option value="">시간</option>'+hs.map(h=>'<option>'+h+'</option>').join("")+'</select></div></details><p class="er" id="qkE"></p><div class="go"><button type="button" data-qx="1">닫기</button><button type="button" class="p" data-qg="1">문자 고르기</button></div></div>';
+ s.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===s){s.remove();return}if(!b)return;if(b.dataset.qx){s.remove();return}
+  if(b.dataset.qg){const tel=document.getElementById("qkT").value.replace(/\D/g,""),er=document.getElementById("qkE");if(tel.length<10||tel.length>11){er.textContent="휴대폰 번호를 확인해 주세요.";return}
+   const n=document.getElementById("qkN").value.trim(),d=document.getElementById("qkD").value,t=document.getElementById("qkH").value,ft=tel.length===11?tel.replace(/(\d{3})(\d{4})(\d{4})/,"$1-$2-$3"):tel;
+   const f=(typeof L!=="undefined"&&L||[]).find(x=>String(x.tel||"").replace(/\D/g,"")===tel);
+   const it=f?Object.assign({},f):{n:n,tel:ft,subj:"",st:"문의",noRec:1};if(n)it.n=n;if(d){it.d=d;if(t)it.t=t;it.trial=Object.assign({},it.trial||{},{d:d,time:t||(it.trial&&it.trial.time)||""})}
+   s.remove();smOpen(it);try{const h=document.querySelector("#gjSms h4");if(h&&!it.n)h.textContent=ft+"님께 문자"}catch(_){}}});
+ document.body.appendChild(s);{const q=document.getElementById("qkT"),cl=()=>{if(q.value){q.value="";document.getElementById("qkE").textContent=""}};q.addEventListener("click",cl);q.addEventListener("focus",cl)}setTimeout(()=>{try{document.getElementById("qkT").focus()}catch(_){}},150)}
+(function(){const st=document.createElement("style");st.textContent='#qkS{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}#qkS>div{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));color:#2a1d14}#qkS h4{margin:0 0 4px;font-size:18px}#qkS .sb{font-size:13px;color:#8a7768;margin:0 0 14px;line-height:1.5}#qkS label{display:block;font-weight:800;font-size:14px;margin:0 0 10px}#qkS label small,#qkS summary small{font-weight:600;color:#8a7768;font-size:12px;margin-left:4px}#qkS input,#qkS select{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1.5px solid #e6dacb;border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fffdf9}#qkS details{border:1.5px solid #e6dacb;border-radius:12px;padding:10px 12px;margin-bottom:6px}#qkS summary{font-weight:800;font-size:14px;cursor:pointer}#qkS input::placeholder{color:#c9b9a8;font-weight:500}#qkS input:focus::placeholder{color:transparent}#qkS .r{display:flex;gap:8px}#qkS .r>*{flex:1}#qkS .er{color:#c0392b;font-size:13px;font-weight:700;min-height:18px;margin:4px 0}#qkS .go{display:flex;gap:8px}#qkS .go button{flex:1;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;font-size:15px;background:#f3ebe1;color:#2a1d14;cursor:pointer}#qkS .go button.p{background:#f9c53a;flex:2}';document.head.appendChild(st)})();
+try{if(new URLSearchParams(location.search).get("qs")==="1")setTimeout(qsOpen,300)}catch(_){}
+/* 입학원서 링크를 만들고 돌아오면 '전화 상담 · 입학원서' 문자를 링크가 들어간 채로 열어요 (2026-12-30) */
+try{if(new URLSearchParams(location.search).get("apl")==="1"){const r=JSON.parse(localStorage.getItem("gjaplr")||"null");if(r&&Date.now()-r.at<3600e3){localStorage.removeItem("gjaplr");setTimeout(()=>{const ft=String(r.tel).replace(/(\d{3})(\d{4})(\d{4})/,"$1-$2-$3"),f=(typeof L!=="undefined"&&L||[]).find(x=>String(x.tel||"").replace(/\D/g,"")===r.tel);const it=f?Object.assign({},f):{n:r.n||"",tel:ft,subj:"",st:"문의",noRec:1};if(r.n)it.n=r.n;if(r.cname)it.subj=r.cname;it._apl=r.url;smOpen(it,"aplp");try{const h=document.querySelector("#gjSms h4");if(h&&!it.n)h.textContent=ft+"님께 문자"}catch(_){}},900)}}}catch(_){}
+</script>
+</body>
+</html>

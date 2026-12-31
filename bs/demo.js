@@ -86,8 +86,8 @@
       { name: '이현우(가상 강사)', type: '사업소득', tel: '010-0000-7102', meal: 0, fam: 1, total: 1350000 }
     ] },
     jbx: { ok: true, total: 264, jobs: [
-      { id: 'J-1', co: '○○베이커리(가상)', cat: '베이커리', type: '정규직', loc: '광주 서구', hours: '07:00-16:00 · 주5일', pay: '월 250만 원', need: 2, dl: ymd(14), mgr: '김점장', mtel: '010-0000-8101', mail: 'bakery@example.com', apps: 2, hires: 0, review: true, open: true, desc: '제빵 보조 · 기능사 자격증 우대' },
-      { id: 'J-2', co: '△△카페(가상)', cat: '카페', type: '아르바이트', loc: '광주 남구', hours: '주말 10:00-18:00', pay: '시급 11,000원', need: 1, dl: ymd(7), mgr: '박사장', mtel: '010-0000-8102', mail: 'cafe@example.com', apps: 1, hires: 0, review: false, open: true, desc: '바리스타 · 디저트 판매' }
+      { id: 'J-1', co: '○○베이커리(가상)', cat: '베이커리', type: '정규직', loc: '부산 부산진구', hours: '07:00-16:00 · 주5일', pay: '월 250만 원', need: 2, dl: ymd(14), mgr: '김점장', mtel: '010-0000-8101', mail: 'bakery@example.com', apps: 2, hires: 0, review: true, open: true, desc: '제빵 보조 · 기능사 자격증 우대' },
+      { id: 'J-2', co: '△△카페(가상)', cat: '카페', type: '아르바이트', loc: '부산 해운대구', hours: '주말 10:00-18:00', pay: '시급 11,000원', need: 1, dl: ymd(7), mgr: '박사장', mtel: '010-0000-8102', mail: 'cafe@example.com', apps: 1, hires: 0, review: false, open: true, desc: '바리스타 · 디저트 판매' }
     ], apps: [
       { id: 'A-1', name: '강하린(가상)', tel: '010-0000-9101', co: '○○베이커리(가상)', at: at(-1, '17:30'), crs: '취업 과정', cert: '제빵기능사', st: '원장 확인 대기', msg: '새벽 근무도 가능합니다.' },
       { id: 'A-2', name: '조은별(가상)', tel: '010-0000-9102', co: '○○베이커리(가상)', at: at(-3, '12:10'), crs: '제빵 실무', cert: '', st: '업체 전달', sentAt: at(-2, '09:00'), msg: '' },

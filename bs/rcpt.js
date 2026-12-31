@@ -24,11 +24,11 @@ window.rcDrawData=function(D){const W=1080,P=72,F='"Noto Sans KR",system-ui,sans
  fo(800,33);x.fillStyle="#2a1810";x.fillText("퍼스트바리스타제과제빵학원 부산점",P,y);y+=50;fo(400,27);x.fillStyle="#3a2e26";
  ["대표 (부산점 대표자) · 사업자등록번호 (부산점 사업자번호)","학원등록번호 (부산점 학원등록번호)","부산 부산진구 (주소 입력 예정) · 051-000-0000"].forEach(l=>{x.fillText(l,P,y);y+=46});
  if(SEAL.complete&&SEAL.naturalWidth){x.save();x.translate(W-P-95,sy+60);x.rotate(-8*Math.PI/180);x.globalAlpha=.92;x.drawImage(SEAL,-95,-95,190,190);x.restore()}
- y+=40;x.fillStyle="#2a1810";x.fillRect(0,y,W,90);x.textAlign="center";fo(400,26);x.fillStyle="#e9dfd3";x.fillText("홈페이지 https://firstgj.kr",W/2,y+56);x.textAlign="left";y+=90;
+ y+=40;x.fillStyle="#2a1810";x.fillRect(0,y,W,90);x.textAlign="center";fo(400,26);x.fillStyle="#e9dfd3";x.fillText("홈페이지 https://firstgj.kr/bs/",W/2,y+56);x.textAlign="left";y+=90;
  const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(cv,0,0);return o};
 /* 영수증 문자 내용 */
 window.rcSmsBody=function(D,toGuard,url){const nm=String(D.name||"").trim();
- return "[퍼스트바리스타제과제빵학원 부산점]\n\n"+(toGuard?nm+" 학생의\n수강 등록 영수증을 보내 드려요.":nm+"님,\n수강 등록 영수증을 보내 드려요.")+"\n\n등록해 주셔서 감사합니다.\n\n☎ 051-000-0000\nhttps://firstgj.kr\n\n환불 규정\nhttps://firstgj.kr/bs/refund.html"};
+ return "[퍼스트바리스타제과제빵학원 부산점]\n\n"+(toGuard?nm+" 학생의\n수강 등록 영수증을 보내 드려요.":nm+"님,\n수강 등록 영수증을 보내 드려요.")+"\n\n등록해 주셔서 감사합니다.\n\n☎ 051-000-0000\nhttps://firstgj.kr/bs/\n\n환불 규정\nhttps://firstgj.kr/bs/refund.html"};
 window.rcSmsHref=function(tel,body){return "sms:"+String(tel||"").replace(/\D/g,"")+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body)};
 /* 영수증 이미지 드라이브 보관 (2026-12-18): 관리자 화면을 열면 아직 이미지가 없는 영수증을 그대로 그려서 서버로 보내요.
    서버가 구글 드라이브 '영수증' 폴더(월별)에 PNG로 저장하고, 영수증발행 탭에 링크를 적어요. 지난 영수증도 같은 방식으로 채워요. */

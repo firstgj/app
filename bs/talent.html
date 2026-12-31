@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>/* 부산점 앱: 광주 앱과 같은 주소(firstgj.kr) 안에 있어서 기기 저장값을 따로 써요 */(function(){try{var P="bs:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};Object.defineProperty(window,"OneSignalDeferred",{value:{push:function(){}},writable:false,configurable:false});window.BS_BRANCH=1}catch(e){}})();</script><style>/* 광주점 실적 숫자는 부산 앱에서 숨겨요 — 부산 실적이 생기면 따로 넣어요 */.hproof,.trust{display:none!important}</style>
+<head><script>/* 부산점 앱: 광주 앱과 같은 주소(firstgj.kr) 안에 있어서 기기 저장값을 따로 써요 */(function(){try{var P="bs:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};Object.defineProperty(window,"OneSignalDeferred",{value:{push:function(){}},writable:false,configurable:false});window.BS_BRANCH=1}catch(e){}})();</script><style>.gjn{margin:12px 0 0;font-size:12.5px;font-weight:700;opacity:.9}.gjn+.hproof,.gjn+.trust{margin-top:6px!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2a1810">
@@ -74,9 +74,9 @@ function drawList(){const L=LIST.filter(x=>TAB==="all"||(TAB==="bar"?x.bar:!x.ba
 async function loadList(){try{const j=await post({a:"rspub"});LIST=(j&&j.list)||[]}catch(_){LIST=[]}drawList()}
 function offerSheet(id){const x=LIST.find(y=>y.id===id);if(!x)return;const w=document.createElement("div");w.className="sh";
  w.innerHTML=`<div><h3>면접 제안 보내기</h3><p class="s">${E(x.sex)} · ${x.age?E(x.age)+"세":""} · ${E(crsShort(x.crs))}<br>학원에서 확인한 뒤, 확정되면 수강생 연락처를 전해 드려요.</p>
- <label>업체(매장) 이름</label><input id="oCo" maxlength="60" placeholder="예: ○○베이커리 상무점">
+ <label>업체(매장) 이름</label><input id="oCo" maxlength="60" placeholder="예: ○○베이커리 서면점">
  <div class="two"><div><label>담당자</label><input id="oMg" maxlength="30" placeholder="예: 홍길동 점장"></div><div><label>연락처</label><input id="oTl" inputmode="tel" maxlength="16" placeholder="010-0000-0000"></div></div>
- <label>업종 · 지역</label><input id="oCt" maxlength="60" placeholder="예: 베이커리 카페 · 광주 서구">
+ <label>업종 · 지역</label><input id="oCt" maxlength="60" placeholder="예: 베이커리 카페 · 부산 부산진구">
  <label>근무 조건</label><textarea id="oCd" maxlength="200" placeholder="예: 주 5일 09~18시 · 월 230만 원 · 제빵 보조"></textarea>
  <p class="er" id="oEr"></p><button class="btn" id="oGo">제안 보내기</button><button class="btn g" id="oCx">닫기</button></div>`;
  document.body.appendChild(w);w.onclick=e=>{if(e.target===w||e.target.id==="oCx")w.remove()};
@@ -97,7 +97,7 @@ function osLoad(){if(OSP)return OSP;OSP=new Promise((ok,no)=>{if(!/firstgj\.kr$/
  OneSignalDeferred.push(async O=>{try{await O.init({appId:"f8799b7c-809d-498d-9120-f021606d8cc7",serviceWorkerPath:"sw.js",serviceWorkerParam:{scope:"/bs/"},notifyButton:{enable:false},autoResubscribe:true});ok(O)}catch(e){no(e)}})});return OSP}
 function alSheet(){const a=alSt()||{},w=document.createElement("div");let f=a.f||"all";w.className="sh";
  w.innerHTML=`<div><h3>🔔 새 이력 알림 받기</h3><p class="s">수강생이 이력을 올리면 이 휴대폰으로 바로 알려 드려요. (밤 10시~아침 8시에 올라온 이력은 아침에 알려 드려요)</p>
- <label>업체(매장) 이름</label><input id="aCo" maxlength="60" value="${E(a.co||"")}" placeholder="예: ○○베이커리 상무점">
+ <label>업체(매장) 이름</label><input id="aCo" maxlength="60" value="${E(a.co||"")}" placeholder="예: ○○베이커리 서면점">
  <label>연락처 <small style="font-weight:600;color:#9a8575">선택</small></label><input id="aTl" inputmode="tel" maxlength="16" value="${E(a.tel||"")}" placeholder="010-0000-0000">
  <label>받을 분야</label><div class="seg">${Object.keys(FN).map(k=>`<button type="button" data-af="${k}"${k===f?' class="on"':""}>${FN[k]}</button>`).join("")}</div>
  <p class="er" id="aEr"></p><button class="btn y" id="aGo">${a.on?"알림 설정 저장":"알림 켜기"}</button>${a.on?`<button class="btn g" id="aOff">알림 끄기</button>`:""}<button class="btn g" id="aCx">닫기</button>
@@ -114,7 +114,7 @@ function alSheet(){const a=alSt()||{},w=document.createElement("div");let f=a.f|
    let sid="";for(let i=0;i<10&&!sid;i++){sid=O.User.PushSubscription.id||"";if(!sid)await new Promise(r=>setTimeout(r,400))}
    const j=await post({a:"rssub",on:1,co,tel,f,sid});if(!j||!j.ok)throw new Error((j&&j.msg)||"save");
    localStorage.setItem("gjtal",JSON.stringify({on:1,co,tel,f,sid}));w.remove();drawList();alert("알림을 켰어요. 새 이력이 올라오면 바로 알려 드릴게요.")}
-  catch(e){const m=String(e&&e.message||e);er.textContent=m==="deny"?"알림이 차단돼 있어요. 휴대폰 설정 → 브라우저(또는 앱) → 알림에서 허용해 주세요.":m==="host"?"firstgj.kr 홈페이지에서 열어 주세요.":m==="no"?"'알림 허용'을 눌러야 받을 수 있어요.":(/[가-힣]/.test(m)?m:"알림을 켜지 못했어요. 잠시 후 다시 눌러 주세요.");b.disabled=false;b.textContent="다시 시도"}};
+  catch(e){const m=String(e&&e.message||e);er.textContent=m==="deny"?"알림이 차단돼 있어요. 휴대폰 설정 → 브라우저(또는 앱) → 알림에서 허용해 주세요.":m==="host"?"firstgj.kr/bs 홈페이지에서 열어 주세요.":m==="no"?"'알림 허용'을 눌러야 받을 수 있어요.":(/[가-힣]/.test(m)?m:"알림을 켜지 못했어요. 잠시 후 다시 눌러 주세요.");b.disabled=false;b.textContent="다시 시도"}};
  const off=w.querySelector("#aOff");if(off)off.onclick=async()=>{off.disabled=true;try{const O=await osLoad();await O.User.addTags({talent:"0"})}catch(_){}
   try{await post({a:"rssub",on:0,sid:a.sid||""})}catch(_){}localStorage.setItem("gjtal",JSON.stringify(Object.assign({},a,{on:0})));w.remove();drawList()}}
 
@@ -135,8 +135,8 @@ function smsU(tel,body){return "sms:"+String(tel).replace(/\D/g,"")+"?body="+enc
 function drawAdm(){const L=AD.list.filter(x=>AT==="all"||(AT==="wait"?x.st==="확인 대기":x.st===(AT==="ok"?"확정":"거절")));
  APP.innerHTML=`<a class="back" href="./">‹ 홈</a><h2 style="margin:2px 0 4px;font-size:20px">🤝 면접 제안 확인</h2><p class="cnt">공개 중인 이력 ${AD.nrs}명 · <a href="talent.html" style="color:#7a6555">업체 화면 보기</a></p>
  <div class="tabs">${[["wait","확인 대기 "+AD.wait],["ok","확정"],["no","거절"],["all","전체"]].map(([k,t])=>`<button data-at="${k}"${AT===k?' class="on"':""}>${t}</button>`).join("")}</div>`+
- (L.length?L.map(x=>{const stuMsg=`퍼스트바리스타제과제빵학원 / 김종윤 원장입니다.\n\n${x.n}님께 면접 제안이 왔어요.\n· 업체: ${x.co}\n· 담당자: ${x.mgr} ${x.mtel}\n· 업종·지역: ${x.cat}\n· 근무 조건: ${x.cond}\n\n업체에서 곧 연락드릴 거예요. 궁금한 점은 편하게 물어봐 주세요.\nhttps://firstgj.kr/bs/`,
-  coMsg=`퍼스트바리스타제과제빵학원 / 김종윤 원장입니다.\n\n보내 주신 면접 제안이 확정됐어요.\n아래 주소에서 수강생 정보를 확인하고 연락해 주세요.\nhttps://firstgj.kr/bs/talent.html?o=${x.code}\n\n좋은 인연이 되길 바랍니다.\nhttps://firstgj.kr/bs/`;
+ (L.length?L.map(x=>{const stuMsg=`퍼스트바리스타제과제빵학원 부산점입니다.\n\n${x.n}님께 면접 제안이 왔어요.\n· 업체: ${x.co}\n· 담당자: ${x.mgr} ${x.mtel}\n· 업종·지역: ${x.cat}\n· 근무 조건: ${x.cond}\n\n업체에서 곧 연락드릴 거예요. 궁금한 점은 편하게 물어봐 주세요.\nhttps://firstgj.kr/bs/`,
+  coMsg=`퍼스트바리스타제과제빵학원 부산점입니다.\n\n보내 주신 면접 제안이 확정됐어요.\n아래 주소에서 수강생 정보를 확인하고 연락해 주세요.\nhttps://firstgj.kr/bs/talent.html?o=${x.code}\n\n좋은 인연이 되길 바랍니다.\nhttps://firstgj.kr/bs/`;
   return `<div class="it"><div class="hd"><b>${E(x.co)} → ${E(x.n)}</b><span class="pill ${x.st==="확정"?"":x.st==="거절"?"n":"w"}">${E(x.st)}</span></div><div class="meta">${E(x.at)} · ${E(x.sex)} ${x.age?E(x.age)+"세":""} · ${E(crsShort(x.crs))}</div>
   <div class="box" style="background:#fffdf9;border-color:#efe4d6"><div class="row"><span>담당자</span><b>${E(x.mgr)} · <a href="tel:${E(String(x.mtel).replace(/\D/g,""))}">${E(x.mtel)}</a></b></div><div class="row"><span>업종·지역</span><b>${E(x.cat)}</b></div><div class="row" style="border:0"><span>근무 조건</span><b>${E(x.cond)}</b></div></div>
   ${x.st==="확인 대기"?`<div class="two"><button class="btn" data-act="ok" data-id="${E(x.id)}">확정</button><button class="btn g" data-act="no" data-id="${E(x.id)}">거절</button></div>`:""}

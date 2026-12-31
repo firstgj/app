@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>/* 부산점 앱: 광주 앱과 같은 주소(firstgj.kr) 안에 있어서 기기 저장값을 따로 써요 */(function(){try{var P="bs:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};Object.defineProperty(window,"OneSignalDeferred",{value:{push:function(){}},writable:false,configurable:false});window.BS_BRANCH=1}catch(e){}})();</script><style>/* 광주점 실적 숫자는 부산 앱에서 숨겨요 — 부산 실적이 생기면 따로 넣어요 */.hproof,.trust{display:none!important}</style>
+<head><script>/* 부산점 앱: 광주 앱과 같은 주소(firstgj.kr) 안에 있어서 기기 저장값을 따로 써요 */(function(){try{var P="bs:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};Object.defineProperty(window,"OneSignalDeferred",{value:{push:function(){}},writable:false,configurable:false});window.BS_BRANCH=1}catch(e){}})();</script><style>.gjn{margin:12px 0 0;font-size:12.5px;font-weight:700;opacity:.9}.gjn+.hproof,.gjn+.trust{margin-top:6px!important}</style>
 <meta charset="utf-8">
 <script src="demo.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -67,7 +67,7 @@ textarea{min-height:70px;resize:vertical}
 <a class="back" href="./#student">‹ 홈으로</a>
 <h1>💼 구인·지원 관리</h1>
 <p class="sub">구인 의뢰를 받으면 여기서 의뢰서를 올려요. 취업 과정 수강생에게 공고가 보이고, 지원이 들어오면 확인 후 업체에 전달해요. 업체가 메일의 결과 버튼을 누르면 결과가 자동으로 기록돼요.</p>
-<div class="stat"><div><small>누적 취업</small><b id="sTot">-</b></div><div><small>모집 중 공고</small><b id="sOpen">-</b></div><div><small>확인할 지원</small><b id="sWait">-</b></div></div>
+<div class="stat"><div><small>광주점 누적 취업</small><b id="sTot">-</b></div><div><small>모집 중 공고</small><b id="sOpen">-</b></div><div><small>확인할 지원</small><b id="sWait">-</b></div></div>
 <p class="note" id="mailNote">업체에 전달하면 담당자 메일로 지원자 정보와 결과 버튼이 가요. 업체가 버튼을 누르면 결과가 자동으로 기록되고 학생과 원장님께 알림이 가요.</p>
 <div class="tabs" id="tabs">
 <button data-f="apps" class="on">지원현황</button>
@@ -78,7 +78,7 @@ textarea{min-height:70px;resize:vertical}
 <form class="newbox" id="nb">
 <b style="font-size:16px">구인의뢰서 작성</b>
 <p class="sub" style="margin:4px 0 0"><span class="req">*</span> 표시는 꼭 채워 주세요. 담당자 정보는 학생에게 보이지 않아요.</p>
-<div class="row2"><div><label>업체명 <span class="req">*</span></label><input type="text" name="co" required></div><div><label>근무지 <span class="req">*</span></label><input type="text" name="loc" placeholder="광주 서구 치평동" required></div></div>
+<div class="row2"><div><label>업체명 <span class="req">*</span></label><input type="text" name="co" required></div><div><label>근무지 <span class="req">*</span></label><input type="text" name="loc" placeholder="부산 부산진구 부전동" required></div></div>
 <label>직종 <span class="req">*</span></label><div class="chips" data-name="cat"><button type="button" class="on">제과제빵</button><button type="button">바리스타</button><button type="button">디저트</button><button type="button">카페 홀</button><button type="button">기타</button></div>
 <label>근무 형태</label><div class="chips" data-name="type"><button type="button" class="on">정직원</button><button type="button">아르바이트</button><button type="button">계약직</button><button type="button">파트타임</button></div>
 <div class="row2"><div><label>근무 시간 <span class="req">*</span></label><input type="text" name="hours" placeholder="주5일 07~16시" required></div><div><label>급여 <span class="req">*</span></label><input type="text" name="pay" placeholder="월 230만원 / 시급 1만1천원" required></div></div>

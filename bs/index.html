@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>/* 부산점 앱: 광주 앱과 같은 주소(firstgj.kr) 안에 있어서 기기 저장값을 따로 써요 */(function(){try{var P="bs:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};Object.defineProperty(window,"OneSignalDeferred",{value:{push:function(){}},writable:false,configurable:false});window.BS_BRANCH=1}catch(e){}})();</script><style>/* 광주점 실적 숫자는 부산 앱에서 숨겨요 — 부산 실적이 생기면 따로 넣어요 */.hproof,.trust{display:none!important}</style>
+<head><script>/* 부산점 앱: 광주 앱과 같은 주소(firstgj.kr) 안에 있어서 기기 저장값을 따로 써요 */(function(){try{var P="bs:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};Object.defineProperty(window,"OneSignalDeferred",{value:{push:function(){}},writable:false,configurable:false});window.BS_BRANCH=1}catch(e){}})();</script><style>.gjn{margin:12px 0 0;font-size:12.5px;font-weight:700;opacity:.9}.gjn+.hproof,.gjn+.trust{margin-top:6px!important}</style>
 <script src="rt.js"></script>
 <script>/* 2026-12-18: 문자 속 개강 일정 링크(#schedule) → 공지사항의 [모집] 공지를 바로 펼쳐요 */try{if(location.hash==="#schedule"){window.__ntRec=1;history.replaceState(null,"",location.pathname+location.search+"#notice")}}catch(_){}
 /* 후기 바로가기 링크 firstgj.kr/?rv (2026-12-23 원장님): 수강생 로그인 → 후기 작성 창 자동 열기 */try{if(new URLSearchParams(location.search).has("rv")){window.__rv=1;history.replaceState(null,"",location.pathname+"#student")}}catch(_){}/* 2026-12-18: 문자 속 #purpose 링크 → 바리스타·제과제빵 고르기 없이 목적별 과정 고르기로 바로 */try{const cv=new URLSearchParams(location.search).get("cv");if(cv){window.__cv=cv;window.__crs=cv+"|"+(new URLSearchParams(location.search).get("c")||"");window.__cvm=1;document.documentElement.classList.add("cvm");history.pushState=function(){};document.write("<style>html.cvm body>*:not(#gmSh){display:none!important}html.cvm,html.cvm body{background:#2a1810}</style>")}}catch(_){}
@@ -793,7 +793,7 @@ body.hfix-on .app{padding-bottom:calc(144px + env(safe-area-inset-bottom))!impor
       <p class="eye">목적별 맞춤 안내</p>
       <h1>배우는 목적이 다르면,<br>가는 길도 달라야 합니다</h1>
       <p class="lead">취미부터 창업까지 제과제빵·바리스타 전문학원</p>
-      <div class="hproof"><div><b>82곳</b><small>퍼스트 출발 카페</small></div><div><b>264명</b><small>누적 취업</small></div><div><b>100명+</b><small>대학 합격</small></div></div>
+      <p class="gjn">퍼스트 광주점 실적</p><div class="hproof"><div><b>82곳</b><small>퍼스트 출발 카페</small></div><div><b>264명</b><small>누적 취업</small></div><div><b>100명+</b><small>대학 합격</small></div></div>
     </div>
       </div>
 
@@ -882,7 +882,7 @@ body.hfix-on .app{padding-bottom:calc(144px + env(safe-area-inset-bottom))!impor
 <footer class="copy"><div class="ainfo"><b class="an">퍼스트바리스타제과제빵학원 부산점</b>
 <p>대표 (부산점 대표자)<span class="sep">|</span>사업자 (부산점 사업자번호)<span class="sep">|</span>학원등록 (부산점 학원등록번호)</p>
 <p>부산 부산진구 (주소 입력 예정)<span class="sep">|</span>매일 09~22시</p>
-<p><a href="tel:0510000000">☎ 051-000-0000</a><span class="sep">|</span><a href="mailto:jykimcoach@kakao.com">jykimcoach@kakao.com</a><span class="sep">|</span><a href="https://m.blog.naver.com/jykimcoach/224508352203" target="_blank" rel="noopener">교습비 게시</a></p></div>
+<p><a href="tel:0510000000">☎ 051-000-0000</a><span class="sep">|</span><a href="mailto:jykimcoach@kakao.com">jykimcoach@kakao.com</a></p></div>
 <p class="cr">© 2026 퍼스트바리스타제과제빵학원 부산점 · 무단 복제·배포 금지</p></footer><style id="ftslim">/* 학원 정보 줄 수 줄이기 (2026-12-24 원장님) */footer.copy .ainfo p,footer.copy .cr{font-size:11px!important;line-height:1.6!important;margin:0!important;white-space:nowrap;letter-spacing:-.2px}footer.copy .ainfo .an{font-size:13px!important;display:block;margin-bottom:3px}footer.copy .sep{margin:0 4px!important}footer.copy .cr{margin-top:8px!important}</style>
 <div class="sheet" id="absSheet"><div class="bx"><h4>결석 알리기</h4><p id="absInfo"></p>
 <label for="absDate">결석하는 날</label><input type="date" id="absDate"><p style="margin:6px 2px 0;font-size:12.5px;color:#a8441d;font-weight:600">⏰ 당일 결석은 수업 시작 전까지 알려 주셔야 보강을 받을 수 있어요.</p>
@@ -1079,10 +1079,10 @@ function extraPublic(k){
  if(k==="job")return jobsHTML();
  return "";
 }
-function jobsHTML(){const a=XA.job||"#c45a2a",sr=q=>"https://www.saramin.co.kr/zf_user/search/recruit?searchword="+encodeURIComponent(q)+"&loc_mcd=103000%2C112000";
+function jobsHTML(){const a=XA.job||"#c45a2a",sr=q=>"https://www.saramin.co.kr/zf_user/search/recruit?searchword="+encodeURIComponent(q)+"&loc_mcd=106000%2C110000%2C107000";
  setTimeout(jobsLoad,0);
- return `<div class="card" id="jobBox">${xh(a,"doc","광주 바리스타 · 제과제빵 채용")}<div id="jobList"></div>
- <p class="note" style="margin:0 0 10px">사람인에서 광주·전남 지역 공고만 바로 볼 수 있어요.</p>
+ return `<div class="card" id="jobBox">${xh(a,"doc","부산 바리스타 · 제과제빵 채용")}<div id="jobList"></div>
+ <p class="note" style="margin:0 0 10px">사람인에서 부산·경남·울산 지역 공고만 바로 볼 수 있어요.</p>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn" href="${sr("제과제빵")}" target="_blank" rel="noopener" style="margin:0">제과제빵 채용 ›</a><a class="btn ghost" href="${sr("바리스타")}" target="_blank" rel="noopener" style="margin:0">바리스타 채용 ›</a></div></div>`}
 let JOBS_AT="";
 function jobsDraw(items){const el=document.getElementById("jobList");if(!el)return;if(!items||!items.length){el.innerHTML="";return}
@@ -1092,7 +1092,7 @@ function jobsLoad(){let c=null;try{c=JSON.parse(localStorage.getItem("gjjobs")||
  if(c&&Date.now()-(c.t||0)<36e5)return;
  fetch("https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec?a=jobs",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d||!d.ok||!d.items)return;const o={t:Date.now(),at:d.at||"",items:d.items};try{localStorage.setItem("gjjobs",JSON.stringify(o))}catch(_){}JOBS_AT=o.at;jobsDraw(o.items)}).catch(()=>{})}
 /* --- 창업 성과 롤링 (시트 '수강성과' 탭, 지역·업종만) --- */
-const RES0=["광주 북구","광주 북구","광주 남구","광주 남구","광주 광산구","광주 광산구","전남 장성","전남 담양","전남 담양","전남 화순","전남 곡성","전남 무안","전남 함평","전남 목포","전북 정읍","전북 정읍","전북 정읍","전북 남원","전북 고창"].map(l=>({k:"창업",loc:l,biz:"카페"}));
+const RES0=[];
 const RES_TOTAL=82;/* 전체 창업 매장 수 (목록이 이보다 많아지면 목록 수로 표시) */
 let RES=RES0,RES_I=0,RES_T=0;
 let RES_S=null;
@@ -1100,7 +1100,7 @@ function resItems(){if(RES_S)return RES_S;const a=RES.filter(x=>/창업/.test(x.
  for(let t=0;t<30;t++){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((x,i)=>x.loc!==a[(i+1)%a.length].loc))break}
  return RES_S=a}
 function resHTML(){setTimeout(resLoad,0);const n=Math.max(RES_TOTAL,resItems().length);
- return `<div class="card resc"><small>카페 창업을 축하드립니다</small><b class="rest">퍼스트에서 출발한 카페 매장 <em id="resN">${n}</em>곳</b><div class="resw"><span id="resR">${resTxt(resItems()[0])}</span></div></div>`}
+ return `<div class="card resc"><small>카페 창업을 축하드립니다</small><b class="rest">퍼스트 광주점에서 출발한 카페 매장 <em id="resN">${n}</em>곳</b></div>`}
 function resTxt(x){return x?`🎉 ${xesc(x.loc)} · ${xesc(x.biz||"카페")} 창업`:""}
 function resRoll(){clearInterval(RES_T);RES_T=setInterval(()=>{const el=document.getElementById("resR");if(!el){clearInterval(RES_T);return}const a=resItems();if(!a.length)return;RES_I=(RES_I+1)%a.length;el.classList.add("out");setTimeout(()=>{el.textContent="";el.innerHTML=resTxt(a[RES_I]);el.classList.remove("out");el.classList.add("in");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("in")))},350)},2600)}
 function resSet(items){if(items&&items.length){RES=items;RES_S=null;RES_I=0}const n=document.getElementById("resN");if(n)n.textContent=Math.max(RES_TOTAL,resItems().length)}
@@ -1115,7 +1115,7 @@ function jresSet(items,n){JRES=(items||[]).filter(x=>/취업/.test(x.k||""));if(
 function jresRoll(){clearInterval(JRES_T);JRES_T=setInterval(()=>{const el=document.getElementById("jresR");if(!el){clearInterval(JRES_T);JRES_T=0;return}if(JRES.length<2)return;JRES_I=(JRES_I+1)%JRES.length;el.classList.add("out");setTimeout(()=>{el.innerHTML=jresTxt(JRES[JRES_I]);el.classList.remove("out");el.classList.add("in");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("in")))},350)},2600)}
 function jobResHTML(){let c=null;try{c=JSON.parse(localStorage.getItem("gjres")||"null")}catch(_){}if(c&&c.items)jresSet(c.items,c.jt);
  setTimeout(()=>{jresRoll();if(!c||Date.now()-(c.t||0)>=36e5)resLoad()},0);
- return `<div class="card resc"><small>취업을 축하드립니다</small><b class="rest">퍼스트 수료생 누적 취업 <em id="jresN">${JRES_N}</em>명</b><div class="resw"><span id="jresR">${jresTxt(JRES[0])}</span></div></div>`}
+ return `<div class="card resc"><small>취업을 축하드립니다</small><b class="rest">퍼스트 광주점 누적 취업 <em id="jresN">${JRES_N}</em>명</b><div class="resw"><span id="jresR">${jresTxt(JRES[0])}</span></div></div>`}
 /* --- 내 취업: 구인 공고 · 지원 (취업 과정 수강생만, 2026-12-08) --- */
 let JOBL=[];const JAPI="https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec";function jbP(){try{return localStorage.getItem("gjp")||""}catch(_){return ""}}
 function jbToast(m){if(typeof toast==="function")toast(m)}
@@ -1202,7 +1202,7 @@ function startupCards(ad){const a=XA.startup,s=xv("steps",[]),cc=xv("cost",null)
   <p class="note">메뉴마다 숫자를 바꿔 보세요. 마지막에 넣은 숫자가 이 폰에 저장돼요.</p></div>
  <div class="card" style="--acc:${a}">${xh(a,"doc","카페 사장님 세무 가이드")}<p style="margin:0 0 14px;font-size:15px">사업자 유형, 1년 세금 달력, 창업 감면, 직원 4대보험 지원까지 꼭 알아야 할 세금을 모았고, 한 달 매출·비용만 넣으면 세금 내는 달마다 얼마쯤 나올지 계산기로 바로 볼 수 있어요.</p><a class="btn" href="tax.html" style="background:#2a1810;color:#fff">세무 가이드·세금 계산 ›</a></div>
  <div class="card" style="--acc:${a}">${xh(a,"chat","장비 · 원두 업체 연결")}<p style="margin:0 0 14px;font-size:15px">필요한 장비와 원두를 알려 주시면 원장님이 학원 거래처를 연결해 드려요.</p><a class="btn" href="https://open.kakao.com/o/s1q7R1Yi" style="background:#2a1810;color:#fff">카톡으로 문의하기</a></div>
- <div class="card" style="--acc:${a}">${xh(a,"star","먼저 창업한 선배들")}<div class="trust" style="margin-top:0"><div><b>82곳</b><small>창업 매장</small></div><div><b>12평</b><small>소형 카페부터</small></div><div><b>500평</b><small>대형 매장까지</small></div></div><p style="margin:14px 0 0;font-size:15px">테이크아웃 카페부터 대형 베이커리 카페까지, 규모에 맞는 메뉴와 운영을 함께 준비했어요.</p></div>
+ <div class="card" style="--acc:${a}">${xh(a,"star","먼저 창업한 선배들")}<p class="gjn" style="margin-top:0">퍼스트 광주점 실적</p><div class="trust" style="margin-top:0"><div><b>82곳</b><small>창업 매장</small></div><div><b>12평</b><small>소형 카페부터</small></div><div><b>500평</b><small>대형 매장까지</small></div></div><p style="margin:14px 0 0;font-size:15px">테이크아웃 카페부터 대형 베이커리 카페까지, 규모에 맞는 메뉴와 운영을 함께 준비했어요.</p></div>
  <div class="card" style="--acc:${a}">${xh(a,"star","수강생을 위한 내 카페 관리 앱 제작")}<p style="margin:0 0 12px;font-size:15px">카페창업 과정 수강생이 창업하면, 우리 매장 이름으로 바로 쓸 수 있는 <b>단골·예약·직원 관리 앱</b>을 <b>수강생 혜택가</b>로 만들어 드려요.</p><div class="cfa">${[["단골","스탬프·쿠폰·문자"],["예약","선입금으로 노쇼 방지"],["직원","출퇴근·근무표·계약서"],["사장님","발주·원가·매출"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("")}</div>${(ad||cafeAdm())?`<button type="button" class="btn" style="background:#f6c945;color:#2a1810;margin-top:14px" onclick="cafeOpen()">샘플 앱 직접 눌러 보기 ›</button>`:``}</div>`;
 }
 function cafeAdm(){try{return !admExpired()}catch(_){return false}}
@@ -1262,7 +1262,7 @@ ipsi:{name:"입시",line:"제과제빵 학과 진학",
  course:"입시 전문 과정",facts:[["기간","12개월+"],["수업","주 2회"],["반","월화·목금·토일"]],
  learn:[["제과·제빵기능사","국가자격증 취득"],["베이킹 디플로마 과정","구움과자 · 타르트 · 마카롱 · 블랑제 · 케이크"],["대회 준비","작품 구성과 실전 연습"],["진로·면접 코칭","학과 선택부터 면접 답변까지"]],
  who:"제과제빵 진로를 꿈꾸는 학생",result:"제과제빵 자격증 7개 + 바리스타 자격증, 대학에서 통하는 제과제빵 실력 향상,<br>진로·면접 코칭",
- point:"<span style=\"display:flex;gap:6px;margin-bottom:12px\"><span style=\"flex:1;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 2px\"><b style=\"display:block;font-size:1.3em;color:#f9c53a\">100명+</b><span style=\"font-size:.72em;opacity:.85\">누적 대학 합격</span></span><span style=\"flex:1;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 2px\"><b style=\"display:block;font-size:1.3em;color:#f9c53a\">20명+</b><span style=\"font-size:.72em;opacity:.85\">27학년도 대비</span></span><span style=\"flex:1;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 2px\"><b style=\"display:block;font-size:1.3em;color:#f9c53a\">95%</b><span style=\"font-size:.72em;opacity:.85\">1~3지망 합격률</span></span></span><span style=\"white-space:nowrap;font-size:min(1em,calc((100vw - 72px) / 19))\">갈 수 있는 대학이 아니라 <b style=\"color:#f9c53a\">가고 싶은 대학</b>으로,</span><br>학생마다 목표 대학에 맞춘 준비를<br>함께 설계합니다.",
+ point:"<span style=\"display:block;font-size:.8em;opacity:.9;margin-bottom:6px\">퍼스트 광주점 실적</span><span style=\"display:flex;gap:6px;margin-bottom:12px\"><span style=\"flex:1;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 2px\"><b style=\"display:block;font-size:1.3em;color:#f9c53a\">100명+</b><span style=\"font-size:.72em;opacity:.85\">누적 대학 합격</span></span><span style=\"flex:1;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 2px\"><b style=\"display:block;font-size:1.3em;color:#f9c53a\">20명+</b><span style=\"font-size:.72em;opacity:.85\">27학년도 대비</span></span><span style=\"flex:1;text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 2px\"><b style=\"display:block;font-size:1.3em;color:#f9c53a\">95%</b><span style=\"font-size:.72em;opacity:.85\">1~3지망 합격률</span></span></span><span style=\"white-space:nowrap;font-size:min(1em,calc((100vw - 72px) / 19))\">갈 수 있는 대학이 아니라 <b style=\"color:#f9c53a\">가고 싶은 대학</b>으로,</span><br>학생마다 목표 대학에 맞춘 준비를<br>함께 설계합니다.",
  field:{t:"제과제빵 입시, 이렇게 준비해요",chips:["호텔제과제빵과","제과제빵학과","호텔조리·외식조리 계열","4년제 · 전문대"],
   steps:["<b>전형 구조</b><br><small style=\"color:var(--sub);font-size:13.5px\">학생부교과(내신 중심), 학생부종합(학생부 서류 + 면접), 면접 중심 전형으로 나뉘어요. 실기 시험은 없어요</small>","<b>대학이 보는 것</b><br><small style=\"color:var(--sub);font-size:13.5px\">전공 적합성(자격증·대회·실습 기록), 진로 동기와 준비 과정, 성실성(출결·내신 흐름)을 봐요</small>","<b>입시 일정</b><br><small style=\"color:var(--sub);font-size:13.5px\">고3 9월 수시 원서 접수 → 10~11월 면접 → 12월 합격 발표. 전문대는 11월 수시 2차와 1월 정시도 있어요</small>"],
   extra:["실기 시험이 없어서, 서류와 면접에서 보여 줄 준비 기록이 합격을 가르는 차이예요","대학마다 내신 반영 비율과 면접 비중이 달라 목표 대학 모집요강부터 확인해요"]},locked:true},
@@ -1569,7 +1569,7 @@ async function exCheerSave(i,btn){const it=EXAL[i];if(!it)return;const m=(docume
 document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-exadm]")){e.preventDefault();exAdm();return}const c=t.closest("#fiW [data-excs]");if(c)exCheerSave(+c.dataset.excs,c)},true);
 /* 1시간 미리 보기 신청 목록 (관리자 · 2026-12-06) */
 let PVL=[];const PV_VW={"내신":"내신 성적 관리","입시":"합격까지 필요한 관리","카페창업":"창업 준비부터 운영까지 체계적인 관리"};
-function pvSms(it){const msg="[퍼스트바리스타제과제빵학원 부산점]\n\n"+it.n+"님, 홈페이지 미리 보기를 신청해 주셔서 감사해요 😊\n\n방금 보신 화면처럼 퍼스트 수강생은 "+(PV_VW[it.v]||"맞춤 관리")+"를 받아요.\n상담 때 수강료와 받으실 수 있는 혜택을 자세히 안내해 드릴게요.\n\n편한 시간을 답장으로 알려 주시면 연락드릴게요.\nhttps://firstgj.kr\n☎ 051-000-0000";const tel=String(it.tel).replace(/\D/g,"");return "sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)}
+function pvSms(it){const msg="[퍼스트바리스타제과제빵학원 부산점]\n\n"+it.n+"님, 홈페이지 미리 보기를 신청해 주셔서 감사해요 😊\n\n방금 보신 화면처럼 퍼스트 수강생은 "+(PV_VW[it.v]||"맞춤 관리")+"를 받아요.\n상담 때 수강료와 받으실 수 있는 혜택을 자세히 안내해 드릴게요.\n\n편한 시간을 답장으로 알려 주시면 연락드릴게요.\nhttps://firstgj.kr/bs/\n☎ 051-000-0000";const tel=String(it.tel).replace(/\D/g,"");return "sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)}
 function pvCount(){const t=LS("gjat"),el=document.getElementById("pvn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"pvq",k:t})}).then(r=>r.json()).then(j=>{if(j.list)el.textContent=j.list.length+"명"}).catch(()=>{})}
 async function pvList(){if(admExpired()){toast("관리자 모드로 들어가면 볼 수 있어요.");return}const w=fiW();w.innerHTML=`<div class="fit"><b>👀 1시간 미리 보기 신청</b><button type="button" data-pvx="1">✕</button></div><div class="fib"><p class="fip">불러오는 중이에요…</p></div>`;w.classList.add("on");
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"pvq",k:LS("gjat")})}).then(r=>r.json());if(j.auth===false){admClear();w.querySelector(".fib").innerHTML=`<p class="fip">관리자 확인이 풀렸어요. 다시 들어가 주세요.</p>`;return}PVL=j.list||[]}catch(_){w.querySelector(".fib").innerHTML=`<p class="fip">인터넷 연결을 확인해 주세요.</p>`;return}
@@ -1590,7 +1590,7 @@ function csCount(){const t=LS("gjat");if(!t)return;const P=f=>fetch(API,{method:
   const tr=document.getElementById("trn");if(!tr||!R.some(j=>j&&j.list))return;const ks2=new Set();R.forEach(j=>(j&&j.list||[]).forEach(it=>{if(!it||!it.trial)return;const d=String(it.trial.d||it.d||"").slice(0,10);if(/\d{4}-\d{2}-\d{2}/.test(d))ks2.add(String(it.tel||"").replace(/\D/g,"")+d)}));tr.textContent="새 체험 "+nwSet("tr",[...ks2])+"명"})}
 /* 온라인 상담·수강료 조회 신청 목록 (관리자 · 2026-12-15) — 오늘 할 일 맨 위 줄에서 미리 보기 대신 */
 let AKL=[],AKPUSH=false;
-function akSms(it){const fee=it.ty==="수강료 조회",msg="[퍼스트바리스타제과제빵학원 부산점]\n\n"+it.n+"님, "+(fee?"수강료 조회":"온라인 상담")+" 신청을 남겨주셔서 감사해요"+"\n"+(it.items&&it.items.length?"\n선택 과목: "+it.items.join(", ")+"\n":"")+(fee?"\n선택하신 과목의 수강료와 받으실 수 있는 혜택을 자세히 안내해 드릴게요.":"\n궁금하신 내용을 자세히 안내해 드릴게요.")+"\n\n▶ 3분만 보세요\nhttps://firstgj.kr/bs/choose.html\n\n▶ 학원 홈페이지\nhttps://firstgj.kr\n\n☎ 051-000-0000";const tel=String(it.tel).replace(/\D/g,"");return "sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)}
+function akSms(it){const fee=it.ty==="수강료 조회",msg="[퍼스트바리스타제과제빵학원 부산점]\n\n"+it.n+"님, "+(fee?"수강료 조회":"온라인 상담")+" 신청을 남겨주셔서 감사해요"+"\n"+(it.items&&it.items.length?"\n선택 과목: "+it.items.join(", ")+"\n":"")+(fee?"\n선택하신 과목의 수강료와 받으실 수 있는 혜택을 자세히 안내해 드릴게요.":"\n궁금하신 내용을 자세히 안내해 드릴게요.")+"\n\n▶ 3분만 보세요\nhttps://firstgj.kr/bs/choose.html\n\n▶ 학원 홈페이지\nhttps://firstgj.kr/bs/\n\n☎ 051-000-0000";const tel=String(it.tel).replace(/\D/g,"");return "sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)}
 function akCount(){const t=LS("gjat"),el=document.getElementById("akn");if(!t||!el)return;fetch(API,{method:"POST",body:JSON.stringify({a:"akq",k:t})}).then(r=>r.json()).then(j=>{if(j.list)el.textContent=j.list.length+"명";/* 확인 안 한 방문 상담 신청서 (2026-12-24) */const v=document.getElementById("vsn");if(v&&j&&j.ok)v.textContent=(j.vs||0)?j.vs+"건":"0건"}).catch(()=>{})}
 async function akList(){if(admExpired()){toast("관리자 모드로 들어가면 볼 수 있어요.");return}const w=fiW();if(location.hash!=="#akl")try{history.pushState(null,"",location.pathname+location.search+"#akl");AKPUSH=true}catch(_){}w.dataset.ak="1";w.innerHTML=`<div class="fit"><b>💬 온라인 상담·수강료 조회</b><button type="button" data-akx="1">✕</button></div><div class="fib"><p class="fip">불러오는 중이에요…</p></div>`;w.classList.add("on");
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"akq",k:LS("gjat")})}).then(r=>r.json());if(j.auth===false){admClear();w.querySelector(".fib").innerHTML=`<p class="fip">관리자 확인이 풀렸어요. 다시 들어가 주세요.</p>`;return}AKL=j.list||[]}catch(_){w.querySelector(".fib").innerHTML=`<p class="fip">인터넷 연결을 확인해 주세요.</p>`;return}
@@ -1618,7 +1618,7 @@ function rgRcpt(){const c=rgCalc(),W=1080,P=72,F='"Noto Sans KR",system-ui,sans-
  fo(600,28);x.fillStyle="#6b5d52";x.fillText((RG.pay==="card"?"카드":"이체")+" 결제",W-P-40,by+56);x.textAlign="left";y+=bh+60;
  fo(400,26);x.fillStyle="#8a7a6c";wrap("이 확인서는 수강 등록과 결제 금액을 확인하는 용도예요. 수업 배정이 끝나면 홈페이지에서 일정을 확인할 수 있어요.",W-2*P).forEach(l=>{x.fillText(l,P,y);y+=40});y+=24;
  x.fillStyle="#2a1810";x.fillRect(0,y,W,230);let fy=y+66;fo(800,30);x.fillStyle="#f9c53a";x.fillText("퍼스트바리스타제과제빵학원 부산점",P,fy);fy+=48;fo(400,25);x.fillStyle="#e9dfd3";
- ["대표 (부산점 대표자) · 사업자등록번호 (부산점 사업자번호)","부산 부산진구 (주소 입력 예정) · ☎ 051-000-0000","홈페이지 https://firstgj.kr"].forEach(l=>{x.fillText(l,P,fy);fy+=40});y+=230;
+ ["대표 (부산점 대표자) · 사업자등록번호 (부산점 사업자번호)","부산 부산진구 (주소 입력 예정) · ☎ 051-000-0000","홈페이지 https://firstgj.kr/bs/"].forEach(l=>{x.fillText(l,P,fy);fy+=40});y+=230;
  const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(cv,0,0);return o}
 /* ===== 등록 영수증 (2026-12-13): 입학원서 정보로 영수증 이미지를 만들어 바로 보내기 · 직인 seal.png ===== */
 const RG_SEAL=new Image();RG_SEAL.src="seal.png";
@@ -1646,7 +1646,7 @@ function rgReceipt(){const c=rgCalc(),W=1080,P=72,F='"Noto Sans KR",system-ui,sa
  fo(800,33);x.fillStyle="#2a1810";x.fillText("퍼스트바리스타제과제빵학원 부산점",P,y);y+=50;fo(400,27);x.fillStyle="#3a2e26";
  ["대표 (부산점 대표자) · 사업자등록번호 (부산점 사업자번호)","학원등록번호 (부산점 학원등록번호)","부산 부산진구 (주소 입력 예정) · 051-000-0000"].forEach(l=>{x.fillText(l,P,y);y+=46});
  if(RG_SEAL.complete&&RG_SEAL.naturalWidth){x.save();x.translate(W-P-95,sy+60);x.rotate(-8*Math.PI/180);x.globalAlpha=.92;x.drawImage(RG_SEAL,-95,-95,190,190);x.restore()}
- y+=40;x.fillStyle="#2a1810";x.fillRect(0,y,W,90);x.textAlign="center";fo(400,26);x.fillStyle="#e9dfd3";x.fillText("홈페이지 https://firstgj.kr",W/2,y+56);x.textAlign="left";y+=90;
+ y+=40;x.fillStyle="#2a1810";x.fillRect(0,y,W,90);x.textAlign="center";fo(400,26);x.fillStyle="#e9dfd3";x.fillText("홈페이지 https://firstgj.kr/bs/",W/2,y+56);x.textAlign="left";y+=90;
  const o=document.createElement("canvas");o.width=W;o.height=y;o.getContext("2d").drawImage(cv,0,0);return o}
 /* 영수증 보내는 방법 고르기 (2026-12-13): 본인 연락처 문자 · 학부모 연락처 문자 · 이미지 */
 /* 도착한 입학원서 미리 받아 두기 (2026-12-13): 관리자 화면이 열리면 목록을 미리 받아 저장 → 누르면 바로 보여요 */
@@ -1662,7 +1662,7 @@ const tel=String(RG.tel||"").replace(/\D/g,""),gd=String(RG.guard||"").replace(/
 function rgRcptSms(btn,toGuard){const c=rgCalc(),to=String(toGuard?RG.guard:RG.tel||"").replace(/\D/g,"");if(to.length<10){rgErr("연락처가 올바르지 않아요.");return}
  const lines=c.it.map(r=>({n:r.n,d:rcSpec(r.n,r.d),a:Math.max(feeNum(r.o),feeNum(r.w))})),sum=lines.reduce((a,l)=>a+l.a,0)||c.orig||c.fin,srow=RG.res&&RG.res.row||"",tel=String(RG.tel||"").replace(/\D/g,"");
  const pay=RG.pay==="card"?"카드":"계좌 이체",how=toGuard?"문자(학부모)":"문자(본인)",nm=String(RG.name||"").trim();
- const body="[퍼스트바리스타제과제빵학원 부산점]\n\n"+(toGuard?nm+" 학생의\n수강 등록 영수증을 보내 드려요.":nm+"님,\n수강 등록 영수증을 보내 드려요.")+"\n\n등록해 주셔서 감사합니다.\n\n☎ 051-000-0000\nhttps://firstgj.kr\n\n환불 규정\nhttps://firstgj.kr/bs/refund.html";
+ const body="[퍼스트바리스타제과제빵학원 부산점]\n\n"+(toGuard?nm+" 학생의\n수강 등록 영수증을 보내 드려요.":nm+"님,\n수강 등록 영수증을 보내 드려요.")+"\n\n등록해 주셔서 감사합니다.\n\n☎ 051-000-0000\nhttps://firstgj.kr/bs/\n\n환불 규정\nhttps://firstgj.kr/bs/refund.html";
  location.href="sms:"+to+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(body);btn.textContent="✓ 영수증 보냄 · 다시 보내기";
  /* 시트 기록은 문자 창을 연 뒤 뒤에서 저장 */
  fetch(API,{method:"POST",keepalive:true,body:JSON.stringify({a:"rcptlog",k:LS("gjat"),no:"No. "+String(RG.date||"").replace(/-/g,"")+"-"+(srow?String(srow).padStart(3,"0"):tel.slice(-4)),name:RG.name,tel:RG.tel,course:c.it.map(r=>r.n).join(", "),sum:sum,dc:Math.max(0,sum-c.fin),fin:c.fin,pay:pay,ymd:RG.date,srow:srow,how:how,lines:lines})}).then(r=>r.json()).then(j=>{if(!j.ok)rgErr("발송 기록을 저장하지 못했어요.")}).catch(()=>rgErr("인터넷 연결을 확인해 주세요. 발송 기록이 저장되지 않았어요."))}
@@ -1680,7 +1680,7 @@ async function rgKakao(btn){const f=rgRcptFile();if(!f){rgErr("확인서를 만�
  try{await navigator.share({files:[f],title:"수강 등록 확인서"})}catch(e){if(e&&e.name==="AbortError")return;rgErr("보내지 못했어요. 다시 눌러 주세요.");return}
  RG.sent=1;btn.textContent="✓ 카톡 발송 완료 · 다시 보내기";
  try{await fetch(API,{method:"POST",body:JSON.stringify({a:"regsent",k:LS("gjat"),row:RG.res&&RG.res.row,name:RG.name.trim(),tel:RG.tel.replace(/\D/g,"")})})}catch(_){}}
-function rgSms(tel,cname,wish){const msg=`[퍼스트바리스타제과제빵학원 부산점]\n\n${RG.name}님, 등록을 진심으로 환영해요! 🎉\n\n■ 등록 과정: ${cname}\n■ 수업 배정: 희망하신 ${wish} 기준으로\n자리를 배정해 연락드릴게요.\n\n홈페이지에서 내 수업 일정, 결석 알리기,\n학원 소식을 확인할 수 있어요.\n\n아래 주소로 들어가 '수강생' 탭에서\n이 번호로 로그인해 주세요.\n👉 https://firstgj.kr\n\n문의 051-000-0000`;
+function rgSms(tel,cname,wish){const msg=`[퍼스트바리스타제과제빵학원 부산점]\n\n${RG.name}님, 등록을 진심으로 환영해요! 🎉\n\n■ 등록 과정: ${cname}\n■ 수업 배정: 희망하신 ${wish} 기준으로\n자리를 배정해 연락드릴게요.\n\n홈페이지에서 내 수업 일정, 결석 알리기,\n학원 소식을 확인할 수 있어요.\n\n아래 주소로 들어가 '수강생' 탭에서\n이 번호로 로그인해 주세요.\n👉 https://firstgj.kr/bs/\n\n문의 051-000-0000`;
  return "sms:"+tel+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)}
 /* 입학원서 링크 (2026-12-07): 과정·금액을 정해 링크를 만들고 상담자가 직접 작성 */
 /* 발송용 입학원서 (2026-12-21 원장님 지시): 교육청 등록 수강료·할인 수강료는 과정대로 고정, 결제 금액은 원장님이 넣은 금액으로 고정해서 보내요 */
@@ -1696,7 +1696,7 @@ async function rgLink(btn,fix){const c=rgCalc(),t=LS("gjat");if(!t||admExpired()
  btn.disabled=true;btn.textContent="링크 만드는 중…";const inc=[];c.it.forEach(r=>String(r.inc||"").split(/\s*,\s*/).filter(Boolean).forEach(v=>inc.push(v)));
  try{const j=await fetch(API,{method:"POST",body:JSON.stringify({a:"rgl",k:t,cname:c.it.map(r=>r.n).join(", "),inc:inc.join(" · "),orig:c.orig,base:c.base,todayOn:c.mx?false:RG.today!=="none",extra:c.mx?c.xd:rgNum(RG.extra),unit:c.mx?"won":RG.unit,fix:fix||0,key:RG.key,m:RG.name.trim(),tel:String(RG.tel||"").replace(/\D/g,"")})}).then(r=>r.json());
   if(!j.ok){btn.disabled=false;btn.textContent="📨 발송용 원서 링크 만들기";rgErr(j.msg||(j.auth===false?"관리자 확인이 풀렸어요. 관리자 번호를 다시 넣어 주세요.":"링크를 만들지 못했어요."));return}
-  const nm=RG.name.trim();RG.lurl=j.url;try{if(window.APLH)localStorage.setItem("gjaplr",JSON.stringify({tel:String(RG.tel||APLH.tel).replace(/\D/g,""),n:RG.name.trim(),cname:c.it.map(r=>r.n).join(", "),url:j.url,at:Date.now()}))}catch(_){}RG.lmsg=`[퍼스트바리스타제과제빵학원 부산점]\n\n${nm?nm+"님, ":""}상담해 주셔서 감사해요.\n아래 링크에서 입학원서를 작성해 보내 주세요.\n\n📝 ${j.url}\n\n· 결제는 계좌 이체 또는 카드(결제 문자로 결제) 중에 고를 수 있어요.\n· 링크는 7일 동안 열려요.\n\n홈페이지 https://firstgj.kr\n☎ 051-000-0000`;
+  const nm=RG.name.trim();RG.lurl=j.url;try{if(window.APLH)localStorage.setItem("gjaplr",JSON.stringify({tel:String(RG.tel||APLH.tel).replace(/\D/g,""),n:RG.name.trim(),cname:c.it.map(r=>r.n).join(", "),url:j.url,at:Date.now()}))}catch(_){}RG.lmsg=`[퍼스트바리스타제과제빵학원 부산점]\n\n${nm?nm+"님, ":""}상담해 주셔서 감사해요.\n아래 링크에서 입학원서를 작성해 보내 주세요.\n\n📝 ${j.url}\n\n· 결제는 계좌 이체 또는 카드(결제 문자로 결제) 중에 고를 수 있어요.\n· 링크는 7일 동안 열려요.\n\n홈페이지 https://firstgj.kr/bs/\n☎ 051-000-0000`;
   document.getElementById("regBx").innerHTML=`<h4>📨 원서 링크를 만들었어요</h4><p>상담자에게 보내 주세요. 작성해서 보내면 매출현황·수강등록에 자동으로 들어가고 알림이 와요.</p><div class="selbox"><b>${esc(c.it.map(r=>r.n).join(", "))}</b><small>${esc(nm?nm+" · ":"")}${fix?"결제 금액 "+rgWon(fix)+" (고정)":"할인 수강료 "+rgWon(c.base)}</small></div><div class="selbox" style="word-break:break-all"><small>${esc(j.url)}</small></div>${window.APLH?`<button type="button" class="bb kk" data-aplb="1">📨 전화 상담 문자로 보내기</button>`:""}<button type="button" class="bb kk" data-rg="lshare">💬 카톡·문자로 보내기</button><button type="button" class="bb g" data-rg="lcopy">링크만 복사</button><button type="button" class="bb g" data-rg="close">닫기</button>`}
  catch(_){btn.disabled=false;btn.textContent="📨 발송용 원서 링크 만들기";rgErr("인터넷 연결을 확인해 주세요.")}}
 function rgErr(m){const e=document.getElementById("rgErr");if(e)e.textContent=m}
@@ -1863,7 +1863,7 @@ const GMI=[["흑임자 마들렌 · 황치즈 마들렌","madeleine","반죽 휴
    OK=["현장 속도로 일정한 품질을 낼 수 있어요","지원서에 넣을 내 작품 사진이 생겨요","학원으로 들어온 구인 의뢰에 지원할 수 있어요","면접에서 할 수 있는 품목을 자신 있게 말할 수 있어요"];
   s.innerHTML=`<div class="gb" role="dialog" aria-label="${xe(t)} 교육과정"><button type="button" class="gx" aria-label="닫기">✕</button><div class="gs">
   <div class="ghd" style="background-image:linear-gradient(180deg,rgba(42,24,16,.15),rgba(42,24,16,.85)),url(im-job.webp)"><span class="gtg">취업</span><h2>${xe(t)}</h2><p>같은 품목을 시간 안에, 일정한 품질로 — 현장에서 바로 통하는 손</p></div>
-  <div class="gw"><div class="ginf"><div><b>4개월</b>기간</div><div><b>3시간</b>1회</div><div><b>반복</b>실전 연습</div><div><b>264명</b>누적 취업</div></div>
+  <div class="gw"><div class="ginf"><div><b>4개월</b>기간</div><div><b>3시간</b>1회</div><div><b>반복</b>실전 연습</div><div><b>264명</b>광주점 누적 취업</div></div>
   <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></i>이렇게 배워요</h3>${ST.map(x=>`<div class="git"><div class="gph cpi">${x[0]}</div><div><b>${xe(x[1])}</b><small>${xe(x[2])}</small></div></div>`).join("")}
   <h3><i class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i>이 과정을 마치면</h3><div class="ggt">${OK.map(x=>`<div><i>✓</i>${xe(x)}</div>`).join("")}</div>
   <p class="gnt">수강료와 수업 일정은 상담 때 안내해 드려요</p>${gAsk(t)}</div></div></div>`;
@@ -2297,7 +2297,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="bsapp-v621";let need=false;
+try{if(location.protocol==="https:"){const APPV="bsapp-v622";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -2495,7 +2495,7 @@ if(!window.GJDEMO&&(location.hostname==="firstgj.github.io"||location.hostname==
    if(O.User.PushSubscription.optedIn)tagPush();
   }catch(e){osErr="알림 설정 오류: "+(e&&e.message||e)}
  });
-}else osErr="알림은 설치한 홈(firstgj.kr)에서만 켤 수 있어요";
+}else osErr="알림은 설치한 홈(firstgj.kr/bs)에서만 켤 수 있어요";
 pushUI(false);
 try{if(Notification.permission==="granted")pushUI(true)}catch(_){}
 function clearBadge(){try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(_){}
@@ -2768,7 +2768,7 @@ ${A.length?`<h6>수강한 과목</h6>${A.map(row).join("")}`:""}${R.length?`<h6>
  window.nxqLoad=async function(){const b=document.getElementById("nxq");if(!b||!L_("gjat"))return;try{const j=await post({a:"stseat",k:L_("gjat"),sp:""});if(!j||!j.ok)return;let n=0;(j.cur||[]).concat(j.nxt||[]).forEach(c=>(c.list||[]).forEach(x=>{if(x.tg==="nx"||x.tg==="end")n++}));const e=document.getElementById("nxq");if(e)e.textContent=n?String(n):""}catch(_){}};
  /* 이월 예정 학생 일정 확인 문자 (2026-12-28 원장님) */
  function nxSms(x){const t=String(x.tel||"").replace(/\D/g,""),n=String(x.n||"").replace(/\^\^/g,"").replace(/\(.*?\)/g,"").trim(),hi=!n||/\d{4}$/.test(n)||/무명/.test(n)?"안녕하세요.":n+"님, 안녕하세요.";
-  const b=hi+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n다음 달 수업 배정을 시작했는데\n일정이 확실하지 않아\n확인차 연락드려요.\n\n아래에서 원하시는 요일·시간대를 골라\n배정 신청해 주세요.\n\n▶ 다음 달 수업 고르기\nhttps://firstgj.kr/bs/?from=nx#student\n\n☎ 051-000-0000";return "sms:"+t+"?body="+encodeURIComponent(b)}
+  const b=hi+"\n퍼스트바리스타제과제빵학원 부산점입니다.\n\n다음 달 수업 배정을 시작했는데\n일정이 확실하지 않아\n확인차 연락드려요.\n\n아래에서 원하시는 요일·시간대를 골라\n배정 신청해 주세요.\n\n▶ 다음 달 수업 고르기\nhttps://firstgj.kr/bs/?from=nx#student\n\n☎ 051-000-0000";return "sms:"+t+"?body="+encodeURIComponent(b)}
  function tgPanel(el,x,C0){const k=L_("gjat"),tel=String(x.tel||"").replace(/\D/g,""),d=document.createElement("div");d.className="stpi tgp "+x.tg;
   const draw=()=>{d.className="stpi tgp "+x.tg;d.innerHTML=x.tg==="end"?`<b>🎓 종료 예정</b><p>이 반 이후로 배정된 수업도, 남은 등록 과목도 없어요. 실제로 끝나는 학생이면 '종료 확인', 계속 다니면 '이월 배정'을 눌러 주세요.</p><div class="bt"><button type="button" data-tg="done">종료 확인</button><button type="button" class="y" data-tg="nx">➡ 이월 배정</button></div>`
    :x.tg==="nx"?`<b>➡ 이월 예정</b><p>아직 배정 안 된 등록 과목이 있어요${x.rem&&x.rem.length?`: <u>${x.rem.map(ES).join(", ")}</u>`:""}. 다음 반에 이월 배정해 주세요.</p><div class="bt"><button type="button" class="y" data-tg="nx">➡ 이월 배정</button><button type="button" data-tg="done">종료 확인</button></div><a class="tgsm" href="${nxSms(x)}">📩 다음 달 일정 확인 문자 보내기</a><p class="tgsn">일정이 정해지지 않은 학생에게 보내면, 학생이 수강생 화면에서 원하는 반을 골라 바로 배정 신청할 수 있어요.</p>`
@@ -3310,7 +3310,7 @@ function exHead(sm,h,back){return `<div class="exh"><button type="button" class=
 const EX_DEF={"중":["국어","수학","영어","과학","사회","역사"],"고":["국어","수학","영어","통합사회","통합과학","한국사"]};
 function exDraw(){const w=document.getElementById("exW");let h="";
  if(EXV==="s1"){const sc=EX.school||{};h=exHead("시험 준비 · 1/3","다니는 학교를 알려 주세요")+`<div class="exbd">
-<label class="exl" for="exSch">학교 이름</label><input class="exi" id="exSch" value="${exE(sc.nm||"")}" placeholder="예: 상무중학교" autocomplete="off">
+<label class="exl" for="exSch">학교 이름</label><input class="exi" id="exSch" value="${exE(sc.nm||"")}" placeholder="예: ○○중학교" autocomplete="off">
 ${sc.s?`<p class="exsok">✓ ${exE(sc.nm)}${sc.a?` · ${exE(sc.a.replace("전남광주통합특별시","광주"))}`:""}</p>`:`<p class="exn">학교 이름을 두 글자 이상 치면 목록이 나와요. 목록에서 골라 주세요.</p>`}<div class="exsr" id="exSr"></div>
 <label class="exl">학교</label><div class="exch">${["중","고"].map(k=>`<button type="button" data-exk="${k}"${sc.kind===k?' class="on"':""}>${k==="고"?"고등학교":"중학교"}</button>`).join("")}</div>
 <label class="exl">학년</label><div class="exch">${[1,2,3].map(g=>`<button type="button" data-exgr="${g}"${EX.grade===g?' class="on"':""}>${g}학년</button>`).join("")}</div>
@@ -3722,7 +3722,7 @@ ${f.left>0&&f.live?`<button type="button" class="fgo" data-rq="free">무료 과�
  function emg(){const d=sheet(`<h4>🚨 긴급 전달</h4><p>수업 중에는 아이가 휴대폰을 못 봐요. 여기에 적으면 원장님께 바로 알림이 가고, 원장님이 아이에게 전해 드려요.</p><textarea rows="3" maxlength="200" placeholder="예) 오늘 엄마가 못 데리러 가. 버스 타고 와."></textarea><button class="go">원장님께 보내기</button><button class="no">취소</button>`),box=d.firstChild;
   box.querySelector(".go").onclick=async e=>{const m=box.querySelector("textarea").value.trim();if(!m){toast("전할 말을 적어 주세요.");return}if(await send({t:"emg",msg:m},e.target,"보냈어요. 원장님이 확인하면 알려 드릴게요."))d.remove()}}
  function guard(){const on=typeof Notification!=="undefined"&&Notification.permission==="granted";
-  const d=sheet(`<h4>🔔 보호자 알림</h4><p>엄마, 아빠, 할머니처럼 여러 분이 함께 받을 수 있어요. 받으실 분의 휴대폰에서 firstgj.kr을 열고, 이 화면처럼 <b>'학부모님이세요?'</b>를 체크한 뒤 아이 휴대폰 번호로 들어오면 돼요.</p><p>받는 알림: 결석 확인, 휴강, 개강, 휴학·반 이동·시험 기간 결과, 수강 종료 2주 전 안내 (08~22시)</p><p>이 휴대폰 알림: <b>${on?"켜져 있어요":"꺼져 있어요"}</b></p>${on?"":`<button class="go" data-on="1">이 휴대폰에서 알림 받기</button>`}<button class="no">닫기</button>`),box=d.firstChild;
+  const d=sheet(`<h4>🔔 보호자 알림</h4><p>엄마, 아빠, 할머니처럼 여러 분이 함께 받을 수 있어요. 받으실 분의 휴대폰에서 firstgj.kr/bs을 열고, 이 화면처럼 <b>'학부모님이세요?'</b>를 체크한 뒤 아이 휴대폰 번호로 들어오면 돼요.</p><p>받는 알림: 결석 확인, 휴강, 개강, 휴학·반 이동·시험 기간 결과, 수강 종료 2주 전 안내 (08~22시)</p><p>이 휴대폰 알림: <b>${on?"켜져 있어요":"꺼져 있어요"}</b></p>${on?"":`<button class="go" data-on="1">이 휴대폰에서 알림 받기</button>`}<button class="no">닫기</button>`),box=d.firstChild;
   const g=box.querySelector("[data-on]");if(g)g.onclick=async()=>{try{if(window.OneSignalDeferred){OneSignalDeferred.push(async O=>{try{await O.Notifications.requestPermission()}catch(_){}})}else if(typeof Notification!=="undefined"){await Notification.requestPermission()}}catch(_){}try{if(typeof tagPush==="function")tagPush()}catch(_){}d.remove();toast("알림 설정을 마치면 이 휴대폰에서도 받아요.")}}
  /* 수강 증명서 · 수료증 (이미지로 저장) */
  function cert(){const L=LASTL||[],t=new Date();t.setHours(0,0,0,0);const nm=(document.querySelector(".parp .pn")||{}).textContent||"";
@@ -3941,7 +3941,7 @@ function admSumWatch(){const S=[...document.querySelectorAll(".admSum[data-ids]"
    const row=c=>{const cur=r.room===c.room&&r.day===c.day&&r.time===c.time&&r.s===c.start;return `<div class="cl"><span><b>${E(c.course)}${isW(c)?'<i class="wi" style="font-style:normal">희망</i>':""}</b><small>${E(c.room)} ${E(c.day)} ${E(String(c.time).slice(0,11))} · ${md(c.start)}~${md(c.end)}</small><span class="lf${c.left<1?" n":""}">${c.left<1?"정원 마감":"남은 자리 "+c.left}</span></span><button type="button" class="go" data-ag="${all.indexOf(c)}"${cur?" disabled":""}>${cur?"현재 반":"선택"}</button></div>`};
    h+=`<h6>‘${E(r.c)}’ 개강 예정 반</h6>`+(mine.length?mine.map(row).join(""):`<p class="em">이 과목과 맞는 개강 예정 반이 없어요. 아래 '다른 반 모두 보기'에서 골라 주세요.</p>`);
    h+=rest.length?`<button type="button" class="mo" data-am="1">${ST.more?"다른 반 접기 ▲":"다른 반 모두 보기 ("+rest.length+") ▼"}</button>`+(ST.more?rest.map(row).join(""):""):"";}
-  h+=`<a class="bt" href="https://docs.google.com/spreadsheets/d/1VOqnMrdPJ4XAxDFDWsyH5Cn9wo22ZbnzUqN6Kxxa36I/edit#gid=511173399" target="_blank" rel="noopener">구글 시트에서 직접 고치기</a><button type="button" class="bt" data-ax="1">닫기</button>`;
+  h+=`<a class="bt" href="https://docs.google.com/spreadsheets/d/1jkUV5xu3oP67AnVGl5MgcAIyByyyYLcIF2erXk1VOwo/edit#gid=511173399" target="_blank" rel="noopener">구글 시트에서 직접 고치기</a><button type="button" class="bt" data-ax="1">닫기</button>`;
   B.innerHTML=h}
  async function onClick(e){const t=e.target;if(t.id==="asgW"||t.closest("[data-ax]")){close();return}
   if(t.closest("[data-ar]")){document.getElementById("asgB").innerHTML='<p class="em">불러오는 중…</p>';load();return}
@@ -4139,7 +4139,7 @@ body.adm-on .hfix{display:none}
 <div id="rvW" aria-hidden="true"><div class="sh" id="rvS"></div></div>
 <script>/* 수강생 후기 (2026-12-22 원장님 지시): 듣고 있는 과정에서만, 과정명으로, 한 과정에 한 번만 · 원장님이 공개한 후기만 홈에 */
 (function(){
-const GURL="https://search.google.com/local/writereview?placeid=ChIJr99vYl-JcTUR7uiK0TrF4_8";
+const GURL="";
 const API="https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec";
 const L=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}};
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -4193,8 +4193,7 @@ async function send(g,btn){
 function mark(g){try{window.RV.done=window.RV.done||{};window.RV.done[g+"|"+SJ]=1;const M=window.MINE_;if(M)showMine(M.name,M.list)}catch(_){}}
 function thanks(){
  open(`<div class="hd"><div></div><button type="button" class="x" data-rvx>✕</button></div><div class="ty"><div class="em">🙏</div><b>소중한 후기 고마워요!</b><p>원장님이 확인한 뒤 홈에 소개돼요.<br>이름은 김○○처럼 가려서 보여요.</p></div>
- <div class="gbox"><b>구글 후기에도 남겨 주실래요?</b><p>버튼을 누르면 방금 쓴 후기가 복사되고 학원 구글 후기 창이 열려요. 붙여 넣고 별만 눌러 주세요.</p></div>
- <button type="button" class="go gg" data-rvgg>⭐ 구글 후기 남기러 가기</button><button type="button" class="go lt" data-rvx>다음에 할게요</button>`);
+ <button type="button" class="go lt" data-rvx>닫기</button>`);
 }
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();return true}catch(__){return false}}}
 /* 관리자: 후기 확인 · 홈에 공개 / 숨기기 */

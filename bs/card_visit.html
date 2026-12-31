@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><script>/* 부산점 앱: 광주 앱과 같은 주소(firstgj.kr) 안에 있어서 기기 저장값을 따로 써요 */(function(){try{var P="bs:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};Object.defineProperty(window,"OneSignalDeferred",{value:{push:function(){}},writable:false,configurable:false});window.BS_BRANCH=1}catch(e){}})();</script><style>/* 광주점 실적 숫자는 부산 앱에서 숨겨요 — 부산 실적이 생기면 따로 넣어요 */.hproof,.trust{display:none!important}</style>
+<head><script>/* 부산점 앱: 광주 앱과 같은 주소(firstgj.kr) 안에 있어서 기기 저장값을 따로 써요 */(function(){try{var P="bs:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};Object.defineProperty(window,"OneSignalDeferred",{value:{push:function(){}},writable:false,configurable:false});window.BS_BRANCH=1}catch(e){}})();</script><style>.gjn{margin:12px 0 0;font-size:12.5px;font-weight:700;opacity:.9}.gjn+.hproof,.gjn+.trust{margin-top:6px!important}</style>
 <meta charset="utf-8">
 <script>/* 문자 인사: 이름이 '제과제빵1234'처럼 숫자 4자리로 끝나면 이름 없이 (2026-12-21) */window.HIN=n=>{n=String(n==null?"":n).trim();return !!n&&!/\d{4}$/.test(n)};window.HI=n=>HIN(n)?"안녕하세요, "+String(n).trim()+"님.":"안녕하세요.";</script>
 
@@ -97,7 +97,7 @@ function draw(){const c=$('cv').getContext('2d');if(!P.icon)return;
  // 카드
  c.save();c.shadowColor='rgba(42,24,16,.12)';c.shadowBlur=30;c.shadowOffsetY=8;c.fillStyle='#fff';rr(c,50,400,980,524,36);c.fill();c.restore();
  c.font=F(700,40);c.fillStyle='#c45a2a';c.fillText(name,106,495);const nw=c.measureText(name).width;c.fillStyle='#2a1810';c.fillText('님, 예약이 확정됐어요',106+nw,495);
- const rows=[['날짜',date],['시간',time],['장소','광주 서구 상무중앙로 43','BYC빌딩 6층']];let y=538;
+ const rows=[['날짜',date],['시간',time],['장소','부산 부산진구 (주소 입력 예정)','']];let y=538;
  rows.forEach((r,i)=>{c.fillStyle='#f0e6da';c.fillRect(106,y,868,2);c.fillStyle='#9a8574';c.font=F(500,30);c.fillText(r[0],106,y+62);c.fillStyle='#2a1810';c.font=F(900,36);c.fillText(r[1],286,y+70);if(r[2])c.fillText(r[2],286,y+124);y+=i<2?104:0});
  // 안내
  c.fillStyle='#6e5a4b';c.font=F(400,27);['· 관심 분야와 가능한 요일을 생각해 오시면 더 정확히 안내해 드려요.','· 시간이 안 맞으면 취소 대신 연락 주세요. 편한 시간으로 바꿔 드려요.','· 상담 전에 보시면 좋은 안내 페이지를 함께 보내 드렸어요.'].forEach((s,i)=>c.fillText(s,50,986+i*43));
@@ -133,10 +133,10 @@ function linkUrl(){const iso=$('d').value,tv=$('t').value;let q=[];if(iso){const
 function mkSms(){const name=$('n').value.trim()||'고객',iso=$('d').value,tv=$('t').value;let date='',time='';
  if(iso){const d=new Date(iso+'T00:00:00');date=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'}
  if(tv){const [hh,mm]=tv.split(':').map(Number);time=(hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'')}
- $('sms').value='[퍼스트바리스타제과제빵학원 부산점]\n\n'+(HIN(name)?name+'님,\n':'')+'방문 상담 예약이 확정됐어요.\n\n📅 '+(date||'날짜 확인 중')+' '+time+'\n📍 광주 서구 상무중앙로 43\n     BYC빌딩 6층\n\n상담 전에 3분만 봐 주세요.\n상담 때 받아 가실 것들을\n먼저 보여 드려요.\n\n👉 '+linkUrl()+'\n\n시간이 안 맞으면\n취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 051-000-0000\nhttps://firstgj.kr';
+ $('sms').value='[퍼스트바리스타제과제빵학원 부산점]\n\n'+(HIN(name)?name+'님,\n':'')+'방문 상담 예약이 확정됐어요.\n\n📅 '+(date||'날짜 확인 중')+' '+time+'\n📍 부산 부산진구 (주소 입력 예정)\n\n상담 전에 3분만 봐 주세요.\n상담 때 받아 가실 것들을\n먼저 보여 드려요.\n\n👉 '+linkUrl()+'\n\n시간이 안 맞으면\n취소 대신 연락 주세요.\n편한 시간으로 바꿔 드려요.\n\n☎ 051-000-0000\nhttps://firstgj.kr/bs/';
  $('pv').href=linkUrl();
  const fm=x=>{x=(x+1440)%1440;const hh=Math.floor(x/60),mm=x%60;return (hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'')};let alt='';if(tv){const [a1,a2]=tv.split(':').map(Number),b0=a1*60+a2;const x1=fm(b0-30),x2=fm(b0+30);alt=x1+(/분$/.test(x1)?'이나 ':'나 ')+x2+(/분$/.test(x2)?'으로':'로')}
- $('sms2').value='[퍼스트바리스타제과제빵학원 부산점]\n\n'+name+'님, 방문 상담을 예약해 주셔서 감사합니다.\n\n예약하신 일정\n📅 '+(date||'날짜 확인 중')+(time?' '+time:'')+'\n\n이 시간에 먼저 예약해 주신 분이 계셔서\n조금 기다리실 수 있어요.\n\n앞뒤 30분 정도 조정이 가능하시면\n'+(alt?alt+'\n':'')+'변경해 드려도 괜찮으실까요?\n편한 시간을 답장으로 알려 주세요.\n\n조정이 어려우시면 그대로 오셔도 괜찮아요.\n\n☎ 051-000-0000\nhttps://firstgj.kr'}
+ $('sms2').value='[퍼스트바리스타제과제빵학원 부산점]\n\n'+name+'님, 방문 상담을 예약해 주셔서 감사합니다.\n\n예약하신 일정\n📅 '+(date||'날짜 확인 중')+(time?' '+time:'')+'\n\n이 시간에 먼저 예약해 주신 분이 계셔서\n조금 기다리실 수 있어요.\n\n앞뒤 30분 정도 조정이 가능하시면\n'+(alt?alt+'\n':'')+'변경해 드려도 괜찮으실까요?\n편한 시간을 답장으로 알려 주세요.\n\n조정이 어려우시면 그대로 오셔도 괜찮아요.\n\n☎ 051-000-0000\nhttps://firstgj.kr/bs/'}
 $('sms2Go').onclick=()=>{const tel=$('p').value.replace(/\D/g,'');location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms2').value)};
 $('copy2').onclick=async()=>{const m=$('msg');try{await navigator.clipboard.writeText($('sms2').value);m.textContent='시간 조정 문구를 복사했어요. 카톡 대화창에 붙여넣어 주세요.'}catch(_){$('sms2').select();document.execCommand('copy');m.textContent='시간 조정 문구를 복사했어요.'}};
 $('smsGo').onclick=()=>{const tel=$('p').value.replace(/\D/g,'');location.href='sms:'+tel+(isIOS?'&':'?')+'body='+encodeURIComponent($('sms').value)};

@@ -556,7 +556,7 @@ function dcDef(k,D){if(k==="tstart"||D.sit==="trial")return 0;if(D.sit==="think"
 function dcTrial(k,D){return k==="tstart"||D.sit==="trial"}
 function dcWord(k,D,it){return D.dd===0&&dcTrial(k,D)&&(k==="tstart"||dcTd(it))?"체험 당일":["오늘까지","내일까지","모레까지"][D.dd]}
 function dcDs(i){const x=new Date(Date.now()+i*864e5);return (x.getMonth()+1)+"/"+x.getDate()+"("+"일월화수목금토"[x.getDay()]+")"}
-function dcBody(k,it){const D=it._dc;if(D.dd==null)D.dd=dcDef(k,D);const sj=String(it.subj||"").split(/[,\n]/)[0].replace(/^\[[^\]]*\]/,"").trim().slice(0,20);
+function dcBody(k,it){const D=it._dc;if(D.dd==null)D.dd=dcDef(k,D);const sj=D.cn||String(it.subj||"").split(/[,\n]/)[0].replace(/^\[[^\]]*\]/,"").trim().slice(0,20);/* 2026-12-31 원장님: 과정을 체크하면 문자 속 과정 이름도 체크한 과정으로 바뀌어요 */
  const I={phone:"통화로 안내드린 "+(sj?sj+" ":"")+"등록 혜택을\n정리해서 보내 드려요.",visit:"방문 상담 와 주셔서 감사합니다.\n상담 때 안내드린 등록 혜택을\n정리해서 보내 드려요.",trial:"무료 체험 수업에 와 주셔서 감사합니다. 🧁\n직접 만들어 보시니 어떠셨나요?",think:"충분히 비교해 보시고 결정하세요.\n결정에 도움이 되도록\n등록 혜택을 보내 드려요."};
  const intro=k==="tstart"?"지금 무료 체험 수업이 시작됐어요! 🧁\n직접 만들어 보면서\n나에게 맞는 수업인지 느껴 보세요.":I[D.sit];
  return HI(it.n)+"\n퍼스트바리스타제과제빵학원\n김종윤 원장입니다.\n\n"+intro+"\n\n🎁 "+dcWord(k,D,it)+" 등록하시면\n최대 할인 + 원하는 요일·시간대 우선 배정\n\n아래 링크에 휴대폰 번호를 넣으시면\n수강료와 적용 기한을 바로 확인하실 수 있어요.\n\n▶ 내 최대 할인 조회\n"+(D.link||DCL)+(k==="tstart"?"\n\n▶ 3분만 보세요\nhttps://firstgj.kr/choose.html":"")+"\n\n▶ 과정 안내 보기\nhttps://firstgj.kr\n\n☎ 062-714-2605"}
@@ -568,6 +568,7 @@ function dcSet(s,it,x,gsB){let p=s.querySelector(".dcp");if(!p){p=document.creat
  const sit=x==="disc"?'<p class="dh">상황</p><div class="dc">'+DCS.map(a=>'<button type="button" data-dcs="'+a[0]+'"'+(D.sit===a[0]?' class="on"':"")+'>'+a[1]+'</button>').join("")+'</div>':"";
  const dl='<p class="dh">문자에 쓸 최대 할인 기한</p><div class="dd">'+[0,1,2].map(i=>'<button type="button" data-dcd="'+i+'"'+(D.dd===i?' class="on"':"")+'>'+(i===0&&dcTrial(x,D)&&(x==="tstart"||dcTd(it))?"체험 당일":["오늘까지","내일까지","모레까지"][i])+'<small>'+dcDs(i)+'</small></button>').join("")+'</div>';
  const cs=L.length?'<p class="dh">상담·체험한 과정 <small>받은 분이 번호를 넣으면 고른 과정의 최대 할인만 보여요</small></p><div class="dk">'+ps.map(g=>'<details'+(smKey(g)===ck?" open":"")+'><summary>'+esc(g)+'</summary>'+L.filter(r=>r.p===g).map(r=>'<label><input type="checkbox" data-dck="'+esc(r.p+"|"+r.n)+'"><span>'+esc(r.n)+(r.k==="패키지"?" <small>(패키지)</small>":"")+'</span></label>').join("")+'</details>').join("")+'</div><button type="button" class="dm" data-dcm="1">🔗 고른 과정으로 조회 링크 넣기</button>':'<p class="dh">수강료를 불러오는 중이에요. 잠시 뒤 다시 열어 주세요.</p>';
+ p.onchange=e=>{const c=e.target;if(!c.dataset||!c.dataset.dck||D.link)return;const ns=[...p.querySelectorAll("[data-dck]:checked")].map(x=>x.dataset.dck.split("|").slice(1).join("|"));D.cn=ns.length?(ns.length>2?ns.slice(0,2).join("·")+" 외 "+(ns.length-2)+"개":ns.join("·")):"";const ta=s.querySelector("textarea");if(ta)ta.value=dcBody(x,it)};
  p.innerHTML=D.link?(sit+'<p class="dn">✓ '+esc(D.note||"")+'</p>'):(sit+dl+cs);gsB.disabled=!D.link;if(!D.link)gsB.textContent="과정을 고르고 링크를 넣어 주세요";else gsB.textContent="문자 앱으로 보내기"}
 async function dcClick(b,s,it,k,ta,gsB){const D=it._dc;if(!D)return false;
  if(b.dataset.dcs){D.sit=b.dataset.dcs;if(!D.link)D.dd=dcDef(k,D);ta.value=dcBody(k,it);dcSet(s,it,k,gsB);return true}

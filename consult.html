@@ -90,8 +90,12 @@ textarea{min-height:70px;resize:vertical}
 const API="https://script.google.com/macros/s/AKfycbyrBA9Xri4Y8Pq6DbDbLxwt8Rs8w3vf2Sr0VZ21zIxoqg5754JKasoVl4ZiAynYQRlagA/exec";
 const $=id=>document.getElementById(id);
 let TK="";try{TK=localStorage.getItem("gjat")||""}catch(_){}
+/* 강사 상담 관리 (2026-12-31 원장님): consult.html?tc=1 — 상담 권한 강사(오영훈·김혜인)는 원장님이 배정한 문의만 봐요 */
+const TCM=(()=>{try{return new URLSearchParams(location.search).get("tc")==="1"&&localStorage.getItem("gjstaff")==="1"&&!!localStorage.getItem("gjstaffp")}catch(_){return false}})(),TCN=TCM?(localStorage.getItem("gjstaffnm")||""):"";
+if(TCM)try{if(!localStorage.getItem("gjd"))localStorage.setItem("gjd",Date.now().toString(36)+Math.random().toString(36).slice(2,10))}catch(_){}
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const post=o=>fetch(API,{method:"POST",body:JSON.stringify(Object.assign({k:TK},o))}).then(r=>r.json());
+const TCA={csl:"tcl",css:"tcs",csn:"tcn"},TCOK={csv:1,fee:1,tdq:1};
+const post=o=>{if(TCM){const a=TCA[o.a]||(TCOK[o.a]?o.a:"");if(!a)return Promise.resolve({ok:false,msg:o.a==="cse"?"종료는 원장님만 할 수 있어요":"강사 화면에서는 쓸 수 없는 기능이에요"});o=Object.assign({},o,{a:a,sp:localStorage.getItem("gjstaffp")||"",dv:localStorage.getItem("gjd")||""});if(a==="tcs"&&!o.tel){try{const it=L.find(x=>x.id===o.id);if(it)o.tel=it.tel}catch(_){}}return fetch(API,{method:"POST",body:JSON.stringify(o)}).then(r=>r.json())}return fetch(API,{method:"POST",body:JSON.stringify(Object.assign({k:TK},o))}).then(r=>r.json())};
 const ST=["접수대기","재전화요망","부재","상담예정","상담완료","등록예정","등록완료","오류/거부","기타"];
 const TM=["","10:00","10:30","11:00","11:30","12:00","13:00","14:00","14:30","15:00","15:30","16:00","16:30","17:00","18:00","19:00","19:30","20:00","20:30","21:00"];
 const opt=(a,v)=>a.map(x=>`<option value="${esc(x)}"${x===v?" selected":""}>${x?esc(x):"선택 안 함"}</option>`).join("");
@@ -226,15 +230,15 @@ function smOpen(it,k0){const old=document.getElementById("gjSms");if(old)old.rem
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-sm]");if(!a)return;const it=L[+a.dataset.sm];if(!it)return;e.preventDefault();e.stopPropagation();smOpen(it)},true);
 function card(it,i){
  if(it.trial&&!it.trial.d)it.trial.d=it.d;
- const app=(it.app||[]).slice().reverse().map(h=>`<div>· ${esc(md(h.at))} ${esc(h.at.slice(11))} <b>${esc(h.st)}</b>${h.d?" ("+esc(md(h.d))+(h.t?" "+esc(h.t):"")+")":""} ${esc(h.memo)}</div>`).join("");
+ const app=(it.app||[]).slice().reverse().map(h=>`<div>· ${esc(md(h.at))} ${esc(h.at.slice(11))} <b>${esc(h.st)}</b>${h.tc?` <span class="tcg">${esc(h.tc)}</span>`:""}${h.d?" ("+esc(md(h.d))+(h.t?" "+esc(h.t):"")+")":""} ${esc(h.memo)}</div>`).join("");
  const tel=String(it.tel||"");
  return `<div class="it" data-i="${i}"${it.trial?' style="border-color:#f3d48a;background:#fffaf0"':""}>
  <div class="hd"><div><b>${esc(it.n)}</b>${it.priv?` <span style="background:#faeeda;color:#633806;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700">📌 시트 미반영</span>`:""} <span style="font-size:13px;color:#7a6555">${esc(tel)}</span>
- <div class="meta">${it.at?`접수 ${esc(md(it.at))} ${esc(String(it.at).slice(11))} · ${esc(it.src||it.acc||"")}`:""}${it.subj?"<br>관심: "+esc(String(it.subj).slice(0,60)):""}${it.st==="상담예정"&&it.d?"<br>📅 상담 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.st==="등록예정"&&it.d?"<br>💳 등록 예정 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.trial?`${it.at?"<br>":""}<span style="color:#5a3d00;font-weight:700">🧁 무료 체험 ${esc(md(it.trial.d))} ${esc(it.trial.time||it.t||"")}${it.trial.room?" · "+esc(it.trial.room):""}</span>${it.trial.memo?" · "+esc(String(it.trial.memo).slice(0,60)):""}`:""}${it.why?`<br><b style="color:#a32d2d">⚠️ ${esc(it.why)}</b>`:""}</div></div>
+ <div class="meta">${it.at?`접수 ${esc(md(it.at))} ${esc(String(it.at).slice(11))} · ${esc(it.src||it.acc||"")}`:""}${it.subj?"<br>관심: "+esc(String(it.subj).slice(0,60)):""}${it.tc?`<br><span class="tcb">👤 ${TCM?"원장님 배정":esc(it.tc)+" 선생님 배정"}</span>`:""}${it.st==="상담예정"&&it.d?"<br>📅 상담 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.st==="등록예정"&&it.d?"<br>💳 등록 예정 "+esc(md(it.d))+(it.t?" "+esc(it.t):""):""}${it.trial?`${it.at?"<br>":""}<span style="color:#5a3d00;font-weight:700">🧁 무료 체험 ${esc(md(it.trial.d))} ${esc(it.trial.time||it.t||"")}${it.trial.room?" · "+esc(it.trial.room):""}</span>${it.trial.memo?" · "+esc(String(it.trial.memo).slice(0,60)):""}`:""}${it.why?`<br><b style="color:#a32d2d">⚠️ ${esc(it.why)}</b>`:""}</div></div>
  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none">${it.ended?`<span class="pill" style="background:#f1efe8;color:#444441">⛔ 종료</span>`:it.trial&&it.st==="무료 체험"?`<span class="pill" style="background:#fff4dc;color:#5a3d00">🧁 무료 체험</span>`:`<span class="pill ${pc(it.st)}" data-qe="${i}" style="cursor:pointer">${esc(it.st||"-")}</span>`}${it.ended?"":`<button type="button" data-qe="${i}" style="border:1.5px solid #f3b43c;background:#fff4dc;color:#5a3d00;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">✏️ 수정</button>`}</div></div>${it.ended?`<div style="font-size:12px;color:#5f5e5a;margin-top:4px">${esc(it.ended)}</div>`:""}
  ${it.memoF?`<div class="memo"><small>${it.vsf?"방문 상담 신청서 응답":(it.fms?"FMS":"접수")+" 메모 "+esc(md(it.memoAt))}</small><br>${esc(String(it.memoF).slice(0,300))}</div>`:""}
  ${app?`<div class="memo"><small>앱에 기록한 내용</small>${app}</div>`:""}
- <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><button type="button" data-snd="${i}" style="background:#2a1810;border-color:#2a1810;color:#fff">📨 보내기</button>${it.ended?"":``}<button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>${it.ended?"":``}
+ <div class="acts"><a href="tel:${esc(tel)}">📞 전화</a><button type="button" data-snd="${i}" style="background:#2a1810;border-color:#2a1810;color:#fff">📨 보내기</button>${it.ended?"":``}<button type="button" class="e" data-ed="${i}">기록하기</button>${it.ended?"":TCM?`<button type="button" data-tcap="${i}" style="background:#f9c53a;border-color:#f9c53a;color:#2a1810">📝 입학원서</button>`:`<button type="button" data-end="${i}" style="background:#5f5e5a;border-color:#5f5e5a;color:#fff">⛔ 종료</button>`}</div>${(!TCM&&!it.priv&&!it.ended&&String(it.tel||"").replace(/\D/g,"").length>=10)?`<button type="button" class="asgb${it.tc?" on":""}" data-asg="${i}">${it.tc?"👤 "+esc(it.tc)+" 선생님 배정 중 · 변경":"👤 강사 배정"}</button>`:""}${it.ended?"":``}
  <form class="ed" data-f="${i}">
  <div class="row2"><div><label>진행상태</label><select name="st">${opt(ST,ST.indexOf(it.st)>-1?it.st:"")}</select></div><div><label>상담 날짜</label><input type="date" name="d" value="${esc(it.d||"")}"></div></div>
  <label>상담 시간</label><select name="t">${opt(TM,String(it.t||"").slice(0,5))}</select>
@@ -249,7 +253,7 @@ function draw(){let h="",g=-1,cnt=0;const seen={};L.forEach(x=>{x._dp=null});con
  L.forEach((it,i)=>{if(hide.has(i))return;cnt++;if(F==="chk"&&it.grp!==g){g=it.grp;const n=L.filter((x,j)=>x.grp===g&&!hide.has(j)).length;h+=`<div style="font-weight:800;color:#993c1d;margin:14px 2px 6px">${esc(GRP[g]||"")} · ${n}</div>`}let c=card(it,i);const db=dupBox(it);if(db)c=c.replace('<form class="ed"',db+'<form class="ed"');h+=c});$("list").innerHTML=h;
  $("msg").textContent=cnt?cnt+"명"+(L.length>cnt?" (같은 번호 "+(L.length-cnt)+"건 묶음)":""):(F==="todo"?"처리할 문의가 없어요 👍":F==="chk"?"지금 꼭 확인할 사람이 없어요 👍":F==="vsf"?"아직 작성된 방문 상담 신청서가 없어요":"해당하는 문의가 없어요")}
 /* 빠른 표시 (2026-12-08): 탭별 마지막 목록을 휴대폰에 저장해 두고 먼저 보여준 뒤, 뒤에서 새 목록으로 바꿈 */
-const CK=f=>"gjcs_"+f;
+const CK=f=>(TCM?"gjtc_":"gjcs_")+f;/* 강사 화면은 원장님 목록 저장값과 따로 (2026-12-31) */
 function cGet(f){try{const c=JSON.parse(localStorage.getItem(CK(f))||"null");return c&&Array.isArray(c.l)?c:null}catch(_){return null}}
 function cSet(f,l){try{localStorage.setItem(CK(f),JSON.stringify({at:Date.now(),l}))}catch(_){}}
 function cClear(){try{["todo","soon","chk","all"].forEach(f=>localStorage.removeItem(CK(f)))}catch(_){}}
@@ -262,7 +266,7 @@ function admBox(why){const m=$("msg");m.innerHTML=`<div style="background:#fff;b
   catch(_){$("admG").disabled=false;$("admM").textContent="인터넷 연결을 확인해 주세요."}};
  $("admG").onclick=go;$("admC").addEventListener("keydown",e=>{if(e.key==="Enter")go()});setTimeout(()=>{try{$("admC").focus()}catch(_){}},100)}
 async function load(s,quiet){
- if(!TK){admBox("이 브라우저에는 관리자 확인이 없어요.");return}
+ if(!TK&&!TCM){admBox("이 브라우저에는 관리자 확인이 없어요.");return}
  const my=++REQ,f=F;let cached=false;
  if(!s&&!quiet){const c=cGet(f);if(c){L=srt(c.l,f);draw();$("msg").textContent=(L.length?L.length+"건 · ":"")+"새로 확인 중...";cached=true}}
  /* 검색은 휴대폰에 저장된 목록에서 먼저 바로 찾아 보여 주고, 서버 결과로 채워요 (2026-12-17) */
@@ -270,8 +274,11 @@ async function load(s,quiet){
  if(!quiet&&!cached){$("msg").textContent="불러오는 중...";$("list").innerHTML=""}
  try{const j=await post({a:"csl",f:f,s:s||""});
   if(my!==REQ)return;
+  if(TCM&&(j.auth===false||j.dev===false)){$("msg").textContent=j.msg||"강사 확인이 풀렸어요. 홈 수강생 탭에서 강사 번호를 다시 넣어 주세요.";$("list").innerHTML="";return}
   if(j.auth===false){window.AUTHX=1;cClear();L=[];$("list").innerHTML="";admBox("관리자 확인이 끝났어요.");return}
   if(!j.ok){$("msg").textContent=j.msg||"불러오지 못했어요.";return}
+  if(j.tcs)window.__TCS=j.tcs;if(j.tcCnt)window.__TCC=j.tcCnt;
+  if(TCM&&f==="soon"){const td=new Date().toLocaleDateString("sv"),tm=new Date(Date.now()+864e5).toLocaleDateString("sv");j.list=(j.list||[]).filter(x=>x.d&&x.d>=td&&x.d<=tm)}
   const nl=srt(j.list||[],s?"":f);if(!s)cSet(f,nl);
   if((cached||quiet)&&isBusy()){$("msg").textContent=L.length+"건";return}
   const old=new Set(L.map(x=>x.id)),nw=nl.filter(x=>!old.has(x.id)).length;L=nl;LAST=Date.now();draw();if(!s&&(quiet||cached)&&nw&&old.size)toast("새 문의 "+nw+"건이 들어왔어요");
@@ -282,7 +289,7 @@ function localFind(s){const d=String(s).replace(/\D/g,""),seen={},out=[];["all",
 const AT=x=>String(x.at||""),DT=x=>x.d?String(x.d)+" "+String(x.t||"99:99"):"9999";
 function srt(l,f){return l.slice().sort((a,b)=>f==="soon"?(DT(a)<DT(b)?-1:DT(a)>DT(b)?1:AT(b).localeCompare(AT(a))):f==="chk"&&a.grp!==b.grp?(a.grp||0)-(b.grp||0):AT(b).localeCompare(AT(a)))}
 /* 다른 탭도 미리 받아 두기 → 탭을 눌러도 바로 보임 */
-function prefetch(){["todo","soon","chk","all"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,srt(j.list||[],f))}).catch(()=>{}),i*400))}
+function prefetch(){if(TCM)return;["todo","soon","chk","all"].filter(f=>f!==F).forEach((f,i)=>setTimeout(()=>post({a:"csl",f:f,s:""}).then(j=>{if(j&&j.ok)cSet(f,srt(j.list||[],f))}).catch(()=>{}),i*400))}
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,[data-f],[data-qe]");if(!t)return;
  if(t.parentElement&&t.parentElement.id==="tabs"){
@@ -595,5 +602,29 @@ try{if(new URLSearchParams(location.search).get("qs")==="1")setTimeout(qsOpen,30
 /* 입학원서 링크를 만들고 돌아오면 '전화 상담 · 입학원서' 문자를 링크가 들어간 채로 열어요 (2026-12-30) */
 try{if(new URLSearchParams(location.search).get("apl")==="1"){const r=JSON.parse(localStorage.getItem("gjaplr")||"null");if(r&&Date.now()-r.at<3600e3){localStorage.removeItem("gjaplr");setTimeout(()=>{const ft=String(r.tel).replace(/(\d{3})(\d{4})(\d{4})/,"$1-$2-$3"),f=(typeof L!=="undefined"&&L||[]).find(x=>String(x.tel||"").replace(/\D/g,"")===r.tel);const it=f?Object.assign({},f):{n:r.n||"",tel:ft,subj:"",st:"문의",noRec:1};if(r.n)it.n=r.n;if(r.cname)it.subj=r.cname;it._apl=r.url;smOpen(it,"aplp");try{const h=document.querySelector("#gjSms h4");if(h&&!it.n)h.textContent=ft+"님께 문자"}catch(_){}},900)}}}catch(_){}
 </script>
+<script>/* ===== 강사 상담 배정 (2026-12-31 원장님) ===== */
+(function(){const st=document.createElement("style");st.textContent='.tcb{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:800;background:#e7f0ff;color:#24519a;border-radius:8px;padding:2px 8px}.tcg{font-size:11.5px;font-weight:700;background:#fff1c9;color:#5a3d00;border-radius:6px;padding:1px 6px}.asgb{display:block;width:100%;margin-top:8px;padding:10px;border-radius:12px;border:1.5px solid #9db8e6;background:#e7f0ff;color:#24519a;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}.asgb.on{background:#24519a;color:#fff;border-color:#24519a}#asgS{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:9999}#asgS>div{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:20px 18px 26px}#asgS .tp{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;margin-bottom:8px;border-radius:14px;border:2px solid #e6dacb;background:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}#asgS .tp.on{border-color:#2a1810;background:#fff8e5}#asgS .tp small{font-weight:600;color:#7a6555;font-size:13px}#asgS .bt{display:flex;gap:8px;margin-top:6px}#asgS .bt button{flex:1;padding:13px;border-radius:12px;border:0;font:inherit;font-weight:800;font-size:15px;cursor:pointer}#asgS .bt .go{flex:2;background:#f9c53a}#asgS .bt .go:disabled{opacity:.5}';document.head.appendChild(st);
+ const ES=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ function asgOpen(it){const T=window.__TCS||["오영훈","김혜인"],C=window.__TCC||{};let pick=it.tc||T[0];const s=document.createElement("div");s.id="asgS";
+  const draw=()=>{s.innerHTML='<div><b style="font-size:18px">👤 강사 배정</b><p style="margin:6px 0 14px;color:#7a6555;font-size:14px">'+ES(it.n)+(it.subj?' · '+ES(String(it.subj).slice(0,30)):'')+'<br>배정한 강사 화면에만 이 문의가 보여요. 등록완료·종료되면 자동으로 빠져요.</p>'+T.map(n=>'<button type="button" class="tp'+(n===pick?' on':'')+'" data-tp="'+ES(n)+'"><span>'+ES(n)+' 선생님</span><small>배정 중 '+(C[n]||0)+'명</small></button>').join("")+'<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0 14px"><input type="checkbox" id="asgP" checked style="width:18px;height:18px"> 강사 휴대폰으로 알림 보내기</label><div class="bt">'+(it.tc?'<button type="button" data-un="1" style="background:#f1e8dc">배정 해제</button>':'<button type="button" data-x="1" style="background:#f1e8dc">닫기</button>')+'<button type="button" class="go" data-go="1">'+ES(pick)+' 선생님께 배정</button></div></div>'};draw();
+  const save=async tc=>{const bs=s.querySelectorAll("button");bs.forEach(b=>b.disabled=true);try{const j=await post({a:"asg",id:it.id,tel:it.tel,n:it.n,subj:it.subj||"",tc:tc,push:tc&&s.querySelector("#asgP")&&s.querySelector("#asgP").checked?1:0});
+    if(!j||!j.ok){bs.forEach(b=>b.disabled=false);toast(j&&j.auth===false?"관리자 확인이 풀렸어요":(j&&j.msg)||"배정하지 못했어요");return}
+    const prev=it.tc;if(prev)C[prev]=Math.max(0,(C[prev]||1)-1);if(tc)C[tc]=(C[tc]||0)+1;window.__TCC=C;
+    L.forEach(x=>{if(String(x.tel||"").replace(/\D/g,"")===String(it.tel||"").replace(/\D/g,"")){x.tc=tc;x.tcAt=j.at}});try{cClear()}catch(_){}draw0();s.remove();
+    toast(tc?tc+" 선생님께 배정했어요"+(j.push==="ok"?" · 알림 보냄":j.push?" · 알림은 못 보냈어요(강사 알림이 꺼져 있을 수 있어요)":""):"배정을 해제했어요")}catch(_){bs.forEach(b=>b.disabled=false);toast("인터넷 연결을 확인해 주세요")}};
+  s.addEventListener("click",e=>{if(e.target===s){s.remove();return}const b=e.target.closest("button");if(!b)return;if(b.dataset.x){s.remove();return}if(b.dataset.tp){pick=b.dataset.tp;draw();return}if(b.dataset.un){save("");return}if(b.dataset.go)save(pick)});document.body.appendChild(s)}
+ function draw0(){try{draw()}catch(_){}}
+ window.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-asg]");if(a){e.preventDefault();e.stopImmediatePropagation();const it=L[+a.dataset.asg];if(it)asgOpen(it);return}
+  const t=e.target.closest&&e.target.closest("[data-tcap]");if(t){e.preventDefault();e.stopImmediatePropagation();const it=L[+t.dataset.tcap];if(!it)return;const n=String(it.n||"").trim();try{localStorage.setItem("gjaplh",JSON.stringify({tel:String(it.tel||""),n:/\d{4}$/.test(n)?"":n,at:Date.now()}))}catch(_){}location.href="./?aplh=1#ck";return}
+  if(TCM){const b=e.target.closest&&e.target.closest("[data-snd]");if(b){e.preventDefault();e.stopImmediatePropagation();const it=L[+b.dataset.snd];if(!it)return;let k=smPick(it);if(!["absent","recall","confirm","cancel"].includes(k))k=/상담예정|등록예정/.test(String(it.st||""))?"confirm":/부재/.test(String(it.st||""))?"absent":"recall";smOpen(it,k)}}},true);
+ if(TCM){/* 강사 화면: 보낼 수 있는 문자는 부재중·재연락·상담 일정 확인·일정 변경·취소만 (원장님 할인 기한이 들어가는 문자 제외) */
+  const OK=["absent","recall","confirm","cancel"];for(let i=SMK.length-1;i>=0;i--)if(!OK.includes(SMK[i][0]))SMK.splice(i,1);SMG.length=0;SMG.push(["상담 전",["absent","recall"]],["상담 일정",["confirm","cancel"]]);
+  document.title="상담 관리 (강사용)";const bk=document.querySelector(".back");if(bk){bk.textContent="‹ 강사 화면으로";bk.setAttribute("href","./#student")}
+  const h1=document.querySelector("h1");if(h1)h1.innerHTML='📋 상담 관리 <span style="font-size:14px;background:#2a1810;color:#f9c53a;border-radius:8px;padding:3px 8px;vertical-align:middle">강사용</span>';
+  const sb=document.querySelector(".wrap > .sub");if(sb)sb.innerHTML='<b>'+ES(TCN)+' 선생님</b>, 원장님이 배정한 문의예요.<br>통화하면 바로 <b>기록하기</b>로 결과를 남겨 주세요. 등록완료·종료되면 목록에서 자동으로 빠져요.';
+  const nt=document.querySelector(".wrap > .note");if(nt)nt.innerHTML='🔒 선생님께 배정된 문의만 보여요. 매출·환불·급여는 보이지 않고, 문의 종료는 원장님만 할 수 있어요.';
+  const tb=document.getElementById("tabs");if(tb){tb.querySelectorAll('[data-f="todo"],[data-f="chk"]').forEach(b=>b.remove());const a=tb.querySelector('[data-f="all"]');if(a)a.textContent="내 배정 문의";const so=tb.querySelector('[data-f="soon"]');if(so)so.textContent="오늘·내일 상담"}
+  const sr=document.querySelector(".srch");if(sr)sr.style.display="none";const pv=document.querySelector('#nb input[name="priv"]');if(pv&&pv.closest("label"))pv.closest("label").style.display="none"}
+})();</script>
 </body>
 </html>

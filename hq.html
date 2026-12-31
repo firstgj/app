@@ -55,11 +55,15 @@ th{background:#fbf6ef;color:#7a6555;font-weight:700;font-size:12px;padding:8px 4
 .demo{background:#2a1810;color:#f3b43c;text-align:center;font-weight:800;font-size:12.5px;border-radius:10px;padding:7px;margin-bottom:10px}
 .pfh{display:block;font-size:13.5px;margin:12px 0 4px}.pfh small{font-weight:500;color:#7a6555;font-size:11.5px;margin-left:4px}.pfl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #efe3d3;font-size:14px}.pfl span small{display:block;font-size:11px;color:#7a6555}.pfl input{width:46%;text-align:right;border:1.5px solid #e6d8c6;border-radius:9px;padding:8px;font:inherit;font-size:15px}
 .ef{margin-top:10px;background:#fbf6ef;border-radius:12px;padding:8px 10px}.et{display:block;font-size:12.5px;color:#5e4d40;margin-bottom:2px}.er{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px dashed #eadccb;font-size:13px}.er:first-of-type{border-top:0}.er span small{display:block;font-size:11px;color:#7a6555}.er b{text-align:right;font-size:15px}.er b small{display:block;font-size:11px;font-weight:600;color:#7a6555}.er.dn b,.er.dn b small{color:#c0392b}.er .mu{font-size:12px;color:#a8988a}.fx{display:block;margin-top:8px;font-size:11.5px;color:#7a6555}
+.seb{background:#fff;border:1.5px solid #e6d8c6;border-top:5px solid var(--c);border-radius:16px;padding:12px 12px 6px;margin-bottom:12px}.seb .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.seb .hd b{font-size:17px}.seb .hd a{font-size:12.5px;font-weight:800;color:#2a1810;text-decoration:none;border:1.5px solid #e6d8c6;border-radius:9px;padding:5px 9px}
+.se4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}.se4 div{background:#fbf6ef;border-radius:10px;padding:7px 2px;text-align:center;font-size:11.5px;color:#7a6555}.se4 b{display:block;font-size:17px;color:#2a1810}.se4 .q1 b{color:#1d6b3a}.se4 .q2 b{color:#c0392b}
+.sr{display:flex;align-items:center;gap:8px;padding:7px 2px;border-top:1px dashed #eadccb;font-size:13px}.sr .rm{width:52px;flex:none;font-weight:800}.sr .tx{flex:1;min-width:0}.sr .tx small{display:block;color:#7a6555;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sr .dots{display:flex;gap:2px;flex-wrap:wrap;width:74px;justify-content:flex-end}.sr .dots i{width:9px;height:9px;border-radius:3px;background:#2a1810}.sr .dots i.e{background:#e6dacb}.sr .ct{width:44px;text-align:right;font-weight:800;flex:none}.sr.full .ct{color:#c0392b}.sr.emp .ct{color:#1d6b3a}
+.smt{display:flex;gap:6px;margin:0 0 10px}.smt button{flex:1;border:1.5px solid #e6d8c6;background:#fff;border-radius:10px;padding:8px;font:inherit;font-weight:800;font-size:13.5px}.smt button.on{background:#2a1810;color:#f3b43c;border-color:#2a1810}
 </style>
 </head>
 <body>
 <div class="top"><div class="in"><a class="bk" href="index.html#home">관리자 홈</a><button class="rf" id="rf" type="button">새로고침</button><small>컨트롤 타워</small><h1>지점 통합 관리</h1><p id="dt"></p>
-<div class="tabs"><button data-t="cs" class="on">상담 관리</button><button data-t="sale">매출</button><button data-t="pf">수익</button><button data-t="br">지점</button></div></div></div>
+<div class="tabs"><button data-t="cs" class="on">상담 관리</button><button data-t="sale">매출</button><button data-t="pf">수익</button><button data-t="seat">자리배정</button><button data-t="br">지점</button></div></div></div>
 <div class="w" id="box"><p class="msg">광주점·부산점 자료를 모으고 있어요…</p></div>
 <div id="toast" hidden></div>
 <script>
@@ -76,7 +80,7 @@ const kst=()=>new Date(Date.now()+9*36e5),TODAY=kst().toISOString().slice(0,10),
 const PYM=(()=>{const y=+YM.slice(0,4),m=+YM.slice(5);return m===1?(y-1)+"-12":y+"-"+String(m-1).padStart(2,"0")})();const LIM=60; /* 연락 안 한 문의 경고 기준 (분) */
 {const d=kst();$("dt").textContent=(d.getUTCMonth()+1)+"월 "+d.getUTCDate()+"일 ("+"일월화수목금토"[d.getUTCDay()]+") · 지점 문의·상담·매출을 한곳에서"}
 let TAB=(location.hash||"#cs").slice(1),F="all",HL="",D={};
-if(!/^(cs|sale|pf|br)$/.test(TAB))TAB="cs";
+if(!/^(cs|sale|pf|seat|br)$/.test(TAB))TAB="cs";
 const tok=k=>{try{return localStorage.getItem(BR[k].tk)||""}catch(_){return ""}};
 const post=(k,b)=>fetch(BR[k].api,{method:"POST",body:JSON.stringify(Object.assign({k:tok(k)},b))}).then(r=>r.json());
 const pt=s=>{const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{1,2}):(\d{2})/);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):0};
@@ -85,11 +89,19 @@ const fmt=s=>{const m=String(s||"").match(/\d{4}-(\d{2})-(\d{2})\s*(\d{1,2}:\d{2
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,2600)}
 async function loadBr(k){const o={k,ok:false,err:"",todo:[],soon:[],all:[],sal:null,rf:null};
  if(!tok(k)){o.err="login";return o}
- const [td,sn,al,sl,rf,pf,pfp]=await Promise.all(["todo","soon","all"].map(f=>post(k,{a:"csl",f,s:""}).catch(()=>null)).concat([post(k,{a:"sal"}).catch(()=>null),post(k,{a:"rfl"}).catch(()=>null),post(k,{a:"pfg"}).catch(()=>null),post(k,{a:"pfg",m:PYM}).catch(()=>null)]));
+ const [td,sn,al,sl,rf,pf,pfp,se]=await Promise.all(["todo","soon","all"].map(f=>post(k,{a:"csl",f,s:""}).catch(()=>null)).concat([post(k,{a:"sal"}).catch(()=>null),post(k,{a:"rfl"}).catch(()=>null),post(k,{a:"pfg"}).catch(()=>null),post(k,{a:"pfg",m:PYM}).catch(()=>null),post(k,{a:"stseat",sp:""}).catch(()=>null)]));
  if([td,sl].some(x=>x&&x.auth===false)){o.err="login";return o}
  if(!td||!td.ok){o.err="net";return o}
  o.ok=true;o.todo=(td.list||[]).filter(x=>!x.ended);o.soon=sn&&sn.ok?sn.list||[]:[];o.all=al&&al.ok?al.list||[]:[];o.sal=sl&&sl.ok?sl:null;o.rf=rf&&rf.ok?rf:null;o.pf=pf&&pf.ok?pf:null;o.pfp=pfp&&pfp.ok?pfp:null;o.pfNo=!!(pf&&pf.own===false);
+ o.seat=se&&se.ok?se:null;hqBase(o);
  o.todo.forEach(x=>{x._k=k;x._t=pt(x.at)});return o}
+/* 2026-12-31 원장님: 컨트롤 타워 숫자는 2027-01-01부터 새로 세요(0에서 시작). 시트·앱 기록은 그대로 두고 이 화면에서만 그 전 자료를 빼요. 자리배정은 지금 현황 그대로 */
+const HQ_START="2027-01-01";
+function hqBase(o){const ok=x=>String(x.at||"").slice(0,10)>=HQ_START||(x.d&&String(x.d).slice(0,10)>=HQ_START);
+ o.todo=o.todo.filter(ok);o.soon=o.soon.filter(ok);o.all=o.all.filter(ok);
+ if(o.sal){const M={};Object.keys(o.sal.months||{}).forEach(m=>{if(m>=HQ_START.slice(0,7))M[m]=o.sal.months[m]});o.sal.months=M;if(TODAY<HQ_START)o.sal.today={sale:0,refund:0,rn:0,n:0,yday:0,card:0,cash:0};o.sal.refunds=(o.sal.refunds||[]).filter(r=>String(r.d||r.at||"")>=HQ_START)}
+ if(o.rf){const r=x=>String(x.ra||x.due||x.dd||"")>=HQ_START;o.rf.wait=(o.rf.wait||[]).filter(r);o.rf.done=(o.rf.done||[]).filter(r)}
+ if(YM<HQ_START.slice(0,7)){o.pf=o.pf?Object.assign({},o.pf,{cost:{},crs:[],re:{end:0,re:0},recv:{},at:""}):o.pf;o.pfp=null}}
 /* 예시 화면 (?demo=pf): 서버를 부르지 않고 예시 숫자로만 그려요 */
 window.PF_DEMO=/[?&]demo=pf/.test(location.search);
 function pfDemo(){const mk=(net,n,nw,inq,cost,crs,re,recv)=>({ok:true,todo:[],soon:[],all:Array.from({length:inq},(_,i)=>({at:YM+"-0"+(1+i%9)+" 10:00",st:i<nw?"등록완료":"상담완료"})),rf:{wait:[],done:[]},
@@ -183,7 +195,21 @@ function pfView(){const ks=okK(),dd=dIn();let tN=0,tC=0,tB=0,tF=0;
   return `<tr><td>${BR[k].n}</td><td class="${g.due?"red":""}">${g.due?M(g.due):"-"}</td><td>${g.ins?M(g.ins):"-"}</td><td>${rw?"−"+M(rw):"-"}</td></tr>`}).join("")}</table>
  <p class="note">손익분기 매출 = 고정비 ÷ (1 − 재료비 비율). 이 금액을 넘는 매출은 모두 이익이에요.<br>비용은 줄이는 게 목표가 아니에요. 들인 비용 대비 매출이 지난달보다 떨어질 때만 빨간색으로 알려 드려요.</p>`}
 
-function draw(){$("box").innerHTML=TAB==="cs"?csView():TAB==="sale"?saleView():TAB==="pf"?pfView():brView();document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB))}
+
+/* ===== 자리배정 (2026-12-31 원장님): 지점별 전체 자리배정 현황 — 이번 달/다음 달, 강의실·요일·시간별 배정 인원과 빈자리 ===== */
+let SEM="cur";
+function seCap(c){const n=(c.list||[]).filter(x=>x.st!=="체험"&&x.st!=="자유").length,base=String(c.room).trim()==="605호"?(/목|금/.test(String(c.day))?6:8):6;return {n,cap:Math.max(base,n)}}
+function seatView(){const ks=okK(),mo=m=>m?(+String(m).slice(5,7))+"월":"";const any=ks.find(k=>D[k].seat);
+ const tabs=any?`<div class="smt"><button type="button" data-sem="cur" class="${SEM==="cur"?"on":""}">이번 달 (${mo(D[any].seat.m&&D[any].seat.m.cur)})</button><button type="button" data-sem="nxt" class="${SEM==="nxt"?"on":""}">다음 달 (${mo(D[any].seat.m&&D[any].seat.m.nxt)})</button></div>`:"";
+ let tN=0,tC=0,tF=0,tK=0;const body=ks.map(k=>{const S=D[k].seat;if(!S)return `<div class="seb" style="--c:${BR[k].c}"><div class="hd"><b>${BR[k].n}점</b></div><p class="note">자리배정을 불러오지 못했어요.</p></div>`;
+  const L=(S[SEM]||[]).slice().filter(c=>!(SEM==="cur"&&c.end<S.today)).sort((a,b)=>(String(a.room)+a.day+a.time).localeCompare(String(b.room)+b.day+b.time));
+  let n=0,cap=0,full=0;L.forEach(c=>{const x=seCap(c);n+=x.n;cap+=x.cap;if(x.n>=x.cap)full++});tN+=n;tC+=cap;tF+=full;tK+=L.length;
+  return `<div class="seb" style="--c:${BR[k].c}"><div class="hd"><b>${BR[k].n}점</b><a href="${BR[k].pre}index.html#student">지점 자리배정 ›</a></div>
+  <div class="se4"><div><b>${L.length}</b>반</div><div><b>${n}</b>수강생</div><div class="q1"><b>${Math.max(0,cap-n)}</b>빈자리</div><div class="q2"><b>${full}</b>마감</div></div>
+  ${L.length?L.map(c=>{const x=seCap(c),e=x.cap-x.n;return `<div class="sr${e<=0?" full":x.n===0?" emp":""}"><span class="rm">${esc(c.room)}</span><span class="tx">${esc(c.day)} ${esc(String(c.time).slice(0,5))} · ${esc(c.course||"")}<small>${fmt(c.start).slice(0,5)}~${fmt(c.end).slice(0,5)}${c.tch?" · "+esc(c.tch)+" 선생님":""}</small></span><span class="dots">${Array.from({length:x.cap},(_,i)=>`<i${i<x.n?"":' class="e"'}></i>`).join("")}</span><span class="ct">${e<=0?"마감":x.n+"/"+x.cap}</span></div>`}).join(""):`<p class="note">${SEM==="cur"?"이번 달":"다음 달"} 반이 아직 없어요.</p>`}</div>`}).join("");
+ return loginBox()+`<div class="tot"><div class="l">전 지점 자리 (${SEM==="cur"?"이번 달":"다음 달"})</div><div class="v">${tN} / ${tC}석</div><div class="chips"><span>반 ${tK}개</span><span>빈자리 ${Math.max(0,tC-tN)}</span><span>마감 ${tF}개 반</span></div></div>`+tabs+body+`<p class="note">자리배정은 지금 현황 그대로 보여요. 칸 하나가 한 자리이고, 진한 칸이 배정된 자리예요. 체험·자유 수강권 학생은 빼고 셌어요.</p>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sem]");if(!b)return;SEM=b.dataset.sem;draw()});
+function draw(){$("box").innerHTML=TAB==="cs"?csView():TAB==="sale"?saleView():TAB==="pf"?pfView():TAB==="seat"?seatView():brView();document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===TAB))}
 const OPT=[["부재","부재"],["재전화요망","재전화요망"],["상담예정","상담 예약"],["상담완료","상담 완료"],["등록완료","등록"],["취소","취소"]];
 function rec(x){const s=document.createElement("div");s.className="sh";let pick="";
  s.innerHTML=`<div><h4>${BR[x._k].n}점 · ${esc(x.n)}</h4><p>${esc(String(x.subj||"").slice(0,30))} · 지금 상태: ${esc(x.st)}</p><div class="sg">${OPT.map(o=>`<button type="button" data-o="${o[0]}">${o[1]}</button>`).join("")}</div>

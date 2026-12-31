@@ -95,6 +95,11 @@ def main():
     # 퍼스트 쇼츠는 광주 영상이라 부산 앱에는 빈 목록
     os.makedirs(os.path.join(OUT, 'sh'), exist_ok=True)
     open(os.path.join(OUT, 'sh', 'v.json'), 'w').write('[]')
+    # 부산 전용 파일 (2026-12-31): tools/bs_over 안의 파일로 덮어써요 — 예) 팝업 이미지의 '광주점' → '부산점'
+    ov = os.path.join(ROOT, 'tools', 'bs_over')
+    if os.path.isdir(ov):
+        for f in os.listdir(ov):
+            shutil.copy2(os.path.join(ov, f), os.path.join(OUT, f))
     print('bs/ 파일', n)
 
 if __name__ == '__main__':

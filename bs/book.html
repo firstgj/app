@@ -143,9 +143,9 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
 
 
 
-<div class="foot">퍼스트바리스타제과제빵학원 부산점<br>부산 부산진구 (주소 입력 예정) · 051-000-0000<br>© 2026 퍼스트바리스타제과제빵학원 부산점</div>
+<div class="foot">퍼스트바리스타제과제빵학원 부산점<br>부산광역시 부산진구 신천대로50번길 79, 4층(부전동) · 051-711-8581<br>© 2026 퍼스트바리스타제과제빵학원 부산점</div>
 </div>
-<nav class="ub"><a class="ic" href="tel:0510000000" aria-label="전화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a class="o" href="ask.html?t=online&from=book">💬 온라인 상담</a><a class="f" href="ask.html?t=fee&from=book">💰 수강료 조회</a><a class="ic" href="https://firstgj.kr/bs/?from=book" aria-label="홈으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a></nav>
+<nav class="ub"><a class="ic" href="tel:0517118581" aria-label="전화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a class="o" href="ask.html?t=online&from=book">💬 온라인 상담</a><a class="f" href="ask.html?t=fee&from=book">💰 수강료 조회</a><a class="ic" href="https://firstgj.kr/bs/?from=book" aria-label="홈으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a></nav>
 <script>
 document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('.chips[data-g="'+g.dataset.g+'"] button').forEach(x=>x.classList.toggle('on',x===e.target));
  if(g.dataset.g==='per'){const k=e.target.dataset.p;document.querySelectorAll('.tg').forEach(t=>t.hidden=t.dataset.p!==k);document.querySelectorAll('.chips.tm button').forEach(x=>x.classList.remove('on'))}}));
@@ -186,7 +186,7 @@ function apply(){const m=document.getElementById('fm'),n=document.getElementById
  const dt=new Date(d+'T00:00:00'),W='일월화수목금토',[hh,mm]=tm.split(':').map(Number),$=id=>document.getElementById(id);
  $('on').textContent=n+'님';$('od').textContent=(dt.getMonth()+1)+'월 '+dt.getDate()+'일 ('+W[dt.getDay()]+')';$('ot').textContent=(hh<12?'오전 ':'오후 ')+((hh%12)||12)+'시'+(mm?' '+mm+'분':'');$('os').textContent=sub;
  document.querySelector('header.top').scrollIntoView();$('apply').style.display='none';$('ok').classList.add('on');scrollTo(0,0);
- const fail=()=>{const e=$('oer');e.hidden=false;e.innerHTML='접수가 잘 전달되지 않았어요.<br><a href="tel:0510000000" style="color:inherit">051-000-0000</a>로 전화 주시거나 <a href="#" id="retry" style="color:inherit">다시 보내기</a>를 눌러 주세요.';$('retry').onclick=e=>{e.preventDefault();$('oer').hidden=true;send()}};
+ const fail=()=>{const e=$('oer');e.hidden=false;e.innerHTML='접수가 잘 전달되지 않았어요.<br><a href="tel:0517118581" style="color:inherit">051-711-8581</a>로 전화 주시거나 <a href="#" id="retry" style="color:inherit">다시 보내기</a>를 눌러 주세요.';$('retry').onclick=e=>{e.preventDefault();$('oer').hidden=true;send()}};
  const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else fail()});
  send()}
 </script>

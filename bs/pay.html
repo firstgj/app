@@ -107,7 +107,7 @@ function slip(p,r,adj){const W=1080,P=64,isB=p.type==="사업소득",ded=[];
  y+=70;line(y);y+=70;sec("지급 내역",y);y+=64;for(const [k,v] of pay){item(k,v,y);y+=56}y-=30;line(y);y+=56;item("지급 합계",r.g,y,1);
  y+=70;sec("공제 내역",y);y+=64;for(const [k,v] of ded){item(k,v,y);y+=56}y-=30;line(y);y+=56;item("공제 합계",r.ded+adj,y,1);
  y+=60;x.fillStyle="#fff4dc";rr(P+16,y,W-2*P-32,150,26);x.fillStyle="#7a5a10";x.font=`700 32px ${F}`;x.fillText("실수령액",P+56,y+90);x.fillStyle="#2a1810";x.font=`900 60px ${F}`;x.textAlign="right";x.fillText(won(r.net-adj),W-P-56,y+98);x.textAlign="left";
- x.fillStyle="#b8a594";x.textAlign="center";x.font=`600 24px ${F}`;x.fillText("퍼스트바리스타제과제빵학원 부산점 · 대표 (부산점 대표자)",W/2,H-70);x.textAlign="left";return cv}
+ x.fillStyle="#b8a594";x.textAlign="center";x.font=`600 24px ${F}`;x.fillText("퍼스트바리스타제과제빵학원 부산점 · 대표 박천기",W/2,H-70);x.textAlign="left";return cv}
 async function send(p,b){const r=calc(p,num(p.total)),want=num(p.want),adj=want?r.net-want:0;b.disabled=true;
  try{await document.fonts.ready}catch(_){}
  const cv=slip(p,r,adj),blob=await new Promise(res=>cv.toBlob(res,"image/png")),fn=`${p.name}_${ymNow()}_명세서.png`;

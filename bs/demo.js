@@ -164,7 +164,7 @@
       ['gjdmBar', 'gjdmWm', 'gjdmWait'].forEach(function (id) { var x = document.getElementById(id); if (x) x.remove(); });
       document.documentElement.classList.remove('gjdm');
       var e = document.createElement('div'); e.id = 'gjdmEnd';
-      e.innerHTML = '<div><div style="font-size:44px">' + (why === 'end' ? '⏰' : '🔒') + '</div><b>' + msg[0] + '</b><p>' + msg[1] + '</p><p>학원 앱 도입이 궁금하시면 편하게 연락 주세요.</p><a href="tel:0510000000">📞 051-000-0000</a></div>';
+      e.innerHTML = '<div><div style="font-size:44px">' + (why === 'end' ? '⏰' : '🔒') + '</div><b>' + msg[0] + '</b><p>' + msg[1] + '</p><p>학원 앱 도입이 궁금하시면 편하게 연락 주세요.</p><a href="tel:0517118581">📞 051-711-8581</a></div>';
       document.body.appendChild(e);
     }
     if (document.body) draw(); else document.addEventListener('DOMContentLoaded', draw);

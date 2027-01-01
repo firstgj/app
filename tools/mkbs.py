@@ -74,7 +74,7 @@ def local(txt, name):
     # 주소·지도
     ad = c['addr'].split('|') + ['']            # 'ㅇㅇ로 1|ㅇㅇ빌딩 3층'처럼 |로 나누면 확정 카드에 두 줄로 나와요
     full = ' '.join(x for x in ad if x)
-    rep('card.html card_visit.html', "'광주 서구 상무중앙로 43','BYC빌딩 6층'", "'" + ad[0] + "','" + ad[1] + "'")
+    rep('card.html card_visit.html', "'광주 서구 상무중앙로 43','BYC빌딩 6층'", "'" + ad[0].rstrip(',') + "','" + ad[1] + "'")
     rep('card_visit.html', '광주 서구 상무중앙로 43\\n     BYC빌딩 6층', full)
     rep(four, '상무지구 BYC빌딩 6층', '퍼스트 부산점')
     mp = c.get('map') or ''
@@ -92,6 +92,17 @@ def local(txt, name):
         fee = c.get('fee_post') or ''
         if fee: txt = txt.replace('https://m.blog.naver.com/jykimcoach/224508352203', fee)
         else: txt = re.sub(r'<span class="sep">\|</span><a href="https://m\.blog\.naver\.com/jykimcoach/224508352203"[^>]*>교습비 게시</a>', '', txt)
+        # 맨 아래 학원 정보: 부산점 공식 홈페이지(bs.firstcoffee.co.kr) 하단 사업자 정보 그대로 (2027-01-01 원장님)
+        sp = '<span class="sep">|</span>'
+        ft = ('<footer class="copy"><div class="ainfo"><b class="an">퍼스트바리스타학원 부산</b>\n'
+              '<p style="letter-spacing:-.55px">대표이사 ' + c['ceo'] + sp + '<a href="tel:' + re.sub(r'\D', '', c['tel']) + '">대표전화 ' + c['tel'] + '</a>' + sp + '팩스 ' + c['fax'] + '</p>\n'
+              '<p>주소 ' + full + '</p>\n'
+              '<p>사업자등록번호 ' + c['biz'] + sp + '법인등록번호 ' + c['corp'] + '</p>\n'
+              '<p>학원명 ' + c['reg_name'] + sp + '학원운영등록번호 ' + c['reg'] + '</p></div>\n'
+              '<p class="cr">ⓒ FIRST ACADEMY Corp.</p></footer>')
+        txt, n = re.subn(r'<footer class="copy"><div class="ainfo">.*?</footer>', lambda m: ft, txt, count=1, flags=re.S)
+        if not n: MISS.append('index.html : 맨 아래 학원 정보')
+        rep('index.html', '대표  김 윤 희', '대표  ' + ' '.join(c['ceo']))
     # 입력 칸 예시
     rep('jobs.html', '광주 서구 치평동', '부산 부산진구 부전동')
     rep('talent.html', '○○베이커리 상무점', '○○베이커리 서면점')

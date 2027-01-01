@@ -101,7 +101,7 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
  <button class="btn" id="go" type="button">신청하기</button>
  <p class="msg" id="m"></p>
 </div>
-<div class="alt"><a href="trial.html?from=gjapp">🧁 무료 체험 신청</a><a href="tel:0510000000">051-000-0000</a></div>
+<div class="alt"><a href="trial.html?from=gjapp">🧁 무료 체험 신청</a><a href="tel:0517118581">051-711-8581</a></div>
 </div>
 <div class="ok" id="ok"><div class="ck">✓</div><h2 id="okt">신청이 접수됐어요</h2><p>확인 후 원장님이 바로 연락드려요.<br>운영 시간: 매일 09:00~22:00</p>
  <div class="sum"><div><b>신청 종류</b><span id="o1"></span></div><div><b>이름</b><span id="o2"></span></div><div><b>관심 과정</b><span id="o3"></span></div></div>
@@ -112,10 +112,10 @@ header.top small{display:block;font-size:11px;color:#f3d39a;font-weight:500}
  <input type="range" class="frng" id="frg" min="0" max="1000" step="10" value="50" aria-label="생각하는 예산"><div class="fax"><span>0</span><span>250만</span><span>500만</span><span>750만</span><span>1,000만+</span></div></div>
  <div class="fcnt">이 예산으로 가능한 과목 <em id="fct">0개</em></div>
  <div id="fls"></div>
- <div class="fbt"><a class="w" href="tel:0510000000">📞 전화 상담</a><a href="book.html?from=fee">📅 방문 상담 예약</a></div>
+ <div class="fbt"><a class="w" href="tel:0517118581">📞 전화 상담</a><a href="book.html?from=fee">📅 방문 상담 예약</a></div>
 </div>
 <div class="ftoast" id="ftt"></div>
-<p class="foot">퍼스트바리스타제과제빵학원 부산점<br>부산 부산진구 (주소 입력 예정) · 051-000-0000</p>
+<p class="foot">퍼스트바리스타제과제빵학원 부산점<br>부산광역시 부산진구 신천대로50번길 79, 4층(부전동) · 051-711-8581</p>
 </div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec";
@@ -159,7 +159,7 @@ $("go").onclick=()=>{if(SENT)return;const m=$("m");m.textContent="";
  const url=API+"?a=lead&k=ask&n="+encodeURIComponent(n)+"&p="+p+"&ty="+encodeURIComponent(t)+"&cs="+encodeURIComponent(c)+"&g="+encodeURIComponent(t==="수강료 조회"?"":g)+"&f="+encodeURIComponent(FROM)+"&trk="+encodeURIComponent(window.gjRT?gjRT():"");
  const done=()=>{$("o1").textContent=t;$("o2").textContent=n+" ("+g+")";$("o3").textContent=c;$("okt").textContent=t+" 신청이 접수됐어요";$("apply").style.display="none";$("ok").classList.add("on");scrollTo(0,0)};
  askSv({u:url,t:t});
- const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;if(t==="수강료 조회"&&Array.isArray(j.fit)&&j.fit.length)fitOpen(j);else{if(fee)fitLoad(false);done()}}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{if(fee)fitLoad(false);SENT=false;$("go").textContent="다시 신청하기";m.innerHTML='접수가 잘 전달되지 않았어요. <a href="tel:0510000000" style="color:inherit">051-000-0000</a>로 전화 주세요.'}});
+ const send=(k=0)=>fetch(url).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;if(t==="수강료 조회"&&Array.isArray(j.fit)&&j.fit.length)fitOpen(j);else{if(fee)fitLoad(false);done()}}).catch(()=>{if(k<1)setTimeout(()=>send(k+1),1500);else{if(fee)fitLoad(false);SENT=false;$("go").textContent="다시 신청하기";m.innerHTML='접수가 잘 전달되지 않았어요. <a href="tel:0517118581" style="color:inherit">051-711-8581</a>로 전화 주세요.'}});
  send()};
 
 /* 수강료 조회 뒤 예산 맞춤 과목 찾기 (2026-12-15): 신청한 사람에게만 서버가 과목 기준을 보내 줘요. 금액은 화면에 나오지 않아요 */
@@ -183,7 +183,7 @@ $("frg").addEventListener("input",e=>{const v=Number(e.target.value);FB=isNaN(v)
 $("frg").addEventListener("change",()=>{clearTimeout(FBT);FBT=setTimeout(()=>fitSend(""),1200)});
 $("fls").addEventListener("click",e=>{const v=e.target.closest("[data-fv]");if(v){cvOpen(v.dataset.fv,v.dataset.fc);return}const g=e.target.closest("[data-fg]");if(g){FMAN=true;const i=Number(g.dataset.fg);FOPEN.has(i)?FOPEN.delete(i):FOPEN.add(i);g.parentElement.classList.toggle("op");return}
  const b=e.target.closest("[data-fi]");if(!b||FPICK.has(b.dataset.fi))return;const n=b.dataset.fi;b.textContent="보내는 중…";
- fitSend(n).then(ok=>{if(ok){FPICK.add(n);askSv({pk:[...FPICK]});b.textContent="신청됨 ✓";b.classList.add("dn");ftoast(n+" 상담 희망을 원장님께 전했어요")}else{b.textContent="상담받기 ›";ftoast("잘 전달되지 않았어요. 051-000-0000로 전화 주세요.")}})});
+ fitSend(n).then(ok=>{if(ok){FPICK.add(n);askSv({pk:[...FPICK]});b.textContent="신청됨 ✓";b.classList.add("dn");ftoast(n+" 상담 희망을 원장님께 전했어요")}else{b.textContent="상담받기 ›";ftoast("잘 전달되지 않았어요. 051-711-8581로 전화 주세요.")}})});
 </script>
 <script>/* 새로고침해도 예산 화면 그대로 (2026-12-18): 신청 내용·예산·고른 과목을 이 탭에만 30분 기억해요 */
 var ASKST=null;function askSv(o){try{const c=JSON.parse(sessionStorage.getItem("gjask")||"null")||{};ASKST=Object.assign(c,o,{at:Date.now()});sessionStorage.setItem("gjask",JSON.stringify(ASKST))}catch(_){}}

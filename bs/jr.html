@@ -27,14 +27,14 @@ button:disabled{opacity:.6}
 <p>아래 버튼을 누르면 결과가 학원에 바로 전달되고, 지원한 수강생에게도 알림이 가요.</p>
 <button type="button" id="go"></button>
 <p id="err" style="color:#a32d2d;font-size:13px;margin-top:8px" aria-live="polite"></p>
-<p class="foot">퍼스트바리스타제과제빵학원 부산점 · 051-000-0000</p>
+<p class="foot">퍼스트바리스타제과제빵학원 부산점 · 051-711-8581</p>
 </div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec";
 const q=new URLSearchParams(location.search),t=q.get("t")||"",r=q.get("r")||"";
 const L={interview:["면접 요청","#c45a2a"],hire:["채용","#2f6b4a"],reject:["이번엔 어려워요","#7a6a5f"]}[r];
 const box=document.getElementById("box"),go=document.getElementById("go");
-const done=(h,s)=>{box.innerHTML=`<h1></h1><p></p><p class="foot">퍼스트바리스타제과제빵학원 부산점 · 051-000-0000</p>`;box.querySelector("h1").textContent=h;box.querySelector("p").textContent=s};
+const done=(h,s)=>{box.innerHTML=`<h1></h1><p></p><p class="foot">퍼스트바리스타제과제빵학원 부산점 · 051-711-8581</p>`;box.querySelector("h1").textContent=h;box.querySelector("p").textContent=s};
 if(!L||!/^[0-9a-f]{32}$/.test(t))done("링크를 확인해 주세요","메일에 있는 버튼을 다시 눌러 주세요.");
 else{const p=document.getElementById("pill");p.textContent=L[0];p.style.background=L[1];go.textContent="'"+L[0]+"'(으)로 알리기";go.style.background=L[1];
  go.onclick=async()=>{go.disabled=true;go.textContent="전달하는 중...";

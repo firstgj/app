@@ -135,7 +135,7 @@ function fiCanvas(op){const W=1080,P=40,F='"Noto Sans KR",system-ui,sans-serif',
    if(i<op.cs.length-1){x.fillStyle="#eee3d6";x.fillRect(P+32,ry+rh-1,CW-64,2)}});y+=h+24}
  if(op.lk){rr(P,y,CW,124,32,"#2a1810");fo(900,32);x.fillStyle="#f9c53a";x.fillText("🎁 수료 전 연계 등록 시 20% 할인",P+32,y+52);fo(400,25);x.fillStyle="rgba(255,255,255,.85)";x.fillText("지금 과정이 끝나기 전에 다음 과정을 등록하면 받을 수 있어요.",P+32,y+94);y+=148}
  op.nt.forEach(t=>{fo(500,26);x.fillStyle="#5a4636";wrap("✔ "+t,CW-16).forEach(l=>{x.fillText(l,P+8,y+30);y+=40})});
- y+=24;x.fillStyle="#2a1810";x.fillRect(0,y,W,140);x.textAlign="center";fo(900,34);x.fillStyle="#f9c53a";x.fillText("수강 문의 051-000-0000",W/2,y+58);fo(400,24);x.fillStyle="rgba(255,255,255,.8)";x.fillText("부산 부산진구 (주소 입력 예정) · firstgj.kr/bs",W/2,y+102);x.textAlign="left";y+=140;
+ y+=24;x.fillStyle="#2a1810";x.fillRect(0,y,W,140);x.textAlign="center";fo(900,34);x.fillStyle="#f9c53a";x.fillText("수강 문의 051-711-8581",W/2,y+58);fo(400,24);x.fillStyle="rgba(255,255,255,.8)";x.fillText("부산광역시 부산진구 신천대로50번길 79, 4층(부전동) · firstgj.kr/bs",W/2,y+102);x.textAlign="left";y+=140;
  const out=document.createElement("canvas");out.width=W;out.height=y;out.getContext("2d").drawImage(cv,0,0);return out}
 let PK=q.get('p')||'ipsi',SEL=new Set(),OPS=[],CVS=[];
 if(!FEE_P[PK])PK='ipsi';
@@ -164,7 +164,7 @@ function mkSms(){const n=($('n').value||'').trim()||'고객',L=FI_L[PK],nm=n.rep
  if($('oFix').checked)b+='\n\n상담 때 제가 할인율을 잘못 계산해 이미지 금액이 더 높게 보일 거예요. 제 실수이니 수강료는 상담 때 안내해 드린 금액 그대로 적용해 드릴게요.';
  if($('oNx').checked)b+='\n\n'+(PK==='ipsi'?'대학 진학을 목표로 준비한다면 일정이 빠듯한 편이에요. ':'')+'결정하시면 다음 주 개강반부터 바로 수업에 들어갈 수 있도록 맞춰 드릴게요.';
  if($('oTr').checked)b+='\n\n바로 결정하기 어려우시면 무료 체험 수업으로 먼저 들어 보실 수 있어요.\n▶ 무료 체험 신청\nhttps://firstgj.kr/bs/trial.html?from=sms';
- b+='\n\n상의하시면서 궁금한 점이 생기면 언제든 연락 주세요.\n▶ 홈페이지 https://firstgj.kr/bs/?from=sms#'+PH[PK]+'\n☎ 051-000-0000';
+ b+='\n\n상의하시면서 궁금한 점이 생기면 언제든 연락 주세요.\n▶ 홈페이지 https://firstgj.kr/bs/?from=sms#'+PH[PK]+'\n☎ 051-711-8581';
  $('sms').value=b}
 document.addEventListener('click',e=>{const p=e.target.closest('#pur button');if(p){PK=p.dataset.k;SEL=new Set();drawPur();drawImg();return}
  const g=e.target.closest('#img button');if(g){const i=+g.dataset.i;if(SEL.has(i)){if(SEL.size>1)SEL.delete(i)}else SEL.add(i);drawImg()}});

@@ -31,9 +31,9 @@ img.r{width:100%;display:block;border-radius:14px;box-shadow:0 6px 22px rgba(42,
 <script>
 const API="https://script.google.com/macros/s/AKfycbyA0uDLlJapJmn3rolFA_glSVZjaRS8grpF6hU24u48EHNHwt2Du-ceUvakzW4pY_2v/exec";
 (async function(){const o=document.getElementById("o"),t=(new URLSearchParams(location.search).get("t")||"").replace(/[^0-9a-f]/g,"");
- if(t.length!==16){o.innerHTML='<p class="m">영수증 주소가 올바르지 않아요.<br>☎ 051-000-0000로 연락 주세요.</p>';return}
+ if(t.length!==16){o.innerHTML='<p class="m">영수증 주소가 올바르지 않아요.<br>☎ 051-711-8581로 연락 주세요.</p>';return}
  try{const [j]=await Promise.all([fetch(API+"?a=rcptv&t="+t).then(r=>r.json()),window.rcReady(),document.fonts.load('900 60px "Noto Sans KR"').catch(()=>{})]);
-  if(!j.ok){o.innerHTML='<p class="m">영수증을 찾지 못했어요.<br>☎ 051-000-0000로 연락 주세요.</p>';return}
+  if(!j.ok){o.innerHTML='<p class="m">영수증을 찾지 못했어요.<br>☎ 051-711-8581로 연락 주세요.</p>';return}
   const cv=window.rcDrawData(j),u=cv.toDataURL("image/png");
   o.innerHTML=`<img class="r" alt="영수증" src="${u}"><a class="b" id="dl" download="영수증_${String(j.name||"").replace(/[^가-힣A-Za-z0-9]/g,"")}.png" href="${u}">⬇️ 영수증 이미지 저장</a><a class="b g" href="https://firstgj.kr/bs/">🏠 홈으로</a>`}
  catch(_){o.innerHTML='<p class="m">인터넷 연결을 확인한 뒤 다시 열어 주세요.</p>'}})();

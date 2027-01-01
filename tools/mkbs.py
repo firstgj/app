@@ -103,6 +103,7 @@ def local(txt, name):
         txt, n = re.subn(r'<footer class="copy"><div class="ainfo">.*?</footer>', lambda m: ft, txt, count=1, flags=re.S)
         if not n: MISS.append('index.html : 맨 아래 학원 정보')
         rep('index.html', '대표  김 윤 희', '대표  ' + ' '.join(c['ceo']))
+    rep('band.js', 'BG="#f9c53a",FG="#2a1810"', 'BG="#1f7fd1",FG="#ffffff"')   # 지점 색 띠
     # 입력 칸 예시
     rep('jobs.html', '광주 서구 치평동', '부산 부산진구 부전동')
     rep('talent.html', '○○베이커리 상무점', '○○베이커리 서면점')

@@ -2297,7 +2297,7 @@ function cAsk(det){try{if(cAskIO){cAskIO.disconnect();cAskIO=null}
 addEventListener("hashchange",render);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js")}catch(e){}
 /* 새 버전 자동 적용 (2026-12-05 수정): sw.js의 버전 번호를 확인해서 다를 때만 한 번 새로 불러와요. */
-try{if(location.protocol==="https:"){const APPV="gjapp-v626";let need=false;
+try{if(location.protocol==="https:"){const APPV="gjapp-v627";let need=false;
  const busy=()=>document.querySelector(".sheet.on")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
  const go=v=>{try{if(sessionStorage.getItem("gjrl")===v)return;sessionStorage.setItem("gjrl",v)}catch(_){return}if(busy()){need=v;return}location.reload()};
  const chk=()=>fetch("sw.js?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/gjapp-v\d+/);if(m&&m[0]!==APPV)go(m[0])}).catch(()=>{});
@@ -3458,8 +3458,12 @@ function exErr(m){const e=document.getElementById("exErr");if(e)e.textContent=m}
 let EXSR=[],EXST=null;
 function exSchBind(){const i=document.getElementById("exSch"),box=document.getElementById("exSr");if(!i||!box||EXDEMO)return;
  i.addEventListener("input",()=>{clearTimeout(EXST);const q=i.value.trim();if(q.length<2){box.innerHTML="";return}
-  EXST=setTimeout(async()=>{box.innerHTML='<p class="exn">찾는 중이에요…</p>';try{const j=await fetch(XAPI+"?a=school&q="+encodeURIComponent(q)).then(r=>r.json());if(i.value.trim()!==q)return;EXSR=j.list||[];
+  EXST=setTimeout(async()=>{box.innerHTML='<p class="exn">찾는 중이에요…</p>';try{let j=null;try{j=await fetch(XAPI+"?a=school&q="+encodeURIComponent(q)).then(r=>r.json())}catch(_){}if(!j||!j.ok)j=await exSchNeis(q);if(i.value.trim()!==q)return;EXSR=j.list||[];
    box.innerHTML=EXSR.length?EXSR.map((it,k)=>`<button type="button" data-exsch="${k}"><b>${exE(it.n)}</b><span>${exE(String(it.a||"").replace("전남광주통합특별시","광주"))}</span></button>`).join(""):'<p class="exn">찾는 학교가 없어요. 이름을 다시 확인해 주세요.</p>'}catch(_){box.innerHTML='<p class="exn">인터넷 연결을 확인해 주세요. 학교 이름만 적고 넘어가도 돼요.</p>'}},400)})}
+/* 2027-01-01: 학원 서버에서 나이스 연결이 막힐 때 휴대폰에서 바로 학교를 찾아요 (중·고 각각 최대 5곳) */
+async function exSchNeis(q){const one=k=>fetch("https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex=1&pSize=5&SCHUL_NM="+encodeURIComponent(q)+"&SCHUL_KND_SC_NM="+encodeURIComponent(k)).then(r=>r.json()).then(j=>((j.schoolInfo||[])[1]||{}).row||[]).catch(()=>[]);
+ const rows=[].concat(...await Promise.all([one("고등학교"),one("중학교")]));const list=rows.map(x=>({n:x.SCHUL_NM,k:/중학교/.test(x.SCHUL_KND_SC_NM)?"중":"고",o:x.ATPT_OFCDC_SC_CODE,s:x.SD_SCHUL_CODE,a:String(x.ORG_RDNMA||"").split(" ").slice(0,2).join(" ")}));
+ list.sort((a,b)=>(/광주/.test(b.a)?1:0)-(/광주/.test(a.a)?1:0));if(!list.length&&!rows.length)throw new Error("net");return {ok:true,list}}
 async function exAutoExam(bg){const sc=EX.school||{};if(!sc.s||EXDEMO||!EX.grade||(EX.exam&&EX.exam.date&&!EX.exam.auto))return;
  if(bg){if(!(EX.exam&&EX.exam.auto)||window.EXAC)return;window.EXAC=1}
  const say=m=>{const e=document.getElementById("exAuto");if(e&&EXV==="s2")e.textContent=m};

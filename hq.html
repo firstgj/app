@@ -27,7 +27,7 @@ th{background:#fbf6ef;color:#7a6555;font-weight:700;font-size:12px;padding:8px 4
 .c{background:#fff;border:1.5px solid #e6d8c6;border-left:5px solid var(--c);border-radius:14px;padding:11px 12px;margin-bottom:8px;transition:box-shadow .3s}.c.hl{box-shadow:0 0 0 3px #f3b43c}
 .c .h{display:flex;justify-content:space-between;align-items:center;gap:8px}.c .h b{font-size:16px}
 .bd{display:inline-block;color:#fff;background:var(--c);border-radius:6px;font-size:11.5px;font-weight:800;padding:1px 6px;margin-right:6px;vertical-align:2px}
-.st{font-size:12px;font-weight:800;background:#fff1d6;color:#9a6a00;border-radius:7px;padding:2px 8px;white-space:nowrap}.st.l{background:#fde3dc;color:#b3361b}
+.st{font-size:12px;font-weight:800;background:#fff1d6;color:#9a6a00;border-radius:7px;padding:2px 8px;white-space:nowrap}.st.bl{background:#e3f0fd;color:#1b66c9}.st.l{background:#fde3dc;color:#b3361b}
 .c small{display:block;color:#7a6555;font-size:12.5px;margin-top:3px}.mm{background:#fbf6ef;border-radius:9px;padding:6px 9px;font-size:12.5px;margin-top:6px;color:#5e4d40}
 .bt{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}.bt button,.bt a{border:0;border-radius:10px;background:#f3ebe1;color:#2a1810;font:inherit;font-size:13px;font-weight:800;padding:9px 2px;cursor:pointer;text-align:center;text-decoration:none}.bt .k{background:#2a1810;color:#f3b43c}
 .empty{text-align:center;color:#7a6555;padding:18px 0;background:#fff;border-radius:14px;border:1.5px dashed #e6d8c6}
@@ -130,7 +130,7 @@ const open=()=>okK().reduce((a,k)=>a.concat(D[k].todo),[]);
 const late=()=>open().filter(x=>isWait(x)&&x._t&&(Date.now()-x._t)/6e4>=LIM).sort((a,b)=>a._t-b._t);
 function loginBox(){const bad=K.filter(k=>!D[k]||!D[k].ok);return bad.map(k=>`<div class="lg"><b>${BR[k].n}점</b> ${D[k]&&D[k].err==="net"?"자료를 불러오지 못했어요. 새로고침을 눌러 주세요.":`관리자 확인이 필요해요. <a href="${BR[k].pre}index.html#home">${BR[k].n}점 앱 관리자 화면</a>에서 관리자 번호를 한 번 넣고 다시 열어 주세요.`}</div>`).join("")}
 function card(x){const c=BR[x._k],lt=isWait(x)&&x._t&&(Date.now()-x._t)/6e4>=LIM,tel=String(x.tel||"").replace(/\D/g,"");
- return `<div class="c${HL===x._k+x.id?" hl":""}" id="q-${x._k}${esc(x.id)}" style="--c:${c.c}"><div class="h"><span><span class="bd">${c.n}</span><b>${esc(x.n||"이름 없음")}</b></span><span class="st${lt?" l":""}">${lt?age(x._t)+" 지남":esc(x.st)}</span></div>
+ return `<div class="c${HL===x._k+x.id?" hl":""}" id="q-${x._k}${esc(x.id)}" style="--c:${c.c}"><div class="h"><span><span class="bd">${c.n}</span><b>${esc(x.n||"이름 없음")}</b></span><span class="st${lt?" l":/상담예정/.test(x.st||"")?" bl":""}">${lt?age(x._t)+" 지남":esc(x.st)}</span></div>
  <small>접수 ${fmt(x.at)} · ${esc(x.src||"-")} · ${esc(String(x.subj||"").slice(0,24))}${isWait(x)?" · 아직 연락 안 함":""}${x.d?" · 예정 "+fmt(x.d+" "+(x.t||"")):""}</small>${x.tc?`<div style="margin-top:4px"><span style="font-size:12px;font-weight:800;background:#e7f0ff;color:#24519a;border-radius:7px;padding:2px 7px">👤 ${esc(x.tc)} 선생님 배정</span></div>`:""}${x.memoF?`<div class="mm">${esc(String(x.memoF).split("\n")[0].slice(0,80))}</div>`:""}
  <div class="bt"><a href="tel:${tel}">전화</a><a href="${c.pre}consult.html?s=${tel}">문자</a><button class="k" data-a="rec" data-k="${x._k}" data-i="${esc(x.id)}">기록하기</button><a href="${c.pre}consult.html?s=${tel}">지점 앱</a></div></div>`}
 function csView(){const O=open(),LT=late(),cnt=k=>O.filter(x=>k==="all"||x._k===k).length,S={};K.forEach(k=>S[k]=stat(k));

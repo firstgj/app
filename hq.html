@@ -136,7 +136,7 @@ function card(x){const c=BR[x._k],lt=isWait(x)&&x._t&&(Date.now()-x._t)/6e4>=LIM
 function csView(){const O=open(),LT=late(),cnt=k=>O.filter(x=>k==="all"||x._k===k).length,S={};K.forEach(k=>S[k]=stat(k));
  const sum=f=>K.reduce((a,k)=>a+(S[k]?S[k][f]:0),0),wait=O.filter(isWait).length;
  const list=O.filter(x=>F==="all"||x._k===F).sort((a,b)=>(isWait(a)?0:1)-(isWait(b)?0:1)||a._t-b._t);
- return loginBox()+(LT.length?`<button class="alert" data-a="jump" data-k="${LT[0]._k}" data-i="${esc(LT[0].id)}"><b>⚠ ${LIM}분 넘게 연락 안 한 문의 ${LT.length}건</b><p>${LT.slice(0,6).map(x=>BR[x._k].n+"점 "+esc(x.n)+" ("+age(x._t)+" 전 접수)").join(" · ")}<br>누르면 바로 그 문의로 이동해요</p></button>`
+ return loginBox()+unView()+(LT.length?`<button class="alert" data-a="jump" data-k="${LT[0]._k}" data-i="${esc(LT[0].id)}"><b>⚠ ${LIM}분 넘게 연락 안 한 문의 ${LT.length}건</b><p>${LT.slice(0,6).map(x=>BR[x._k].n+"점 "+esc(x.n)+" ("+age(x._t)+" 전 접수)").join(" · ")}<br>누르면 바로 그 문의로 이동해요</p></button>`
   :`<div class="alert ok"><b>✓ ${LIM}분 넘게 밀린 문의가 없어요</b><p>새 문의는 들어온 뒤 ${LIM}분이 지나도록 연락하지 않으면 여기에 떠요.</p></div>`)+
  `<div class="g"><div class="${wait?"r":""}"><b>${wait}</b>연락 전 문의</div><div><b>${sum("today")}</b>오늘 상담</div><div><b>${sum("trial")}</b>무료 체험</div><div><b>${sum("re")}</b>재연락 대상</div></div>
  <h3>지점별 상담 현황</h3><table><tr><th>지점</th><th>연락 전</th><th>오늘 상담</th><th>결과 미입력</th><th>첫 연락까지</th></tr>${K.map(k=>{const s=S[k];if(!s)return `<tr><td><span class="dot" style="background:${BR[k].c}"></span>${BR[k].n}</td><td colspan="4" style="color:#7a6555">연결 필요</td></tr>`;
@@ -247,6 +247,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(a==="jump"){F="all";HL=x._k+x.id;draw();const el=document.getElementById("q-"+x._k+x.id);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{HL="";const z=document.getElementById("q-"+x._k+x.id);if(z)z.classList.remove("hl")},2500);return}
  if(a==="rec")rec(x)});
 load();setInterval(()=>{if(TAB==="cs"&&!document.querySelector(".sh"))draw()},60000);
+</script>
+<script>
+/* 부산점 미확인 문의 · 직원에게 확인 요청 (2027-01-02 원장님) — 30초마다 새로 */
+let UN=null;try{UN=JSON.parse(localStorage.getItem("hq_un")||"null")}catch(_){}
+function unMin(m){m=+m||0;return m>=60?Math.floor(m/60)+"시간 "+(m%60)+"분":m+"분"}
+function unView(){const u=UN;if(!u||!u.ok)return "";
+ return `<div class="unp"><h3 style="margin-top:0">⏰ 부산점 미확인 문의 ${u.list.length}건</h3>${u.list.map(x=>`<div class="unr${x.min>=60?" r":""}"><div class="unh"><b>${esc(x.n||"문의")} 님</b><span class="unt${x.min>=60?" r":""}">${unMin(x.min)}째 미확인</span></div><p>${esc(x.subj||"")}${x.src?" · "+esc(x.src):""} · ${esc(String(x.at).slice(11))} 접수${x.a30?" · 🔔 30분 자동 알림 보냄":""}${x.a60?" · 원장님께 1시간 알림":""}${x.rq?" · 📣 "+esc(String(x.rq).slice(11))+" 요청함":""}</p><button type="button" data-unreq="${esc(x.id)}">📣 직원에게 확인 요청</button></div>`).join("")||'<p class="unno">미확인 문의가 없어요 👍</p>'}<div class="unok">✅ 오늘 확인 완료 ${u.done}건${u.done?" · 평균 확인 시간 "+u.avg+"분":""}</div><p class="unno">자동 알림: 문의 후 30분 미확인 → 직원에게 다시 · 1시간 미확인 → 원장님께 (08~22시)</p></div>`}
+async function unLoad(){const k=localStorage.getItem(BR.bs.tk);if(!k)return;try{const j=await fetch(BR.bs.api,{method:"POST",body:JSON.stringify({a:"cun",k})}).then(r=>r.json());if(j&&j.ok){UN=j;try{localStorage.setItem("hq_un",JSON.stringify(j))}catch(_){}if(TAB==="cs")try{draw()}catch(_){}}}catch(_){}}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-unreq]");if(!b)return;const id=b.dataset.unreq,k=localStorage.getItem(BR.bs.tk);b.disabled=true;b.textContent="보내는 중…";
+ try{const j=await fetch(BR.bs.api,{method:"POST",body:JSON.stringify({a:"creq",k,id})}).then(r=>r.json());if(j.ok){b.textContent="✓ 요청 보냄";toast(j.push?"직원 휴대폰으로 확인 요청을 보냈어요":"요청을 남겼어요 · 직원 앱 화면에 바로 떠요");setTimeout(unLoad,1500)}else{b.disabled=false;b.textContent="📣 직원에게 확인 요청";toast(j.msg||"보내지 못했어요")}}catch(_){b.disabled=false;b.textContent="📣 직원에게 확인 요청";toast("인터넷 연결을 확인해 주세요")}});
+(function(){const st=document.createElement("style");st.textContent=".unp{background:#fff;border:1px solid #eadfd2;border-radius:16px;padding:14px;margin:0 0 14px}.unr{border:1px solid #eadfd2;border-radius:12px;padding:10px 12px;margin-bottom:8px}.unr.r{border-color:#e05a47}.unh{display:flex;justify-content:space-between;align-items:center;gap:8px}.unt{background:#fff4d6;color:#9a6b00;border-radius:999px;font-size:12px;font-weight:800;padding:2px 8px;white-space:nowrap}.unt.r{background:#fde8e5;color:#c0392b}.unr p{margin:6px 0 8px;font-size:12.5px;color:#6d5a4a}.unr button{width:100%;border:0;border-radius:10px;padding:10px;background:#f8c53a;font:inherit;font-weight:800}.unr button:disabled{background:#eee;color:#888}.unok{background:#f3f8f3;border-radius:10px;padding:8px 10px;font-weight:800;color:#2e7d32;font-size:13.5px}.unno{font-size:12px;color:#8a7766;margin:6px 0 0}";document.head.appendChild(st)})();
+unLoad();setInterval(()=>{if(!document.hidden)unLoad()},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)unLoad()});
 </script>
 </body>
 </html>

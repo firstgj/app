@@ -136,7 +136,7 @@ function card(x){const c=BR[x._k],lt=isWait(x)&&x._t&&(Date.now()-x._t)/6e4>=LIM
 function csView(){const O=open(),LT=late(),cnt=k=>O.filter(x=>k==="all"||x._k===k).length,S={};K.forEach(k=>S[k]=stat(k));
  const sum=f=>K.reduce((a,k)=>a+(S[k]?S[k][f]:0),0),wait=O.filter(isWait).length;
  const list=O.filter(x=>F==="all"||x._k===F).sort((a,b)=>(isWait(a)?0:1)-(isWait(b)?0:1)||a._t-b._t);
- return loginBox()+unView()+(LT.length?`<button class="alert" data-a="jump" data-k="${LT[0]._k}" data-i="${esc(LT[0].id)}"><b>⚠ ${LIM}분 넘게 연락 안 한 문의 ${LT.length}건</b><p>${LT.slice(0,6).map(x=>BR[x._k].n+"점 "+esc(x.n)+" ("+age(x._t)+" 전 접수)").join(" · ")}<br>누르면 바로 그 문의로 이동해요</p></button>`
+ return loginBox()+(typeof unView==="function"?unView():"")+(LT.length?`<button class="alert" data-a="jump" data-k="${LT[0]._k}" data-i="${esc(LT[0].id)}"><b>⚠ ${LIM}분 넘게 연락 안 한 문의 ${LT.length}건</b><p>${LT.slice(0,6).map(x=>BR[x._k].n+"점 "+esc(x.n)+" ("+age(x._t)+" 전 접수)").join(" · ")}<br>누르면 바로 그 문의로 이동해요</p></button>`
   :`<div class="alert ok"><b>✓ ${LIM}분 넘게 밀린 문의가 없어요</b><p>새 문의는 들어온 뒤 ${LIM}분이 지나도록 연락하지 않으면 여기에 떠요.</p></div>`)+
  `<div class="g"><div class="${wait?"r":""}"><b>${wait}</b>연락 전 문의</div><div><b>${sum("today")}</b>오늘 상담</div><div><b>${sum("trial")}</b>무료 체험</div><div><b>${sum("re")}</b>재연락 대상</div></div>
  <h3>지점별 상담 현황</h3><table><tr><th>지점</th><th>연락 전</th><th>오늘 상담</th><th>결과 미입력</th><th>첫 연락까지</th></tr>${K.map(k=>{const s=S[k];if(!s)return `<tr><td><span class="dot" style="background:${BR[k].c}"></span>${BR[k].n}</td><td colspan="4" style="color:#7a6555">연결 필요</td></tr>`;
